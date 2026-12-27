@@ -21,11 +21,15 @@ from .util import normalizar
 RUTA_MEDIOS = "data/medios.yaml"
 
 
-@lru_cache(maxsize=4)
 def cargar_medios(p: str = RUTA_MEDIOS) -> dict:
     """data/medios.yaml con un índice alias → medio_id ya construido (clave «_indice»)."""
+    return _leer_medios(ruta(p))
+
+
+@lru_cache(maxsize=4)
+def _leer_medios(fichero: str) -> dict:      # se recuerda por fichero: `ruta` cambia con la carpeta de trabajo
     try:
-        m = dict(cargar_yaml(ruta(p)) or {})
+        m = dict(cargar_yaml(fichero) or {})
     except FileNotFoundError:      # una carpeta de trabajo sin data/medios.yaml (pruebas, humo): valores por defecto
         m = {}
     indice = {}
@@ -171,10 +175,13 @@ def quitar_fecha_imposible(d: dict, dias: int = 120) -> None:
             r["fecha"] = None
 
 
-@lru_cache(maxsize=1)
 def no_son_resenas() -> frozenset[str]:
     """N9.550: direcciones revisadas a mano que no son una reseña (data/revision_resenas.csv): noticias, vídeos, conciertos, entrevistas o la de otro disco."""
-    p = ruta("data/revision_resenas.csv")
+    return _leer_no_son(ruta("data/revision_resenas.csv"))
+
+
+@lru_cache(maxsize=4)
+def _leer_no_son(p: str) -> frozenset[str]:
     if not os.path.exists(p):
         return frozenset()
     with open(p, encoding="utf-8", newline="") as f:

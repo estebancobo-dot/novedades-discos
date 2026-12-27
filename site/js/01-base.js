@@ -319,9 +319,11 @@ function idiomaInicial() {
   return IDIOMAS.includes(def) ? def : IDIOMAS[0];
 }
 async function cargarIdioma(l) {
-  if (!CACHE_TEXTOS[l]) CACHE_TEXTOS[l] = await fetch(`i18n/${l}.json${document.documentElement.dataset.textos || ""}`).then(r => r.ok ? r.json() : null).catch(() => null);
-  if (!CACHE_TEXTOS[l]) { delete CACHE_TEXTOS[l]; if (l !== IDIOMAS[0]) return cargarIdioma(IDIOMAS[0]); }
-  LANG = l; TEXTOS = CACHE_TEXTOS[l] || {};
+  if (!CACHE_TEXTOS[l]) {      // sin textos la web enseñaba sus códigos («inicio.esta_semana»): se pide otra vez y, si tampoco, quien lo pide lo dice y deja reintentar
+    const leer = () => fetch(`i18n/${l}.json${document.documentElement.dataset.textos || ""}`).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)));
+    CACHE_TEXTOS[l] = await leer().catch(leer);
+  }
+  LANG = l; TEXTOS = CACHE_TEXTOS[l];
   const z = { timeZone: "UTC" };
   FMT = {
     larga: new Intl.DateTimeFormat(LANG, { ...z, day: "numeric", month: "short", year: "numeric" }),

@@ -59,9 +59,9 @@ test('el título de la pestaña dice qué pantalla es, también al entrar por un
 
 // Mensaje 711: hasta el 27-dic se esperaba a los datos y a la foto antes de abrir (0,25 s el disco y 0,45 s el artista) y el toque parecía no hacer nada
 test('al tocar un disco y su artista, su ficha está en el dibujo siguiente aunque la red no conteste', async ({ page: deSerie, baseURL, browserName, playwright }, info) => {
-  // Cortar la red desde Playwright apaga la memoria del navegador, y con Chrome 161 la foto que ya se veía en la lista se volvía a pedir. En Chrome las fotos las da esta máquina (fotos_locales.cjs) y los datos
+  // Cortar la red desde Playwright apaga la memoria del navegador, y con Chrome 161 la foto que ya se veía en la lista se volvía a pedir. En Chrome las fotos las da esta máquina (fotos_locales.cjs; en la web publicada, las suyas) y los datos
   // se paran dentro de la página: así la memoria funciona como en un móvil de verdad
-  const deVerdad = browserName === 'chromium', fotos = deVerdad && await fotosLocales({ espera: 40 }), suyo = deVerdad && await playwright.chromium.launch({ ...info.project.use.launchOptions, ...fotos.navegador });
+  const deVerdad = browserName === 'chromium', aqui = /^http:/.test(baseURL), fotos = deVerdad && aqui && await fotosLocales({ espera: 40 }), suyo = deVerdad && await playwright.chromium.launch({ ...info.project.use.launchOptions, ...(fotos || {}).navegador });
   const { viewport, isMobile, hasTouch, userAgent, deviceScaleFactor, locale, colorScheme } = info.project.use, page = deVerdad ? await suyo.newPage({ baseURL, viewport, isMobile, hasTouch, userAgent, deviceScaleFactor, locale, colorScheme }) : deSerie;
   try {
   if (deVerdad) await page.addInitScript(() => { const pide = window.fetch; let abre; const cerrada = new Promise(r => { abre = r; }); window.CORTAR = () => { window.CORTADA = true; }; window.SOLTAR = () => { window.CORTADA = false; abre(); };

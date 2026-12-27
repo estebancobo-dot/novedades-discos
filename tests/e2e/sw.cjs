@@ -58,7 +58,11 @@ const srv = http.createServer((q, r) => {
   ok(caa.length === 1, `Cover Art Archive: la segunda vez sale del móvil (${caa.length} petición)`);
   ok(await foto(CAA + '500') === 1, 'Cover Art Archive sin permiso para guardar: la foto se ve igual');
   await p.waitForTimeout(3000);      // las portadas-AAAA se guardan un momento después de verse (mensaje 668)
+  // se publica otra versión: se guarda la página nueva con sus textos, aunque se abra por primera vez ya sin conexión
+  const pagina = path.join(tmp, 'index.html'), html = fs.readFileSync(pagina, 'utf8'); ok(/data-textos="/.test(html), 'la página dice la versión de sus textos');
+  fs.writeFileSync(pagina, html.replace(/data-textos="[^"]*"/, 'data-textos="?v=0123abcd"')); await p.reload(); await p.waitForTimeout(2500);
   await ctx.setOffline(true); ok(await get() === 2, 'offline: sirve lo guardado (2)');
+  ok(await p.evaluate(() => fetch('i18n/es.json?v=0123abcd').then(r => r.status, () => 0)) === 200, 'sin conexión tras publicar: están los textos de la versión nueva');
   for (const u of FOTOS) ok(await foto(u + '#3') === 1, `sin conexión: se ve la portada ${u.slice(0, 16)}…`); await ctx.setOffline(false);
   // cachés viejas: se borran al activar la nueva versión
   await p.evaluate(async () => { await caches.open('v15'); await caches.open('v9'); });

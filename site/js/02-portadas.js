@@ -63,7 +63,7 @@ function restaurarVista(k) {
   main.className = v.clases; main.replaceChildren(...v.nodos);      // (las clases, las de cuando se pintó: al guardarla ya son las de la pantalla siguiente, y volvía con la maquetación del artista)
   estado.tandas = v.tandas; olvidarHuecos(); FILA = null;
   const { nodos, aviso, ...actual } = v; VISTAS.actual = actual;
-  anunciar(v.aviso); pintarMeses(); conectarMas(); seguirPerezosa(); ponerMandos();
+  anunciar(v.aviso); conectarMas(); seguirPerezosa(); ponerMandos();
   for (const n of main.querySelectorAll(".saltos")) if (n.marcar) PESTANAS.add(n);
   return true;
 }

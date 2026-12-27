@@ -340,3 +340,13 @@ def test_la_validacion_ve_las_resenas_de_otro_disco(tmp_path, monkeypatch):
     assert r["estado"] == "fallo" and r["valor"] == 90.0 and len(r["ejemplos"]) == 1 and "Kings of Leon" in r["ejemplos"][0]
     c.discos = discos[:9]
     assert validar.resenas_enlazan_a_su_disco(c)["estado"] == "ok"
+
+
+def test_los_medios_se_recuerdan_por_carpeta(tmp_path, monkeypatch):
+    """Una carpeta de trabajo sin data/medios.yaml dejaba a todo lo que venía después sin escalas de notas ni alias."""
+    from scraper import resenas
+    from scraper.resenas import cargar_medios, nota_10
+    monkeypatch.setattr(resenas, "ruta", lambda p: str(tmp_path / p))
+    assert cargar_medios()["_indice"] == {}
+    monkeypatch.undo()
+    assert cargar_medios()["_indice"] and nota_10("B+") is not None

@@ -89,7 +89,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [A, B, C, fluidez, fluidez-2, pantallas, pantallas-2, pantallas-3, iphone, iphone-2, recorrer-1, recorrer-2, recorrer-3]
+        parte: [A, B, C, fluidez, fluidez-2, pantallas, pantallas-2, pantallas-3, iphone, iphone-2, recorrer-1, recorrer-2, recorrer-3, inventario-1, inventario-2, inventario-3, inventario-4, averias-1, averias-2, averias-3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
@@ -115,7 +115,7 @@ jobs:
           npm ci --ignore-scripts --omit=optional --no-audit --no-fund      # versiones exactas de todo: package-lock.json
           scripts/instalar_chromium.sh
       - name: Comprimir el código como al publicar (N9.625), para probar lo mismo que se publica
-        if: contains(fromJSON('["A", "B", "C", "recorrer-1", "recorrer-2", "recorrer-3"]'), matrix.parte) == false      # sin comprimir se sabe qué funciones se usan
+        if: contains(fromJSON('["A", "B", "C", "recorrer-1", "recorrer-2", "recorrer-3", "inventario-1", "inventario-2", "inventario-3", "inventario-4"]'), matrix.parte) == false      # sin comprimir se sabe qué funciones se usan
         run: scripts/comprimir_codigo.sh
       - name: La web en móvil y escritorio (trozo ${{ matrix.parte }})
         if: contains(fromJSON('["A", "B", "C"]'), matrix.parte)
@@ -142,14 +142,23 @@ jobs:
         if: startsWith(matrix.parte, 'recorrer')
         env: {PARTE: "${{ matrix.parte }}"}
         run: node tests/e2e/recorrer.cjs site --parte "${PARTE#recorrer-}/3" --cobertura /tmp/cobertura_web.json --json /tmp/recorridos.json
+      - name: Todo lo que se puede tocar en cada pantalla, tocado (mensaje 702)
+        if: startsWith(matrix.parte, 'inventario')
+        env: {PARTE: "${{ matrix.parte }}"}
+        run: node tests/e2e/inventario.cjs site --parte "${PARTE#inventario-}/4" --a_la_vez 4 --cobertura /tmp/cobertura_web.json --json /tmp/inventario.json
+      - name: Cada pantalla sin cada uno de los ficheros que pide, y con todos lentos (mensajes 701 y 702)
+        if: startsWith(matrix.parte, 'averias')
+        env: {PARTE: "${{ matrix.parte }}"}
+        run: node tests/e2e/cortes.cjs site --parte "${PARTE#averias-}/3" --a_la_vez 4
       - name: Qué se ha recorrido y qué código de la web se ha usado
-        if: always() && startsWith(matrix.parte, 'recorrer')
+        if: always() && (startsWith(matrix.parte, 'recorrer') || startsWith(matrix.parte, 'inventario'))
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: ${{ matrix.parte }}
           path: |
             /tmp/cobertura_web.json
             /tmp/recorridos.json
+            /tmp/inventario.json
           if-no-files-found: ignore
       - name: Las mismas pantallas y los recorridos con el motor del iPhone (N9.605), la mitad en cada máquina
         if: startsWith(matrix.parte, 'iphone')
@@ -203,3 +212,19 @@ jobs:
             /tmp/vitales.json
             /tmp/pantallas.json
           if-no-files-found: ignore
+
+  # Mensaje 701: si las pruebas pasan a usar menos código de la web que antes, no se publica
+  cobertura:
+    needs: web
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {contents: read, actions: read}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: {persist-credentials: false}
+      - name: Cuánto código de la web han usado entre todas las máquinas
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          set -o pipefail
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -p 'recorrer-*' -p 'inventario-*' -D /tmp/cobertura
+          node tests/e2e/recorrer/juntar.cjs /tmp/cobertura 7 | tee -a "$GITHUB_STEP_SUMMARY"

@@ -24,19 +24,21 @@ const RECIENTE = 600000;
 const CARCASA = ["manifest.webmanifest", "icono-192.png", "icono-512.png"];
 // index.html pide «js/<tema>.js?v=<hash>» (N9.110: el código son varios scripts clásicos, antes un solo app.js) y «styles.css?v=<hash>»: se precachean con el hash REAL (el de la página que se acaba de bajar). Sin eso, la primera visita sin red
 // no encontraba «app.js?v=…» y la web quedaba rota. Al guardar una versión nueva se borra la anterior del mismo archivo (la caché no crece con cada despliegue).
+const textosDe = html => { const v = (html.match(/data-textos="([^"]*)"/) || [])[1] || ""; return ["i18n/es.json" + v, "i18n/en.json" + v]; };
 async function instalar() {
   const c = await caches.open(VERSION), pagina = await fetch("./", { cache: "reload" }), html = pagina.ok ? await pagina.clone().text() : "";
   const lista = [...CARCASA];
   const scripts = [...html.matchAll(/js\/[\w-]+\.js\?v=[0-9a-f]+/g)].map(m => m[0]);
   lista.push(...(scripts.length ? scripts : ["js/00-tanstack-query.js", "js/01-base.js", "js/02-portadas.js", "js/03-listado.js", "js/04-vistas.js", "js/05-artista.js", "js/06-busqueda-datos.js", "js/07-ficha.js", "js/07b-destinos.js", "js/08-arranque.js", "js/09-novedades-artistas.js"]));
-  const textos = (html.match(/data-textos="([^"]*)"/) || [])[1] || ""; lista.push("i18n/es.json" + textos, "i18n/en.json" + textos);
+  lista.push(...textosDe(html));
   const css = html.match(/styles\.css\?v=[0-9a-f]+/); lista.push(css ? css[0] : "styles.css");
   if (pagina.ok && !pagina.redirected) await c.put(new Request(new URL("./", self.registration.scope).href), pagina);
   await c.addAll(lista.map(u => new Request(u, { cache: "reload" })));
 }
-// La página nueva se guarda después de lo que pide (js y estilos con su versión): si no, tras publicar y sin conexión quedaba una página sin su código
+// La página nueva se guarda después de lo que pide (js, estilos y textos con su versión): si no, tras publicar y sin conexión quedaba una página sin su código
 async function guardarPagina(c, clave, r) {
-  const suyos = [...new Set([...(await r.clone().text()).matchAll(/(?:js\/[\w-]+\.js|styles\.css)\?v=[0-9a-f]+/g)].map(m => new URL(m[0], self.registration.scope).href))];
+  const html = await r.clone().text(), codigo = [...html.matchAll(/(?:js\/[\w-]+\.js|styles\.css)\?v=[0-9a-f]+/g)].map(m => m[0]);
+  const suyos = [...new Set([...codigo, ...textosDe(html)].map(u => new URL(u, self.registration.scope).href))];
   await Promise.all(suyos.map(async u => { if (!await c.match(u)) await c.add(u); }));
   await c.put(clave, r); for (const u of suyos) await olvidarViejas(c, new URL(u));
 }

@@ -103,7 +103,7 @@ def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maxi
     carpeta = _carpeta_nueva(base, "data/top")
     n = 0
     for anio in anios:
-        del_anio = sorted((x for x in indice if x["fecha"].startswith(anio)), key=lambda x: (x.get("puntos") or 0, x["fecha"]), reverse=True)
+        del_anio = comun.por_puntos([x for x in indice if x["fecha"].startswith(anio)])
         for fam in ["todas", *familias]:
             elegidos = [x for x in del_anio if fam == "todas" or fam in x["familias"]][:maximo]
             with escribir(os.path.join(carpeta, f"{anio}-{fam}.json")) as f:

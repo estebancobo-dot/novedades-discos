@@ -148,7 +148,6 @@ function pintarCalendario(lista, main) {
   $("#calAnt").onclick = () => ver({ mesCal: meses[i - 1] });
   $("#calSig").onclick = () => ver({ mesCal: meses[i + 1] });
   main.querySelectorAll("[data-dia]").forEach(b => { b.onclick = () => ver({ diaCal: b.dataset.dia }); });
-  pintarMeses();
 }
 
 // Año de "Lo mejor" por defecto: el año en curso; en enero, mientras no llena su lista con discos ya salidos y con reseña (`corto`, scraper.web), el anterior (N9.579).
@@ -170,7 +169,7 @@ function puestoAnio(d) {
   if (d._detalle && DATOS.puesto_en_detalle) return 0;                // y si no viene, es que no está entre los primeros del año
   const anio = d.fecha.slice(0, 4), max = (DATOS.ranking_max || { anio: 100 }).anio;
   if (!(d.puntos > 0) || !anioCargado(anio)) return 0;
-  const orden = DATOS.discos.filter(x => x.fecha.startsWith(anio)).sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha));
+  const orden = DATOS.discos.filter(x => x.fecha.startsWith(anio)).sort((a, b) => b.puntos - a.puntos || desempate(a, b));
   const i = orden.findIndex(x => x.id === d.id);
   return i >= 0 && i < max ? i + 1 : 0;
 }
@@ -214,24 +213,24 @@ function ordenRanking(lista) {
   const max = DATOS.ranking_max || { anio: 100, mes: 50, semana: 20 };
   const cuentan = lista.filter(d => d.fecha <= HOY && (d.n_resenas || d.listas?.length));        // un lunes, o el día 1, lo nuevo aún no tiene reseñas: se abre el último mes o semana que sí
   const meses = [...new Set(cuentan.map(d => d.fecha.slice(0, 7)))].sort();
-  if (estado.periodo === "mes" && !meses.includes(estado.mesRanking))
-    estado.mesRanking = meses.includes(HOY.slice(0, 7)) ? HOY.slice(0, 7) : meses.at(-1) || (estado.mesRanking.startsWith(estado.anio) ? estado.mesRanking : `${estado.anio}-01`);      // con un filtro que deja el año sin discos se dice que no hay; vacío, la página daba error
+  if (estado.periodo === "mes" && meses.length && !meses.includes(estado.mesRanking)) estado.mesRanking = meses.includes(HOY.slice(0, 7)) ? HOY.slice(0, 7) : meses.at(-1);
+  const mes = estado.mesRanking.startsWith(estado.anio) ? estado.mesRanking : `${estado.anio}-01`;      // sin ningún disco (por el filtro, o porque no han llegado) se dice, pero ese mes no se queda elegido
   const semana = lunes(cuentan.map(d => d.fecha).sort().pop() || HOY);
   let ds = lista, titulo = t("mejores.titulo", { anio: String(estado.anio) });
   if (estado.periodo === "mes") {
-    ds = lista.filter(d => d.fecha.startsWith(estado.mesRanking));
-    titulo = t("mejores.titulo_mes", { mes: FMT.mesAnio.format(comoFecha(estado.mesRanking + "-01")) });
+    ds = lista.filter(d => d.fecha.startsWith(mes));
+    titulo = t("mejores.titulo_mes", { mes: FMT.mesAnio.format(comoFecha(mes + "-01")) });
   } else if (estado.periodo === "semana") {
     ds = lista.filter(d => d.fecha >= semana && d.fecha <= finSemana(semana));
     titulo = t("mejores.titulo_semana", { fecha: fechaLarga(semana) });
   }
   // en un periodo corto solo cuentan los discos con alguna reseña o lista (si no, el orden no dice nada)
   let orden = ds.filter(d => estado.periodo === "anio" || d.n_resenas || d.listas?.length)
-    .sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha));
+    .sort((a, b) => b.puntos - a.puntos || desempate(a, b));
   if (estado.unoPorArtista) {          // F6 (como RYM): solo el mejor disco de cada artista
     const vistos = new Set(); orden = orden.filter(d => { const k = norm(d.artista); if (vistos.has(k)) return false; vistos.add(k); return true; });
   }
-  return { orden: orden.slice(0, max[estado.periodo] || 50), titulo, meses: meses.length ? meses : [estado.mesRanking] };
+  return { orden: orden.slice(0, max[estado.periodo] || 50), titulo, meses: meses.length ? meses : [mes] };
 }
 function pintarRanking(lista, main) {
   let { orden, titulo, meses } = ordenRanking(lista);
@@ -258,7 +257,7 @@ function pintarRanking(lista, main) {
 function discosDeHoy(discos, hoy, max = 8) {
   const md = hoy.slice(5), anio = hoy.slice(0, 4);
   return discos.filter(d => d.fecha.slice(5) === md && d.fecha.slice(0, 4) < anio && d.fecha_exacta !== false)
-    .sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha)).slice(0, max);
+    .sort((a, b) => b.puntos - a.puntos || desempate(a, b)).slice(0, max);
 }
 function seccionTalDia() {
   const l = discosDeHoy(DATOS.discos, HOY);
@@ -313,7 +312,6 @@ const filasLista = ds => `<ul class="lista-fuera">${ds.map(([a, ti, , n]) => `<l
 const huecosDisco = n => `<div class="tarjeta" aria-hidden="true"><div class="t-img"><div class="portada"><div class="vacia"></div></div></div><div class="t-texto"><div class="t-titulo">&nbsp;</div><div class="t-artista">&nbsp;</div><div class="t-meta">&nbsp;</div></div></div>`.repeat(n);
 const enCuantas = n => `<div class="t-sello">${t("mejores.en_listas", { n })}</div>`;
 function pintarListas(main) {
-  pintarMeses();
   if (estado.lista) return pintarUnaLista(main);
   const anio = String(estado.anio), fam = estado.familia, hay = DATOS.mejores?.[anio]?.n_listas, ind = hay ? pedirLista(anio) : null;
   const cab = `<section class="semana" data-seccion="listas"><h2 class="barra-lista"><span>${t("listas.titulo", { anio })}</span></h2>${barraPeriodos()}`;
@@ -335,7 +333,7 @@ function pintarListas(main) {
 }
 const TAMANOS_MOSAICO = "(min-width: 900px) 120px, 60px";
 function discosDeLista(l, suma) {      // los que están en la web, en su orden, y los cuatro de su foto
-  const ds = [...new Set(l.d.map(d => POR_ID[d[2]]).filter(Boolean))]; if (!l.o && !suma) ds.sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha));      // sin puestos, los mejor valorados primero
+  const ds = [...new Set(l.d.map(d => POR_ID[d[2]]).filter(Boolean))]; if (!l.o && !suma) ds.sort((a, b) => b.puntos - a.puntos || desempate(a, b));      // sin puestos, los mejor valorados primero
   const con = ds.filter(d => d.portada); return { ds, caras: l.o || suma ? con : ordenFama(con) };
 }
 function pintarUnaLista(main) {

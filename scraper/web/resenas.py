@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from ..util import normalizar
+from .comun import por_puntos
 
 
 
@@ -77,7 +78,7 @@ def puestos_del_anio(discos: list[dict], maximo: int) -> None:
     for d in discos:
         por_anio.setdefault(d["fecha"][:4], []).append(d)
     for ds in por_anio.values():
-        orden = sorted(sorted(ds, key=lambda x: x["fecha"], reverse=True), key=lambda x: -(x.get("puntos") or 0))
+        orden = por_puntos(ds)
         for i, x in enumerate(orden[:maximo]):
             if (x.get("puntos") or 0) > 0:
                 x["puesto_anio"] = i + 1

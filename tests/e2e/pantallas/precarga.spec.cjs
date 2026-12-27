@@ -41,10 +41,10 @@ test('lo que se ve en una pantalla quieta se abre sin pedir nada: sus datos y su
 
 test('un sello escrito en otro alfabeto sale de su fichero, sin bajar los años enteros', async ({ page }) => {
   await preparar(page); const pedidos = []; page.on('request', r => { const m = /\/data\/((?:anio|mes|buscar)\/.*)/.exec(r.url()); if (m) pedidos.push(m[1]); });
-  await page.goto('./?generos=sellos'); await siguio(page); const sello = await page.evaluate(async () => { await cargarNombres(); return NOMBRES.s.map(x => x.nombre).find(n => !/[a-z0-9]/i.test(n)); }); test.skip(!sello, 'ningún sello en otro alfabeto');
+  await page.goto('./?generos=sellos'); await siguio(page); const [sello, cuantos] = await page.evaluate(async () => { await cargarNombres(); const x = NOMBRES.s.find(x => !/[a-z0-9]/i.test(x.nombre)); return [x?.nombre, x?.n]; }); test.skip(!sello, 'ningún sello en otro alfabeto');
   pedidos.length = 0; await page.goto('./?sello=' + encodeURIComponent(sello)); await expect(page.locator('#contenido .tarjeta[data-id]').first()).toBeVisible(); await expect(page.locator('#contenido')).not.toHaveAttribute('aria-busy', 'true');
   expect(pedidos.filter(x => !x.startsWith('buscar/')), sello).toEqual([]); expect(pedidos).toContain('buscar/_.json');
-  expect(await page.evaluate(() => losQuePasan().length)).toBe(await page.evaluate(async s => (await (await fetch('data/discos.json')).json()).discos.filter(d => d.sello && claveSello(d.sello) === claveSello(s)).length, sello));
+  expect(cuantos).toBeGreaterThan(0); expect(await page.evaluate(() => losQuePasan().length)).toBe(cuantos);
 });
 test('lo que ya se ha bajado no se vuelve a pedir, por muchas vueltas que se den', async ({ page }) => {
   test.setTimeout(90000); await preparar(page); const n = {}; await page.goto('./'); await lista(page);      // el iPhone cuenta dos veces lo que index.html adelanta: se cuenta desde aquí, con lo ya bajado puesto a uno

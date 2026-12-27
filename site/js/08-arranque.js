@@ -250,9 +250,10 @@ function eventosAjustes() {
   $("#buscarVersion").onclick = async () => { if (await hayVersionNueva()) ponerVersionNueva(); else toast(t("version.al_dia")); };
   // idioma: se guarda la elección; con el panel o una ficha abiertos, se repintan en el idioma nuevo
   $("#idioma").onchange = async e => {
-    const l = e.target.value; local.set("idioma", l);
-    if (estado.lang) estado.lang = l;
-    await cargarIdioma(l); aplicarTextos(); actualizar();
+    const l = e.target.value;
+    try { await cargarIdioma(l); } catch (x) { e.target.value = LANG; toast(t("aviso.fallo")); return; }
+    local.set("idioma", l); if (estado.lang) estado.lang = l;
+    aplicarTextos(); actualizar();
     if ($("#ficha").open && FICHA_ABIERTA) abrirFicha(FICHA_ABIERTA);
   };
 }
