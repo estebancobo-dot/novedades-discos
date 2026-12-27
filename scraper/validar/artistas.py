@@ -110,11 +110,6 @@ def calidad_artistas(c):
         avisos.append(f"{sin_total} discografías leídas con una sola página: no consta si están enteras (N9.538)")
     discos = c.discos["discos"] if isinstance(c.discos, dict) else c.discos
     if discos:
-        con_disco = {d["mbid_artistas"][0] for d in discos if d.get("mbid") and d.get("mbid_artistas")}
-        vacias = [m for m in con_disco if (e := cache.get(m) or {}).get("fecha_discografia") and not e.get("rg_total")]
-        valor["discografias_vacias"] = len(vacias)           # N9.690: MusicBrainz tiene un disco suyo: no puede tener cero
-        if len(vacias) > len(con_disco) * float(c.umb.get("discografias_vacias_max_pct", 0.2)) / 100:
-            avisos.append(f"{len(vacias)} artistas con la discografía vacía y un disco en MusicBrainz ({', '.join(str(cache[m].get('nombre')) for m in sorted(vacias)[:4])})")
         sin = sum(1 for d in discos if not (d.get("mbid_artistas") or []))
         pct_sin = round(100 * sin / len(discos), 1)
         valor["discos_sin_artista_pct"] = pct_sin
@@ -123,6 +118,18 @@ def calidad_artistas(c):
             avisos.append(f"{pct_sin} % de los discos sin artista identificado (máximo {tope:g} %)")
     estado = "fallo" if fallos else ("aviso" if avisos else "ok")
     return R(estado, valor, "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)", fallos + avisos)
+
+
+@comprobacion
+def discografias_vacias(c):
+    """N9.690: si MusicBrainz tiene un disco del artista, su discografía no puede estar a cero (120 el 27-dic, Kesha entre ellos)."""
+    cache = _leer(c.rutas.get("artistas", "data/artistas.json"), {})
+    con_disco = {d["mbid_artistas"][0] for d in _publicados(c) if d.get("mbid") and d.get("mbid_artistas")}
+    if not cache or not con_disco:
+        return R("sin_datos", detalle="aún no se ha ejecutado la fase artistas")
+    vacias = sorted(str(e.get("nombre")) for m in con_disco if (e := cache.get(m) or {}).get("fecha_discografia") and not e.get("rg_total"))
+    pct, tope = round(100 * len(vacias) / len(con_disco), 2), float(c.umb.get("discografias_vacias_max_pct", 0.2))
+    return R("ok" if pct <= tope else "fallo", pct, f"{len(vacias)} de {len(con_disco)} artistas con un disco en MusicBrainz tienen la discografía a cero (máximo {tope:g} %)", vacias)
 
 
 @comprobacion
