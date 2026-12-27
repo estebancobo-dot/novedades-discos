@@ -194,11 +194,11 @@ def test_lecturas_parciales_conservan_los_descartes_anteriores():
     ]
     nuevos = [{"artista": "Nuevo", "titulo": "Disco", "motivo": "y", "fuentes": ["radar_deezer"], "fecha": "2026-11-01"}]
     aceptados = [{"artista": "Ya entró", "titulo": "Disco"}]
-    res = fusionar_descartados(previos, nuevos, aceptados, {"radar_deezer"}, "2026-01-01")
-    assert [x["artista"] for x in res] == ["Friko", "Nuevo"]
+    res = fusionar_descartados(previos, nuevos, aceptados, {"radar_deezer"})
+    assert [x["artista"] for x in res] == ["Friko", "Viejo", "Nuevo"]
     # semanal (sin --solo): lo releído también se conserva si no ha vuelto a salir
-    res = fusionar_descartados(previos, nuevos, aceptados, None, "2026-01-01")
-    assert [x["artista"] for x in res] == ["Friko", "Releído", "Nuevo"]
+    res = fusionar_descartados(previos, nuevos, aceptados, None)
+    assert [x["artista"] for x in res] == ["Friko", "Viejo", "Releído", "Nuevo"]
 
 
 def test_rnb_solo_no_es_de_nuestros_generos():

@@ -341,6 +341,17 @@ def caida_de_items(c):
     return R("aviso" if mal else "ok", len(mal), "fuentes que dan menos de la mitad de su media de items", mal)
 
 
+@comprobacion
+def lo_leido_deja_rastro(c):
+    """N9.679: todo lo que lee la recogida acaba en la web, entre los candidatos o descartado con su motivo (lo cuenta `recoger` en `estado_fuentes.json`, `rastro`)."""
+    r = c.estado_fuentes.get("rastro")
+    if not r:
+        return R("sin_datos", None, "estado_fuentes.json todavía no trae `rastro` (la próxima carga lo guarda)")
+    perdidos, faltaban = int(r.get("total") or 0), int(r.get("faltaban_al_empezar") or 0)
+    ejemplos = ([f"{faltaban} candidatos de la carga anterior no estaban al empezar esta"] if faltaban else []) + list(r.get("ejemplos") or [])
+    return R("fallo" if ejemplos or perdidos else "ok", perdidos + faltaban, "lanzamientos leídos que no están ni en la web, ni entre los candidatos, ni descartados", ejemplos)
+
+
 def fuentes_sin_aportacion(estado_fuentes: dict, fuentes: dict) -> list[str]:
     """N9.103-1.6: fuentes activas que `recoger` marcó con `aviso_aportacion` (varias cargas seguidas sin aportar disco, reseña ni
     mención). Solo se propone apagarlas o corregirlas (`activa: false` lo decide una persona); aquí no se apaga nada."""

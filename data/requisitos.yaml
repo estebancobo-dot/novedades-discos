@@ -1961,6 +1961,7 @@ requisitos:
   - lectura_llega_al_inicio_de_ventana
   - frescura_fuente
   - caida_de_items
+  - lo_leido_deja_rastro
   - acierto_por_fuente
   - fuente_sin_aportacion
   - metricas_por_fuente_guardadas

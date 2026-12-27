@@ -275,11 +275,22 @@ def test_los_descartes_anteriores_se_conservan_salvo_que_ya_no_valgan():
     x = lambda t, fecha="2026-05-01", fuentes=("a",): {"artista": "A", "titulo": t, "fecha": fecha, "fuentes": list(fuentes)}
     previos = [x("sigue"), x("entró"), x("otra vez"), x("releído", fuentes=("b",)), x("a medias", fuentes=("a", "b")), x("antiguo", "2025-12-31"), x("límite", "2026-01-01"), x("sin fecha", None)]
     nuevos = [x("Otra Vez")]
-    r = D.fusionar_descartados(previos, nuevos, [x("ENTRÓ")], {"b"}, "2026-01-01")
-    assert [d["titulo"] for d in r] == ["sigue", "a medias", "límite", "sin fecha", "Otra Vez"]
-    assert [d["titulo"] for d in D.fusionar_descartados(previos, nuevos, [], None, "2026-01-01")] == ["sigue", "entró", "releído", "a medias", "límite", "sin fecha", "Otra Vez"]
+    r = D.fusionar_descartados(previos, nuevos, [x("ENTRÓ")], {"b"})
+    assert [d["titulo"] for d in r] == ["sigue", "a medias", "antiguo", "límite", "sin fecha", "Otra Vez"]
+    assert [d["titulo"] for d in D.fusionar_descartados(previos, nuevos, [], None)] == ["sigue", "entró", "releído", "a medias", "antiguo", "límite", "sin fecha", "Otra Vez"]
     # con --fechas solo se ha leído un tramo: lo anterior y lo que no tiene fecha se conserva aunque sea de esa fuente
-    assert [d["titulo"] for d in D.fusionar_descartados([x("marzo", "2026-03-01"), x("mayo"), x("sin fecha", None)], [], [], {"a"}, "2026-01-01", "2026-04-01")] == ["marzo", "sin fecha"]
+    assert [d["titulo"] for d in D.fusionar_descartados([x("marzo", "2026-03-01"), x("mayo"), x("sin fecha", None)], [], [], {"a"}, "2026-04-01")] == ["marzo", "sin fecha"]
+
+
+def test_lo_que_no_queda_en_ningun_sitio_se_cuenta():
+    """N9.679: 25 lanzamientos leídos desaparecían sin que nada avisara."""
+    leidos = [Item("a", "Ruby Hollow", "Sale"), Item("a", "Ruby Hollow", "Descartado"), Item("a", "Ruby Hollow", "De Lista"), Item("a", "Ruby Hollow", "Perdido"), Item("b", "RUBY HOLLOW", "Perdido!"),
+              Item("a", "Ruby Hollow", "Titular", mencion="Ruby Hollow announce")]
+    antes = [{"id": "viejo-id", "artista": "Ruby Hollow", "titulo": "Otro Nombre"}, {"artista": "Ruby Hollow", "titulo": "Sin Id"}]
+    salida = [{"id": D._slug("ruby hollow|sale"), "artista": "Ruby Hollow", "titulo": "Sale"}, {"id": "viejo-id", "artista": "R. Hollow", "titulo": "Nuevo Nombre"}]
+    r = D.sin_rastro(leidos, antes, salida, [{"artista": "Ruby Hollow", "titulo": "DESCARTADO"}], ["ruby hollow|de lista"])
+    assert r == {"total": 2, "ejemplos": ["Ruby Hollow – Perdido (leído en a)", "Ruby Hollow – Sin Id (ya estaba)"]}
+    assert D.sin_rastro(leidos, antes, [], [], maximo=1)["ejemplos"] == ["Ruby Hollow – Sale (leído en a)"] and D.sin_rastro([], [], [], []) == {"total": 0, "ejemplos": []}
 
 
 def test_un_descarte_apunta_por_que_y_de_quien():
