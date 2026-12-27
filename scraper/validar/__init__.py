@@ -8,7 +8,7 @@ resultados de la prueba en navegador "web:NOMBRE" leídos de data/validacion_web
 Estados: ok · aviso · fallo · sin_datos (no se puede medir todavía) · sin_comprobar (no hay comprobación).
 Umbrales en data/config.yaml → validacion. Nada se revisa a mano: todo sale de los datos."""
 # ruff: noqa: F401
-from . import comun, reglas, clasificacion, fuentes, discos, artistas, web, procesos, motor      # al importarse, cada tema apunta sus comprobaciones
+from . import comun, reglas, clasificacion, fuentes, discos, modelo, artistas, web, procesos, motor      # al importarse, cada tema apunta sus comprobaciones
 from .comun import COMPROBACIONES, Contexto, ORDEN, _clave_titulo, _leer, leer_csv
 from .reglas import registros_danados
 from .clasificacion import (

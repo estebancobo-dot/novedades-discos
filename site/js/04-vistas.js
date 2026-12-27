@@ -202,7 +202,7 @@ function conectarPeriodos(main) {
 function primerasDeMejor() {
   if (enListas()) { const k = `${estado.anio}-${estado.lista || claveSuma()}`, l = listaDe(k); return (l?.d || []).map(d => POR_ID[d[2]]).filter(d => d?.portada).slice(0, 3).map(d => [d, estado.lista ? tamanosVista() : TAMANOS]); }
   if (VISTA === "tabla") return [];
-  return ordenRanking(DATOS.discos.filter(d => pasa(d))).orden.slice(0, 2).map((d, i) => [d, i || VISTA !== "rejilla" ? tamanosVista() : TAMANOS_HEROE]);
+  return ordenRanking(losQuePasan()).orden.slice(0, 2).map((d, i) => [d, i || VISTA !== "rejilla" ? tamanosVista() : TAMANOS_HEROE]);
 }
 // Lo mejor del año, de un mes o de la semana (F1, F3): por puntos (nota ponderada, listas, reseñas, fuentes).
 function ordenRanking(lista) {

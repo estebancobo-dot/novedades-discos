@@ -2395,7 +2395,7 @@ for (const esquema of ['light', 'dark']) {
     const nombre = DATOS.discos[0].artista;
     CLIENTE.setQueryData([urlArtista(claveArtista(nombre))], { nombre, artistas: [{ mbid: 'm', discos: [], discografia: [
       { a: '2020', t: 'A', tipo: 'Album' }, { a: '2021', t: 'B', tipo: 'Album' }, { a: '2022', t: 'C', tipo: 'EP' }, { a: '2023', t: 'D', tipo: 'Album', sec: ['Live'] }] }] });
-    irArtista(nombre); estado.discoTipo = 'todos'; pintar(); await new Promise(r => setTimeout(r, 800));
+    await irArtista(nombre); estado.discoTipo = 'todos'; pintar(); await new Promise(r => setTimeout(r, 800));
     const chips = [...document.querySelectorAll('[data-disco-tipo]')].map(b => [b.dataset.discoTipo, +b.querySelector('.d-cuenta')?.textContent]);
     return chips; });
   const m = Object.fromEntries(q);

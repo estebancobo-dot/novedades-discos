@@ -2,6 +2,7 @@
 // falta por pintar. Móvil de 412 px, procesador 3 veces más lento, 20 Mbit/s. Las fotos son las de verdad (portadas-AAAA, en GitHub Pages), con la red de verdad.
 // Uso:  node tests/e2e/huecos.cjs [carpeta=site | https://…] [--solo portada,sellos,seguido]      Topes: data/presupuesto_rendimiento.yaml, claves huecos_*. La pantalla que se pasa se repite una vez.
 const { chromium } = require('playwright');
+const { fotosLocales } = require('./fotos_locales.cjs');
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const args = process.argv.slice(2), donde = args[0] && !args[0].startsWith('--') ? args[0] : path.join(__dirname, '../../site'), i = args.indexOf('--solo'), SOLO = i < 0 ? [] : args[i + 1].split(',');
 const yaml = fs.readFileSync(path.join(__dirname, '../../data/presupuesto_rendimiento.yaml'), 'utf8'), tope = k => +yaml.match(new RegExp(`^${k}:\\s*(\\d+)`, 'm'))[1];
@@ -21,7 +22,9 @@ function INSTRUMENTO() {
   const paso = () => { if (__m.on) { const v = __fotos(); __m.vistas += v.length; for (const x of v) if (!__hecha(x)) { __m.faltan++; const u = x.currentSrc || x.src; __m.tarde[u] = (__m.tarde[u] || 0) + 1; } } requestAnimationFrame(paso); }; requestAnimationFrame(paso);
 }
 (async () => {
-  const URL_BASE = /^https?:/.test(donde) ? donde.replace(/\/?$/, '/') : await servir(path.resolve(donde)), b = await chromium.launch();
+  const URL_BASE = /^https?:/.test(donde) ? donde.replace(/\/?$/, '/') : await servir(path.resolve(donde));
+  // antes de publicar, las fotos las da esta máquina, con la espera de siempre de su sitio; ya publicada, su sitio de verdad
+  const fotos = /^https?:/.test(donde) ? null : await fotosLocales({ espera: 40 }), b = await chromium.launch(fotos?.navegador);
   async function medir(nombre, d) {
     const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, locale: 'es-ES', ignoreHTTPSErrors: true });
     try {
@@ -55,7 +58,9 @@ function INSTRUMENTO() {
       if (n < 1500) return { error: `solo salen ${n} discos` };
       await p.waitForTimeout(1500); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 }); await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight * .4)); await p.waitForTimeout(1200);
       const fps = await p.evaluate(() => new Promise(ok => { const y0 = scrollY, t0 = performance.now(); let n = 0; const f = () => { const t = performance.now() - t0; n++; scrollTo({ top: y0 + 3 * t, behavior: 'instant' }); if (t < 3000) requestAnimationFrame(f); else ok(Math.round(n / t * 1000)); }; requestAnimationFrame(f); }));
-      await p.waitForTimeout(600); const y = await p.evaluate(() => scrollY); await p.click('#secciones [data-destino="mejor"]'); await p.waitForSelector(':is(.ranking-disco, .tabla-discos.con-puesto)'); await p.waitForTimeout(800);
+      // en el ordenador el menú va en la cabecera, que al bajar se esconde: se sube un poco, como haría una persona (si no, Playwright movía la página 880 px para llegar al botón)
+      await p.waitForTimeout(600); if (ancho >= 760) { await p.mouse.move(ancho / 2, 400); await p.mouse.wheel(0, -200); await p.waitForTimeout(600); }
+      const y = await p.evaluate(() => scrollY); await p.click('#secciones [data-destino="mejor"]'); await p.waitForSelector(':is(.ranking-disco, .tabla-discos.con-puesto)'); await p.waitForTimeout(800);
       const volver = await p.evaluate(s => new Promise(ok => { const t = performance.now(); history.back(); const f = () => { if (document.querySelectorAll(s).length > 1000 || performance.now() - t > 9000) requestAnimationFrame(() => ok(Math.round(performance.now() - t))); else requestAnimationFrame(f); }; requestAnimationFrame(f); }), DISCO);
       await p.waitForTimeout(500); return { fps, volver, salto: Math.round(Math.abs(await p.evaluate(() => scrollY) - y)) };
     } finally { await ctx.close(); }

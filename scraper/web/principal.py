@@ -24,7 +24,6 @@ from .generos import ficheros_genero, futuros
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
 from .fama import compartir_fama_artista, con_escuchas, cortes_fama, fama, interes, quitar_homonimos_deezer, senales_fama
-from .entidades import escribir_entidades
 from .feeds import _ics, _rss
 from .fichas import _fichas_por_disco, _paginas_disco
 from .niveles import ids_con, normalizar
@@ -352,8 +351,6 @@ def main():
     _ics(base, salida, familias, actualizado)
     con_d = ids_con(salida, hoy_n, niv, "pagina_d")
     n_pag = _paginas_disco(base, [d for d in salida if d["id"] in con_d], idiomas[0])
-    for tipo, r in escribir_entidades(base).items():          # N9.325: entidades de data/entidades.yaml con registros en el almacén (hoy ninguna)
-        print(f"{tipo}: {r['paginas']} páginas" + (f" · FUERA DE PRESUPUESTO: {', '.join(r['excedidas'])}" if r['excedidas'] else ""))
     _intercambiar_carpetas(base)
     escribir_manifiesto(base, actualizado, cfg_web.get("presupuesto_bytes"), discos)          # N9.103-6.10: falla si un tipo de fichero se pasa de su presupuesto
     marcar_modo(base, "completa", paginas_disco=n_pag)

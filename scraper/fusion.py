@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import datetime as dt
 
+from . import origenes
 from .util import normalizar, sin_la_edicion
 
 FECHA = ("fecha", "fecha_exacta", "fecha_origen")
@@ -88,8 +89,8 @@ def sumar(nuevo: dict, viejo: dict, hoy: dt.date, max_descripciones: int = 5) ->
     if nuevo.get("titulo"):
         nuevo["titulo"] = sin_la_edicion(nuevo["titulo"], [viejo.get("titulo")])
     for k in viejo:
-        if k not in PROPIAS and viejo[k] not in vacio and (otro or nuevo.get(k) in vacio):
-            nuevo[k] = viejo[k]
+        if k not in PROPIAS and not origenes.es_origen(k) and viejo[k] not in vacio and (otro or nuevo.get(k) in vacio):
+            origenes.pasar(nuevo, viejo, k)
     ids = {x["id"] for x in nuevo["fuentes"]}
     salidas = {x.get("id"): x["salida"] for x in viejo.get("fuentes") or [] if x.get("salida")}
     for x in nuevo["fuentes"]:

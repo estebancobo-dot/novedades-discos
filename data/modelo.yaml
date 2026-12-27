@@ -1,124 +1,913 @@
-# Modelo de la aplicación (mensaje 524): qué cosas hay, qué campos tiene cada una, cómo se unen, para qué se usa la web y por qué camino.
-# Es la referencia: una pantalla o un dato nuevo se define aquí ANTES de programarlo. Lo comprueban solo:
-#   - entidades y relaciones: `modelo_de_datos` (scraper/validar/discos.py), con los datos de cada carga
-#   - casos de uso: tests/test_modelo.py (cada uno cita requisitos que existen y una prueba que existe)
-# `esquema` es JSON Schema (json-schema.org). Los campos de `required` son obligatorios; los demás, opcionales. `que` explica el campo.
-# Lo completan, sin repetirlo: data/campos.yaml (de qué fuente sale cada campo del disco y con qué licencia), data/contratos.yaml (qué lee y qué deja
-# cada fase de la carga) y data/entidades.yaml (molde para entidades nuevas en el almacén; hoy sin usar).
+# Modelo de la aplicación (mensajes 524, 686, 688 y 695): qué cosas hay, qué datos tiene cada una, de dónde sale cada dato, en qué fichero está, en qué
+# fichero lo recibe el navegador y en qué parte de qué pantalla se ve.
+# Es la referencia: una pantalla o un dato nuevo se define aquí ANTES de programarlo. Un dato que no esté aquí hace fallar la comprobación. Lo miran solos:
+#   - `modelo_de_datos` (scraper/validar/modelo.py): en cada carga, TODAS las filas guardadas, sus uniones y una muestra de cada fichero de la web
+#   - tests/test_modelo.py: que el modelo está completo (cada dato dice de dónde sale; cada bloque de pantalla del código está aquí y enseña datos que existen)
+# Cómo se lee:
+#   tipos        formas que se repiten; se usan con «<<: *nombre»
+#   origenes     de quién puede venir un dato; `terminos` es su entrada en data/terminos.yaml (qué deja hacer con él)
+#   entidades    `en`: caminos hasta cada fila (`*` = todas las de ese nivel; «disco» = los discos guardados). `esquema`: JSON Schema (json-schema.org).
+#                Cada dato: `que` (qué es), `de` (de quién viene; `propio` = lo calcula el proyecto) y `apunta` (en qué dato se guarda cuál de ellos fue)
+#   ficheros_web `en`: caminos. Cada dato: `sale_de` (entidad.dato) o `calculado` (cómo se hace)
+#   pantallas    cada bloque (`data-seccion` en el código) y los datos que enseña
+# Las fotos, sus direcciones y qué se hace con cada una: data/imagenes.yaml. Qué lee y qué deja cada fase de la carga: data/contratos.yaml.
+
+tipos:
+  t: &t {type: string, minLength: 1}
+  tn: &tn {type: [string, 'null']}
+  dia: &dia {type: string, pattern: '^\d{4}-\d{2}-\d{2}$'}
+  dian: &dian {type: [string, 'null'], pattern: '^\d{4}-\d{2}-\d{2}$'}
+  anio: &anio {type: string, pattern: '^\d{4}$'}
+  url: &url {type: string, pattern: '^https?://'}
+  urln: &urln {type: [string, 'null'], pattern: '^https?://'}
+  mb: &mb {type: string, pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'}
+  pais: &pais {type: string, pattern: '^[A-Z]{2}$'}
+  n: &n {type: integer, minimum: 0}
+  si: &si {type: boolean}
+  textos: &textos {type: array, items: {type: string, minLength: 1}}
+  enlaces: &enlaces {type: object, additionalProperties: {type: string, pattern: '^https?://'}}
+  color: &color {type: string, pattern: '^[0-9a-f]{6}$'}
+  foto: &foto {type: string, pattern: '^(https://|(pa|dz|caa|bc):|img/)'}
+  foton: &foton {type: [string, 'null'], pattern: '^(https://|(pa|dz|caa|bc):|img/)'}
+
+origenes:
+  propio: {nombre: Calculado por el proyecto}
+  fuente: {nombre: 'La revista, lista, calendario o sello donde se leyó (data/fuentes.yaml)', terminos: por_defecto}
+  musicbrainz: {nombre: MusicBrainz, terminos: musicbrainz.org, licencia: CC0}
+  musicbrainz_etiquetas: {nombre: Etiquetas de MusicBrainz, terminos: musicbrainz.org, licencia: CC BY-NC-SA 3.0}
+  listenbrainz: {nombre: ListenBrainz, terminos: listenbrainz.org}
+  cover_art_archive: {nombre: Cover Art Archive, terminos: por_defecto}
+  deezer: {nombre: Deezer, terminos: deezer.com}
+  bandcamp: {nombre: Bandcamp, terminos: bandcamp.com}
+  wikipedia: {nombre: Wikipedia, terminos: wikipedia.org, licencia: CC BY-SA 4.0}
+  wikidata: {nombre: Wikidata, terminos: wikidata.org, licencia: CC0}
+  commons: {nombre: Wikimedia Commons, terminos: commons.wikimedia.org}
+  discogs: {nombre: Discogs, terminos: discogs.com, licencia: CC0}
+  theaudiodb: {nombre: TheAudioDB, terminos: theaudiodb.com}
+  persona: {nombre: 'Decidido por una persona y guardado en data/*.yaml'}
+
 entidades:
   disco:
     que: Un álbum de estudio o en directo, en inglés, de 2025 en adelante. Es la entidad central.
     guardado: data/discos/AAAA-MM.jsonl
     clave: id
+    en: [disco/*]
     esquema:
       type: object
+      additionalProperties: false
       required: [id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, familias, tipo, fuentes, detectado]
       properties:
-        id: {type: string, pattern: '^\S+$', que: identificador propio; no cambia y va en la dirección}
-        artista: {type: string, minLength: 1, que: nombre tal como firma el disco}
-        titulo: {type: string, minLength: 1}
-        fecha: {type: string, pattern: '^\d{4}-\d{2}-\d{2}$', que: día de salida; si no se sabe el día, el último del mes}
-        fecha_exacta: {type: boolean, que: falso si solo se sabe el mes}
-        fecha_origen: {enum: [musicbrainz, fuente, deezer, reseña, lista]}
-        estado: {enum: [publicado, proximamente]}
-        tipo: {enum: [álbum, álbum (directo)]}
-        familias: {type: array, items: {type: string}, que: "familias de género; vacía si el disco es de otro género y entró por una lista de lo mejor del año"}
-        subgeneros: {type: array, items: {type: string}, que: vacío si ninguna regla lo decide; nunca se inventa}
-        fuentes: {type: array, minItems: 1, que: dónde se ha visto el disco, items: {type: object, required: [id, nombre, rol, url], properties: {rol: {enum: [listado, resena, lista_anual, noticia, sello]}, salida: {type: string, pattern: '^\d{4}-\d{2}-\d{2}$', que: día de salida según esa fuente}}}}
-        detectado: {type: string, pattern: '^\d{4}-\d{2}-\d{2}$', que: día en que entró}
-        sello: {type: [string, 'null'], que: nombre del sello}
-        portada: {type: [string, 'null'], que: dirección de la foto}
-        idioma: {type: [string, 'null'], pattern: '^[a-z]{3}$', que: 'código de tres letras (mul: varios; zxx: sin letra); que solo entre inglés, salvo en las listas de lo mejor del año, lo mira la comprobación de reglas'}
-        pistas: {type: [integer, 'null'], minimum: 1}
-        canciones: {type: [array, 'null'], que: 'título y duración en segundos, de MusicBrainz (las escuchas de cada una, de ListenBrainz, van en data/popularidad.json)'}
-        mbid: {type: [string, 'null'], pattern: '^[0-9a-f-]{36}$', que: identificador en MusicBrainz}
-        mbid_artistas: {type: [array, 'null'], items: {type: string, pattern: '^[0-9a-f-]{36}$'}, que: une el disco con sus artistas}
-        artista_por_nombre: {type: boolean, que: el artista se encontró por su nombre (no por el disco) y se rehace en cada carga}
-        enlaces: {type: [object, 'null'], additionalProperties: {type: string}, que: Spotify, Bandcamp, Discogs…}
-        resenas: {type: [array, 'null'], que: ver la entidad reseña}
-        listas_anuales: {type: [array, 'null'], items: {type: string}, que: listas de lo mejor del año en las que está}
-        creditos: {type: [array, 'null'], que: productor, mezcla y músicos}
-        notas_agregadas: {type: [object, 'null'], que: nota de otras webs que la publican}
+        id: {type: string, pattern: '^\S+$', que: identificador propio; no cambia y va en la dirección, de: [propio]}
+        artista: {<<: *t, que: nombre tal como firma el disco, de: [musicbrainz, fuente]}
+        titulo: {<<: *t, que: título sin la edición, de: [musicbrainz, fuente]}
+        fecha: {<<: *dia, que: 'día de salida; si no se sabe el día, el último del mes', de: [musicbrainz, fuente, deezer], apunta: fecha_origen}
+        fecha_exacta: {<<: *si, que: falso si solo se sabe el mes, de: [propio]}
+        fecha_origen: {enum: [musicbrainz, fuente, deezer, reseña, lista], que: 'de quién es la fecha (reseña: la de la crítica; lista: solo el año)', de: [propio]}
+        estado: {enum: [publicado, proximamente], que: si ha salido ya el día de la carga, de: [propio]}
+        tipo: {enum: [álbum, álbum (directo)], que: de estudio o en directo, de: [musicbrainz, propio]}
+        tipo_verificado: {<<: *si, que: MusicBrainz confirma que es un álbum, de: [musicbrainz]}
+        familias: {<<: *textos, que: 'géneros grandes; vacía si el disco es de otro género y entró por una lista de lo mejor del año', de: [propio]}
+        subgeneros: {<<: *textos, que: 'subgéneros de la lista cerrada; vacío si ninguna regla lo decide, nunca se inventa', de: [propio], apunta: evidencia}
+        evidencia: {type: array, que: por qué tiene esos géneros (entidad evidencia), de: [propio]}
+        motivo_sin_subgenero: {enum: [de_otro_genero, solo_genericas, sin_reconocer, sin_etiquetas, ajenos, null], que: por qué no tiene ninguno, de: [propio]}
+        requiere_subgenero: {<<: *si, que: solo lo traen fuentes de todos los géneros y entra si tiene uno de los nuestros, de: [propio]}
+        version_reglas: {<<: *t, que: con qué reglas de género se decidió, de: [propio]}
+        etiquetas_originales: {<<: *textos, que: etiquetas de las revistas, de: [fuente]}
+        etiquetas_musicbrainz_bandcamp: {<<: *textos, que: etiquetas del disco y del artista, de: [musicbrainz_etiquetas, bandcamp]}
+        etiquetas_extra: {type: array, que: etiquetas de otras bases (entidad etiqueta), de: [deezer, discogs, wikidata, theaudiodb]}
+        descripciones: {<<: *textos, que: 'textos cortos de las fuentes y listas en las que está; dan pistas del género', de: [fuente]}
+        fuentes: {type: array, minItems: 1, que: dónde se ha visto el disco (entidad mencion), de: [fuente]}
+        primera_mencion: {<<: *dian, que: el día más antiguo en que una fuente lo nombra, de: [fuente]}
+        detectado: {<<: *dia, que: día en que entró, de: [propio]}
+        sello: {<<: *tn, que: nombre del sello, de: [musicbrainz, fuente, deezer], apunta: sello_origen}
+        sello_origen: {enum: [musicbrainz, fuente, deezer, null], que: de quién es el sello, de: [propio]}
+        portada: {<<: *urln, que: 'dirección de la foto; de qué servicio es lo dice la propia dirección (data/imagenes.yaml)', de: [cover_art_archive, fuente, bandcamp, deezer]}
+        portada_origen: {enum: [resena, bandcamp, null], que: si se buscó aparte porque faltaba o solo la tenía Deezer, de: [propio]}
+        idioma: {type: [string, 'null'], pattern: '^[a-z]{3}$', que: 'código de tres letras (mul: varios; zxx: sin letra)', de: [musicbrainz, propio], apunta: idioma_origen}
+        idioma_origen: {enum: [musicbrainz, titulos, null], que: 'de quién es el idioma (titulos: por los títulos de sus canciones)', de: [propio]}
+        titulos_dicen_idioma: {<<: *si, que: los títulos de sus canciones pueden decir el idioma, de: [propio]}
+        pistas: {type: [integer, 'null'], minimum: 1, que: número de canciones, de: [musicbrainz, bandcamp, deezer, fuente], apunta: pistas_origen}
+        pistas_origen: {enum: [musicbrainz, bandcamp, deezer, fuente, null], que: de quién es el número de canciones, de: [propio]}
+        canciones: {type: [array, 'null'], que: lista de canciones (entidad cancion), de: [musicbrainz], apunta: canciones_origen}
+        canciones_origen: {enum: [musicbrainz], que: de quién son las canciones, de: [propio]}
+        creditos: {type: [array, 'null'], que: 'productor, mezcla y músicos (entidad credito)', de: [musicbrainz]}
+        mbid: {type: [string, 'null'], pattern: '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$', que: identificador en MusicBrainz, de: [musicbrainz]}
+        mbid_artistas: {type: [array, 'null'], items: *mb, que: une el disco con sus artistas, de: [musicbrainz]}
+        artista_por_nombre: {<<: *si, que: el artista se encontró por su nombre (no por el disco) y se rehace en cada carga, de: [propio]}
+        no_es_artista: {<<: *textos, que: artistas del mismo nombre que ya se descartaron, de: [propio]}
+        enlaces: {type: [object, 'null'], additionalProperties: *url, que: 'servicio → su página del disco', de: [musicbrainz, bandcamp, deezer, fuente]}
+        enlace_artista_bandcamp: {<<: *urln, que: página del artista en Bandcamp, de: [musicbrainz]}
+        en_bandcamp: {<<: *si, que: el disco o el artista tiene página en Bandcamp, de: [propio]}
+        deezer: {type: [object, 'null'], que: su ficha en Deezer (entidad ficha_deezer), de: [deezer]}
+        resenas: {type: [array, 'null'], que: sus críticas (entidad resena), de: [fuente, wikipedia]}
+        listas_anuales: {type: [array, 'null'], items: *t, que: listas de lo mejor del año en las que está, de: [fuente]}
+        notas_agregadas: {type: [object, 'null'], additionalProperties: *t, que: nota media que dan Metacritic (MC) y AnyDecentMusic (ADM), de: [wikipedia, fuente]}
+        wikipedia: {<<: *tn, que: artículo de Wikipedia del que salen sus críticas, de: [wikipedia]}
+        unidos: {<<: *textos, que: identificadores de las fichas que resultaron ser este mismo disco, de: [propio]}
     relaciones:
       - {con: artista, por: mbid_artistas, cuantos: uno o varios, obligatoria: false}
-      - {con: genero, por: subgeneros, cuantos: ninguno o varios, obligatoria: false}
-      - {con: familia, por: familias, cuantos: ninguna o varias, obligatoria: false}
-      - {con: resena, por: resenas, cuantos: ninguna o varias, obligatoria: false}
+      - {con: subgenero, por: subgeneros, cuantos: ninguno o varios, obligatoria: true}
+      - {con: familia, por: familias, cuantos: ninguna o varias, obligatoria: true}
       - {con: sello, por: sello, cuantos: ninguno o uno, obligatoria: false}
+      - {con: lista_anual, por: listas_anuales, cuantos: ninguna o varias, obligatoria: true}
+      - {con: escuchas, por: mbid, cuantos: ninguna o una, obligatoria: false}
+      - {con: copia_portada, por: id, cuantos: ninguna o una, obligatoria: false}
+  mencion:
+    que: Un sitio donde se ha visto el disco (revista, calendario de novedades, lista del año, sello).
+    guardado: dentro de cada disco (`fuentes`)
+    clave: disco + fuente
+    en: [disco/*/fuentes/*]
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [id, nombre, rol, url]
+      properties:
+        id: {<<: *t, que: cuál de las fuentes, de: [fuente]}
+        nombre: {<<: *t, que: nombre de la fuente o de la lista, de: [fuente]}
+        rol: {enum: [listado, resena, lista_anual, noticia, sello], que: qué clase de fuente es, de: [propio]}
+        url: {<<: *url, que: página donde se vio, de: [fuente]}
+        fecha: {<<: *dian, que: día de esa página, de: [fuente]}
+        salida: {<<: *dian, que: día de salida que dice esa fuente, de: [fuente]}
+    relaciones:
+      - {con: fuente, por: id, cuantos: una, obligatoria: true}
   resena:
     que: La crítica de un disco en una revista o web.
     guardado: dentro de cada disco (`resenas`)
     clave: disco + medio
+    en: [disco/*/resenas/*]
     esquema:
       type: object
+      additionalProperties: false
       required: [fuente, nombre]
       properties:
-        fuente: {type: string, minLength: 1}
-        nombre: {type: string, minLength: 1, que: nombre de la revista}
-        url: {type: [string, 'null'], pattern: '^https?://'}
-        fecha: {type: [string, 'null']}
-        frase: {type: [string, 'null'], que: frase corta de la crítica}
-        nota: {type: [string, 'null'], que: nota tal como la da la revista}
-        nota_10: {type: [number, 'null'], minimum: 0, maximum: 10, que: la misma nota sobre 10}
-        medio_id: {type: [string, 'null'], que: une la reseña con su medio}
-        autor: {type: [string, 'null']}
-        via: {type: [string, 'null']}
+        fuente: {<<: *t, que: 'de dónde se sacó: una de las fuentes o el medio que cita Wikipedia', de: [fuente, wikipedia]}
+        nombre: {<<: *t, que: nombre de la revista, de: [fuente, wikipedia]}
+        url: {<<: *urln, que: página de la crítica, de: [fuente, wikipedia]}
+        fecha: {<<: *dian, que: día de la crítica, de: [fuente, wikipedia]}
+        frase: {<<: *tn, que: frase corta de la crítica, de: [fuente]}
+        nota: {<<: *tn, que: nota tal como la da la revista, de: [fuente, wikipedia]}
+        nota_10: {type: [number, 'null'], minimum: 0, maximum: 10, que: la misma nota sobre 10, de: [propio]}
+        medio_id: {<<: *tn, que: une la reseña con su medio, de: [propio]}
+        autor: {<<: *tn, que: quién la firma, de: [fuente, wikipedia]}
+        via: {enum: [busqueda_inversa, wikipedia, anydecentmusic, null], que: cómo se encontró (vacío si se leyó en la propia revista), de: [propio]}
     relaciones:
       - {con: medio, por: medio_id, cuantos: uno, obligatoria: false}
+  cancion:
+    que: Una canción de un disco.
+    guardado: dentro de cada disco (`canciones`)
+    clave: disco + posición
+    en: [disco/*/canciones/*]
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [t]
+      properties:
+        t: {type: string, que: título, de: [musicbrainz]}
+        s: {type: [integer, 'null'], minimum: 0, que: duración en segundos, de: [musicbrainz]}
+  credito:
+    que: Quién hizo qué en un disco.
+    guardado: dentro de cada disco (`creditos`)
+    clave: disco + papel + persona
+    en: [disco/*/creditos/*]
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [r, n, m]
+      properties:
+        r: {<<: *t, que: 'papel (productor, mezcla, instrumento…)', de: [musicbrainz]}
+        n: {<<: *t, que: nombre, de: [musicbrainz]}
+        m: {<<: *mb, que: identificador de la persona en MusicBrainz, de: [musicbrainz]}
+        a: {<<: *textos, que: 'detalle (qué instrumento, qué voz)', de: [musicbrainz]}
+  evidencia:
+    que: Una etiqueta que se tuvo en cuenta para decidir el género de un disco y lo que pesó.
+    guardado: dentro de cada disco (`evidencia`)
+    clave: disco + quién + etiqueta
+    en: [disco/*/evidencia/*]
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [fuente, etiqueta, peso, via]
+      properties:
+        fuente: {<<: *t, que: 'quién la puso (fuente, musicbrainz, deezer, discogs…)', de: [propio]}
+        etiqueta: {<<: *t, que: la etiqueta tal cual, de: [fuente, musicbrainz_etiquetas, bandcamp, deezer, discogs, wikidata, theaudiodb]}
+        peso: {type: number, que: cuánto cuenta, de: [propio]}
+        subgenero: {<<: *tn, que: subgénero nuestro al que equivale, de: [propio]}
+        familia: {<<: *tn, que: género grande al que apunta, de: [propio]}
+        via: {<<: *t, que: 'cómo se tradujo (alias, mapeo, genérica, ajeno, descripción…)', de: [propio]}
+        usada: {<<: *si, que: si al final contó, de: [propio]}
+    relaciones:
+      - {con: subgenero, por: subgenero, cuantos: ninguno o uno, obligatoria: true}
+      - {con: familia, por: familia, cuantos: ninguna o una, obligatoria: true}
+  etiqueta:
+    que: Una etiqueta de género de otra base de datos.
+    guardado: dentro de cada disco (`etiquetas_extra`)
+    clave: disco + etiqueta + de quién
+    en: [disco/*/etiquetas_extra/*]
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [etiqueta, origen]
+      properties:
+        etiqueta: {<<: *t, que: la etiqueta tal cual, de: [deezer, discogs, wikidata, theaudiodb]}
+        origen: {enum: [deezer, discogs, wikidata, theaudiodb], que: de quién es, de: [propio]}
+  ficha_deezer:
+    que: El disco en Deezer. Solo sus identificadores y la dirección de su foto; sus condiciones prohíben guardar copia de lo demás.
+    guardado: dentro de cada disco (`deezer`)
+    clave: disco
+    en: [disco/*/deezer]
+    esquema:
+      type: object
+      additionalProperties: false
+      properties:
+        id: {<<: *n, que: su número en Deezer, de: [deezer]}
+        url: {<<: *url, que: su página, de: [deezer]}
+        tipo: {enum: [album, ep, single, compile], que: qué dice Deezer que es, de: [deezer]}
+        pistas: {type: [integer, 'null'], minimum: 0, que: número de canciones allí, de: [deezer]}
+        portada: {<<: *urln, que: dirección de su foto, de: [deezer]}
+        portada_grande: {<<: *urln, que: la misma foto en grande, de: [deezer]}
+  escuchas:
+    que: Cuánto se escucha un disco.
+    guardado: data/popularidad.json
+    clave: identificador del disco en MusicBrainz
+    en: ['data/popularidad.json#*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [escuchas, oyentes]
+      properties:
+        escuchas: {<<: *n, que: veces que se ha escuchado, de: [listenbrainz]}
+        oyentes: {<<: *n, que: personas distintas, de: [listenbrainz]}
+        c: {type: array, items: *n, que: 'veces que se ha escuchado cada canción, en su orden', de: [listenbrainz]}
+  copia_portada:
+    que: 'Portada que tenemos copiada en nuestros almacenes de fotos (`portadas-AÑO`). Su valor es «color|edición|lado»: el color medio de la foto, de qué edición de MusicBrainz es y, si es pequeña, cuánto mide.'
+    guardado: data/portadas_anio.json
+    clave: almacén + disco
+    en: ['data/portadas_anio.json#*/*']
+    esquema: {type: string, pattern: '^[0-9a-f]{6}(\|[0-9a-f-]*(\|\d+)?)?$', que: 'color|edición|lado', de: [cover_art_archive, fuente, bandcamp]}
+  portada_digital:
+    que: De qué edición digital de un disco hay que coger la portada (la de vinilo o CD es a veces una foto del estuche).
+    guardado: data/discos_portada_digital.json
+    clave: identificador del disco en MusicBrainz
+    en: ['data/discos_portada_digital.json#*']
+    esquema: {<<: *mb, que: edición de MusicBrainz, de: [musicbrainz]}
   artista:
     que: Persona o grupo con ficha propia.
     guardado: data/artistas.json
     clave: identificador de MusicBrainz
+    en: ['data/artistas.json#*']
     esquema:
       type: object
+      additionalProperties: false
       required: [origen]        # un artista recién encontrado tiene ficha antes de que se lea su discografía; si se queda sin leer, lo vigila la cobertura de artistas
       properties:
-        nombre: {type: [string, 'null']}
-        origen: {type: [object, 'null'], que: 'país, tipo, foto, biografía y enlaces'}
-        discografia: {type: [array, 'null'], que: sus álbumes, estén o no en la web}
-        fecha_discografia: {type: string}
-        fecha_ficha: {type: [string, 'null']}
-  medio:
-    que: Revista o web que publica críticas.
-    guardado: data/medios.yaml
+        nombre: {<<: *tn, que: su nombre, de: [musicbrainz]}
+        origen: {type: [object, 'null'], que: quién es (entidad ficha_artista), de: [musicbrainz]}
+        fecha_ficha: {<<: *dian, que: cuándo se leyó su ficha, de: [propio]}
+        fuente_ficha: {enum: [volcado], que: 'si salió de la copia completa de MusicBrainz (si falta, de su web)', de: [propio]}
+        wd_visto: {type: [integer, 'null'], que: con qué versión del programa se miró en Wikidata, de: [propio]}
+        discografia: {type: [array, 'null'], que: 'sus álbumes, estén o no en la web (entidad obra)', de: [musicbrainz]}
+        fecha_discografia: {<<: *dia, que: cuándo se leyó, de: [propio]}
+        fuente_discografia: {enum: [volcado], que: igual que fuente_ficha, de: [propio]}
+        copia_discografia: {<<: *t, que: de qué copia de MusicBrainz es, de: [propio]}
+        rg_total: {type: [integer, 'null'], minimum: 0, que: cuántas obras dice MusicBrainz que tiene, de: [musicbrainz]}
+        rg_leidos: {type: [integer, 'null'], minimum: 0, que: cuántas se leyeron, de: [propio]}
+        truncada: {<<: *si, que: falta parte de la discografía por leer, de: [propio]}
+        fallo: {<<: *dia, que: día en que MusicBrainz dijo que no existe, de: [propio]}
+    relaciones:
+      - {con: fama_artista, por: identificador, cuantos: ninguna o una, obligatoria: false}
+      - {con: parecidos, por: identificador, cuantos: ninguno o uno, obligatoria: false}
+  ficha_artista:
+    que: 'Quién es un artista: de dónde, desde cuándo, quiénes son y dónde encontrarlo.'
+    guardado: dentro de cada artista (`origen`)
+    clave: artista
+    en: ['data/artistas.json#*/origen']
+    esquema:
+      type: object
+      additionalProperties: false
+      properties:
+        tipo: {enum: [Group, Person, Orchestra, Choir, Character, Other, null], que: 'grupo, persona…', de: [musicbrainz]}
+        pais: {<<: *pais, que: país (dos letras), de: [musicbrainz, wikidata]}
+        ciudad: {<<: *t, que: ciudad de origen, de: [musicbrainz]}
+        inicio: {<<: *anio, que: año en que empezó o nació, de: [musicbrainz]}
+        fin: {<<: *anio, que: año en que lo dejó, de: [musicbrainz]}
+        disuelto: {<<: *si, que: ya no existe aunque no se sepa el año, de: [musicbrainz]}
+        alias: {<<: *textos, que: otros nombres, de: [musicbrainz]}
+        genero: {<<: *textos, que: subgéneros nuestros que más se le repiten, de: [propio]}
+        bio: {<<: *t, que: texto corto, de: [wikipedia, discogs], apunta: bio_url}
+        bio_url: {<<: *url, que: página de la que sale el texto, de: [wikipedia, discogs]}
+        wikidata: {<<: *t, que: identificador en Wikidata, de: [musicbrainz, wikidata]}
+        bandcamp: {<<: *url, que: su página en Bandcamp, de: [musicbrainz]}
+        enlaces: {<<: *enlaces, que: 'servicio → su página', de: [musicbrainz]}
+        lb: {<<: *n, que: personas que lo han escuchado, de: [listenbrainz]}
+        miembros: {type: array, que: quiénes son (entidad vinculo), de: [musicbrainz]}
+        miembro_de: {type: array, que: en qué otros grupos está (entidad vinculo), de: [musicbrainz]}
+        colaboraciones: {type: array, que: con quién ha colaborado (entidad vinculo), de: [musicbrainz]}
+    relaciones:
+      - {con: subgenero, por: genero, cuantos: ninguno o varios, obligatoria: true}
+  vinculo:
+    que: Relación entre un artista y otra persona o grupo.
+    guardado: dentro de la ficha del artista (`miembros`, `miembro_de`, `colaboraciones`)
+    clave: artista + clase + el otro
+    en: ['data/artistas.json#*/origen/miembros/*', 'data/artistas.json#*/origen/miembro_de/*', 'data/artistas.json#*/origen/colaboraciones/*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [m, n]
+      properties:
+        m: {<<: *mb, que: identificador del otro en MusicBrainz, de: [musicbrainz]}
+        n: {<<: *t, que: su nombre, de: [musicbrainz]}
+        d: {<<: *anio, que: desde qué año, de: [musicbrainz]}
+        h: {<<: *anio, que: hasta qué año, de: [musicbrainz]}
+  obra:
+    que: Un disco de la discografía de un artista, esté o no en la web.
+    guardado: dentro de cada artista (`discografia`)
+    clave: rg
+    en: ['data/artistas.json#*/discografia/*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [rg, t, tipo]
+      properties:
+        rg: {<<: *mb, que: identificador del disco en MusicBrainz, de: [musicbrainz]}
+        t: {<<: *t, que: título, de: [musicbrainz]}
+        a: {<<: *anio, que: año, de: [musicbrainz]}
+        tipo: {enum: [Album, EP], que: álbum o EP, de: [musicbrainz]}
+        sec: {<<: *textos, que: 'directo, recopilatorio, banda sonora…', de: [musicbrainz]}
+  fama_artista:
+    que: Un artista en Deezer y cuántos seguidores tiene allí. Es la entrada de su foto.
+    guardado: data/fama_artistas.json (`dz`)
+    clave: número de Deezer
+    en: ['data/fama_artistas.json#dz/*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [fans, fecha]
+      properties:
+        fans: {<<: *n, que: seguidores, de: [deezer]}
+        foto: {type: string, pattern: '^[0-9a-f]*$', que: clave de su foto en Deezer (vacía si no tiene), de: [deezer]}
+        n: {<<: *t, que: nombre en Deezer, de: [deezer]}
+        fecha: {<<: *dia, que: cuándo se miró, de: [propio]}
+  disco_en_deezer:
+    que: A qué artista de Deezer pertenece un disco de Deezer.
+    guardado: data/fama_artistas.json (`dz_disco`)
+    clave: número del disco en Deezer
+    en: ['data/fama_artistas.json#dz_disco/*']
+    esquema: {<<: *n, que: número del artista, de: [deezer]}
+  artista_en_deezer:
+    que: 'Qué artista de Deezer es uno nuestro y su foto en Commons: por su enlace en MusicBrainz o en Wikidata, o por los títulos de sus discos.'
+    guardado: data/fama_artistas.json (`dz_enlace`, `dz_mb`, `dz_titulos`)
+    clave: identificador del artista en MusicBrainz
+    en: ['data/fama_artistas.json#dz_enlace/*', 'data/fama_artistas.json#dz_mb/*', 'data/fama_artistas.json#dz_titulos/*']
+    esquema:
+      type: object
+      additionalProperties: false
+      properties:
+        id: {<<: *n, que: su número en Deezer, de: [musicbrainz, wikidata, deezer]}
+        img: {type: string, que: nombre de su foto en Commons (vacío si no tiene), de: [wikidata]}
+        t: {<<: *t, que: título del disco que lo confirma, de: [deezer]}
+        f: {<<: *dia, que: cuándo se miró, de: [propio]}
+  oyentes_artista:
+    que: Cuántas personas han escuchado a un artista.
+    guardado: data/fama_artistas.json (`lb`)
+    clave: identificador del artista en MusicBrainz
+    en: ['data/fama_artistas.json#lb/*']
+    esquema: {<<: *n, que: oyentes, de: [listenbrainz]}
+  fecha_oyentes:
+    que: Cuándo se miró el número de oyentes de un artista.
+    guardado: data/fama_artistas.json (`lb_fecha`)
+    clave: identificador del artista en MusicBrainz
+    en: ['data/fama_artistas.json#lb_fecha/*']
+    esquema: {<<: *dia, que: día, de: [propio]}
+  parecidos:
+    que: Artistas parecidos a uno.
+    guardado: data/parecidos_artistas.json
+    clave: identificador del artista en MusicBrainz
+    en: ['data/parecidos_artistas.json#*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [f, p]
+      properties:
+        f: {<<: *dia, que: cuándo se miró, de: [propio]}
+        o: {<<: *t, que: 'de quién son, si no son de ListenBrainz', de: [propio]}
+        p:
+          type: array
+          que: los parecidos, del que más al que menos
+          de: [listenbrainz, deezer]
+          apunta: o
+          items: {type: object, additionalProperties: false, required: [m, n], properties: {m: *t, n: *t}}
+  lista_anual:
+    que: Un disco de las listas de lo mejor de un año, en qué listas está y en qué puesto.
+    guardado: data/listas_anuales.json
+    clave: año + artista y título
+    en: ['data/listas_anuales.json#*/*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [artista, titulo, listas, familias]
+      properties:
+        artista: {<<: *t, que: artista tal como lo escribe la lista, de: [fuente]}
+        titulo: {<<: *t, que: título tal como lo escribe la lista, de: [fuente]}
+        listas: {<<: *textos, que: nombre de cada lista, de: [fuente]}
+        familias: {<<: *textos, que: género de la revista que la hace, de: [propio]}
+        puestos: {type: object, additionalProperties: *n, que: 'lista → puesto', de: [fuente]}
+  sello:
+    que: Discográfica. Los discos guardan el nombre tal como lo escribe cada fuente; la web junta las formas del mismo (data/sellos.yaml).
+    guardado: data/sellos_info.json
+    clave: nombre sin signos ni finales como «Records» (`clave_sello`)
+    en: ['data/sellos_info.json#*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [f]
+      properties:
+        id: {<<: *mb, que: identificador en MusicBrainz, de: [musicbrainz]}
+        pais: {<<: *pais, que: país (dos letras), de: [musicbrainz]}
+        desde: {<<: *anio, que: año en que se fundó, de: [musicbrainz]}
+        hasta: {<<: *anio, que: año en que cerró, de: [musicbrainz]}
+        web: {<<: *url, que: su web, de: [musicbrainz]}
+        redes: {<<: *enlaces, que: 'servicio → su página', de: [musicbrainz]}
+        fundadores: {<<: *textos, que: quién lo fundó, de: [musicbrainz]}
+        dueno: {<<: *t, que: a qué grupo pertenece, de: [musicbrainz]}
+        suyos: {<<: *textos, que: sellos que son suyos, de: [musicbrainz]}
+        texto: {<<: *t, que: texto corto, de: [wikipedia, discogs], apunta: texto_url}
+        texto_url: {<<: *url, que: página de la que sale el texto, de: [wikipedia, discogs]}
+        logo: {type: object, additionalProperties: false, required: [u], que: su logotipo o la foto de su perfil, de: [commons, bandcamp], properties: {u: *foto, c: *t, p: *t}}
+        foto_vista: {<<: *dia, que: cuándo se buscó su foto, de: [propio]}
+        f: {<<: *dia, que: cuándo se leyó su ficha, de: [propio]}
+        v: {<<: *n, que: con qué versión del programa, de: [propio]}
+  fuente:
+    que: Un sitio que se lee para encontrar discos y críticas.
+    guardado: data/fuentes.yaml
     clave: id
+    en: ['data/fuentes.yaml#fuentes/*']
+    esquema:
+      type: object
+      required: [id, nombre, web, rol, lector]        # los demás datos dicen cómo se lee y son de cada lector
+      properties:
+        id: {<<: *t, que: nombre corto, de: [persona]}
+        nombre: {<<: *t, que: nombre para enseñar, de: [persona]}
+        web: {<<: *url, que: su dirección, de: [persona]}
+        rol: {enum: [listado, resena, lista_anual, noticia, sello, sonda], que: qué da, de: [persona]}
+        lector: {<<: *t, que: con qué programa se lee, de: [persona]}
+        familia: {<<: *tn, que: 'género grande, «todas» o «ninguna»', de: [persona]}
+        activa: {<<: *si, que: si se lee, de: [persona]}
+        sello: {<<: *t, que: sello que es (si es un sello), de: [persona]}
+  medio:
+    que: Revista o web que publica críticas. Solo están escritas las que hay que juntar porque se escriben de varias maneras; las demás se llaman por su nombre.
+    guardado: data/medios.yaml
+    clave: nombre corto
+    en: ['data/medios.yaml#medios/*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [nombre]
+      properties:
+        nombre: {<<: *t, que: nombre para enseñar, de: [persona]}
+        alias: {<<: *textos, que: otras formas de escribirlo, de: [persona]}
+        peso: {type: number, que: cuánto cuenta su nota, de: [persona]}
   familia:
     que: Cada una de las 9 pestañas de género (Country, Folk, Blues…).
     guardado: data/taxonomia.yaml
     clave: id
-  genero:
+    en: ['data/taxonomia.yaml#familias/*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [nombre, nombre_corto, nombre_en, nombre_corto_en, grupos]
+      properties:
+        nombre: {<<: *t, que: nombre en español, de: [persona]}
+        nombre_corto: {<<: *t, que: nombre de la pestaña, de: [persona]}
+        nombre_en: {<<: *t, que: nombre en inglés, de: [persona]}
+        nombre_corto_en: {<<: *t, que: nombre de la pestaña en inglés, de: [persona]}
+        grupos: {type: object, que: 'grupo → sus subgéneros (entidad subgenero)', de: [persona]}
+        grupos_en: {type: object, additionalProperties: *t, que: nombre de cada grupo en inglés, de: [persona]}
+        genericas: {<<: *textos, que: etiquetas que dicen el género pero no el subgénero, de: [persona]}
+  subgenero:
     que: Subgénero de una familia. La lista es cerrada y solo la cambia el usuario.
     guardado: data/taxonomia.yaml
     clave: id
+    en: ['data/taxonomia.yaml#familias/*/grupos/*/*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [nombre, nombre_en, descripcion, descripcion_en]
+      properties:
+        nombre: {<<: *t, que: nombre en español, de: [persona]}
+        nombre_en: {<<: *t, que: nombre en inglés, de: [persona]}
+        descripcion: {<<: *t, que: qué es, de: [persona]}
+        descripcion_en: {<<: *t, que: qué es (en inglés), de: [persona]}
+        antes: {<<: *textos, que: subgéneros antiguos que se juntaron en este, de: [persona]}
+        alias: {<<: *textos, que: otras formas de llamarlo, de: [persona]}
     relaciones:
-      - {con: familia, por: grupo, cuantos: uno, obligatoria: true}
-  sello:
-    que: Discográfica. Los datos guardan el nombre tal como lo escribe cada fuente; la web junta las formas del mismo (data/sellos.yaml).
-    guardado: dentro de cada disco (`sello`)
-    guardado_ficha: data/sellos_info.json (país, años, dueño, fundadores, web, logotipo y texto; scraper/sellos.py, N9.644)
-    clave: nombre sin signos ni finales como «Records» (`clave_sello`)
+      - {con: familia, por: el sitio donde está escrito, cuantos: uno, obligatoria: true}
+  lectura:
+    que: Lo que un lector saca de una página antes de saber de qué disco habla. Dura lo que la carga; después se une en un disco.
+    guardado: mientras corre la recogida (data/cache/lecturas)
+    clave: fuente + artista + título
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [fuente, artista, titulo]
+      properties:
+        fuente: {<<: *t, que: qué fuente es, de: [propio]}
+        artista: {<<: *t, que: artista, de: [fuente]}
+        titulo: {<<: *t, que: título, de: [fuente]}
+        fecha: {<<: *dian, que: día que dice la página, de: [fuente]}
+        fecha_tipo: {<<: *tn, que: si es de salida o de la crítica, de: [propio]}
+        fecha_publicacion: {<<: *dian, que: día de la página, de: [fuente]}
+        anio: {type: [integer, 'null'], que: año si no hay día, de: [fuente]}
+        sello: {<<: *tn, que: sello, de: [fuente]}
+        genero: {<<: *tn, que: género que dice, de: [fuente]}
+        etiquetas: {<<: *textos, que: etiquetas de la página, de: [fuente]}
+        nombres: {<<: *textos, que: etiquetas que separan el artista del titular; no se guardan, de: [fuente]}
+        tipo: {<<: *tn, que: 'álbum, EP, directo…', de: [fuente]}
+        nota: {<<: *tn, que: nota, de: [fuente]}
+        frase: {<<: *tn, que: frase corta, de: [fuente]}
+        url: {<<: *urln, que: dirección, de: [fuente]}
+        portada: {<<: *urln, que: foto, de: [fuente]}
+        pistas: {type: [integer, 'null'], que: número de canciones, de: [fuente]}
+        puesto: {type: [integer, 'null'], que: puesto en la lista, de: [fuente]}
+        mencion: {<<: *tn, que: nombre de la lista o sección, de: [fuente]}
+        extra: {<<: *tn, que: texto suelto que ayuda a saber el género, de: [fuente]}
+        resenas_extra: {type: [array, 'null'], que: críticas de otras revistas que cita, de: [fuente]}
+        mbid: {<<: *tn, que: identificador en MusicBrainz si lo trae, de: [musicbrainz]}
   biblioteca:
     que: Lo que guarda cada persona (Mi música). Vive en su teléfono; la web no lo ve.
     guardado: navegador (`milista`, `siguiendo`, `sellos`)
     clave: id del disco, nombre del artista o clave del sello
+    esquema:
+      type: object
+      additionalProperties: false
+      properties:
+        milista: {type: object, que: 'disco → para luego, favorito o escuchado', de: [persona]}
+        siguiendo: {type: array, que: artistas que sigue, de: [persona]}
+        sellos: {type: array, que: sellos que sigue, de: [persona]}
     relaciones:
       - {con: disco, por: milista, cuantos: ninguno o varios, obligatoria: false}
       - {con: artista, por: siguiendo, cuantos: ninguno o varios, obligatoria: false}
       - {con: sello, por: sellos, cuantos: ninguno o varios, obligatoria: false}
 
-# Para qué usa la web una persona, por qué camino y con qué entidades. `toques`: los que hacen falta como mucho desde la portada, sin contar escribir.
-# `prueba`: título de la prueba que hace ese camino como una persona (tests/e2e/pantallas). `falta`: lo que aún no se puede hacer.
+# Lo que recibe el navegador. Lo escribe scraper/web/ en cada publicación; nada de esto se guarda en ningún otro sitio.
+ficheros_web:
+  fila:
+    que: Un disco en una lista. Es la misma fila en todos los ficheros; lo vacío no se escribe.
+    en: ['site/data/anio/*.json#discos/*', 'site/data/mes/*.json#discos/*', 'site/data/genero/*.json#*', 'site/data/top/*.json#*', 'site/data/buscar/*.json#*',
+         'site/data/listas/*.json#x/*', 'site/data/artistas/*.json#d/*', 'site/data/d/*.json#r', 'site/data/d/*.json#p/*', 'site/data/d/*.json#m/*',
+         'site/data/inicio.json#discos/*', 'site/data/inicio.json#radar_discos/*', 'site/data/inicio_resto.json#discos/*', 'site/data/discos.json#discos/*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [id, artista, titulo, fecha, subgeneros]
+      properties:
+        id: {<<: *t, sale_de: disco.id}
+        artista: {<<: *t, sale_de: disco.artista}
+        titulo: {<<: *t, sale_de: disco.titulo}
+        fecha: {<<: *dia, sale_de: disco.fecha}
+        fecha_exacta: {<<: *si, sale_de: disco.fecha_exacta}
+        sello: {<<: *tn, sale_de: disco.sello}
+        familias: {<<: *textos, sale_de: disco.familias}
+        subgeneros: {<<: *textos, sale_de: disco.subgeneros}
+        tipo: {<<: *tn, sale_de: disco.tipo}
+        portada: {<<: *foton, sale_de: disco.portada, calculado: 'la nuestra si está copiada (copia_portada); si no, la original'}
+        portada_alt: {<<: *foton, sale_de: ficha_deezer.portada}
+        tono: {<<: *color, sale_de: copia_portada}
+        pais: {<<: *tn, sale_de: ficha_artista.pais}
+        nota: {type: [number, 'null'], minimum: 0, maximum: 10, sale_de: resena.nota_10, calculado: media de las notas según el peso de cada medio}
+        n_notas: {<<: *n, sale_de: resena.nota_10, calculado: cuántas notas tiene}
+        n_resenas: {<<: *n, sale_de: resena.nombre, calculado: cuántas críticas tiene}
+        medios: {type: array, items: *n, sale_de: resena.medio_id, calculado: posición de cada medio en `general.medios`}
+        listas: {type: array, items: *n, sale_de: disco.listas_anuales, calculado: posición de cada lista en `general.nombres_listas`}
+        destacado: {<<: *si, sale_de: disco.listas_anuales, calculado: lo destacan varias listas o críticas}
+        cita: {type: [object, 'null'], additionalProperties: false, required: [f, m], properties: {f: *t, m: *t, n: {type: number}}, sale_de: resena.frase, calculado: la mejor frase}
+        puntos: {type: number, sale_de: disco.fuentes, calculado: 'orden de «Lo mejor»: críticas, notas y listas'}
+        fama: {<<: *n, sale_de: fama_artista.fans, calculado: 'de 0 a 100, con seguidores (Deezer) y oyentes (ListenBrainz)'}
+  disco:
+    que: La ficha de un disco (`r` su fila, `f` lo demás, `p` parecidos, `m` otros del mismo artista).
+    en: ['site/data/d/*.json']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [r, f]
+      properties:
+        r: {type: object, sale_de: disco.id, calculado: su fila}
+        p: {type: array, sale_de: disco.subgeneros, calculado: los que comparten más géneros y se parecen en fama}
+        m: {type: array, sale_de: disco.mbid_artistas, calculado: los del mismo artista}
+        f:
+          type: object
+          additionalProperties: false
+          properties:
+            confianza: {<<: *t, sale_de: mencion.id, calculado: 'alta, media o baja según cuántas fuentes coinciden'}
+            confianza_n: {<<: *n, sale_de: mencion.id, calculado: cuántas coinciden}
+            fuentes: {type: array, items: {type: object, additionalProperties: false, properties: {nombre: *t, url: *url, fecha: *dian, rol: *t}}, sale_de: mencion.nombre}
+            portada_grande: {<<: *foto, sale_de: disco.portada}
+            portada_nitida: {<<: *foto, sale_de: disco.portada}
+            portada_alt: {<<: *foto, sale_de: ficha_deezer.portada}
+            enlaces: {<<: *enlaces, sale_de: disco.enlaces}
+            pistas: {<<: *n, sale_de: disco.pistas}
+            idioma: {<<: *t, sale_de: disco.idioma}
+            canciones: {type: array, items: {type: object, additionalProperties: false, required: [t], properties: {t: {type: string}, s: {type: [integer, 'null']}, r: *n}}, sale_de: cancion.t, calculado: 'con las escuchas de cada una (escuchas.c)'}
+            deezer_id: {<<: *n, sale_de: ficha_deezer.id}
+            etiquetas: {<<: *textos, sale_de: disco.etiquetas_musicbrainz_bandcamp}
+            oyentes: {<<: *n, sale_de: escuchas.oyentes}
+            dicen: {<<: *textos, sale_de: disco.descripciones}
+            creditos: {type: array, items: {type: object, additionalProperties: false, required: [r, n], properties: {r: *t, n: *t, m: *t, a: *textos}}, sale_de: credito.n}
+            puesto_anio: {<<: *n, sale_de: disco.listas_anuales, calculado: puesto en «Lo mejor» de su año}
+            resenas:
+              type: array
+              sale_de: resena.nombre
+              items: {type: object, additionalProperties: false, required: [nombre], properties: {nombre: *t, url: *urln, nota: *tn, n: {type: [number, 'null']}, fecha: *dian, frase: *tn, autor: *tn}}
+  artista:
+    que: La página de un artista. `artistas` son todos los que se llaman así.
+    en: ['site/data/artistas/*.json']
+    esquema:
+      type: object
+      additionalProperties: false
+      properties:
+        nombre: {<<: *t, sale_de: artista.nombre}
+        d: {type: array, sale_de: disco.id, calculado: la fila de cada disco suyo que está en la web}
+        dz: {type: object, additionalProperties: false, properties: {id: *n, fans: *n, foto: {type: string}}, sale_de: fama_artista.foto}
+        parecidos: {type: array, items: {type: object, additionalProperties: false, required: [k, n], properties: {k: *t, n: *t, dz: *n, foto: {type: string}}}, sale_de: parecidos.p}
+        artistas:
+          type: array
+          sale_de: artista.nombre
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              mbid: *mb
+              tipo: *tn
+              pais: *pais
+              ciudad: *t
+              inicio: *anio
+              fin: *anio
+              disuelto: *si
+              alias: *textos
+              genero: *textos
+              bio: *t
+              bio_url: *url
+              wikidata: *t
+              bandcamp: *url
+              enlaces: *enlaces
+              lb: *n
+              commons: *t
+              pendiente: *si
+              discos: *textos
+              dz: {type: object, additionalProperties: false, properties: {id: *n, fans: *n, foto: {type: string}}}
+              miembros: &gente {type: array, items: {type: object, additionalProperties: false, required: [m, n], properties: {m: *mb, n: *t, d: *anio, h: *anio}}}
+              miembro_de: *gente
+              colaboraciones: *gente
+              discografia: {type: array, items: {type: object, additionalProperties: false, required: [rg, t, tipo], properties: {rg: *mb, t: *t, a: *anio, tipo: *t, sec: *textos, id: *t}}}
+  ficha_sello:
+    que: Los datos de cada sello, varios por fichero.
+    en: ['site/data/sello/*.json#*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [id]
+      properties:
+        id: {<<: *mb, sale_de: sello.id}
+        p: {<<: *pais, sale_de: sello.pais}
+        a: {<<: *anio, sale_de: sello.desde}
+        z: {<<: *anio, sale_de: sello.hasta}
+        w: {<<: *url, sale_de: sello.web}
+        r: {<<: *enlaces, sale_de: sello.redes}
+        f: {<<: *textos, sale_de: sello.fundadores}
+        d: {<<: *t, sale_de: sello.dueno}
+        D: {<<: *t, sale_de: sello.dueno, calculado: si su dueño también está en la web}
+        s: {<<: *textos, sale_de: sello.suyos}
+        S: {<<: *textos, sale_de: sello.suyos, calculado: los que también están en la web}
+        l: {<<: *foto, sale_de: sello.logo}
+        lp: {<<: *foto, sale_de: sello.logo}
+        c: {<<: *t, sale_de: sello.logo}
+        t: {<<: *t, sale_de: sello.texto}
+        u: {<<: *url, sale_de: sello.texto_url}
+  sellos:
+    que: Las fotos de los sellos para su índice (`f` portadas de sus discos, `l` logotipo).
+    en: ['site/data/sellos.json']
+    esquema:
+      type: object
+      additionalProperties: false
+      properties:
+        f: {type: object, additionalProperties: {type: array, items: *foto}, sale_de: disco.portada}
+        l: {type: object, additionalProperties: *foto, sale_de: sello.logo}
+  lista:
+    que: 'Una lista de lo mejor del año (o la suma de todas): sus discos, y las filas de los que están en la web. Los ficheros de un año entero llevan solo el índice.'
+    en: ['site/data/listas/*.json']
+    esquema:
+      type: object
+      additionalProperties: false
+      properties:
+        k: &lk {<<: *t, sale_de: lista_anual.listas, calculado: clave de la lista}
+        c: &lc {<<: *t, sale_de: lista_anual.listas, calculado: el crítico}
+        m: &lm {type: string, sale_de: lista_anual.listas, calculado: el medio}
+        t: &lt {type: string, sale_de: lista_anual.listas, calculado: el título}
+        g: &lg {<<: *t, sale_de: lista_anual.familias}
+        p: &lp {<<: *n, sale_de: lista_anual.listas, calculado: 1 si es un premio}
+        n: &ln {<<: *n, sale_de: lista_anual.titulo, calculado: cuántos discos}
+        h: &lh {<<: *n, sale_de: lista_anual.titulo, calculado: cuántos están en la web}
+        o: {<<: *n, sale_de: lista_anual.puestos, calculado: 1 si va en orden}
+        d: {type: array, items: {type: array, minItems: 2, items: {type: [string, integer]}}, sale_de: lista_anual.titulo, calculado: 'artista, título y, en la suma, en cuántas listas está'}
+        x: {type: array, sale_de: disco.id, calculado: la fila de los que están en la web}
+        l: {type: array, sale_de: lista_anual.listas, items: {type: object, additionalProperties: false, required: [k, n, h], properties: {k: *lk, c: *lc, m: *lm, t: *lt, g: *lg, p: *lp, n: *ln, h: *lh, f: {type: array, items: *foto}}}}
+        s: {<<: *textos, sale_de: lista_anual.familias, calculado: de qué géneros hay suma}
+  canciones:
+    que: 'Canciones que tienen una palabra que empieza así: título, disco y artista.'
+    en: ['site/data/canciones/*.json#*']
+    esquema: {type: array, minItems: 3, maxItems: 3, items: {type: string}, sale_de: cancion.t}
+  nombres:
+    que: Artistas (`a`) y sellos (`s`) para el buscador y sus índices, con cuántos discos tienen si son más de uno.
+    en: ['site/data/nombres.json']
+    esquema:
+      type: object
+      additionalProperties: false
+      properties:
+        a: &lista_nombres {type: array, items: {type: [string, array]}, sale_de: disco.artista}
+        s: {<<: *lista_nombres, sale_de: disco.sello}
+  titulos:
+    que: Los títulos de disco que se sugieren al buscar.
+    en: ['site/data/titulos.json#*']
+    esquema: {type: string, sale_de: disco.titulo}
+  general:
+    que: 'Lo que hace falta para pintar cualquier pantalla: géneros, medios, listas, cuentas y ajustes. Va también en los ficheros que se piden solos.'
+    en: ['site/data/base.json', 'site/data/inicio.json', 'site/data/discos.json']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [esquema, actualizado, familias, medios, nombres_listas]
+      properties:
+        esquema: {type: [integer, string], sale_de: ajuste, calculado: versión de los ficheros}
+        actualizado: {<<: *dia, sale_de: ajuste, calculado: día de los datos}
+        familias: {type: object, sale_de: familia.nombre, calculado: 'con sus grupos y subgéneros, en los dos idiomas'}
+        medios: {type: array, items: {type: object, additionalProperties: false, required: [id, n, d], properties: {id: *t, n: *t, d: *n}}, sale_de: medio.nombre}
+        nombres_listas: {<<: *textos, sale_de: lista_anual.listas}
+        mejores: {type: object, sale_de: lista_anual.listas, calculado: qué años hay en «Lo mejor»}
+        cifras: {type: object, additionalProperties: *n, sale_de: fuente.id, calculado: cuántas fuentes y listas}
+        cuentas: {type: object, sale_de: disco.subgeneros, calculado: discos por género y año}
+        futuros: {type: object, sale_de: disco.fecha, calculado: los que aún no han salido por día y género}
+        caras: {type: object, additionalProperties: *foto, sale_de: disco.portada, calculado: la portada de cada subgénero en Explorar}
+        total: {<<: *n, sale_de: disco.id, calculado: cuántos discos}
+        anios: {type: object, additionalProperties: *n, sale_de: disco.fecha, calculado: discos por año}
+        meses: {type: object, additionalProperties: *n, sale_de: disco.fecha, calculado: discos por mes}
+        discos: {type: array, sale_de: disco.id, calculado: las primeras filas}
+        radar_discos: {type: array, sale_de: disco.id, calculado: 'bien puntuados de artistas poco conocidos'}
+        desde_inicio: {<<: *dia, sale_de: disco.fecha, calculado: desde qué día llegan las filas de la portada}
+        desde_primera: {<<: *dia, sale_de: disco.fecha, calculado: desde qué día llegan las de la primera petición}
+        ponderacion: {type: object, sale_de: ajuste}
+        imprescindible: {type: object, sale_de: ajuste}
+        under_radar: {type: object, sale_de: ajuste}
+        ranking_max: {type: object, sale_de: ajuste}
+        puesto_en_detalle: {<<: *si, sale_de: ajuste}
+        top_por_anio: {<<: *si, sale_de: ajuste}
+        por_meses: {<<: *si, sale_de: ajuste}
+        buscar: {type: object, sale_de: ajuste}
+        mi_musica_artistas: {<<: *n, sale_de: ajuste}
+        resenas_visibles: {<<: *n, sale_de: ajuste}
+        fama_cortes: {type: array, sale_de: ajuste}
+        aviso_datos_dias: {<<: *n, sale_de: ajuste}
+        sellos_finales: {<<: *textos, sale_de: ajuste}
+
+# Cada pantalla, los ficheros que lee y sus bloques (el nombre es su `data-seccion` en el código). `ensena`: ficheros_web.dato; `ficheros_web.fila` es la tarjeta entera
+# de un disco: foto, título, artista, fecha, nota y lo que toque en esa vista. En las fichas, el primer nivel de «artista» es `artista.artistas`.
+pantallas:
+  novedades:
+    direccion: ./
+    lee: [general, fila]
+    bloques:
+      semana: {que: Lo que ha salido esta semana, ensena: [fila]}
+      recientes: {que: Las semanas anteriores, ensena: [fila]}
+      tus-artistas: {que: Lo nuevo de los artistas que sigues, ensena: [fila]}
+      mejores-notas: {que: Los mejor puntuados de los últimos días, ensena: [fila]}
+      imprescindibles: {que: Los imprescindibles del mes, ensena: [fila]}
+      under-radar: {que: Bien puntuados de artistas poco conocidos, ensena: [fila]}
+      a-seguir: {que: Los más comentados, ensena: [fila]}
+      destacados: {que: Los que están en más listas, ensena: [fila]}
+      sellos-inicio: {que: Sellos con más discos en las últimas semanas, ensena: [fila.sello, fila.portada]}
+      proximos: {que: Los próximos lanzamientos, ensena: [fila]}
+  listado:
+    que: 'Ver todo, un género, una búsqueda o unos filtros: todas son la misma lista'
+    direccion: ./?familia=… · ./?sub=… · ./?q=… · ./?orden=…
+    lee: [general, fila, nombres, titulos, canciones]
+    bloques:
+      genero: {que: 'Cabecera del género: foto, qué es y cuántos discos', ensena: [general.familias, general.cuentas, fila.portada]}
+      lo-mejor-de: {que: Los mejor valorados del género o del sello, ensena: [fila]}
+      orden: {que: La lista ordenada, ensena: [fila]}
+      resultados: {que: Lo encontrado, ensena: [fila]}
+      q-grupos: {que: Artistas y sellos que se llaman así, ensena: [nombres.a, nombres.s, fila.portada]}
+      quisiste: {que: '¿Quisiste decir…?', ensena: [titulos, nombres.a]}
+      dia: {que: Los discos de un día, ensena: [fila]}
+      periodo-mejor: {que: El mejor de ese periodo, ensena: [fila, fila.cita]}
+      tabla: {que: La vista de tabla, ensena: [fila.fecha, fila.artista, fila.titulo, fila.sello, fila.subgeneros, fila.nota, fila.n_resenas, fila.pais]}
+      fallo-carga: {que: No han llegado los datos y botón para reintentar, ensena: []}
+  mejor:
+    direccion: ./?orden=mejor
+    lee: [general, fila]
+    bloques:
+      ranking: {que: 'Lo mejor del año, del mes o de la semana', ensena: [fila, fila.puntos]}
+      tal-dia: {que: Un día como hoy de otro año, ensena: [fila]}
+  listas:
+    direccion: ./?orden=mejor&periodo=listas
+    lee: [general, lista]
+    bloques:
+      listas: {que: Las listas de fin de año, ensena: [general.mejores]}
+      listas-suma: {que: Los discos que están en más listas, ensena: [lista.d, lista.x]}
+      listas-general: {que: Listas de todos los géneros, ensena: [lista.l]}
+      listas-criticos: {que: Listas de un crítico, ensena: [lista.l]}
+      listas-genero: {que: Listas de cada género, ensena: [lista.l]}
+      listas-premios: {que: Premios, ensena: [lista.l]}
+      lista: {que: Cabecera de una lista, ensena: [lista.t, lista.m, lista.c, lista.n, lista.h]}
+      lista-discos: {que: Sus discos que están en la web, ensena: [lista.x]}
+      lista-fuera: {que: Los que no están, ensena: [lista.d]}
+  proximos:
+    direccion: ./?orden=calendario
+    lee: [general, fila]
+    bloques:
+      esperados: {que: Los más esperados, ensena: [fila, fila.fama]}
+      esperados-fila: {que: Los más esperados en una fila sobre el calendario, ensena: [fila, fila.fama]}
+      cal-sin-dia: {que: Los que salen ese mes sin día conocido, ensena: [fila, fila.fecha_exacta]}
+  explorar:
+    direccion: ./?generos=1 · ./?generos=sellos
+    lee: [general, nombres, sellos]
+    bloques:
+      generos: {que: 'Los géneros con su portada, qué son y cuántos discos', ensena: [general.familias, general.cuentas, general.caras]}
+      sellos: {que: El índice de sellos, ensena: [nombres.s, sellos.f, sellos.l]}
+  sello:
+    direccion: ./?sello=…
+    lee: [fila, ficha_sello]
+    bloques:
+      sello: {que: 'Cabecera: logotipo, país, años, web y discos', ensena: [ficha_sello.l, ficha_sello.p, ficha_sello.a, ficha_sello.z, ficha_sello.w, ficha_sello.r]}
+      sello-sobre: {que: 'Texto, fundadores, dueño y sellos suyos', ensena: [ficha_sello.t, ficha_sello.u, ficha_sello.f, ficha_sello.d, ficha_sello.s]}
+      sello-proximos: {que: Lo que va a sacar, ensena: [fila]}
+      sello-artistas: {que: Sus artistas, ensena: [fila.artista, fila.portada]}
+  mi musica:
+    direccion: ./?milista=1
+    lee: [fila, artista]
+    bloques:
+      para-empezar: {que: Sugerencias si aún no hay nada, ensena: [fila]}
+      siguiendo: {que: Artistas que sigues, ensena: [artista.nombre, artista.dz]}
+      sellos-seguidos: {que: Sellos que sigues, ensena: [fila.sello, fila.portada]}
+      de-tus-artistas: {que: Lo nuevo de tus artistas, ensena: [fila]}
+      de-tus-sellos: {que: Lo nuevo de tus sellos, ensena: [fila]}
+      lista-luego: {que: Pendientes de escuchar, ensena: [fila]}
+      lista-escuchado: {que: Escuchados, ensena: [fila]}
+      lista-fav: {que: Favoritos, ensena: [fila]}
+      lista-perdidos: {que: Guardados que ya no están en la web, ensena: []}
+  artista:
+    direccion: ./?artista=…
+    lee: [artista, canciones, disco]
+    bloques:
+      artista: {que: 'Cabecera: foto, nombre, de dónde es, oyentes y seguidores', ensena: [artista.nombre, artista.dz, artista.artistas]}
+      a-sin-origen: {que: No se sabe de dónde es, ensena: []}
+      a-activo: {que: Cuántos discos y entre qué años, ensena: [artista.artistas]}
+      a-ficha: {que: Todo lo que se sabe de él, ensena: [artista.artistas]}
+      a-bio: {que: Texto corto, ensena: [artista.artistas]}
+      a-alias: {que: Otros nombres, ensena: [artista.artistas]}
+      a-genero: {que: Sus géneros, ensena: [artista.artistas]}
+      a-miembros: {que: Quiénes son, ensena: [artista.artistas]}
+      a-miembro_de: {que: En qué otros grupos está, ensena: [artista.artistas]}
+      a-colaboraciones: {que: Con quién ha colaborado, ensena: [artista.artistas]}
+      artista-discos: {que: Sus discos en la web, ensena: [artista.d]}
+      homonimo: {que: Otro artista con el mismo nombre, ensena: [artista.artistas]}
+      a-canciones: {que: Sus canciones más oídas, ensena: [disco.f]}
+      a-linea: {que: Sus discos por año, ensena: [artista.artistas]}
+      toda-discografia: {que: Botón para verla entera, ensena: [artista.artistas]}
+      discografia: {que: 'Todos sus discos, por clases', ensena: [artista.artistas]}
+      discografia-espera: {que: Hueco mientras llega, ensena: []}
+      a-parecidos: {que: Artistas parecidos, ensena: [artista.parecidos]}
+      a-datos: {que: Sus datos, ensena: [artista.artistas]}
+      a-red: {que: Dónde encontrarlo, ensena: [artista.artistas]}
+      a-otras: {que: Buscarlo en otras webs, ensena: [artista.nombre]}
+      a-fuentes: {que: De dónde sale todo lo anterior, ensena: [artista.artistas]}
+      a-sin-mb: {que: No está en MusicBrainz, ensena: []}
+      a-sin-disc: {que: No se conoce su discografía, ensena: []}
+      a-ficha-error: {que: No ha llegado su ficha y botón para reintentar, ensena: []}
+      artista-no-encontrado: {que: No hay nadie con ese nombre, ensena: []}
+  disco:
+    direccion: ./#disco=… · d/….html
+    lee: [disco]
+    bloques:
+      f-sobre: {que: Géneros y lo que dicen de él, ensena: [disco.r, disco.f]}
+      f-critica: {que: Nota y críticas, ensena: [disco.r, disco.f]}
+      f-listas: {que: Listas en las que está, ensena: [disco.r, disco.f]}
+      f-canciones: {que: Canciones con su duración y sus escuchas, ensena: [disco.f]}
+      f-oir: {que: Dónde escucharlo o comprarlo, ensena: [disco.f]}
+      f-datos: {que: 'Fecha, sello, país, idioma, canciones y oyentes', ensena: [disco.r, disco.f]}
+      creditos: {que: Quién hizo qué, ensena: [disco.f]}
+      f-fuentes: {que: Dónde se ha visto, ensena: [disco.f]}
+      f-mismo: {que: Otros discos del artista, ensena: [disco.m]}
+      f-parecidos: {que: Discos parecidos, ensena: [disco.p]}
+
 casos_de_uso:
   C1: {quiero: Ver qué ha salido esta semana, pantallas: [novedades, disco], entidades: [disco], toques: 1, camino: 'Novedades → disco', requisitos: [A7], prueba: 'C1 · ver lo que ha salido esta semana'}
-  C2: {quiero: Encontrar un disco o un artista que ya conozco, pantallas: [buscar, disco], entidades: [disco, artista, sello], toques: 2, camino: 'lupa → escribir → sugerencia', requisitos: [X312], prueba: encontrar un disco por su nombre}
-  C3: {quiero: Descubrir música de un género, pantallas: [explorar, genero, disco], entidades: [familia, genero, disco], toques: 3, camino: 'Explorar → género → disco', requisitos: [X41], prueba: 'C3 · descubrir por género'}
-  C4: {quiero: Ver lo que publica un sello, pantallas: [explorar, sellos, sello, disco], entidades: [sello, disco], toques: 4, camino: 'Explorar → Sellos → sello → disco', requisitos: [X313], prueba: 'C4 · descubrir por sello'}
-  C5: {quiero: 'Acotar una lista por género, fecha, nota, país, sello o revista', pantallas: [novedades, filtros], entidades: [disco, genero, sello, medio], toques: 4, camino: 'Filtros → una línea → valor → Ver discos', requisitos: [U3, X5], prueba: filtrar por género y nota}
+  C2: {quiero: Encontrar un disco o un artista que ya conozco, pantallas: [listado, disco], entidades: [disco, artista, sello], toques: 2, camino: 'lupa → escribir → sugerencia', requisitos: [X312], prueba: encontrar un disco por su nombre}
+  C3: {quiero: Descubrir música de un género, pantallas: [explorar, listado, disco], entidades: [familia, subgenero, disco], toques: 3, camino: 'Explorar → género → disco', requisitos: [X41], prueba: 'C3 · descubrir por género'}
+  C4: {quiero: Ver lo que publica un sello, pantallas: [explorar, sello, disco], entidades: [sello, disco], toques: 4, camino: 'Explorar → Sellos → sello → disco', requisitos: [X313], prueba: 'C4 · descubrir por sello'}
+  C5: {quiero: 'Acotar una lista por género, fecha, nota, país, sello o revista', pantallas: [novedades, listado], entidades: [disco, subgenero, sello, medio], toques: 4, camino: 'Filtros → una línea → valor → Ver discos', requisitos: [U3, X5], prueba: filtrar por género y nota}
   C6: {quiero: Decidir si un disco me interesa y escucharlo, pantallas: [disco], entidades: [disco, resena, medio], toques: 2, camino: 'disco → Escuchar', requisitos: [X29], prueba: 'C6 · decidir y escuchar'}
   C7: {quiero: Guardar discos y llevar la cuenta de lo escuchado, pantallas: [disco, mi musica], entidades: [biblioteca, disco], toques: 4, camino: 'disco → Guardar → Mi música', requisitos: [R32], prueba: guardar un disco}
   C8: {quiero: Seguir a un artista y ver lo nuevo suyo, pantallas: [disco, artista, mi musica], entidades: [biblioteca, artista, disco], toques: 4, camino: 'disco → artista → Seguir → Mi música', requisitos: [R32], prueba: seguir a un artista}
   C9: {quiero: Saber qué va a salir y cuándo, pantallas: [proximos, disco], entidades: [disco], toques: 3, camino: 'Próximos → día → disco', requisitos: [X3], prueba: 'C9 · ver lo que va a salir'}
-  C10: {quiero: 'Ver lo mejor del año, del mes o de la semana', pantallas: [lo mejor, disco], entidades: [disco, resena], toques: 2, camino: 'Lo mejor → disco', requisitos: [X3, F5], prueba: 'C10 · ver lo mejor del año'}
+  C10: {quiero: 'Ver lo mejor del año, del mes o de la semana', pantallas: [mejor, disco], entidades: [disco, resena], toques: 2, camino: 'Lo mejor → disco', requisitos: [X3, F5], prueba: 'C10 · ver lo mejor del año'}
   C11: {quiero: Volver a donde estaba, pantallas: [todas], entidades: [], toques: 1, camino: 'atrás, con la flecha de la web o la del móvil', requisitos: [X6], prueba: la flecha de la web y la del móvil}
   C12: {quiero: Enseñar un disco a otra persona, pantallas: [disco], entidades: [disco], toques: 2, camino: 'disco → Compartir', requisitos: [R32], prueba: 'C12 · compartir un disco'}
   C14: {quiero: Seguir a un sello y ver lo nuevo suyo, pantallas: [disco, sello, mi musica], entidades: [biblioteca, sello, disco], toques: 4, camino: 'disco → sello → Seguir → Mi música', requisitos: [R32], prueba: 'C14 · seguir a un sello'}

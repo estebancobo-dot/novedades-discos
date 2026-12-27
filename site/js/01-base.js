@@ -93,15 +93,15 @@ const recientes = () => restarMeses(HOY, 5);      // N9.685 (mensaje 675): sin l
 // Novedades sin nada elegido: la portada, por semanas
 const enPortada = () => seccionActual() === "novedades" && !estado.artista && estado.orden === "fecha" && !hayBusqueda();
 // D1: la página del artista (todos sus discos, sin límite de fechas)
-// Las partes de un disco o de un artista (N9.598; N9.639, mensaje 545): pestañas que se quedan arriba al bajar, marcan en cuál se está y llevan a ella. No esconden nada: todo sigue
+// Las partes de un disco o de un artista (N9.598; N9.639, mensaje 545): pestañas que llevan a cada una (hasta el mensaje 696 se quedaban fijas arriba, encima del texto). No esconden nada: todo sigue
 // en la misma página, que se lee de seguido y donde «buscar en la página» lo encuentra
 function ponerSaltos(raiz, partes) {
   const nav = $(".saltos", raiz); if (!nav) return;
   const barra = raiz.id === "ficha" ? $(".f-barra", raiz) : EN_MOVIL.matches ? $("#paginaBarra") : $(".cab");
-  raiz.style.setProperty("--tope", `${barra?.offsetHeight || 0}px`);
+  const medir = () => raiz.style.setProperty("--tope", `${barra?.offsetHeight || 0}px`);      // al tocar y no antes: la ficha se escribe entera sin abrir y ahí todo mide 0
   const hay = partes.filter(([sel]) => $(sel, raiz)?.textContent.trim());      // se busca cada vez: «Parecidos» se vuelve a escribir cuando llega el año entero, y la pestaña se quedaba apuntando a lo de antes
   nav.replaceChildren(...hay.map(([sel, texto]) => { const b = document.createElement("button"); b.textContent = texto;
-    b.onclick = () => { const x = $(sel, raiz); if (!x) return; x.scrollIntoView({ block: "start" }); x.tabIndex = -1; x.focus({ preventScroll: true }); }; return b; }));
+    b.onclick = () => { const x = $(sel, raiz); if (!x) return; medir(); x.scrollIntoView({ block: "start" }); x.tabIndex = -1; x.focus({ preventScroll: true }); }; return b; }));
   nav.marcar = () => {      // la última que ha pasado del tercio de arriba de la pantalla
     let mejor = -1, alto = -Infinity; hay.forEach(([sel], k) => { const y = $(sel, raiz)?.getBoundingClientRect().top ?? Infinity; if (y < innerHeight * .34 && y > alto) { alto = y; mejor = k; } });
     [...nav.children].forEach((b, k) => { const si = k === mejor; if (si === b.hasAttribute("aria-current")) return;
@@ -129,7 +129,7 @@ function focoEncabezado() {
 //    su lista y, si ya se está en ella, sube arriba; no deja pasos repetidos.
 // El cambio es un corte, sin fundido: mientras dura un fundido el navegador no atiende las pulsaciones, y el menú «no funcionaba» al tocarlo seguido.
 history.scrollRestoration = "manual";
-const NAV = { paso: history.state?.paso || 0, sec: history.state?.sec || "", ultimo: history.state?.paso || 0, sitios: {}, listas: {}, nuevo: false, busca: false, sitio: null, bajo: null, volviendo: 0 };
+const NAV = { paso: history.state?.paso || 0, sec: history.state?.sec || "", ultimo: history.state?.paso || 0, sitios: {}, listas: {}, nuevo: false, busca: false, sitio: null, bajo: null, volviendo: 0, idas: 0 };      // `idas`: veces que la persona ha ido a otro sitio (el aviso de que se cerró un disco no cuenta)
 try { const g = JSON.parse(sessionStorage.getItem("nd:nav")); if (g) Object.assign(NAV, { sitios: g.sitios, listas: g.listas, ultimo: Math.max(NAV.ultimo, g.ultimo) }); } catch (e) { /* modo privado: no recuerda al recargar */ }
 NAV.paso ||= ++NAV.ultimo;      // se numeran desde el 1
 const guardarNav = () => { apuntarSitio(); try { sessionStorage.setItem("nd:nav", JSON.stringify({ sitios: NAV.sitios, listas: NAV.listas, ultimo: NAV.ultimo })); } catch (e) { /* modo privado */ } };
@@ -170,7 +170,7 @@ function mostrar(sitio) { NAV.sitio = sitio?.y ? sitio : { y: 0 }; estado.tandas
 // Lo que se va escribiendo en el buscador tiene su paso; al elegir una sugerencia, la página elegida ocupa ese mismo paso: «atrás» vuelve a donde se empezó a buscar,
 // no a una lista de resultados que nadie abrió (N9.616)
 let SUSTITUYE_PASO = false;
-function nuevoPaso() { apuntarSitio(); clearTimeout(TEMP_Q); ESCRIBIENDO = false; NAV.sitio = null; NAV.nuevo = true; }      // el paso se escribe con su dirección, en escribirURL()
+function nuevoPaso() { NAV.idas++; apuntarSitio(); clearTimeout(TEMP_Q); ESCRIBIENDO = false; NAV.sitio = null; NAV.nuevo = true; }      // el paso se escribe con su dirección, en escribirURL()
 function escribirURL() {
   if (!paginaActual()) NAV.sec = seccionActual(); else NAV.sec ||= estado.lista ? "mejor" : estado.artista || estado.q ? "novedades" : "explorar";      // de qué sección cuelga lo que se ve
   if (VOLVIENDO_CAPA || VOLVIENDO) return;      // se está volviendo: se escribe al llegar (popstate)
@@ -210,8 +210,14 @@ const IR = {
   fechas: (desde, hasta) => ({ desde, hasta, tandas: 1, orden: estado.orden === "mejor" ? "fecha" : estado.orden }),      // en «Lo mejor» manda el año, no las fechas
   rapido: r => { const [, desde, hasta] = rangosRapidos().find(x => x[0] === r); return { ...IR.fechas(desde, hasta), destacados: false }; },      // también si ya era ese: «Todas» es todo
 };
-function irArtista(nombre) {
+// Mientras llegan sus datos y su foto se queda la pantalla de antes (artistaListo, 05-artista.js): la página sale entera y no con un hueco. Si entre tanto se va a otro sitio, no se abre
+let TOQUE_ARTISTA = 0;      // si se tocan dos seguidos, vale el último
+async function irArtista(nombre) {
+  const dlg = $("#ficha"), toque = ++TOQUE_ARTISTA, donde = () => [toque === TOQUE_ARTISTA, NAV.idas, dlg.open, dlg.open || ABRIENDO].join(), antes = donde();
+  await artistaListo(nombre);
+  if (donde() !== antes) return;
   nuevoPaso();
+  if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }      // el disco conserva su paso: «atrás» vuelve a él (N9.605)
   Object.assign(estado, IR.artista(nombre));
   FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
   mostrar();
@@ -390,10 +396,14 @@ function haceCuanto(iso) {
   if (!(dias >= 0)) return "";
   return dias < 1 ? t("hace.hoy") : dias < 31 ? t("hace.dias", { n: dias }) : dias < 365 ? t(dias < 60 ? "hace.mes" : "hace.meses", { n: Math.floor(dias / 30) }) : t(dias < 730 ? "hace.anio" : "hace.anios", { n: Math.floor(dias / 365) });
 }
+const LUNES = new Map();      // miles de discos y unos cientos de días: se calcula una vez por día y no una por disco
 function lunes(iso) {
-  const d = new Date(iso + "T12:00:00Z");
-  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
-  return d.toISOString().slice(0, 10);
+  if (!LUNES.has(iso)) {
+    const d = new Date(iso + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    LUNES.set(iso, d.toISOString().slice(0, 10));
+  }
+  return LUNES.get(iso);
 }
 function restarMeses(iso, n) {
   const d = new Date(iso + "T12:00:00Z"), dia = d.getUTCDate();

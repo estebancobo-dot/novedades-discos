@@ -317,7 +317,9 @@ def test_pruebas_web_corre_en_jobs_paralelos_y_publicar_rama_reutiliza_su_result
     """N9.109-CI / N9.103-7.8: los trozos A, B, C de web.mjs y la fluidez son jobs paralelos (nada se quita), y publicar-rama
     reutiliza el resultado del navegador solo si lo unido tiene el mismo contenido que ya probó Pruebas."""
     web = _wf("pruebas.yml")["jobs"]["web"]
-    assert set(web["strategy"]["matrix"]["parte"]) == {"A", "B", "C", "fluidez", "fluidez-2", "pantallas", "pantallas-2", "pantallas-3", "iphone", "iphone-2"}
+    assert set(web["strategy"]["matrix"]["parte"]) == {"A", "B", "C", "fluidez", "fluidez-2", "pantallas", "pantallas-2", "pantallas-3", "iphone", "iphone-2",
+                                                        "recorrer-1", "recorrer-2", "recorrer-3"}
+    assert '--parte "${PARTE#recorrer-}/3"' in next(p["run"] for p in web["steps"] if "recorrer.cjs" in str(p.get("run"))), "N9.699: entre las tres máquinas, todos los recorridos"
     trozos = [sorted(re.findall(r"'(\d/\d)'", p["run"])) for p in web["steps"] if "--shard" in str(p.get("run"))]
     assert trozos == [["1/3", "2/3", "3/3"], ["1/2", "2/2"]], "todos los trozos, uno en cada máquina: si falta uno, sus pantallas no las prueba nadie"
     assert web["strategy"]["fail-fast"] is False

@@ -14,7 +14,7 @@ import re
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
-from . import cache_almacen, datos_io
+from . import cache_almacen, datos_io, origenes
 from .artistas_nombres import aplicar_resueltos, nombres_resueltos
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo, clasificar_disco
@@ -114,7 +114,7 @@ class Enriquecedor:
         if not d.get("portada") and dz.get("portada"):
             d["portada"] = dz["portada"]
         if not d.get("pistas") and dz.get("pistas"):
-            d["pistas"] = dz["pistas"]
+            origenes.poner(d, "pistas", dz["pistas"], "deezer")
         completar_con_deezer(d, ex, self.cfg.get("deezer", {}))
 
     def buscar_portada(self, d: dict) -> None:

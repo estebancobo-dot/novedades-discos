@@ -54,7 +54,7 @@ function loPrimero(n) {
   if (enListas() && !estado.lista) return (listaDe(estado.anio)?.l || []).slice(0, n / 2).map(caraLista).join("") + primerasDeMejor().map(([d, x]) => portadaHTML(d, false, x)).join("");
   if (enListas()) { const l = listaDe(`${estado.anio}-${estado.lista}`); if (!l) return ""; const { ds, caras } = discosDeLista(l, /^suma(-|$)/.test(estado.lista)); return mosaico(caras, TAMANOS_MOSAICO) + ds.slice(0, n).map(d => tarjeta(d)).join(""); }
   if (estado.orden === "mejor") return primerasDeMejor().map(([d, x]) => portadaHTML(d, false, x)).join("");
-  const lista = DATOS.discos.filter(d => pasa(d));
+  const lista = losQuePasan();
   if (estado.artista) { const x = quienEs(estado.artista, artistaDe(estado.artista)); return x.homonimos.length > 1 ? "" : fotoArtista(x, estado.artista, [...lista, ...artistaDe(estado.artista)?.d || []].map(d => { if (POR_ID[d.id]) return POR_ID[d.id]; const c = { ...d }; normalizar([c]); return c; }).sort((a, b) => b.fecha.localeCompare(a.fecha))); }
   if (estado.orden === "calendario") {
     if (estado.vistaProx === "esperados") return ordenFama(lista.filter(d => d.fecha > HOY)).slice(0, n).map((d, i) => i ? tarjeta(d) : heroe(d)).join("");
@@ -70,12 +70,14 @@ const PREPARADOS = new Set();      // lo que ya se ha preparado no se vuelve a m
 async function preparar(donde, visto = false) {
   const a = destinoDe(donde); if (!a || !DATOS || !navigator.onLine) return;
   const k = a.disco ? "disco " + a.disco : VISTA + comoSi(a, urlEstado); if (PREPARADOS.has(k) || (visto && !a.disco && !comoSi(a, esLigero))) return;
-  PREPARADOS.add(k); if (a.disco) return adelantarFicha(a.disco);
+  PREPARADOS.add(k); if (a.disco) return adelantarFicha(a.disco, visto);
   for (let i = 0, p; i < 6 && (p = comoSi(a, loQueFalta)); i++) await p;
   await new Promise(alVagar);
   const n = EN_MOVIL.matches ? 6 : 12, l = fotosDe(comoSi(a, () => loPrimero(n)));
   // quieta, solo lo que se vería al abrir (ocho, y las de menos de 120 px cuentan la cuarta parte): con 48 por página, la de sellos bajaba 8 MB de fotos sin tocar nada (27-dic)
   let caben = visto ? 8 : 8 * n; l.splice(l.findIndex(f => (caben -= parseInt(f.sizes) < 120 && f.sizes.endsWith("px") ? .25 : 1) < 0) >>> 0);
+  // la foto de un artista o de una discográfica es grande: a la cola de dos en dos. De ocho en ocho, las de la lista esperaban detrás al bajar
+  if (visto && l.length && comoSi(a, () => estado.artista || estado.sello)) { FOTOS.grandes.push({ ...l.shift(), k }); pedirGrandes(); }
   if (visto) { FOTOS.previas.push(...l.map(f => ({ ...f, k }))); revisarFotos(); } else l.forEach(prepararFoto);
 }
 // Al apoyar el dedo, al pasar el ratón o al llegar con el teclado. Lo que pesa espera un momento: quien apoya el dedo para bajar no lo pide (el navegador avisa con `pointercancel`)
@@ -88,7 +90,7 @@ document.addEventListener("pointercancel", () => clearTimeout(esperaToque), { pa
 // Con mala conexión o ahorro de datos, nada: solo al tocar
 const A_LA_VISTA = 24;      // como mucho en cada parada
 let QUIETA = 0, VUELTA = 0;
-const alQuedarQuieta = () => { VUELTA++; for (const f of FOTOS.previas) PREPARADOS.delete(f.k); FOTOS.previas = [];      // se ha movido o ha cambiado de pantalla: lo que no dio tiempo ya no va delante
+const alQuedarQuieta = () => { VUELTA++; for (const f of [...FOTOS.previas, ...FOTOS.grandes]) PREPARADOS.delete(f.k); FOTOS.previas = []; FOTOS.grandes = [];      // se ha movido o ha cambiado de pantalla: lo que no dio tiempo ya no va delante
   LISTO_LO_VISTO = false; clearTimeout(QUIETA); QUIETA = setTimeout(prepararLoVisto, 200); };
 async function prepararLoVisto() {
   if (!DATOS || document.hidden || !conexionRapida() || redLenta()) return;

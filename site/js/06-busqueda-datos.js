@@ -98,6 +98,7 @@ function pasa(d, ignorar = "", futuros = conFuturos()) {
   }
   return pasaSinFechas(d, ignorar, true);
 }
+const losQuePasan = () => { const futuros = conFuturos(); return DATOS.discos.filter(d => pasa(d, "", futuros)); };      // se pregunta una vez y no una por disco
 // N9.102-4.9: lo buscado casa por el principio de las palabras («land» no encuentra «Cleveland»): es lo que permite pedir solo el trozo del índice que hace falta
 const LETRA = /[\p{L}\p{N}]/u;
 function empiezaPalabra(texto, p) {
@@ -346,7 +347,7 @@ function pintarPanel() {
   $("#misArtistas").checked = estado.misArtistas;
   $("#unoEnPanel").checked = estado.unoPorArtista; $("#unoEnPanel").closest("label").hidden = estado.orden !== "mejor";      // N9.611: en el móvil no cabía en la fila de «Lo mejor»
   pintarPaises(); pintarMedios(); pintarLineas();
-  const nRes = portada ? publicados() : DATOS.discos.filter(d => pasa(d)).length;
+  const nRes = portada ? publicados() : losQuePasan().length;
   $("#panel").classList.toggle("contando", contando); $("#aplicar").setAttribute("aria-busy", contando);
   $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${contando ? "…" : m}</span>`);
 }
@@ -682,10 +683,10 @@ function totalCabecera(antes, despues) {
 }
 // N9.564: en la portada, la vista compacta se quedaba con el total de lo primero que llega (1.497 de 4.141)
 function totalTabla() {
-  const n = $('#contenido [data-seccion="tabla"] .b-n'); if (n && !necesitaCompleto() && !estado.artista) { n.textContent = t("discos.n", { n: DATOS.discos.filter(d => pasa(d)).length }); ponerCuenta(); }
+  const n = $('#contenido [data-seccion="tabla"] .b-n'); if (n && !necesitaCompleto() && !estado.artista) { n.textContent = t("discos.n", { n: losQuePasan().length }); ponerCuenta(); }
 }
 function completarParcial(carga) {
-  const turno = TURNO_PINTADO, n0 = FMT.num.format(DATOS.discos.filter(d => pasa(d)).length);
+  const turno = TURNO_PINTADO, n0 = FMT.num.format(losQuePasan().length);
   totalCabecera(n0, n0 + "+");
   if (VISTAS.actual) VISTAS.actual.ok = false;           // la pantalla está a medias: no se guarda para volver a ella
   let espera = null, listo = false;
@@ -699,7 +700,7 @@ function completarParcial(carga) {
     if (turno !== TURNO_PINTADO) return;                 // ya se ha pintado otra cosa
     if (VISTAS.actual) Object.assign(VISTAS.actual, { ok: !VISTAS.espera, seq: VISTAS.nuevos.length });      // ya está entera: se guarda para volver a ella (N9.635: no se quitaba la marca y «atrás» la rehacía desde arriba)
     if (espera) espera(); else if (mas?.isConnected) mas.onclick();      // la tanda que se pidió antes de tiempo se añade debajo, sin tocar la cabecera: el total se corrige igual (en Fanzine se quedaba en «168+»)
-    totalCabecera(n0 + "+", FMT.num.format(DATOS.discos.filter(d => pasa(d)).length));
+    totalCabecera(n0 + "+", FMT.num.format(losQuePasan().length));
   });
 }
 

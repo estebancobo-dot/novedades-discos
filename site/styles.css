@@ -50,6 +50,7 @@ button, input { font: inherit; color: inherit; }
 
 /* ---------- cabecera ---------- */
 .cab { position: sticky; top: 0; z-index: 10; background: var(--fondo-cab); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); padding: 10px var(--gutter) 0; transform: translateY(var(--sube, 0px)); will-change: transform; padding-top: max(8px, env(safe-area-inset-top)); }
+@media (prefers-reduced-motion: no-preference) { .cab.sola { transition: transform .18s ease-out; } }
 .cab-fila { display: flex; align-items: center; position: relative; flex-wrap: nowrap; gap: 12px; margin-bottom: 10px; }
 /* X25: en pantallas anchas la cabecera empieza en la misma línea izquierda que el contenido (main: 1280 px centrado) */
 @media (min-width: 1281px) { .cab { padding-inline: calc((100% - 1280px) / 2 + var(--gutter)); } }
@@ -268,8 +269,8 @@ dialog#ficha::backdrop { background: rgb(0 0 0 / .55); }
 /* la barra cabe en una línea en móvil */
 .orden { min-width: 0; }
 
-/* en el móvil la fila del nombre se va al bajar y vuelve con el dedo al subir (mensaje 680): la mueve 08-arranque.js con --sube */
-.cab.oculta { --sube: -48px; }
+/* la cabecera se va entera al bajar y vuelve con el dedo al subir (mensaje 696): la mueve 08-arranque.js con --sube. Escondida, la hora del teléfono no se pisa con las portadas */
+html::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top); z-index: 9; background: var(--fondo-cab); }
 /* subgéneros sin discos con los filtros actuales: se atenúan */
 /* sin opacidad (bajaba el contraste del texto por debajo de AA): borde punteado y texto suave */
 .chip[data-vacio="1"] { opacity: 1; border-style: dashed; color: var(--tinta-suave); background: none; }
@@ -606,7 +607,7 @@ dialog.leyenda .lista-badge { position: static; }
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
 .mas.menos-conocidos { margin-top: 12px; }
 /* mensaje 672: las listas siguen solas; mientras llega lo siguiente se ve una rueda, no un botón (con el teclado, sí) */
-#mas:not(:focus-visible) { border-color: transparent; background: none; color: transparent; pointer-events: none; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: max(60vh, var(--falta, 0px)); width: 100%; }
+#mas:not(:focus-visible) { border-color: transparent; background: none; color: transparent; pointer-events: none; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; margin-top: 0; min-height: max(60vh, var(--falta, 0px)); width: 100%; }
 #mas:not(:focus-visible)::after { content: ""; position: sticky; top: 45vh; flex: none; width: 24px; height: 24px; margin-top: 8px; border-radius: 50%; border: 3px solid var(--linea); border-top-color: var(--acento); }
 #mas.espera:not(:focus-visible)::after { animation: girar 1s linear infinite; }      /* solo cuando de verdad se está esperando */
 #mas, #mas ~ *, footer { overflow-anchor: none; }      /* lo nuevo entra por encima: si el navegador se agarra a esto, arrastra la página hacia abajo y no para de cargar */
@@ -1077,9 +1078,7 @@ button.f-ins { cursor: pointer; }
   .con-mandos #contenido :is(.barra-lista > .b-n, .orden-vista, .vista-sel), .previa .vista-sel { display: none; }
   .con-mandos #contenido :is([data-seccion="orden"], [data-seccion="resultados"], [data-seccion="tabla"]) > .barra-lista { display: none; }
   .familias button[aria-selected="true"][data-n]::after { content: attr(data-n); margin-left: 6px; font-weight: 400; font-size: 13px; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
-  .cab-fila { opacity: var(--se-ve, 1); }
   .cab .volver .ico { display: block; margin: auto; }      /* con la letra del móvil al doble, la lupa bajaba 5 px */
-  @media (prefers-reduced-motion: no-preference) { .cab.sola { transition: transform .18s ease-out; } .cab.sola > .cab-fila { transition: opacity .18s; } }
   .vista-sel { color: var(--tinta); position: relative; width: 44px; height: 44px; border-radius: var(--r); display: grid; place-items: center; overflow: hidden; }      /* en iPhone el desplegable invisible sobresalía y la página se podía arrastrar de lado */
   .vista-sel select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
   .vista-sel .ico { width: 20px; height: 20px; }
@@ -1466,12 +1465,12 @@ select option { color: var(--tinta); background: var(--superficie); font-weight:
 .fila-buscar label { display: block; }
 .mi-servicio label { display: flex; align-items: center; gap: 12px; }
 /* las partes de un disco y de un artista (N9.639): la misma forma que las pestañas de géneros de arriba */
-.saltos { position: sticky; top: var(--tope, 52px); z-index: 4; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0; padding: 0 calc(var(--gutter) - 10px); background: var(--fondo); border-bottom: 1px solid var(--linea); }
+.saltos { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0; padding: 0 calc(var(--gutter) - 10px); background: var(--fondo); border-bottom: 1px solid var(--linea); }
 main.pagina-artista > .artista-cab { margin-bottom: 0; }
 main > .saltos { margin: 0 calc(-1 * var(--gutter)) 16px; background: var(--fondo); }
 .saltos button { flex: none; min-height: 48px; padding: 0 10px; border: 0; border-bottom: 3px solid transparent; border-top: 3px solid transparent; background: none; font-weight: 500; color: var(--tinta-suave); cursor: pointer; white-space: nowrap; }
 .saltos button[aria-current] { color: var(--tinta); border-bottom-color: var(--acento); font-weight: 700; }
-#ficha .f-cuerpo :is([id], .parte), main:has(.saltos) [data-seccion] { scroll-margin-top: calc(var(--tope, 52px) + 60px); }
+#ficha .f-cuerpo :is([id], .parte), main:has(.saltos) [data-seccion] { scroll-margin-top: calc(var(--tope, 52px) + 12px); }
 
 /* ===================================================================== N9.641 (mensaje 547): las partes de un disco y de un artista son las mismas y tienen el mismo aire
    Había cuatro clases de título (dos tamaños, mayúsculas grises, negrita) y separaciones de 4 a 30 px. Ahora: 40 px entre partes, 14 del título a lo suyo, y lo de dentro con 12 */
