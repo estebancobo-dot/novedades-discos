@@ -96,3 +96,9 @@ pantalla_ficha_contenido_ms_max: 400
 pantalla_ficha_fotos_ms_max: 3900
 pantalla_atras_contenido_ms_max: 300
 pantalla_atras_fotos_ms_max: 600
+
+# Mensajes 667 a 671: lo que se nota con el dedo (tests/e2e/gestos.cjs, en cada subida). Medido el 27-dic, antes → después
+gestos_salto_entrada_max: 0.002    # 0.005 → 0: la primera pantalla sale entera y nada se mueve
+gestos_encoge_max: 0               # 1 a 6 veces → 0: la página cambiaba de alto al soltar y volver a dibujar trozos
+gestos_blanco_pct_max: 1
+gestos_salto_scroll_max: 0.02

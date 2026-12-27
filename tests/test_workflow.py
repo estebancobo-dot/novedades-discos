@@ -1,4 +1,5 @@
 """N7.4: la carga larga se para sola antes del límite de GitHub, para que se guarde lo hecho."""
+import pathlib
 import glob
 import json
 import os
@@ -669,3 +670,10 @@ def test_no_se_publica_codigo_subido_despues_de_las_pruebas(tmp_path):
     assert "FUSIONA" in corre(probado)                       # solo apuntes: sigue siendo lo probado
     sube("scraper/a.py")
     assert "FUSIONA" not in corre(probado)
+
+
+def test_la_lista_de_avisos_admitidos_no_nombra_procesos_que_ya_no_estan():
+    """27-dic: se quitó `universo.yml` y sus dos avisos seguían en la lista: el trabajo «workflows» falló en GitHub, minutos después de subir."""
+    raiz = pathlib.Path(__file__).resolve().parents[1]
+    lineas = [x for x in (raiz / "data/lint_workflows_base.txt").read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")]
+    assert lineas and not [x for x in lineas if not (raiz / x.split("|")[1]).exists()]

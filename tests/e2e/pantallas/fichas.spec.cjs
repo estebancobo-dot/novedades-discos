@@ -5,7 +5,7 @@ const sinDesborde = page => page.evaluate(() => document.documentElement.scrollW
 test('ficha: portada a todo el ancho y fotos en los otros discos', async ({ page, datos, isMobile }) => {
   await preparar(page); await abrir(page, 'mejor', datos);
   await abrirConParecidos(page);
-  const ficha = page.locator('#ficha'), otros = ficha.locator('.con-miniatura, .mini');
+  const ficha = page.locator('#ficha'), otros = ficha.locator('.mini');
   await expect(ficha).toBeVisible(); await expect(ficha).not.toHaveAttribute('aria-busy', 'true'); await expect(otros.first()).toBeAttached();
   if (isMobile) expect.soft((await ficha.locator('.f-portada').boundingBox()).width, 'ancho de la portada').toBeGreaterThanOrEqual(page.viewportSize().width - 40);
   if (isMobile && page.viewportSize().height > 700) {      // N9.569: guardar, sin bajar
@@ -63,7 +63,7 @@ test('Mi música: lo guardado va primero', async ({ page, datos }) => {
   expect(ids.slice(0, 2).sort()).toEqual(dos.map(d => d.id).sort());
 });
 
-test('la foto del artista se pide directa, y quien no tiene enseña su inicial', async ({ page }) => {
+test('la foto del artista se pide directa; sin ella, la portada de su último disco, y sin nada su inicial', async ({ page }) => {
   const H = '63ee5c28add70150aaff4f33371ab5a5'; let foto = H;
   await page.route('**/data/artistas/turnstile.json*', async r => { const x = await (await r.fetch()).json(); x.artistas[0].dz = { id: 1, fans: 9, foto }; x.parecidos = [{ k: 'a', n: 'A', dz: 2, foto: H }, { k: 'b', n: '(Black Sabbath)' }, { k: 'c', n: 'C', dz: 3, foto: '' }]; await r.fulfill({ json: x }); });
   await page.goto('./?artista=Turnstile');
@@ -71,9 +71,28 @@ test('la foto del artista se pide directa, y quien no tiene enseña su inicial',
   await expect(page.locator('.a-par img')).toHaveCount(1); await expect(page.locator('.a-par img')).toHaveAttribute('src', new RegExp(`${H}/120x120`));
   expect(await page.locator('.a-par:not(:has(img))').evaluateAll(l => l.map(b => getComputedStyle(b, '::before').content))).toEqual(['"B"', '"C"']);
   foto = ''; await page.reload();
-  await expect(page.locator('.a-mono').first()).toHaveText('T'); await expect(page.locator('.a-foto')).toHaveCount(0);
+  await expect(page.locator('.a-foto-disco img')).toHaveAttribute('alt', /^Portada de |cover$/); await expect(page.locator('a.a-foto')).toHaveCount(0);      // sin foto, la portada de su último disco
   const [volver, nombre] = await Promise.all(['.pagina-barra .volver', '.a-nombre'].map(s => page.locator(s).first().boundingBox()));
   if (volver && nombre) expect(nombre.y >= volver.y + volver.height || nombre.x >= volver.x + volver.width, `«←» pisa el nombre: ${JSON.stringify([volver, nombre])}`).toBe(true);
+});
+
+test('mensaje 667 · la página del artista enseña su web y sus perfiles, y la del disco su artículo de Wikipedia', async ({ page, datos }) => {
+  await page.route('**/data/artistas/turnstile.json*', async r => { const x = await (await r.fetch()).json(); x.artistas[0].enlaces = { web: 'https://grupo.test/', spotify: 'https://open.spotify.com/artist/1', instagram: 'https://www.instagram.com/x', otro: 'https://otro.test/', tidal: 'javascript:alert(1)' }; await r.fulfill({ json: x }); });
+  await page.goto('./?artista=Turnstile'); const red = page.locator('[data-seccion="a-red"] a'); await expect(red.first()).toBeVisible();
+  expect(await red.evaluateAll(l => l.map(a => [a.dataset.enlace, a.href]))).toEqual([['web', 'https://grupo.test/'], ['spotify', 'https://open.spotify.com/artist/1'], ['instagram', 'https://www.instagram.com/x']]);
+  const id = datos.top[0].id, articulo = 'https://en.wikipedia.org/wiki/Uno'; await page.route(`**/data/d/${id}.json*`, async r => { const x = await (await r.fetch()).json(); (x.f || x).enlaces = { ...(x.f || x).enlaces, wikipedia: articulo }; await r.fulfill({ json: x }); });
+  await page.goto(`./?orden=mejor#disco=${id}`); await expect(page.locator('#ficha [data-enlace="wikipedia"]')).toHaveAttribute('href', articulo);
+});
+
+test('mensaje 669 · quien no está en MusicBrainz lleva la foto que ya tenemos, y quien no tiene en Deezer la libre de Wikimedia Commons con su autoría', async ({ page }) => {
+  let cambia = x => { x.dz = { id: 7, fans: 9, foto: '63ee5c28add70150aaff4f33371ab5a5' }; x.artistas = []; };
+  await page.route('**/data/artistas/turnstile.json*', async r => { const x = await (await r.fetch()).json(); cambia(x); await r.fulfill({ json: x }); });
+  await page.route('https://commons.wikimedia.org/**', r => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"/>' }));
+  await page.goto('./?artista=Turnstile'); await expect(page.locator('a.a-foto')).toHaveAttribute('href', 'https://www.deezer.com/artist/7');
+  cambia = x => { x.artistas[0].dz = { id: 1, fans: 9, foto: '' }; x.artistas[0].commons = 'Uno & dos.jpg'; }; await page.reload();
+  await expect(page.locator('.a-foto img')).toHaveAttribute('src', 'https://commons.wikimedia.org/wiki/Special:FilePath/Uno%20%26%20dos.jpg?width=500');
+  await expect(page.locator('[data-seccion="a-fuentes"] a[href="https://commons.wikimedia.org/wiki/File:Uno%20%26%20dos.jpg"]')).toHaveText('Wikimedia Commons');
+  expect(await page.evaluate(() => fotoArtista({}, 'The Uno', [{ portada: null }]))).toContain('>U</span>');
 });
 
 test('nada se corta por la derecha, del móvil estrecho a la tableta y el ordenador', async ({ page, datos }, info) => {

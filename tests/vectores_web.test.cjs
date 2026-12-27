@@ -57,6 +57,7 @@ for (const u of [pa, vm.runInContext('expandirPortada', ctx)('pa:2026/0123456789
   for (const tam of ['TAMANOS', 'TAMANOS_GRANDE', 'TAMANOS_HEROE']) {
     const j = lenta => js(`u => juegoPortada(u, ${tam}, ${lenta})`, u);
     if (!j(false)) fallos.push(`red lenta: ${u} sin tamaños`);
+    if (tam === 'TAMANOS_GRANDE') { if (/ (800|1000)w/.test(j(true) || '')) fallos.push(`red lenta: «Portadas grandes» pide la foto más pesada: ${j(true)}`); continue; }      // index.html no la escribe
     caso('red_lenta', [u, tam], j(true), { esperado: enPagina(j(false)) });
   }
 

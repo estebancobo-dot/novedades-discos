@@ -5,7 +5,6 @@
 2	actionlint|.github/workflows/semanal.yml|shellcheck reported issue in this script: SC2034:warning: i appears unused. Verify use (or export if used externally)
 3	actionlint|.github/workflows/semanal.yml|shellcheck reported issue in this script: SC2086:info: Double quote to prevent globbing and word splitting
 1	actionlint|.github/workflows/semanal.yml|unexpected key "queue" for "concurrency" section. expected one of "cancel-in-progress", "group"
-1	actionlint|.github/workflows/universo.yml|shellcheck reported issue in this script: SC2034:warning: i appears unused. Verify use (or export if used externally)
 1	actionlint|.github/workflows/vigilante.yml|shellcheck reported issue in this script: SC2086:info: Double quote to prevent globbing and word splitting
 1	zizmor|.github/workflows/aviso.yml|dangerous-triggers
 3	zizmor|.github/workflows/pruebas.yml|artipacked
@@ -14,7 +13,6 @@
 2	zizmor|.github/workflows/semanal.yml|artipacked
 2	zizmor|.github/workflows/semanal.yml|excessive-permissions
 1	zizmor|.github/workflows/semanal.yml|template-injection
-1	zizmor|.github/workflows/universo.yml|artipacked
 2	zizmor|.github/workflows/vigilante.yml|artipacked
 1	zizmor|.github/workflows/volcados.yml|artipacked
 3	zizmor|.github/workflows/volcados.yml|template-injection

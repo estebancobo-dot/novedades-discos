@@ -83,3 +83,21 @@ def test_publicar_no_despliega_discos_json_y_el_tamano_esta_en_la_config():
     from scraper.config import codigo_web
     app = codigo_web()
     assert not re.search(r"fetch\([^)]*discos\.json", app)                  # la web no lo pide nunca
+
+
+def test_la_primera_pantalla_va_escrita_entera_y_en_los_dos_idiomas(tmp_path):
+    """N9.683 (mensaje 670): salía a cachos: cabecera, vinilo gris, foto, y las pestañas, el título, la fecha y la frase al final."""
+    import shutil
+    from scraper.web import previa
+    shutil.copytree("site/i18n", tmp_path / "i18n")
+    (tmp_path / "index.html").write_text("<!-- familias:inicio --><!-- familias:fin --><!-- previa:inicio --><!-- previa:fin -->", encoding="utf-8")
+    ds = [{"id": f"d{i}", "titulo": f"T{i}", "artista": f"A{i}", "fecha": "2026-12-11", "portada": f"https://x/{i}-400.avif", "anadido": "2026-12-01", "fama": 90 - i, "interes": 5,
+           "tono": "a1b2c3", "n_resenas": 1 + i, "cita": {"f": "Una <frase>", "m": "Uncut"}} for i in range(5)]
+    ds[4]["portada"] = None
+    previa._previa_portada(str(tmp_path), ds, "2026-12-13", 24, {"country": {"nombre": "Country", "corto": "Country", "i18n": {"en": {"nombre": "Country EN"}}}})
+    h = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert '<button role="tab" data-f="todas" aria-selected="true" data-en="All">Todo</button>' in h and 'data-en="Country EN">Country</button>' in h
+    assert 'Esta semana<small class="b-cuantos">Semana del 7 dic<span class="nb"> · 5 discos</span></small>' in h and "La semana pasada" in h and "Week of Dec 7" in h
+    assert 'data-en="Dec 11 · 1 review">11 dic · 1 reseña</span>' in h and "2 reseñas" in h
+    assert "Una &lt;frase&gt;" in h and h.count("vacia tono") >= 4 and 'class="vacia" ' in h      # el vinilo, solo en el disco sin foto
+    assert 'style="background:#a1b2c3"' in h

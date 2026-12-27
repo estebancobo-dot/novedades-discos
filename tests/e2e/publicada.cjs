@@ -5,7 +5,7 @@ const U = (process.argv[2] || 'https://estebancobo-dot.github.io/novedades-disco
 let fallos = 0;
 const filas = [];
 const di = (id, ok, t) => { if (!ok) fallos++; filas.push(`| ${ok ? '✓' : '✗'} | ${id} | ${t.replace(/\|/g, '/')} |`); console.log(`${ok ? '✓' : '✗'} ${id}: ${t}`); };
-const MAX = { cls: 0.01, lcpRecarga: 600, primerScrollKB: 100, fichaKB: 150, tareaLarga: 200, artistaKB: 260, hover: 150, loMejorKB: 40, buscarKB: 220, letra: 13, control: 24 };
+const MAX = { cls: 0.01, lcpRecarga: 600, primerScrollKB: 100, fichaKB: 150, tareaLarga: 200, artistaKB: 260, hover: 150, loMejorKB: 40, buscarKB: 40, letra: 13, control: 24 };
 
 // sin service worker salvo en la recarga: con él las respuestas salen de su caché con tamaño 0 y los topes de KB no medirían nada
 async function abrir(b, movil = true, sw = false) {
@@ -72,7 +72,7 @@ const PARTES = {
     // N9.483 y N9.102-4.9: buscar encuentra lo de hace años y no baja los años enteros
     const p2 = await abrir(b); await lista(p2); await p2.waitForTimeout(2500); p2.datos.length = 0;
     if (!await p2.locator('#q').isVisible()) await p2.click('#abrirBuscar'); await p2.fill('#q', 'deftones'); await p2.locator('#contenido .tarjeta', { hasText: 'Deftones' }).first().waitFor({ timeout: 15000 }).catch(() => {});      // las tarjetas de la portada ya están: se espera a la buscada
-    const nw = await p2.locator('#contenido .tarjeta', { hasText: 'Deftones' }).count();       // «Private Music», de agosto de 2025: fuera de los 5 meses
+    const nw = await p2.locator('#contenido .tarjeta', { hasText: 'Deftones' }).count();       // «Private Music», de agosto de 2025: no está en lo primero que se baja
     di('N9.483', nw > 0, `buscar «deftones» encuentra ${nw} discos suyos`); di('N9.102-4.9 (buscar)', kb(p2) <= MAX.buscarKB, `buscar pide ${kb(p2)} KB ${p2.datos.map(r => r.u.split('/').pop()).join(', ')}`);
     await p2.context().close();
     // N9.494: al bajar por la portada nada se quita ni se descarga dos veces (reintentar una foto que falló está bien, y lo que sale de la copia del móvil no se descarga)

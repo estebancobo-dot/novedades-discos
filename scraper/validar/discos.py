@@ -377,7 +377,7 @@ def cobertura_universo_pct(universo: list[dict], tax, en_web: set, descartados: 
 @comprobacion
 def cobertura_universo(c):
     """N0.20: ¿qué parte de lo que MusicBrainz tiene de nuestros géneros (2025-26) está en la web o descartada con motivo?
-    Sin el volcado (data/universo_mb.json, workflow universo.yml) no hay medida."""
+    Sin el recuento (data/universo_mb.json, scraper/universo.py) no hay medida."""
     u = (_leer("data/universo_mb.json", {}) or {}).get("discos")
     if not u:
         return R("sin_datos", detalle="falta data/universo_mb.json")

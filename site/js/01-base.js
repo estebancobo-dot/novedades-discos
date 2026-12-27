@@ -8,7 +8,8 @@
 const $ = (s, el = document) => el.querySelector(s);
 // Lo que se pinta de una vez (Lighthouse: menos elementos = el móvil responde antes). El resto, con "ver más".
 // U6: en la portada, una semana anterior de entrada; las siguientes se pintan solas al acercarse al final
-const SEMANAS_POR_TANDA = 1, DISCOS_POR_TANDA = 30;
+const SEMANAS_POR_TANDA = 1, DISCOS_POR_TANDA = 30, FILAS_POR_TANDA = 100;
+const discosPorTanda = () => VISTA === "tabla" && estado.orden !== "mejor" ? FILAS_POR_TANDA : DISCOS_POR_TANDA;      // mensaje 672: la tabla pinta de 100 en 100 y la cuenta de lo que faltaba iba de 30 en 30: se paraba en «Ver más» y ponía los que aún no han salido en medio
 let observadorMas = null;
 let ALTAS = 0;            // N9.470 (D1): de las portadas eager de la pantalla solo las 2 primeras llevan fetchpriority="high" (la del LCP y su vecina); el resto, eager sin prioridad
 let PRIORITARIAS = 0;     // las primeras portadas de la pantalla se piden ya, sin esperar (mejor LCP)
@@ -86,9 +87,11 @@ const botonSello = s => `<button class="b-seguir" data-seguir-sello="${esc(s)}" 
 const sigoAlgo = () => misArtistas().size > 0 || Object.keys(SELLOS_SEGUIDOS).length > 0;
 const esMio = d => misArtistas().has(normArtista(d)) || sigueSello(d.sello);
 // N9.484: todos los filtros a cero, en un solo sitio. Antes cada botón borraba su propia lista a mano y a cada uno se le olvidaba alguno (Géneros, país, medio…)
-const sinFiltros = () => ({ familia: "todas", subs: new Set(), sello: "", q: "", destacados: false, notaMin: 0, conResenas: false, misArtistas: false, pais: "", medio: "",
+const sinFiltros = () => ({ familia: "todas", subs: new Set(), sello: "", q: "", destacados: false, notaMin: 0, conResenas: false, misArtistas: false, pais: "", medio: "", desde: "", hasta: "",
   generos: false, artista: "", lista: "", listaClase: "", tandas: 1 });
-const fechasRecientes = () => ({ desde: restarMeses(HOY, 5), hasta: "" });
+const recientes = () => restarMeses(HOY, 5);      // N9.685 (mensaje 675): sin límite de fechas por defecto; los últimos 5 meses son un rango más
+// Novedades sin nada elegido: la portada, por semanas
+const enPortada = () => seccionActual() === "novedades" && !estado.artista && estado.orden === "fecha" && !hayBusqueda();
 // D1: la página del artista (todos sus discos, sin límite de fechas)
 // Las partes de un disco o de un artista (N9.598; N9.639, mensaje 545): pestañas que se quedan arriba al bajar, marcan en cuál se está y llevan a ella. No esconden nada: todo sigue
 // en la misma página, que se lee de seguido y donde «buscar en la página» lo encuentra
@@ -198,7 +201,7 @@ const pasoFiltro = () => { if (!CAPA) nuevoPaso(); };      // cada filtro u orde
 
 function irArtista(nombre) {
   nuevoPaso();
-  Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha", artista: nombre,
+  Object.assign(estado, sinFiltros(), { milista: false, orden: "fecha", artista: nombre,
     discoTipo: "", discoOrden: "nuevo", discoQ: "", discografiaEntera: "" });
   FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
   mostrar();
@@ -257,13 +260,15 @@ function nombrePais(c) {
   try { return (PAISES[LANG] ??= new Intl.DisplayNames([LANG], { type: "region" })).of(c) || c; } catch (e) { return c; }
 }
 // E4: filtro por país del artista (con su número de discos, de lo que se ve sin ese filtro)
+// N9.685: sin filtros no están bajados todos los discos: se nombra cada opción sin su número, que sería falso
+const conCuenta = n => !COMPLETO && enPortada() ? "" : ` (${FMT.num.format(n)})`;
 function pintarPaises() {
   const cuenta = {};
   for (const d of DATOS.discos) if (d.pais && pasa(d, "pais")) cuenta[d.pais] = (cuenta[d.pais] || 0) + 1;
   const paises = Object.keys(cuenta).map(c => [c, nombrePais(c)]).sort((a, b) => a[1].localeCompare(b[1], LANG));
   $("#fPais").closest(".linea").hidden = !paises.length && !estado.pais;        // sin datos de país, sin filtro
   $("#fPais").innerHTML = `<option value="">${t("panel.pais_todos")}</option>` + paises.map(([c, n]) =>
-    `<option value="${c}"${c === estado.pais ? " selected" : ""}>${esc(n)} (${FMT.num.format(cuenta[c])})</option>`).join("");
+    `<option value="${c}"${c === estado.pais ? " selected" : ""}>${esc(n)}${conCuenta(cuenta[c])}</option>`).join("");
 }
 // N9.62: filtro «Reseñado por» (los medios con más reseñas; la lista viene en DATOS.medios y cada disco lleva los números de los suyos)
 function pintarMedios() {
@@ -272,7 +277,7 @@ function pintarMedios() {
   const ms = (DATOS.medios || []).map((m, i) => [m, i]);
   $("#fMedio").closest(".linea").hidden = !ms.length;
   $("#fMedio").innerHTML = `<option value="">${t("panel.medio_todos")}</option>` + ms.map(([m, i]) =>
-    `<option value="${m.id}"${m.id === estado.medio ? " selected" : ""}>${esc(m.n)} (${FMT.num.format(cuenta[i] || 0)})</option>`).join("");
+    `<option value="${m.id}"${m.id === estado.medio ? " selected" : ""}>${esc(m.n)}${conCuenta(cuenta[i] || 0)}</option>`).join("");
 }
 // C6: cada disco guardado tiene sus estados: escuchar luego, escuchado, favorito (como New Music Tracker)
 const ESTADOS = ["luego", "fav", "escuchado"];
@@ -395,7 +400,7 @@ const urlGrande = u => { const lado = (window.devicePixelRatio || 1) >= 2 ? "100
 // Los tamaños que puede pedir el navegador. Con mala conexión, uno menos de cada foto (index.html hace lo mismo con las tarjetas ya escritas)
 function juegoPortada(url, tamanos, lenta = redLenta()) {
   const juego = srcsetPortada(url, lenta); if (!juego) return juego;
-  const todo = url.includes("dzcdn.net") && (tamanos === TAMANOS_GRANDE || tamanos === TAMANOS_HEROE) ? juego + `, ${url.replace("/250x250-", "/800x800-").replace(/\.jpg$/, ".webp")} 800w` : juego;
+  const todo = url.includes("dzcdn.net") && (tamanos === TAMANOS_GRANDE || tamanos === TAMANOS_HEROE) ? [juego, ...(tamanos === TAMANOS_GRANDE && !lenta ? [800, 1000] : [800]).map(n => `${url.replace("/250x250-", `/${n}x${n}-`).replace(/\.jpg$/, ".webp")} ${n}w`)].join(", ") : juego;      // N9.686: en «Portadas grandes» un móvil necesita unos 995 px
   return lenta ? todo.replace(/, \S+ (800w|500w)$/, "") : todo;      // de cualquier servicio, no solo de Deezer: con las de Cover Art Archive no coincidía y la foto se pedía dos veces
 }
 function portadaHTML(d, grande = false, tamanos = TAMANOS) {

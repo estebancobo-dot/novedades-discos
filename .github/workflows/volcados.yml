@@ -154,12 +154,13 @@ jobs:
           for f in data/discos.json data/cache/artistas_busqueda.json data/cache/artistas.json; do
             git show "origin/datos:$f" > "$f" 2>/dev/null || { rm -f "$f"; echo "sin $f en datos"; }
           done
+      # La clave lleva lo que se saca (data/volcados.yaml): si cambia, el índice se rehace aunque el volcado sea el mismo (N9.686)
       - name: ¿Ya tenemos el índice de artistas de este volcado?
         id: ya_art
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_artistas.db
-          key: volcado-artistas-${{ needs.volcado.outputs.nombre }}
+          key: volcado-artistas-${{ needs.volcado.outputs.nombre }}-${{ hashFiles('data/volcados.yaml') }}
           lookup-only: true
       - name: Descargar los volcados de artistas y construir su índice (streaming)
         id: indice_art
@@ -173,4 +174,4 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_artistas.db
-          key: volcado-artistas-${{ needs.volcado.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}
+          key: volcado-artistas-${{ needs.volcado.outputs.nombre }}-${{ hashFiles('data/volcados.yaml') }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}

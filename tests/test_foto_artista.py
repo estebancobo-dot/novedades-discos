@@ -23,8 +23,8 @@ def test_se_guarda_aunque_los_seguidores_sean_recientes(tmp_path):
     def get(url, **k):
         pedidas.append(url)
         return SimpleNamespace(estado=200, texto=json.dumps({"nb_fan": 9, "picture_big": GRANDE.format(H)}))
-    _fama_dz({"enlazar_wikidata": False}, [{"deezer": {"id": 1}}, {"deezer": {"id": 2}}], SimpleNamespace(get=get), fama, threading.Lock(), str(tmp_path / "f.json"))
-    assert pedidas == ["https://api.deezer.com/artist/7"] and fama["dz"]["7"] == {"fans": 9, "foto": H, "fecha": hoy}
+    _fama_dz({"enlazar_wikidata": False}, [{"artista": "A", "mbid_artistas": ["a"], "deezer": {"id": 1}}, {"artista": "B", "mbid_artistas": ["b"], "deezer": {"id": 2}}], SimpleNamespace(get=get), fama, threading.Lock(), str(tmp_path / "f.json"))
+    assert pedidas == ["https://api.deezer.com/artist/7"] and fama["dz"]["7"] == {"fans": 9, "foto": H, "n": "", "fecha": hoy}
 
 
 def test_la_web_lleva_la_foto_del_artista_y_la_de_sus_parecidos(tmp_path):

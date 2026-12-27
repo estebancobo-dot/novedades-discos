@@ -262,7 +262,7 @@ Lee los discos y escribe (`data/contratos.yaml:20-24`; rutas en `data/config.yam
 | `data/cache/artistas.json` | todo lo recogido por artista, con sus fechas | 13.162 artistas |
 | `data/artistas.json` | lo que usa la web | 12.745 artistas, 29 MB |
 | `data/artistas_discos.json` | qué artistas hay en cada disco, con método y confianza | 1.852 colaboraciones |
-| `data/fama_artistas.json` | oyentes de ListenBrainz; número y seguidores de Deezer | 11.598 con oyentes |
+| `data/fama_artistas.json` | oyentes de ListenBrainz; número, seguidores y foto de Deezer | 11.598 con oyentes |
 | `data/parecidos_artistas.json` | artistas parecidos | 6.596 con alguno |
 | `data/popularidad.json` y `popularidad_estado.json` | oyentes por disco, y «preguntado sin dato» | 11.140 / 5.269 |
 | `data/cache/bio_artistas.json` | biografías de Wikipedia | 2.216 con texto |
@@ -282,18 +282,19 @@ sus datos no han cambiado, se salta. Medido el 22-dic: la primera ejecución gas
 
 | Servicio | Para qué | Límite que respetamos |
 |---|---|---|
-| Copia semanal de MusicBrainz | ficha y discografía, **sin peticiones** (4.197 fichas y 2.484 discografías) | domingos, 06:41 UTC; caduca a 14 días |
+| Copia semanal de MusicBrainz | ficha y discografía, **sin peticiones** (4.197 fichas y 2.484 discografías) | viernes, 06:41 UTC; caduca a 14 días |
 | MusicBrainz en directo | los artistas creados después de la copia y los homónimos | 1 petición por segundo |
 | ListenBrainz | oyentes (100 por petición) y parecidos (1 por artista) | 1 por segundo |
-| Deezer | seguidores y número del artista | 4 por segundo |
-| Wikidata y Wikipedia | biografía: 300 artistas por consulta y 20 textos por petición | 33 peticiones, 71 s en total |
+| Deezer | número, seguidores y foto del artista (se enlaza, no se copia) | 8 por segundo |
+| Wikidata y Wikipedia | biografía: 300 artistas por consulta y 20 textos por petición; número de Deezer y foto libre de quien no tiene | 33 peticiones, 71 s en total |
 | TheAudioDB | solo el género, en la fase enriquecer | su propio tope |
 
-La copia (`scraper/volcado_artistas.py`, `volcados.yml`) lleva a los artistas con un disco desde 2023, los nuestros y los nombres de todos: 330.000 fichas en 355 MB. Hasta
-el 26-dic solo los nuestros: a los nuevos se les preguntaba uno a uno (2 h 50 min). Vive en la caché de GitHub; si falta, se pregunta en directo.
+La copia (`scraper/volcado_artistas.py`, `volcados.yml`) lleva a los artistas con un disco desde 2023, los nuestros y los nombres de todos: 330.000 fichas en 355 MB. Vive
+en la caché de GitHub; si falta, se pregunta en directo.
 
 ### Decisiones que hay que respetar
 
+- **De quién es la foto** (N9.684, `scraper/artistas_deezer.py`): de cualquier disco suyo; con otra firma, solo si Deezer dice que es él, y nunca la del invitado. Quien no tiene número se busca por nombre y **se reconoce por sus discos** (5.266 de 5.290 bien).
 - Mientras llega su fichero se guarda el sitio de la foto y de la discografía, sin discos (N9.508): si se pintan los conocidos, luego cambian de sitio. Quien no tiene foto (19 %) pierde ese hueco al llegar.
 - La discografía se abre en «Álbumes» o en el primer tipo que haya (N9.529). Los discos nuestros de otro tipo salen siempre, detrás de ella.
 - Si dos artistas se llaman igual **no se adivina**: salen por separado o no se une.
@@ -335,6 +336,7 @@ el 26-dic solo los nuestros: a los nuevos se les preguntaba uno a uno (2 h 50 mi
 | `bio`, `bio_url` | biografía corta (≤ 600 caracteres, corte en frase) y enlace a Wikipedia; la web debe rotular «Wikipedia» (CC BY-SA) | Wikidata `wbgetentities` (50 ids por llamada) → Wikipedia `extracts` (20 títulos por llamada), API oficial, sin HTML; `data/cache/bio_artistas.json` (≈ 160 + 400 llamadas por 8.000 artistas, una vez; reintento 30 días si no hay artículo, refresco 180) |
 | `lb` | oyentes del artista en ListenBrainz (ya estaba en `fama_artistas.json`) | volcado, sin peticiones |
 | `bandcamp` | enlace del artista en Bandcamp (el que ya guardó `recoger`) | volcado, sin peticiones |
+| `dz`, `commons` (fuera de `origen`) | Deezer: `{id, fans, foto}` (sin MusicBrainz, fuera de `artistas`); si no hay foto, fichero de Wikimedia Commons, con su autoría | `fama_artistas.json` |
 | `alias[]` | nombres con que aparece el artista en discos sin MBID («Pretenders» → «The Pretenders»; sin «The», sin acentos, «&» = «and»); con dos candidatos no se adivina | `artistas.conciliar_nombres`. **La web debe unir esos discos al artista** por este nombre |
 
 El índice de artistas (`site/data/artistas/indice.json`) lo genera la propia web.
@@ -352,7 +354,7 @@ El índice de artistas (`site/data/artistas/indice.json`) lo genera la propia we
 
 - Cada comprobación lleva una clave (A1, X54…) que se guarda en `data/validacion_web.json`; la lee `scraper/validar/` y la cruza con `web:CLAVE` de `data/requisitos.yaml`.
   Hoy todas las claves pedidas tienen prueba, menos C20, que está descartada a propósito. (N9.103-7.11 habla de 82 sin prueba: es una cuenta vieja.)
-- Trampa: `aceptacion()` (:61, usada 27 veces) apunta el fallo pero no pone la prueba en rojo; lo ve la puerta, y la puerta no cierra por algo que ya fallaba antes (`validar.py`, `puerta`).
+- Trampa: `aceptacion()` (:61, usada 27 veces) apunta el fallo pero no pone la prueba en rojo; lo ve la puerta, y la puerta no cierra por algo que ya fallaba antes (`scraper/validar/`, `puerta`).
 - Trampa: si se cae un trozo por un error, no escribe su resultado (se guarda al final, :3514): se pierden todas sus comprobaciones, no una.
 - El último resultado guardado por una carga (22-dic, 01:50) tenía tres claves en rojo: U10, F5 y D4. Es lo que recoge N9.501; el arreglo en Pruebas posterior no lo he comprobado.
 

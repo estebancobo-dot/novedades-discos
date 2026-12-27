@@ -98,14 +98,14 @@ def _dz(tmp_path, dar, discos, plazo=None, fama=None, **cfg):
 def _web(u, c):
     if "/tracks" in u:
         return {"data": [{"artist": {"id": 7, "name": "Ella"}}]} if "/album/1/" in u else 404
-    return {"nb_fan": 50, "picture_big": f"https://x/artist/{'a' * 32}/5.jpg"}
+    return {"nb_fan": 50, "name": "Ella", "picture_big": f"https://x/artist/{'a' * 32}/5.jpg"}
 
 
 def test_del_disco_a_su_artista_y_de_ahi_a_sus_seguidores(tmp_path):
     plazo = Plazo()
     m, fama, pedidas = _dz(tmp_path, _web, [{"artista": "Ella", "deezer": {"id": 1}}, {"deezer": {"id": 2}}, {"artista": "sin Deezer"}], plazo)
     assert pedidas == ["album/1/tracks?limit=100", "artist/7", "album/2/tracks?limit=100"] and m is None and plazo.pendientes == 0
-    assert fama == {"dz_disco": {"1": 7}, "dz": {"7": {"fans": 50, "foto": "a" * 32, "fecha": HOY}}}
+    assert fama == {"dz_disco": {"1": 7}, "dz": {"7": {"fans": 50, "foto": "a" * 32, "n": "Ella", "fecha": HOY}}, "dz_mb": {}, "dz_titulos": {}}
 
 
 def test_deezer_respeta_el_cupo_el_tiempo_y_la_caducidad(tmp_path):
@@ -125,14 +125,14 @@ def test_un_artista_de_deezer_sin_respuesta_o_borrado_no_corta_los_demas(tmp_pat
     assert list(fama["dz"]) == ["9"]
 
 
-def test_los_que_no_tienen_disco_en_deezer_se_enlazan_por_wikidata(monkeypatch, tmp_path):
+def test_a_quien_se_queda_sin_foto_se_le_busca_en_wikidata(monkeypatch, tmp_path):
     ds = [{"mbid_artistas": ["con"], "deezer": {"id": 1}}, {"mbid_artistas": ["con"]}, {"mbid_artistas": ["queen"]}, {"mbid_artistas": ["nadie"]}, {}]
     vistos = []
-    monkeypatch.setattr(A.W, "deezer_por_mbid", lambda nav, ms: vistos.append(ms) or {"queen": 412})
-    fama = {"dz_disco": {"1": 7}, "dz": {"7": {"fans": 1, "foto": "", "fecha": HOY}}}
+    monkeypatch.setattr(A.W, "deezer_y_foto_por_mbid", lambda nav, ms: vistos.append(ms) or {"queen": {"id": 412}, "con": {"img": "Con.jpg"}})
+    fama = {"dz_disco": {"1": 7}, "dz": {"7": {"fans": 1, "foto": "", "n": "Con", "fecha": HOY}}}
     _, fama, pedidas = _dz(tmp_path, _web, ds, None, fama, enlazar_wikidata=True)
-    assert vistos == [["queen", "nadie"]] and pedidas == ["artist/412"] and fama["dz"]["412"]["fans"] == 50
-    assert fama["dz_mb"] == {"queen": {"f": HOY, "id": 412}, "nadie": {"f": HOY}}
+    assert vistos == [["con", "queen", "nadie"]] and pedidas == ["artist/412"] and fama["dz"]["412"]["fans"] == 50
+    assert fama["dz_mb"] == {"con": {"f": HOY, "img": "Con.jpg"}, "queen": {"f": HOY, "id": 412, "img": ""}, "nadie": {"f": HOY, "img": ""}}
     _dz(tmp_path, _web, ds, None, fama, enlazar_wikidata=True)
     assert len(vistos) == 1                                                     # ya preguntado: no se repite
 
@@ -145,9 +145,9 @@ def test_si_wikidata_falla_no_se_apunta_como_preguntado(monkeypatch, fallo, lote
         vistos.append(ms)
         if fallo:
             raise fallo
-    monkeypatch.setattr(A.W, "deezer_por_mbid", pedir)
-    fama = {"dz_disco": {}}
-    assert A.enlazar_deezer({"lote_enlace": 1}, [{"mbid_artistas": ["a"]}, {"mbid_artistas": ["b"]}], None, fama, threading.Lock()) == []
+    monkeypatch.setattr(A.W, "deezer_y_foto_por_mbid", pedir)
+    fama, ds = {"dz_disco": {}}, [{"mbid_artistas": ["a"]}, {"mbid_artistas": ["b"]}]
+    A.enlazar_deezer({"lote_enlace": 1}, None, A.Enlaces(ds, fama, {}), threading.Lock())
     assert len(vistos) == lotes and fama["dz_mb"] == {}
 
 

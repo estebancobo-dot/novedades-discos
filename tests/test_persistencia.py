@@ -127,7 +127,7 @@ def test_punto_de_control_que_falla_no_para_el_trabajo(tmp_path, monkeypatch):
 
 
 def test_dos_escritores_sobre_datos_se_unen_y_en_conflicto_gana_lo_propio(tmp_path, monkeypatch):
-    """A17: la carga semanal y universo.yml empujan a `datos` a la vez; el segundo en subir integra lo del primero (no pierde ninguno)."""
+    """A17: la carga semanal y otro proceso empujan a `datos` a la vez; el segundo en subir integra lo del primero (no pierde ninguno)."""
     a, remoto = _repo(tmp_path, "a")
     (a / ".gitignore").write_text("/data/*.json\n")
     _escribir(a, "data/comun.json", '{"v": 0}')

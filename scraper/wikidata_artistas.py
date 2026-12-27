@@ -1,4 +1,4 @@
-"""Wikidata por SPARQL, en lotes (una consulta por cientos de artistas): el título de su artículo en la Wikipedia inglesa (biografías) y su número de Deezer.
+"""Wikidata por SPARQL, en lotes (una consulta por cientos de artistas): el título de su artículo en la Wikipedia inglesa (biografías), su número de Deezer y su foto.
 
 El país y el año de inicio salen de MusicBrainz: medido el 22-dic, Wikidata solo daría país a 45 de los 1.663 artistas que no lo tienen (N9.509)."""
 from __future__ import annotations
@@ -47,24 +47,6 @@ def traer_lote(nav, qs: list[str], url: str = URL_SPARQL) -> dict[str, dict] | N
 _MBID = re.compile(r"^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$")
 
 
-def deezer_por_mbid(nav, mbids: list[str], url: str = URL_SPARQL) -> dict[str, int] | None:
-    """El número de Deezer (P2722) de cada artista por su identificador de MusicBrainz (P434): {mbid: id}, solo los que Wikidata tiene.
-    No se busca por nombre: así no se cuela otro que se llame igual. Si hay varios números, el menor. None si la consulta falla."""
-    ms = [m for m in dict.fromkeys(mbids) if _MBID.match(m or "")]
-    if not ms:
-        return {}
-    consulta = "SELECT ?m (MIN(xsd:integer(?z)) AS ?dz) WHERE { VALUES ?m { %s } ?q wdt:P434 ?m ; wdt:P2722 ?z } GROUP BY ?m" % " ".join(f'"{m}"' for m in ms)
-    r = nav.post_json(url, ("query=" + urllib.parse.quote(consulta, safe="")).encode(), acepta="application/sparql-results+json",
-                      tipo="application/x-www-form-urlencoded")
-    if r.estado != 200:
-        return None
-    try:
-        filas = ((json.loads(r.texto) or {}).get("results") or {}).get("bindings") or []
-        return {f["m"]["value"]: int(f["dz"]["value"]) for f in filas if f.get("dz")}
-    except (ValueError, KeyError):
-        return None
-
-
 def _filas(nav, consulta: str, url: str) -> list[dict] | None:
     """Las filas de una consulta como {variable: valor}, o None si falla."""
     r = nav.post_json(url, ("query=" + urllib.parse.quote(consulta, safe="")).encode(), acepta="application/sparql-results+json",
@@ -75,6 +57,21 @@ def _filas(nav, consulta: str, url: str) -> list[dict] | None:
         return [{k: v["value"] for k, v in f.items()} for f in json.loads(r.texto)["results"]["bindings"]]
     except (ValueError, KeyError, TypeError):
         return None
+
+
+def deezer_y_foto_por_mbid(nav, mbids: list[str], url: str = URL_SPARQL) -> dict[str, dict] | None:
+    """El número de Deezer (P2722) y la foto (P18) de cada artista por su identificador de MusicBrainz (P434): {mbid: {id?, img?}}, solo lo que Wikidata tiene.
+    No se busca por nombre: así no se cuela otro que se llame igual. Si hay varios, el menor. `img` es el nombre del fichero en Wikimedia Commons.
+    None si la consulta falla."""
+    ms = [m for m in dict.fromkeys(mbids) if _MBID.match(m or "")]
+    if not ms:
+        return {}
+    filas = _filas(nav, "SELECT ?m (MIN(xsd:integer(?z)) AS ?dz) (MIN(STR(?i)) AS ?img) WHERE { VALUES ?m { %s } ?q wdt:P434 ?m . OPTIONAL { ?q wdt:P2722 ?z } "
+                   "OPTIONAL { ?q wdt:P18 ?i } } GROUP BY ?m" % " ".join(f'"{m}"' for m in ms), url)
+    if filas is None:
+        return None
+    return {f["m"]: {**({"id": int(f["dz"])} if f.get("dz") else {}), **({"img": urllib.parse.unquote(f["img"].rsplit("/", 1)[-1])} if f.get("img") else {})}
+            for f in filas if f.get("dz") or f.get("img")}
 
 
 _ES_CANCION = re.compile(r"\b(song|single)\)$")

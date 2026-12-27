@@ -6,12 +6,20 @@ import os
 from collections import Counter
 from urllib.parse import quote
 from xml.sax.saxutils import escape
+from ..artistas_deezer import Enlaces, quien_es, quitar_siluetas
+from ..config import cargar_config
 from ..ficheros import escribir
 from . import comun
 from .comun import CAMPOS_ARTISTA_OPCIONALES, _carpeta_nueva, clave_archivo
-from .fama import artista_deezer_de
 from .feeds import escribir_sitemap
 from .portadas import expandir_portada
+
+
+def _en_deezer(enlaces: Enlaces, quien: str, nombre: str) -> dict:
+    """{dz: {id, fans, foto?}} o nada. `foto` "" = Deezer no tiene; sin `foto` = aún no se le ha preguntado."""
+    aid = enlaces.de(quien, nombre)
+    ficha = enlaces.ficha(aid)
+    return {"dz": {"id": aid, "fans": ficha.get("fans") or 0, **({"foto": ficha["foto"]} if "foto" in ficha else {})}} if aid else {}
 
 
 def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas: dict, parecidos: dict | None = None, fama_art: dict | None = None,
@@ -20,7 +28,7 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
     con el mismo nombre (homónimos) van por separado, cada uno con sus discos (por su identificador de MusicBrainz).
     N9.95 (B2): con `indice` (los registros ligeros que lleva `data/anio/AAAA.json`), cada fichero lleva además `d`: los discos de Cara A de ese
     nombre, en el mismo formato. Así `?artista=` se abre con este solo fichero (sin `inicio.json` ni los años enteros de discos). También se
-    escribe para los artistas sin ficha de MusicBrainz (`artistas: []`): para la web tienen discos aunque no tengan origen ni discografía.
+    escribe para los artistas sin ficha de MusicBrainz (`artistas: []`, con su `dz` fuera): para la web tienen discos aunque no tengan origen ni discografía.
     N9.103-5.6: con `artistas_discos` (data/artistas_discos.json: mbid → discos con `colab`, método y confianza; solo si existe), los discos de una
     colaboración («A & B») también salen en la página de cada integrante con ficha, si la identificación tiene confianza ≥ `confianza_min`.
     N9.95 (B1): además, una página estática `a/<clave>.html` por artista (título, `og:*` y `canonical`; ver `_paginas_artista_html`)."""
@@ -50,12 +58,15 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
         a["discos"].append(d["id"])
         if d.get("enlace_artista_bandcamp") and not a.get("bandcamp"):
             a["bandcamp"] = d["enlace_artista_bandcamp"]
-        # N9.35: artista y seguidores en Deezer (datos de fama_artistas.json, sin peticiones nuevas)
-        dz = artista_deezer_de(d, fama_art)
-        de_dz = (fama_art.get("dz") or {}).get(str(dz)) or {}
-        fans = de_dz.get("fans") or 0
-        if dz and fans >= (a.get("dz") or {}).get("fans", 0):
-            a["dz"] = {"id": dz, "fans": fans, **({"foto": de_dz["foto"]} if "foto" in de_dz else {})}
+    # N9.35 y N9.684: su número, seguidores y foto en Deezer; si allí no hay foto, el nombre de la que tenga en Wikimedia Commons (fama_artistas.json, sin peticiones)
+    quitar_siluetas(fama_art, int(((cargar_config().get("artistas") or {}).get("fama") or {}).get("silueta_repetida", 3)))      # las que quedan de cargas anteriores
+    enlaces = Enlaces(discos, fama_art, {m: a.get("nombre") for m, a in artistas.items()})
+    for g in grupos.values():
+        for m, a in g["artistas"].items():
+            a.update(_en_deezer(enlaces, m, g["nombre"]))
+            libre = ((fama_art.get("dz_mb") or {}).get(m) or {}).get("img")
+            if libre and not (a.get("dz") or {}).get("foto"):
+                a["commons"] = libre
     # N9.658: quien firma con dos nombres (Sturgill Simpson y Johnny Blue Skies) es siempre el que tiene más discos, no el que el fichero nombrase el último
     clave_de: dict[str, str] = {}
     for k in sorted(grupos):
@@ -83,7 +94,8 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
         if escritos:
             g["nombre"] = min(escritos, key=lambda n: (-escritos[n], n.startswith("("), n))
     for k, xs in por_clave.items():                 # artistas sin ficha de MusicBrainz: solo con sus discos
-        grupos.setdefault(k, {"nombre": xs[0]["artista"], "artistas": {}})
+        if k not in grupos:
+            grupos[k] = {"nombre": xs[0]["artista"], "artistas": {}, **_en_deezer(enlaces, quien_es({"artista": xs[0]["artista"]}), xs[0]["artista"])}
     for k, g in grupos.items():
         # N9.31: solo los parecidos que también están en la web (así cada uno se puede abrir)
         par = []
@@ -94,7 +106,7 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
                     dz = max((a["dz"] for a in grupos[kk]["artistas"].values() if a.get("dz")), key=lambda z: z.get("fans") or 0, default=None)
                     par.append({"k": kk, "n": grupos[kk]["nombre"], **({"dz": dz["id"], **({"foto": dz["foto"]} if "foto" in dz else {})} if dz and dz.get("foto") != "" else {})})          # N9.556: con su foto, como AOTY
         with escribir(os.path.join(carpeta, f"{k}.json")) as f:
-            f.write(json.dumps({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {}),
+            f.write(json.dumps({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"dz": g["dz"]} if g.get("dz") else {}), **({"parecidos": par[:6]} if par else {}),
                        **({"d": sorted(por_clave[k], key=lambda x: (x["fecha"], x["id"]), reverse=True)} if k in por_clave else {})}, ensure_ascii=False, separators=(",", ":")))
     # Índice de artistas (site/data/artistas/indice.json): clave, nombre y número de discos de Cara A; lo usan el buscador y las páginas de artista
     with escribir(os.path.join(carpeta, "indice.json")) as f:

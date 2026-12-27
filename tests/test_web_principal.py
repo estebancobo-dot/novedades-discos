@@ -53,7 +53,7 @@ def web(raiz_temporal, monkeypatch, capsys):
 
 DISCOS = lambda: [
     d("a", "2026-12-20", notas=("8/10", "9/10", None), portada="http://ok.test/a.jpg", deezer={"id": 7, "portada": "https://ok.test/a2.jpg"}, mbid="mb1", mbid_artistas=["ar1", "ar2"], sello="Sello", pistas=9, tipo="Album", idioma="eng",
-      listas_anuales=["NME", "Uncut"], enlaces={"web": "u", "nada": None}, canciones=[{"t": "Uno"}], creditos=["c"], fecha_exacta=False),
+      listas_anuales=["NME", "Uncut"], enlaces={"web": "u", "nada": None}, wikipedia="Uno (Ana album)", canciones=[{"t": "Uno"}], creditos=["c"], fecha_exacta=False),
     d("b", "2026-10-02", "Bravo", ["rock"], ["aor"], portada="http://mal.test/b.jpg", deezer={"portada": "https://ok.test/d.jpg"}),
     d("c", "2027-01-15", "Zeta", ["rock"], []),
     d("e", "2024-01-15", "Zeta", ["rock"], [], notas=("4/10",))]
@@ -71,7 +71,7 @@ def test_cada_disco_lleva_sus_datos_y_solo_portadas_de_sitios_permitidos(web):
     f = w("d/a")["f"]
     assert f["resenas"] == [{"nombre": f"Medio {i}", "url": f"http://m{i}/a", "nota": n, "fecha": "2026-12-20", **x} for i, (n, x) in enumerate((("8/10", {"n": 8.0}), ("9/10", {"n": 9.0}), (None, {})))]
     assert f["fuentes"] == [{"nombre": "Revista", "url": "http://r/a", "fecha": "2026-12-20", "rol": "listado", "coincide": True}] and (f["confianza"], f["confianza_n"]) == ("media", 1)
-    assert (f["pistas"], f["deezer_id"], f["oyentes"], f["canciones"], f["creditos"], f["enlaces"], f["puesto_anio"]) == (9, 7, 55, [{"t": "Uno"}], ["c"], {"web": "u"}, 1)
+    assert (f["pistas"], f["deezer_id"], f["oyentes"], f["canciones"], f["creditos"], f["enlaces"], f["puesto_anio"]) == (9, 7, 55, [{"t": "Uno"}], ["c"], {"web": "u", "wikipedia": "https://en.wikipedia.org/wiki/Uno_%28Ana_album%29"}, 1)
     assert (f["portada_grande"], f["portada_alt"]) == ("https://ok.test/a2.jpg", "http://ok.test/a.jpg")              # la de Deezer primero (un solo salto); la otra, de respaldo
     assert (b["portada"], w("d/b")["f"]["portada_grande"]) == ("https://ok.test/d.jpg",) * 2 and "portada_alt" not in w("d/b")["f"]          # la de un sitio no permitido no sale: pasa la de Deezer
     assert "nota" not in b and b["puntos"] == 0.2 and (e["nota"], e["puntos"]) == (4.0, 4.5) and c["portada"] is None                              # una sola nota baja: la media general no la sube

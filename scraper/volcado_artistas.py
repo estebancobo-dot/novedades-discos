@@ -64,7 +64,7 @@ def _valores(rec, ruta: str) -> list:
 
 def _relacion_corta(r: dict) -> dict:
     """Una relación recortada a lo que leen `artistas_ficha.origen` y `relaciones`: tipo, sentido, años y el otro artista o la URL."""
-    corta = {k: r[k] for k in ("type", "direction", "begin", "end") if r.get(k)}
+    corta = {k: r[k] for k in ("type", "direction", "begin", "end", "ended") if r.get(k)}
     if r.get("artist"):
         corta["artist"] = {"id": r["artist"].get("id"), "name": r["artist"].get("name")}
     if r.get("url"):

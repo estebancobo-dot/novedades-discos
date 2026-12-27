@@ -234,7 +234,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const leer = r => JSON.parse(fs.readFileSync(path.join(RAIZ, r), 'utf8'));
   const inicioJ = leer('data/inicio.json'), completoJ = leer('data/discos.json');
   const pesoInicio = fs.statSync(path.join(RAIZ, 'data/inicio.json')).size;
-  const desdeDefecto = await p.evaluate(() => restarMeses(HOY, 5));
+  const desdeDefecto = await p.evaluate(() => recientes());
   const restoJ = leer('data/inicio_resto.json');            // N9.102-4.9: la ventana de inicio va en dos trozos (primera pantalla y resto)
   const enInicio = completoJ.discos.filter(d => d.fecha >= inicioJ.desde_inicio).length;
   const cubre = inicioJ.desde_inicio <= desdeDefecto && enInicio === inicioJ.discos.length + restoJ.discos.length
@@ -339,7 +339,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // ficha (se abre de forma asíncrona: espera a que esté abierta y con sus detalles). Un disco con nota: las
   // comprobaciones de la nota grande (C4, C15) necesitan reseñas con nota (el primero de la semana puede no tenerlas)
   // (N8.1: la lista de un filtro va por fecha y lo más reciente aún no tiene notas: se pide «Ver más» hasta que haya una)
-  for (let i = 0; i < 12 && (await p.locator('.tarjeta[data-nota]').count()) === 0; i++) { await p.locator('#mas').click().catch(() => {}); await p.waitForTimeout(500); }
+  for (let i = 0; i < 12 && (await p.locator('.tarjeta[data-nota]').count()) === 0; i++) { await p.evaluate(() => document.querySelector('#mas')?.click()); await p.waitForTimeout(500); }
   await p.locator('.tarjeta[data-nota]').first().click();
   await p.locator('dialog#ficha[open]:not([aria-busy]) h3').first().waitFor({ timeout: 10000 }).catch(() => {});
   comprobar(await p.locator('dialog#ficha[open]:not([aria-busy])').count() === 1, 'abre la ficha');
@@ -1313,7 +1313,7 @@ for (const ancho of [360, 412, 768, 1280]) {
     semanas: document.querySelectorAll('#contenido [data-seccion="semana"], #contenido [data-seccion="recientes"]').length,
     cabecera: document.querySelector('[data-seccion="resultados"] h2')?.innerText.replace(/\s+/g, ' ') || '',
     tarjetas: document.querySelectorAll('[data-seccion="resultados"] .tarjeta').length,
-    total: DATOS.discos.filter(d => pasa(d)).length }));
+    total: Object.values(DATOS.cuentas['f-country']).reduce((s, n) => s + n, 0) }));      // el recuento de los datos: los años viejos se bajan al llegar a ellos
   comprobar(r.secciones.includes('resultados') && r.semanas === 0, `con un filtro hay una lista de resultados y ninguna semana (${r.secciones.join(', ')})`, 'X21');
   comprobar(r.tarjetas > 0 && r.cabecera.includes(String(r.total)), `la cabecera dice cuántos hay (${r.cabecera}) y salen tarjetas (${r.tarjetas} de ${r.total})`, 'X21');
   await ctx.close();
@@ -1347,7 +1347,7 @@ for (const ancho of [360, 412, 768, 1280]) {
   const cerrar = async () => { if (await p.locator('#panel').isVisible()) await p.click('#cerrarFiltros'); await p.waitForTimeout(700); };
   const ver = async () => p.evaluate(() => ({ secciones: [...document.querySelectorAll('#contenido [data-seccion]')].map(e => e.dataset.seccion),
     cab: document.querySelector('[data-seccion="resultados"] h2')?.innerText.replace(/\s+/g, ' ') || '', ver: document.querySelector('#aplicar, #verResultados, #numResultados')?.innerText || '' }));
-  for (const [chip, nombre] of [['anio', 'Este año'], ['todo', 'Todas las fechas']]) {
+  for (const [chip, nombre] of [['anio', 'Este año'], ['recientes', '5 meses']]) {      // «Todas» es la portada desde el mensaje 675
     for (let intento = 0; intento < 4; intento++) {          // el panel puede cerrarse solo si la página aún termina de cargar datos
       await abrir(); await linea(p, '#rapidosPanel');
       if (await p.locator(`#panel [data-rapido="${chip}"]`).click({ timeout: 4000 }).then(() => true).catch(() => false)) break;
@@ -1613,22 +1613,23 @@ async function estable(p, medir) {
   comprobar(!!id && malos.length === 0, `ficha completa (${id}): portada, artista, título, fecha, sello, subgéneros, nota, reseñas y enlaces (faltan: ${malos.join(', ') || 'ninguno'})`, 'X47');
   await ctx.close();
 }
-// X48 (R29): los filtros empiezan en 5 meses y dos subgéneros a la vez suman sus discos (cuenta hecha aparte, con los datos)
+// X48 (R29; mensaje 675): los filtros empiezan en todas las fechas y dos subgéneros a la vez suman sus discos (cuenta hecha aparte, con los datos)
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
   const p = await ctx.newPage();
   await p.goto(BASE, { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
-  const defecto = await p.evaluate(() => { const h = new Date(HOY + 'T12:00:00Z'); h.setUTCMonth(h.getUTCMonth() - 5);
-    const esperado = h.toISOString().slice(0, 10), meses = (Date.parse(HOY) - Date.parse(estado.desde)) / 864e5 / 30.4; return { esperado, desde: estado.desde, meses: Math.round(meses * 10) / 10 }; });
+  const defecto = await p.evaluate(() => ({ desde: estado.desde, hasta: estado.hasta, chip: document.querySelector('#rapidos [aria-pressed=true]')?.dataset.rapido, total: DATOS.total }));
   await abrirFiltros(p); await p.locator('#panel').waitFor({ state: 'visible' }); await p.waitForTimeout(400);
+  defecto.boton = +(await p.locator('#numResultados').textContent()).replace(/\D/g, '');      // sin nada elegido, el catálogo entero, sin bajarlo
   const dos = await p.evaluate(() => [...document.querySelectorAll('#subgeneros .chip[data-s]')].filter(b => +b.dataset.vacio === 0 && b.dataset.s !== '_sin').slice(0, 2).map(b => b.dataset.s));
   await linea(p, '#subgeneros'); for (const sub of dos) { await p.click(`#subgeneros .chip[data-s="${sub}"]`); await p.waitForTimeout(250); }
-  const r = await p.evaluate(subs => { const desde = estado.desde;
-    const esperados = DATOS.discos.filter(d => d.fecha >= desde && d.subgeneros.some(s => subs.includes(s))).length;
+  await p.waitForFunction(() => /\d/.test(document.querySelector('#numResultados').textContent) && !necesitaCompleto(), null, { timeout: 30000 });
+  const r = await p.evaluate(async subs => { await cargarCompleto();
+    const esperados = DATOS.discos.filter(d => d.subgeneros.some(s => subs.includes(s))).length;
     return { esperados, boton: +document.querySelector('#numResultados').textContent.replace(/\D/g, ''), activos: estado.subs.size }; }, dos);
-  comprobar(defecto.desde === defecto.esperado && dos.length === 2 && r.activos === 2 && r.boton === r.esperados,
-    `filtros: por defecto desde ${defecto.desde} (5 meses); con ${dos.join(' + ')} el botón dice ${r.boton} y la cuenta aparte ${r.esperados}`, 'X48');
+  comprobar(!defecto.desde && !defecto.hasta && defecto.chip === 'todo' && defecto.boton === defecto.total && dos.length === 2 && r.activos === 2 && r.boton === r.esperados,
+    `filtros: por defecto todas las fechas (${defecto.boton} de ${defecto.total} discos); con ${dos.join(' + ')} el botón dice ${r.boton} y la cuenta aparte ${r.esperados}`, 'X48');
   await ctx.close();
 }
 // X49 (F5): «Lo mejor» está ponderado por nº de reseñas: un disco con 1 reseña solo va por encima de otro con ≥ 3 si su nota es mayor
@@ -2853,7 +2854,7 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
     await p.click('#ficha .f-portada'); await p.waitForTimeout(400); const ampliada = await p.evaluate(() => document.querySelector('.ampliada img')?.naturalWidth);
     await ctx.close(); return { ficha, ampliada, pedidas: pedidas.length }; };
   const [bien, lenta, otra] = await Promise.all([probar('bien'), probar('lenta'), probar('otra', 900)]);
-  comprobar(!bien || bien.ficha === 1200 && bien.ampliada === 1200 && lenta.ficha === 800 && lenta.pedidas === 0 && otra.ficha === 800 && otra.ampliada === 800,
+  comprobar(bien && lenta && otra && bien.ficha === 1200 && bien.ampliada === 1200 && lenta.ficha === 800 && lenta.pedidas === 0 && otra.ficha === 800 && otra.ampliada === 800,
     `N9.681: la portada de 1.200 px entra sobre la nuestra en la ficha y al ampliar (${JSON.stringify(bien)}); con mala conexión no se pide (${JSON.stringify(lenta)}) y si es otra foto no se pone (${JSON.stringify(otra)})`, 'X315');
 }
 // X161 (N9.102-4.5): abrir una ficha = 1 petición a data/d/<id>.json (≤ 6 KB comprimidos) que ya trae «Parecidos» y «Más de este artista» con portada; sin trozos de mes ni años
@@ -3100,11 +3101,12 @@ if (corre('C') && art88) {
   const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoArt(p, art88.nombre);
   const r = await p.evaluate(() => { const h1 = [...document.querySelectorAll('body > header h1, main h1')].filter(h => getComputedStyle(h).display !== 'none' && h.getAttribute('role') !== 'presentation' && h.closest('[role=presentation]') === null);
     const ids = [...document.querySelectorAll('main .tarjeta[data-id], main .discografia li[data-id]')].map(x => x.dataset.id);
-    const ordenes = [...document.querySelectorAll('main select:is([data-disco-orden], [data-orden-vista])')].map(x => x.getAttribute('aria-label') || x.labels[0]?.textContent.trim());
-    return { h1: h1.map(h => h.textContent.trim()), barra: document.querySelector('#tituloPagina')?.getAttribute('aria-hidden'), repetidos: ids.length - new Set(ids).size, ordenes }; });
+    return { h1: h1.map(h => h.textContent.trim()), barra: document.querySelector('#tituloPagina')?.getAttribute('aria-hidden'), repetidos: ids.length - new Set(ids).size }; });
+  await p.goto(p.url() + '&dtipo=todos', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('main [data-disco-orden]', { timeout: 20000 });
+  r.ordenes = await p.evaluate(() => [...document.querySelectorAll('main select')].map(x => x.getAttribute('aria-label') || x.labels[0]?.textContent.trim()));
   comprobar(r.h1.length === 1 && r.h1[0] === art88.nombre && r.barra === 'true', `N9.88 (A4): un solo h1 con el nombre (${r.h1.join(' | ')}); el nombre de la barra va oculto a lectores (${r.barra})`, 'X125');
   comprobar(r.repetidos === 0, `N9.88 (A7): ningún disco aparece dos veces entre tarjetas y discografía (repetidos ${r.repetidos})`, 'X125');
-  comprobar(new Set(r.ordenes).size === r.ordenes.length, `N9.88 (A8): los controles de orden tienen nombres distintos (${r.ordenes.join(' | ')})`, 'X125');
+  comprobar(r.ordenes.length >= 1 && r.ordenes.every(Boolean) && new Set(r.ordenes).size === r.ordenes.length, `N9.88 (A8): los controles de orden tienen nombres distintos (${r.ordenes.join(' | ')})`, 'X125');
   await ctx.close();
 }
 // X126 (A5, A6): zonas táctiles (filas de la discografía ≥ 44 px, enlaces del pie de la cabecera ≥ 44 px, nada < 24, selectores ≥ 36) y cabecera móvil ≤ 480 px
@@ -3125,9 +3127,9 @@ if (corre('C') && arch88.length) {
   const ctx = await ctxN9(412); const p = await ctx.newPage();
   const hom = arch88.find(x => x.artistas.length > 1 && x.artistas.filter(a => a.dz).length >= 2);
   if (hom) { await listoArt(p, hom.nombre); await p.waitForSelector('.homonimo', { timeout: 15000 });
-    const r = await p.evaluate(() => [...document.querySelectorAll('.homonimo[data-seccion=homonimo]')].map(h => !!h.querySelector('.a-foto')));
-    const esp = hom.artistas.map(a => !!a.dz);
-    comprobar(r.length === esp.length && r.every((v, i) => v === esp[i]), `N9.88 (A9): «${hom.nombre}»: cada artista con foto si tiene dato (${r.join(',')} = ${esp.join(',')})`, 'X127');
+    const r = await p.evaluate(() => [...document.querySelectorAll('.homonimo[data-seccion=homonimo]')].map(h => +(h.querySelector('a.a-foto[href*="deezer.com/artist/"]')?.href.split('/').pop() || 0)));
+    const esp = hom.artistas.map(a => a.dz && a.dz.foto !== '' ? a.dz.id : 0);
+    comprobar(r.length === esp.length && r.every((v, i) => v === esp[i]), `N9.88 (A9): «${hom.nombre}»: cada artista con su foto de Deezer si la tiene, y no la del otro (${r.join(',')} = ${esp.join(',')})`, 'X127');
   } else comprobar(true, 'N9.88 (A9): sin homónimos con foto en los datos de la prueba (nada que medir)', 'X127');
   const conMb = arch88.find(x => x.artistas.length === 1 && x.artistas[0].mbid);
   if (conMb) { await listoArt(p, conMb.nombre);
@@ -3193,7 +3195,7 @@ if (corre('C') && arch88.length) {
       comprobar(o.enCab && dz && buscas.length === 4 && o.otras.every(e => /noopener/.test(e.rel) && e.t === '_blank' && e.h >= 44) && buscas.every(e => e.href.includes(encodeURIComponent(grp.nombre))),
         `N9.99: al final de la página, «Buscar en otras webs» (${buscas.length} búsquedas con el nombre del artista) y Deezer, todos ≥ 44 px y noopener`, 'X250'); }
     if (sinDz) { await listoArt(p, sinDz.nombre); const r = await leer();
-      comprobar(!r.foto && r.mono.length === 1 && !r.enl.some(e => e.k === 'deezer'), `N9.99: sin dato de Deezer, «${sinDz.nombre}» lleva monograma «${r.mono}» en lugar de un hueco, sin enlace a Deezer`, 'X250'); }
+      comprobar((r.foto !== (r.mono.length === 1)) && !r.enl.some(e => e.k === 'deezer') && await p.locator('a.a-foto[href*="deezer"]').count() === 0, `N9.99: sin dato de Deezer, «${sinDz.nombre}» lleva la portada de su último disco (${r.foto}) o su inicial («${r.mono}») en lugar de un hueco, sin enlace a Deezer`, 'X250'); }
     // la foto que no carga se cambia por el monograma (se simula con la petición a Deezer rota)
     if (grp) { await ctx.route(u => /api\.deezer\.com|dzcdn\.net/.test(u.href), r => r.abort()); await listoArt(p, grp.nombre); await p.waitForTimeout(800); const r = await leer();
       comprobar(!r.foto && r.mono.length === 1, `N9.99: si la foto de Deezer no carga, el monograma «${r.mono}» ocupa su sitio`, 'X250'); }
@@ -3216,8 +3218,8 @@ if (corre('C') && arch88.length) {
     if (sinOr) { await listoArt(p, sinOr.nombre); const m = await p.evaluate(() => document.querySelector('.a-sin-dato')?.textContent || '');
       comprobar(/MusicBrainz/.test(m), `N9.99: artista sin origen ni año («${sinOr.nombre}») lo dice: «${m.trim()}»`, 'X252'); }
     const sinMb = arch88.find(x => x.artistas.length === 0 && x.d && x.d.length);
-    if (sinMb) { await listoArt(p, sinMb.nombre); const m = await p.evaluate(() => ({ t: document.querySelector('.a-sin-mb')?.textContent || '', href: document.querySelector('.a-sin-mb a')?.href || '', foto: !!document.querySelector('.artista-cab .a-mono'), tarjetas: document.querySelectorAll('.rejilla .tarjeta').length }));
-      comprobar(/MusicBrainz/.test(m.t) && /musicbrainz\.org\/search/.test(m.href) && m.foto && m.tarjetas > 0, `N9.99: «${sinMb.nombre}» sin ficha: explica el motivo, enlaza a buscarlo en MusicBrainz, lleva monograma y enseña sus ${m.tarjetas} discos`, 'X252'); }
+    if (sinMb) { await listoArt(p, sinMb.nombre); const m = await p.evaluate(() => ({ t: document.querySelector('.a-sin-mb')?.textContent || '', href: document.querySelector('.a-sin-mb a')?.href || '', foto: !!document.querySelector('.artista-cab :is(.a-mono, .a-foto:not(.a-foto-espera))'), tarjetas: document.querySelectorAll('.rejilla .tarjeta').length }));
+      comprobar(/MusicBrainz/.test(m.t) && /musicbrainz\.org\/search/.test(m.href) && m.foto && m.tarjetas > 0, `N9.99: «${sinMb.nombre}» sin ficha: explica el motivo, enlaza a buscarlo en MusicBrainz, lleva foto o monograma y enseña sus ${m.tarjetas} discos`, 'X252'); }
     const cual = (uno(a => a.discografia.length >= 3) || arch88[0]).nombre;
     let corta = true; await ctx.route(u => u.pathname.includes('/data/artistas/') && corta, r => r.fulfill({ status: 500, body: '' }));
     await p.goto(BASE + '?artista=' + encodeURIComponent(cual) + '&desde=2000-01-01', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-seccion=a-ficha-error]', { timeout: 20000 }).catch(() => {});
