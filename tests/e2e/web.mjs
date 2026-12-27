@@ -2831,7 +2831,7 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
   await p.waitForFunction(() => [...document.querySelectorAll('#contenido .tarjeta img')].some(i => i.naturalWidth), null, { timeout: 8000 }).catch(() => {});
   const f = await p.evaluate(async () => {
     const c = [...document.querySelectorAll('#contenido .tarjeta')].find(x => x.querySelector('img')?.naturalWidth); if (!c) return null;
-    abrirFicha(c.dataset.id); await new Promise(requestAnimationFrame);      // lo primero que se ve: si el detalle ya estaba preparado, la ficha se completa antes de pintarse
+    abrirFicha(c.dataset.id); while (!document.querySelector('#ficha').open) await new Promise(requestAnimationFrame);      // lo primero que se ve (N9.697: el disco espera un instante a sus datos y sale entero)
     const una = document.querySelector('#ficha .f-portada img'); const t0 = performance.now();
     while (performance.now() - t0 < 6000 && !(document.querySelector('#ficha .f-cuerpo:not([aria-busy])')?.childElementCount)) await new Promise(r => setTimeout(r, 30));
     return { sigue: !!una && una.isConnected && una === document.querySelector('#ficha .f-portada img'), fotos: document.querySelectorAll('#ficha .f-portada img').length };
