@@ -885427,6 +885427,27 @@
 "rg_total": 6,
 "wd_visto": 2
 },
+"6752d176-45fb-49e1-9bbc-d4e1ee0738f7": {
+"discografia": [
+{
+"a": "1968",
+"rg": "356dfd38-0bb0-33d7-86a7-bd7bd831adf5",
+"t": "Harumi",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Harumi",
+"origen": {
+"pais": "JP",
+"tipo": "Person",
+"wikidata": "Q112196122"
+},
+"rg_leidos": 1,
+"rg_total": 1,
+"wd_visto": 2
+},
 "67553ded-a6c1-45e6-89f9-b439612c9f75": {
 "discografia": [
 {
@@ -996774,6 +996795,25 @@
 "rg_total": 7,
 "wd_visto": 2
 },
+"72688d61-fc59-4597-abe0-c858c60fff0c": {
+"discografia": [
+{
+"a": "2006",
+"rg": "e342e7e9-be5a-3fc8-9be7-6370ba6b9ad7",
+"t": "Great Good Fortune",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Matt Hartke",
+"origen": {
+"tipo": "Person"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "726f52d0-8dfd-413a-9466-7967923077dd": {
 "discografia": [
 {
@@ -1037235,6 +1037275,22 @@
 "rg_total": 8,
 "wd_visto": 2
 },
+"767b246c-e883-441f-8c30-7a0c31b7ad7e": {
+"discografia": [],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Kamizol-K",
+"origen": {
+"genero": [
+"hardcore"
+],
+"pais": "FR",
+"tipo": "Group"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "767ed4e4-3846-4777-9a62-c9e4f13adbef": {
 "discografia": [
 {
@@ -1052907,6 +1052963,88 @@
 },
 "rg_leidos": 23,
 "rg_total": 23,
+"wd_visto": 2
+},
+"78fad453-6853-4c74-9237-e5160afd9db0": {
+"discografia": [
+{
+"a": "2009",
+"rg": "2573fe21-5444-464a-82ed-93d6824f5b3a",
+"t": "Dock Boggs 1966",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "da1a6dbb-6ceb-4b3b-a2b7-1198201b09a3",
+"sec": [
+"Compilation"
+],
+"t": "His Twelve Original Recordings",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "d0b07772-2605-4349-8916-1fc21ad54d65",
+"t": "Dock Boggs",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "699d282d-8606-3546-954d-1d4de2e91c75",
+"sec": [
+"Compilation"
+],
+"t": "His Folkways Years (1963-1968)",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "7644e154-7b10-3786-aea9-8bb1ae34384b",
+"sec": [
+"Compilation"
+],
+"t": "Country Blues: Complete Early Recordings (1927-29)",
+"tipo": "Album"
+},
+{
+"a": "1965",
+"rg": "8a28aa56-f4ac-4594-82ac-1c055a722a77",
+"sec": [
+"Interview"
+],
+"t": "Excerpts From Interviews With Dock Boggs, Legendary Banjo Player and Singer",
+"tipo": "Album"
+},
+{
+"a": "1965",
+"rg": "9239bf61-dfd3-4ddb-9e55-2a3d47d02d82",
+"t": "Dock Boggs, Vol. 2",
+"tipo": "Album"
+},
+{
+"a": "1964",
+"rg": "dd01d57e-a37a-4a04-946b-45713663ca28",
+"t": "Dock Boggs: Legendary Singer and Banjo Player",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Dock Boggs",
+"origen": {
+"fin": "1971",
+"genero": [
+"contemporary-folk",
+"bluegrass",
+"acoustic-blues"
+],
+"inicio": "1898",
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q1233734"
+},
+"rg_leidos": 12,
+"rg_total": 12,
 "wd_visto": 2
 },
 "78fcc713-214b-4f04-a84e-af800e2d34ba": {
@@ -1111902,6 +1112040,125 @@
 },
 "rg_leidos": 2,
 "rg_total": 2,
+"wd_visto": 2
+},
+"80dceebd-2e4f-48ef-8520-e221fb1a6497": {
+"discografia": [
+{
+"a": "1994",
+"rg": "3445e229-4779-38cd-8c73-eed8ed1bbf0e",
+"sec": [
+"Live"
+],
+"t": "Screaming Blue Murder",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "dcaae06c-e204-37ca-bc35-1ad0e6dc62a5",
+"t": "Nothin’ but Trouble",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "65e1abf8-9096-4e5e-b256-ba93c900cb21",
+"sec": [
+"Live"
+],
+"t": "Dancing in the Moonlight",
+"tipo": "Album"
+},
+{
+"a": "1989",
+"rg": "afdbcad1-0001-3c56-9752-f0e0150963a7",
+"t": "Blue Murder",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Blue Murder",
+"origen": {
+"ciudad": "Los Angeles",
+"fin": "1994",
+"genero": [
+"classic-hard-rock"
+],
+"inicio": "1988",
+"miembros": [
+{
+"d": "1987",
+"h": "1990",
+"m": "ba2a6b88-f467-48d0-a503-5f098aefd54e",
+"n": "Carmine Appice"
+},
+{
+"d": "1987",
+"h": "1987",
+"m": "0b406e6d-a81b-45ee-bef2-2df2a6c63859",
+"n": "Cozy Powell"
+},
+{
+"d": "1987",
+"h": "1994",
+"m": "978ae39b-edb8-449f-b53e-d0e7260f7ac5",
+"n": "John Sykes"
+},
+{
+"d": "1987",
+"h": "1987",
+"m": "43e9db57-4ac3-4979-9234-220ce711628f",
+"n": "Ray Gillen"
+},
+{
+"d": "1987",
+"h": "1991",
+"m": "02f8e7b5-3ac4-4295-abb7-de33500befa7",
+"n": "Tony Franklin"
+},
+{
+"d": "1988",
+"h": "1988",
+"m": "491470ea-797d-4d33-b14c-1a6a72827274",
+"n": "Tony Martin"
+},
+{
+"d": "1991",
+"h": "1991",
+"m": "681879fa-f342-4572-b404-3c637e14aa86",
+"n": "Anders Johansson"
+},
+{
+"d": "1991",
+"h": "1993",
+"m": "cdb1fd86-e990-41ee-a5e1-72296a823773",
+"n": "Kelly Keeling"
+},
+{
+"d": "1991",
+"h": "1994",
+"m": "7d1ebc92-1be4-4d3e-a939-c7a59025ff40",
+"n": "Marco Mendoza"
+},
+{
+"d": "1991",
+"h": "1994",
+"m": "6f6a911b-5fea-4da5-b081-ad00c2e8c69a",
+"n": "Nik Green"
+},
+{
+"d": "1991",
+"h": "1994",
+"m": "fb27f095-b5b2-4993-896c-95adf4589716",
+"n": "Tommy O’Steen"
+}
+],
+"pais": "GB",
+"tipo": "Group",
+"wikidata": "Q885814"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "80e1088d-0250-40ea-a732-c9b3401534b6": {
@@ -1208357,6 +1208614,32 @@
 "rg_total": 110,
 "wd_visto": 2
 },
+"8c53b591-dc60-4104-bff8-bc4903ed3418": {
+"discografia": [
+{
+"a": "2021",
+"rg": "187c71d0-f0cb-4418-a9be-01f61d22656d",
+"t": "No Hero",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "1da008e7-627b-4852-99a6-302e92704804",
+"t": "Time To Get Right",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Jessta James",
+"origen": {
+"ciudad": "Bozeman",
+"tipo": "Person"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "8c53d6f8-5e13-4fbb-9fac-107e27a5e4b5": {
 "discografia": [
 {
@@ -1245087,6 +1245370,25 @@
 },
 "rg_leidos": 10,
 "rg_total": 10,
+"wd_visto": 2
+},
+"91b7c330-7ecb-449c-b3ec-d4827219f1f8": {
+"discografia": [
+{
+"a": "2020",
+"rg": "7b584136-5a0e-4f26-a7b2-1ea981be0d57",
+"t": "Life of the Party",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Max Jackson",
+"origen": {
+"tipo": "Person"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "91bb578f-c699-4f1d-ab15-2264391f826a": {
@@ -1391341,6 +1391643,109 @@
 "rg_total": 1,
 "wd_visto": 2
 },
+"a4af0b62-ca53-4c79-9484-4964da5212dd": {
+"discografia": [
+{
+"a": "2022",
+"rg": "d24bf153-1041-4f5b-8753-beb8f9958570",
+"t": "Prophetic Ramblings",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "4119dcef-fdfb-4b20-bd50-2c9c110d1434",
+"sec": [
+"Compilation"
+],
+"t": "Violent Hits",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "9b726091-f11c-4f04-8a54-83033f1f28b7",
+"t": "Violence From the Vault",
+"tipo": "EP"
+},
+{
+"a": "2007",
+"rg": "221a34dc-3f51-4be1-b127-e9a9bcd5e6cc",
+"t": "Revelation: Sick Again",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "990362a7-259d-3302-bc74-164024379aae",
+"sec": [
+"Compilation"
+],
+"t": "Welcome to Violence",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "4b0dba17-0080-3e23-8067-501ab09d011c",
+"t": "...At a Loss",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "8e03a47c-cb41-3d9c-927d-9364b97af94a",
+"t": "The Gospel According... II",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "0cede309-934a-440f-a09a-ba9059b0deee",
+"t": "Unwilling to Explain",
+"tipo": "EP"
+},
+{
+"a": "1994",
+"rg": "6684cd22-b653-3f79-a208-2288f889a98c",
+"t": "Sore",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "c9925b65-c617-3ff9-85fc-c8aaefd0bd1c",
+"t": "To a Frown",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "cbe784d2-5022-49ae-9e65-0db9f35f4f15",
+"t": "Wound",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Buzzov•en",
+"origen": {
+"ciudad": "Wilmington",
+"genero": [
+"doom-metal",
+"thrash"
+],
+"inicio": "1989",
+"miembros": [
+{
+"m": "04cfa591-b49e-434b-99a8-fdb1272bfb00",
+"n": "Dave Collins"
+},
+{
+"m": "f9ebecf0-d5a1-41b7-a733-66503a6a55d8",
+"n": "Ramzi Ateyeh"
+}
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q3647810"
+},
+"rg_leidos": 13,
+"rg_total": 13,
+"wd_visto": 2
+},
 "a4b60b2d-3dec-4c47-a792-6cc1950724ae": {
 "discografia": [
 {
@@ -1426789,6 +1427194,34 @@
 },
 "rg_leidos": 20,
 "rg_total": 20,
+"wd_visto": 2
+},
+"a9b55d81-6931-4e26-a7c5-5ce7be0e76e9": {
+"discografia": [
+{
+"a": "2021",
+"rg": "d81753ef-364d-4598-ba95-1b82166fb48c",
+"t": "DIRT BOY Vol. 2 - EP",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "0dd6874f-60cc-4ff4-b497-8b3c56d8d0ad",
+"t": "DIRT BOY Vol. 1",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Drew Green",
+"origen": {
+"ciudad": "McMinnville",
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q109920242"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "a9be20ac-bb76-43f0-9b52-d756a0d813ae": {
@@ -1521393,6 +1521826,19 @@
 "pais": "DK"
 }
 },
+"b5392403-f9a1-4ccf-bb67-7d7515d4c6a1": {
+"discografia": [],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Bachratten",
+"origen": {
+"pais": "DE",
+"tipo": "Group"
+},
+"rg_leidos": 1,
+"rg_total": 1,
+"wd_visto": 2
+},
 "b539a6db-9884-43d6-8096-94375a28d33b": {
 "discografia": [
 {
@@ -1612981,6 +1613427,14 @@
 "rg_total": 53,
 "wd_visto": 2
 },
+"b9bae587-9f78-40cd-a63d-9b0d26aa36f3": {
+"fecha_ficha": "2026-12-27",
+"nombre": "El Rubio Acordeón",
+"origen": {
+"tipo": "Person"
+},
+"wd_visto": 2
+},
 "b9bdc8af-9641-4958-8eb3-1bead9ff632d": {
 "discografia": [
 {
@@ -1614197,6 +1614651,110 @@
 },
 "rg_leidos": 3,
 "rg_total": 3,
+"wd_visto": 2
+},
+"b9fc4166-4794-489b-ae00-a0d100cb2cc7": {
+"discografia": [
+{
+"a": "2021",
+"rg": "c29beb51-4758-41b1-8f89-765c0bfc66c9",
+"sec": [
+"Compilation"
+],
+"t": "Dani I Godine (Best Of 2014-2021)",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "131a17c3-0fe2-4a5a-b1dd-d15502c16d64",
+"sec": [
+"Compilation"
+],
+"t": "Najdraži... (Best Of 2003-2013)",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "e2e0131c-979b-4d26-93d9-f0802cde0e92",
+"t": "Nebo",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "8cf0fe80-8fa6-4447-b579-54c34c22efd2",
+"sec": [
+"Compilation"
+],
+"t": "Platinum Collection",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "64847c4a-b06c-446b-b6f2-f57f95d7c70d",
+"t": "07",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "ae5085fd-10b0-40bc-87ec-8ed6c22c2421",
+"sec": [
+"Live"
+],
+"t": "Ljubav za ljubav",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "e82fc60e-e88c-4f5e-805a-900d64554794",
+"t": "Ljubav",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "35fc9b24-61e1-4423-9a7e-681f802519f6",
+"sec": [
+"Compilation"
+],
+"t": "Collection",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "c2dc7280-b645-42cd-89a8-724a7ede9265",
+"t": "Nina",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "614ecb76-1f45-4e11-ae19-ec582df2b545",
+"t": "Unique",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "71fdac4d-8ea5-4775-baa5-0780ef86f7bb",
+"t": "Personality",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "35b448ba-d3e0-40d7-90ed-908bacc65530",
+"t": "Godine Nestvarne",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Nina Badrić",
+"origen": {
+"ciudad": "Zagreb",
+"inicio": "1972",
+"pais": "HR",
+"tipo": "Person",
+"wikidata": "Q152506"
+},
+"rg_leidos": 17,
+"rg_total": 17,
 "wd_visto": 2
 },
 "b9ff5a78-cd18-4e79-abb6-0016e92447c6": {
@@ -1627312,6 +1627870,26 @@
 },
 "rg_leidos": 13,
 "rg_total": 13,
+"wd_visto": 2
+},
+"bad26104-e935-4619-81a1-dfc0b8cd1250": {
+"discografia": [
+{
+"a": "2009",
+"rg": "a4e57926-6276-3280-983f-01d5840f4e55",
+"t": "Abacadaë",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Outre Mesure",
+"origen": {
+"pais": "FR",
+"tipo": "Group"
+},
+"rg_leidos": 1,
+"rg_total": 1,
 "wd_visto": 2
 },
 "bae31397-484f-49ac-bb83-e4ec0e4204df": {
@@ -1707275,6 +1707853,22 @@
 "rg_total": 0,
 "wd_visto": 2
 },
+"c2b6be98-05b7-4b2b-8640-a2ef7a1c6ff7": {
+"discografia": [],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Nic Dean",
+"origen": {
+"genero": [
+"soul-blues"
+],
+"pais": "CA",
+"tipo": "Person"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "c2bb745c-1655-463e-aa24-8007578a2d49": {
 "discografia": [
 {
@@ -1757604,6 +1758198,140 @@
 },
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"c8e6dc3a-b5e4-402e-86e8-9080e6482ec8": {
+"discografia": [
+{
+"a": "2016",
+"rg": "8e55fe8b-1ab6-489a-93bf-b78ded228a8d",
+"sec": [
+"Compilation"
+],
+"t": "Crypt of Postmortem Ceremonials",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "80f72631-7d16-4706-97e9-77e2b602068b",
+"t": "Hoagascht",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "ab00ebdf-f494-3130-a6bf-32e5db74a38b",
+"t": "Andacht",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "d0fdf73f-2278-3552-b527-0a5fd76c39a0",
+"t": "Mond",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "37e89f98-07c2-3ae4-969d-e13e680c673f",
+"t": "Zyklus",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "f983ee72-8aaf-3ff9-8767-60869e7be84d",
+"t": "Elixir of Sorrow",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "40846737-be8f-3be4-959e-55f6789601cc",
+"t": "A Haudiga Fluag / Schwarzä Feus & Schwarzäs Isa",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "cde0d4e9-c410-32d9-9fb5-2ac6ca26ce09",
+"t": "Ars Moriendi",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "b7f6684d-fbbc-3b80-8615-5342e0d99149",
+"t": "Of Stargates and Bloodstained Celestial Spheres",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "72359671-1636-36fb-b5a8-63756165ba16",
+"t": "Seelenfeuer",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "6e25594e-f3e9-3fa6-a1ec-274943ace787",
+"t": "Auf einer Wanderung / Durch goldene Spharen",
+"tipo": "EP"
+},
+{
+"a": "1996",
+"rg": "14bea704-6483-3416-9a31-c1c443a79c0d",
+"t": "Weltengänger",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "544ca338-07d5-3922-a86b-63405585e84b",
+"sec": [
+"Demo"
+],
+"t": "Auf Dunklen Schwingen",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "2f67e5a1-fafa-373c-abd1-25f8aa1c8945",
+"sec": [
+"Demo"
+],
+"t": "A Wandering Winterdream Beneath the Cold Moon",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Lunar Aurora",
+"origen": {
+"ciudad": "Rosenheim",
+"fin": "2012",
+"genero": [
+"black-metal"
+],
+"inicio": "1994",
+"miembros": [
+{
+"d": "1994",
+"h": "2012",
+"m": "c1fc8028-a0c2-4376-ae5b-61a62d336e16",
+"n": "Aran"
+},
+{
+"d": "1994",
+"h": "2005",
+"m": "41a5c047-8bf2-47dc-8955-b5b585a45bc6",
+"n": "Whyrhd"
+},
+{
+"d": "1997",
+"h": "2011",
+"m": "d869467a-76fe-4d04-b2c1-5c13d2d1568c",
+"n": "Sindar"
+}
+],
+"pais": "DE",
+"tipo": "Group",
+"wikidata": "Q257581"
+},
+"rg_leidos": 14,
+"rg_total": 14,
 "wd_visto": 2
 },
 "c8eaef90-750a-4aee-ae37-d57181072393": {
@@ -1829700,6 +1830428,69 @@
 },
 "rg_leidos": 4,
 "rg_total": 4,
+"wd_visto": 2
+},
+"d40f942c-8f3f-4abd-97f8-c4aab7b7ddca": {
+"discografia": [
+{
+"a": "2022",
+"rg": "c00b299c-59d6-42b7-891c-426b26d668be",
+"t": "Sleeper",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "3ba5b24b-ea09-4889-950d-ea299137806a",
+"t": "Oldies",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "bd9f4dc8-37e6-41f4-97d6-2ed2e750cafc",
+"t": "L.A. Flame",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "9f90556c-439f-4444-9c7d-24ff8710687e",
+"t": "Going Down Fast",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "df886c44-39c3-4533-96b9-dcd6731aa2e4",
+"t": "Floodlights",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "8d7ae5a5-cc82-403f-af39-9205239bed22",
+"t": "These Holy Days",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "b888d362-55d2-47b2-926b-68175edb1bee",
+"t": "Demos",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Anna Ash",
+"origen": {
+"ciudad": "Michigan",
+"miembro_de": [
+{
+"m": "5c798394-7620-4e87-b1fa-5fed879462fb",
+"n": "Anna Ash and the Family Tree"
+}
+],
+"pais": "US",
+"tipo": "Person"
+},
+"rg_leidos": 9,
+"rg_total": 9,
 "wd_visto": 2
 },
 "d4185b44-d2db-447c-80b0-cc1da207a19b": {
@@ -1928402,6 +1929193,62 @@
 "rg_total": 2,
 "wd_visto": 2
 },
+"e26f1e27-617e-4bc9-bdc8-a4b5cbe7d90c": {
+"discografia": [
+{
+"a": "2022",
+"rg": "2cecdff0-500c-44e7-9e8d-ba3464383015",
+"t": "The Eva EP",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "c350d76e-dfe7-4724-936f-4ba651b6e5f3",
+"t": "Happy Birthday",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "c348d010-88de-4d94-b8dd-f50506c6639b",
+"t": "Highway Hypnosis",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "5e079366-2011-4963-bc51-a44d3888ef4a",
+"t": "It’s a Myth",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "d85b066a-42cb-4972-8447-fe3bf3892acc",
+"t": "Gymnastics",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Sneaks",
+"origen": {
+"ciudad": "Silver Spring",
+"genero": [
+"post-punk"
+],
+"inicio": "2014",
+"miembro_de": [
+{
+"m": "3237fbf6-8b0f-4c19-b413-af0b4f038329",
+"n": "Young Trynas"
+}
+],
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q65030074"
+},
+"rg_leidos": 10,
+"rg_total": 10,
+"wd_visto": 2
+},
 "e2764c1d-2f6c-4969-9932-2f792435955d": {
 "discografia": [
 {
@@ -1975769,6 +1976616,31 @@
 },
 "rg_leidos": 0,
 "rg_total": 0,
+"wd_visto": 2
+},
+"e92fe8de-9198-402c-a107-579a57009fe9": {
+"discografia": [
+{
+"a": "2020",
+"rg": "aaf31bf9-16e6-410a-bb87-884fd6733977",
+"t": "Good Days",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "62a8bab6-3af9-4c41-a83c-31441576725b",
+"t": "Get to Know You",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Cody Francis",
+"origen": {
+"tipo": "Person"
+},
+"rg_leidos": 11,
+"rg_total": 11,
 "wd_visto": 2
 },
 "e92fff48-173f-46d0-b11c-d28205840d28": {
@@ -2063336,6 +2064208,26 @@
 "rg_total": 23,
 "wd_visto": 2
 },
+"f556bd09-3164-4ea4-97da-7cddad59deaa": {
+"discografia": [
+{
+"a": "2021",
+"rg": "be261da9-e183-4ce7-be06-a544268bcafe",
+"t": "City Sessions",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "Citycreed",
+"origen": {
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
+"wd_visto": 2
+},
 "f55859c9-0642-47dc-8c68-4aa2db484b23": {
 "discografia": [
 {
@@ -2063970,6 +2064862,32 @@
 },
 "rg_leidos": 3,
 "rg_total": 3,
+"wd_visto": 2
+},
+"f575e07c-ccce-4b3f-a592-6c99d5f12441": {
+"discografia": [],
+"fecha_discografia": "2026-12-27",
+"fecha_ficha": "2026-12-27",
+"nombre": "The Something Specials",
+"origen": {
+"genero": [
+"indie-rock"
+],
+"miembros": [
+{
+"m": "88c3a7e4-b2bc-4723-803c-819adaf68ef6",
+"n": "Josh Augustin"
+},
+{
+"m": "b6db1174-cbaa-4699-bd93-2ab12fbfeff8",
+"n": "Nathan Slone"
+}
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "f581829b-aa98-4800-8c69-9da9ef121391": {

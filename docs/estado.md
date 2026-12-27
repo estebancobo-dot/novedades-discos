@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-27 03:49 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T23:57:53+00:00.
+Escrito solo el 2026-12-27 04:24 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T23:57:53+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
@@ -22,7 +22,7 @@ Escrito solo el 2026-12-27 03:49 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-27 00:51 UTC: fase **artistas** (7 de 14). Faltan: sellos, informe, portadas, web, referencias, validar, auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-27 00:51 UTC: fase **—** (7 de 14). Faltan: sellos, informe, portadas, web, referencias, validar, auditoria.
 
 ## Qué falta para terminar
 
@@ -45,10 +45,10 @@ Escrito solo el 2026-12-27 03:49 UTC (proceso y validación: `python -m scraper.
 
 Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o casi nunca acierta).
 
-- 🟢 **MusicBrainz**: 14550 de 16903 fichas con país de origen (86,1 %) · última carga: 1376 peticiones, 35 errores
-- 🟢 **ListenBrainz**: 14816 de 16109 artistas con oyentes (92,0 %) · última carga: 47 peticiones, 0 errores
-- 🟢 **Deezer**: 14908 de 18547 artistas con seguidores (80,4 %) · última carga: 1 peticiones, 0 errores
-- 🟢 **Wikidata**: 5262 de 5906 biografías con texto (89,1 %) · última carga: 11 peticiones, 0 errores
+- 🟢 **MusicBrainz**: 14958 de 17361 fichas con país de origen (86,2 %) · última carga: 324 peticiones, 13 errores
+- 🟢 **ListenBrainz**: 15226 de 16545 artistas con oyentes (92,0 %) · última carga: 746 peticiones, 0 errores
+- 🟢 **Deezer**: 15274 de 19204 artistas con seguidores (79,5 %) · última carga: 995 peticiones, 0 errores
+- 🟢 **Wikidata**: 5462 de 6140 biografías con texto (89,0 %) · última carga: 10 peticiones, 0 errores
 - 🟢 **TheAudioDB**: 2094 de 10214 artistas con género o estilo (20,5 %)
 
 ## Tus peticiones pendientes
