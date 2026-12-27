@@ -2027,6 +2027,12 @@
     }
    },
    "peticiones": 0
+  },
+  "validar": {
+   "estado": "en_curso",
+   "inicio": "2026-12-27T21:05:14+00:00",
+   "segundos": 0,
+   "estimado_seg": 29
   }
  },
  "ejecucion": {
