@@ -283,7 +283,8 @@ def fuentes_sin_frescura(discos: list, fuentes: dict, hoy: dt.date, minimo_dias:
         fs = sorted(dt.date.fromisoformat(f) for f in fechas.get(i, ()))
         if len(fs) < 4:
             continue
-        vacios = meses_perdidos(meses[i], hoy)
+        desde = ((fe.get("paginacion") or {}).get("anios") or {}).get("desde")      # un calendario que se lee desde 2026: los tres discos de 2025 que se le cruzan no son «meses de alrededor»
+        vacios = meses_perdidos({m: n for m, n in meses[i].items() if not isinstance(desde, int) or m >= str(desde)}, hoy)
         if vacios:
             avisos.append(f"{i}: casi nada en {', '.join(vacios)}, y sí en los meses de alrededor")
         mediana = _mediana([(b - a).days for a, b in zip(fs, fs[1:])]) or 1

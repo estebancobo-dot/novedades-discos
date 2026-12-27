@@ -99,7 +99,7 @@ def titulos_de_noticia(c):
         return R("fallo", len(colados), "titulares de noticia publicados como discos", colados)
     fuera = [texto(d) for d in getattr(c, "no_discos", [])]
     if fuera:
-        return R("aviso", len(fuera), "no son discos o repiten identificador: siguen en los datos y la web ya los deja fuera (los quitará la próxima clasificación)", fuera)
+        return R("aviso", len(fuera), "la web no los enseña y siguen en los datos: recopilatorios, bandas sonoras y EP según el título o la reseña, títulos en otro alfabeto y discos que nadie más confirma", fuera)
     return R("aviso" if dudosos else "ok", len(dudosos), "títulos con palabras de titular (revisar si son discos)", dudosos)
 
 
