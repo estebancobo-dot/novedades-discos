@@ -22,9 +22,9 @@ function eventosContenido() {
       r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
     const f = e.target.closest("button[data-semana]"); if (f) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: f.dataset.hasta, }); mostrar(); return; }
     if (e.target.closest("[data-compartir-sello]")) { compartir(estado.sello, estado.sello, location.href); return; }
-    const sg = e.target.closest("[data-sub-pagina]"); if (sg) { nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([sg.dataset.subPagina]), desde: "", hasta: "" }); mostrar(); return; }
+    const sg = e.target.closest("[data-sub-pagina]"); if (sg) { nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([sg.dataset.subPagina]) }); mostrar(); return; }
     const v = e.target.closest(".ver-todo[data-ver]");
-    if (v) { e.preventDefault(); nuevoPaso(); Object.assign(estado, JSON.parse(v.dataset.ver), { }); mostrar(); return; }
+    if (v) { e.preventDefault(); nuevoPaso(); Object.assign(estado, JSON.parse(v.dataset.ver)); RANGO_PREVIO = null; mostrar(); return; }
     const vb = e.target.closest("[data-vista]"); if (vb) { ponerVista(vb.dataset.vista); return; }
     const is = e.target.closest("[data-ir-sello]"); if (is) { irSello(is.dataset.irSello); return; }
     const ir = e.target.closest("[data-ir-artista]"); if (ir) { irArtista(ir.dataset.irArtista); return; }
@@ -47,7 +47,7 @@ function eventosBuscador() {
       const q = e.target.value.trim(); ESCRIBIENDO = false;
       const fuera = estado.artista || estado.generos || ["mejor", "calendario"].includes(estado.orden);
       if (q && (fuera || !estado.q)) { nuevoPaso(); NAV.busca = true; }
-      if (q && fuera) { Object.assign(estado, { artista: "", generos: false, orden: "fecha" }, fechasRecientes()); }
+      if (q && fuera) { Object.assign(estado, { artista: "", generos: false, orden: "fecha", desde: "", hasta: "" }); }
       estado.q = q; mostrar(); }, corta && v.trim() ? 900 : COMPLETO || claveBuscar(v, false) ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
   });
   $("#q").addEventListener("keydown", e => {
@@ -80,7 +80,7 @@ function eventosPanel() {
     detras().forEach(n => n.inert = true);
     $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel();
     if (estado.orden === "mejor" && !anioCargado(String(estado.anio))) cargarAnios([String(estado.anio)]).then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.482: el ranking solo trae sus 100
-    if (estado.orden !== "mejor" && necesitaCompleto()) Promise.all([cargarInicio(), cargarNecesario()]).then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.488: la lista puede estar a medias (se baja según se avanza)
+    // lo que falte lo pide pintarPanel()      // N9.488: la lista puede estar a medias (se baja según se avanza)
     if (INICIO_PENDIENTE || RESTO_PENDIENTE) cargarInicio().then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.95: las cuentas del panel necesitan el inicio
     $("#cerrarFiltros").focus({ preventScroll: true });
   };
@@ -132,13 +132,15 @@ function eventosFiltros() {
   $("#fHasta").onchange = e => { estado.hasta = e.target.value; mostrar(); };
   $("#fSello").onchange = e => { estado.sello = e.target.value.trim(); mostrar(); };
   // «Limpiar» deja la página como al entrar: también la búsqueda, el género de arriba y el artista (antes seguían puestos)
-  $("#limpiar").onclick = () => { clearTimeout(TEMP_Q); ESCRIBIENDO = false; pasoFiltro(); Object.assign(estado, sinFiltros(), fechasRecientes(), { orden: "fecha" }); mostrar(); };
+  $("#limpiar").onclick = () => { clearTimeout(TEMP_Q); ESCRIBIENDO = false; pasoFiltro(); Object.assign(estado, sinFiltros(), { orden: "fecha" }); mostrar(); };
   // U3: nota mínima y solo con reseñas
   $("#notaMin").onclick = e => { const b = e.target.closest("button[data-nmin]"); if (!b) return;
     estado.notaMin = +b.dataset.nmin || 0; mostrar(); };
   $("#unoEnPanel").onchange = e => { estado.unoPorArtista = e.target.checked; mostrar(); };
   $("#conResenas").onchange = e => { estado.conResenas = e.target.checked; mostrar(); };
   $("#misArtistas").onchange = e => { estado.misArtistas = e.target.checked; mostrar(); };
+  // N9.685: al abrir «País» o «Reseñado por» desde la portada se bajan los demás años (al elegir uno harían falta igual) y salen todas las opciones con su número
+  for (const x of document.querySelectorAll("#panel [data-linea=pais], #panel [data-linea=medio]")) x.addEventListener("toggle", () => { if (x.open && !COMPLETO && enPortada()) cargarCompleto().then(() => { if (!$("#panel").hidden) pintarPanel(); }); });
   $("#fPais").onchange = e => { estado.pais = e.target.value; mostrar(); };
   $("#fMedio").onchange = e => { estado.medio = e.target.value; mostrar(); };
   // U2: quitar un filtro activo desde su etiqueta
@@ -146,8 +148,8 @@ function eventosFiltros() {
     const b = e.target.closest("button[data-quitar]"); if (!b) return;
     const [tipo, valor] = b.dataset.quitar.split(":"); pasoFiltro();
     if (tipo === "sub") estado.subs.delete(valor);
-    else if (tipo === "fechas") { estado.desde = restarMeses(HOY, 5); estado.hasta = ""; }
-    else if (tipo === "todo") clearTimeout(TEMP_Q), ESCRIBIENDO = false, Object.assign(estado, sinFiltros(), fechasRecientes());
+    else if (tipo === "fechas") { estado.desde = estado.hasta = ""; }
+    else if (tipo === "todo") clearTimeout(TEMP_Q), ESCRIBIENDO = false, Object.assign(estado, sinFiltros());
     else if (tipo === "q") { estado.q = ""; $("#q").value = ""; }
     else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" || tipo === "pais" || tipo === "medio" ? "" : false;
     mostrar();
@@ -161,7 +163,7 @@ function eventosVista() {
   // el año de «Lo mejor» está en su propia cabecera (W9)
   document.addEventListener("click", e => { const l = e.target.closest("[data-ir-lista]"); if (l) irLista(l.dataset.irLista, l.dataset.anio || estado.anio); });      // N9.643: también desde un disco
   $("#contenido").addEventListener("click", e => {
-    const q = e.target.closest("[data-buscar]"); if (q) { nuevoPaso(); Object.assign(estado, sinFiltros(), { q: q.dataset.buscar, orden: "fecha", desde: "", hasta: "" }); mostrar(); }
+    const q = e.target.closest("[data-buscar]"); if (q) { nuevoPaso(); Object.assign(estado, sinFiltros(), { q: q.dataset.buscar, orden: "fecha" }); mostrar(); }
   });
   $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { pasoFiltro(); estado.anio = e.target.value; estado.listaClase = ""; mostrar(); } });
   document.addEventListener("click", e => { if (e.target.closest("[data-reintentar-carga]")) reintentarCarga(); });      // N9.533: en el aviso fijo o dentro de una pantalla vacía
@@ -226,7 +228,7 @@ function eventosAjustes() {
     if (e.target.closest("button[data-dest-barra]")) { pasoFiltro(); estado.destacados = !estado.destacados; mostrar(); return; }
     const b = e.target.closest("button[data-rapido]"); if (!b) return;
     const [, desde, hasta] = rangosRapidos().find(r => r[0] === b.dataset.rapido); pasoFiltro();
-    Object.assign(estado, { desde, hasta });
+    Object.assign(estado, { desde, hasta, destacados: false });      // también si ya era ese: «Todas» es todo
     if (estado.orden === "mejor") estado.orden = "fecha";
     mostrar();
   };
@@ -302,13 +304,13 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     FAMA_CORTES = datos.fama_cortes || [];
     COMPLETO = !datos.desde_inicio || !datos.anios;            // sin índice de inicio por años: ya está todo
     RESTO_PENDIENTE = !COMPLETO && !!datos.desde_primera;      // N9.102-4.9
-    normalizar(datos.discos);
-    if (RESTO_PENDIENTE && datos.radar_discos) { normalizar(datos.radar_discos); for (const d of datos.radar_discos) if (!POR_ID[d.id]) { POR_ID[d.id] = d; RADAR_EXTRA.push(d); RADAR_PEND.add(d); } }
     for (const [fk, f] of Object.entries(datos.familias))
       for (const g of f.grupos) for (const s of g.subs) {
         const prev = SUB[s.id];
         SUB[s.id] = { ...(prev || s), familias: [...new Set([...(prev?.familias || []), fk])] };
       }
+    normalizar(datos.discos);      // después de SUB: las familias que faltan salen de los subgéneros
+    if (RESTO_PENDIENTE && datos.radar_discos) { normalizar(datos.radar_discos); for (const d of datos.radar_discos) if (!POR_ID[d.id]) { POR_ID[d.id] = d; RADAR_EXTRA.push(d); RADAR_PEND.add(d); } }
     for (const f of Object.values(datos.familias)) for (const g of f.grupos) for (const sb of g.subs)      // N4.18: etiqueta → subgénero (por alias de la taxonomía)
       for (const al of [...(sb.alias || []), claveEtiqueta(sb.nombre || "")]) if (al && !(al in ALIAS_SUB)) ALIAS_SUB[al] = sb.id;
     for (const d of datos.discos) POR_ID[d.id] = d;
@@ -394,13 +396,19 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 // En la primera visita, sw.js empieza cuando la página ya está cargada: se le dice qué fotos y datos se han bajado para que los guarde (si no, la segunda vez se bajaban otra vez)
 if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () =>
   navigator.serviceWorker.controller?.postMessage({ guardar: performance.getEntriesByType("resource").map(r => r.name).filter(u => u.startsWith(location.origin) || u.startsWith("https://coverartarchive.org/")) }), { once: true });
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+// Las fotos ya no pasan por sw.js (mensaje 668): con la pantalla quieta se le dice cuáles han llegado y las guarda sacándolas de la memoria del navegador
+if ("serviceWorker" in navigator && window.PerformanceObserver) { let l = [], tic = 0; const mandar = () => { tic = 0; if (l.length) navigator.serviceWorker.controller?.postMessage({ guardar: l.splice(0) }); };
+  new PerformanceObserver(es => { if (!navigator.serviceWorker.controller) return; for (const e of es.getEntries()) if (e.initiatorType === "img" && /\/portadas-\d+\//.test(e.name) && e.transferSize) l.push(e.name);
+    if (l.length) tic ||= setTimeout(() => alVagar(mandar), 1200); }).observe({ type: "resource", buffered: true });
+  addEventListener("pagehide", mandar); }
+if ("serviceWorker" in navigator) { let ya = false; const poner = () => { if (!ya) { ya = true; navigator.serviceWorker.register("sw.js").catch(() => {}); } }; addEventListener("load", poner); setTimeout(poner, 5000); }
 
 // cabecera que se esconde al bajar y reaparece al subir (solo pantallas estrechas)
 (() => {
   const cab = document.querySelector(".cab");
   if (!cab) return;
-  let ultima = window.scrollY, pendiente = false; const ventanas = document.getElementsByTagName("dialog"), panel = $("#panel");      // (colección viva: buscar en toda la página en cada fotograma, con 1.500 discos, frenaba la bajada)
+  let giro = window.scrollY, pendiente = false;      // `giro`: donde se cambió de sentido. Se cuenta desde ahí y no de un fotograma al siguiente: subiendo despacio la cabecera no volvía nunca (mensaje 672)
+  const ventanas = document.getElementsByTagName("dialog"), panel = $("#panel");      // (colección viva: buscar en toda la página en cada fotograma, con 1.500 discos, frenaba la bajada)
   window.addEventListener("scroll", () => {
     if (pendiente) return;
     pendiente = true;
@@ -408,9 +416,10 @@ if ("serviceWorker" in navigator) addEventListener("load", () => navigator.servi
       const y = window.scrollY, estrecha = window.innerWidth < 760;
       const abierto = [...ventanas].some(d => d.open) || !panel?.hidden;
       if (!estrecha || y < 160 || abierto) cab.classList.remove("oculta");
-      else if (y > ultima + 6) cab.classList.add("oculta");
-      else if (y < ultima - 6) cab.classList.remove("oculta");
-      ultima = y; pendiente = false;
+      else if (y > giro + 8) cab.classList.add("oculta");
+      else if (y < giro - 8) cab.classList.remove("oculta");
+      if (cab.classList.contains("oculta") ? y > giro : y < giro) giro = y;      // sigue en el mismo sentido
+      pendiente = false;
     });
   }, { passive: true });
   cab.addEventListener("focusin", () => cab.classList.remove("oculta"));

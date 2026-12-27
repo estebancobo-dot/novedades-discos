@@ -171,7 +171,7 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
                              {"estado_fuentes": {"rastro": {"candidatos": 9, "faltaban_al_empezar": 0, "total": 1, "ejemplos": ["A – T (leído en f1)"]}}}, "fallo"),
     "fuente_sin_aportacion": ({"estado_fuentes": {"fuentes": {"f1": {"estado": "ok", "aporta": {}}}}},
                               {"estado_fuentes": {"fuentes": {"f1": {"estado": "ok", "aporta": {}, "aviso_aportacion": "3 cargas sin aportar"}}}}, "aviso"),
-    "reglas_y_cache_al_dia": ({"data/estado_pipeline.json": {"contadores": {"a": {"red": 25, "cache": 25}}}}, {"data/estado_pipeline.json": {"contadores": {"a": {"red": 26, "cache": 25}}}}, "aviso"),
+    "reglas_y_cache_al_dia": ({"data/estado_pipeline.json": {"contadores": {"a": {"red": 100, "repetidas": 2}}}}, {"data/estado_pipeline.json": {"contadores": {"a": {"red": 100, "repetidas": 3}}}}, "aviso"),
     # --- la web generada
     "tamano_sitio": ({"site/a": "x" * 84, "umb": SITIO}, {"site/a": "x" * 96, "umb": SITIO}, "fallo"),
     "web_publicada": ({"site/index.html": "x", "web": {"discos": [{}]}}, {"site/index.html": "x", "web": {"discos": []}}, "fallo"),

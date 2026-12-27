@@ -1256,7 +1256,7 @@ fuentes:
 
 - id: bpm_mejores
   activa: false
-  nota: "Apagada el 22-dic-2026: la dirección es ahora otra web (una aplicación para apuntar lo que se escucha), sin sus reseñas ni sus listas; comprobado a mano"
+  nota: "Apagada el 22-dic-2026: rehicieron la web; ya no tiene RSS y su lista la pinta un programa (27-dic: la de 2026 responde 404). Sus reseñas se leen con `bpm_revista`"
   nombre: Beats Per Minute – Top 50 albums
   web: https://beatsperminute.com
   familia: todas
@@ -1489,7 +1489,7 @@ fuentes:
 # ---- K6 (6-dic-2026): fuentes nuevas probadas con `python -m scraper.probar` (candidatas en data/fuentes_candidatas.yaml)
 - id: beatsperminute
   activa: false
-  nota: "Apagada el 22-dic-2026: la dirección es ahora otra web (una aplicación para apuntar lo que se escucha), sin sus reseñas ni sus listas; comprobado a mano"
+  nota: "Apagada el 22-dic-2026: rehicieron la web; ya no tiene RSS y su lista la pinta un programa (27-dic: la de 2026 responde 404). Sus reseñas se leen con `bpm_revista`"
   nombre: Beats Per Minute – reseñas (indie)
   web: https://www.beatsperminute.com
   familia: indiepop

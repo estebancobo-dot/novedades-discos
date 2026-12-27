@@ -55,6 +55,7 @@ const srv = http.createServer((q, r) => {
   for (const v of [1, 2]) { ok(await foto(`${CAA}250#${v}`) === 1, `Cover Art Archive: se ve (${v})`); await p.waitForTimeout(300); }
   ok(caa.length === 1, `Cover Art Archive: la segunda vez sale del móvil (${caa.length} petición)`);
   ok(await foto(CAA + '500') === 1, 'Cover Art Archive sin permiso para guardar: la foto se ve igual');
+  await p.waitForTimeout(3000);      // las portadas-AAAA se guardan un momento después de verse (mensaje 668)
   await ctx.setOffline(true); ok(await get() === 2, 'offline: sirve lo guardado (2)');
   for (const u of FOTOS) ok(await foto(u + '#3') === 1, `sin conexión: se ve la portada ${u.slice(0, 16)}…`); await ctx.setOffline(false);
   // cachés viejas: se borran al activar la nueva versión

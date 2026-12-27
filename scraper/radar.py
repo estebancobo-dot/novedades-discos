@@ -198,6 +198,14 @@ def titulo_base(t: str | None) -> str:
     return normalizar(RX_PARENTESIS.sub("", t or "")) or normalizar(t)
 
 
+def url_buscar_artista(nombre: str) -> str:
+    return f"https://api.deezer.com/search/artist?limit=5&q={urllib.parse.quote(nombre)}"
+
+
+def url_discos_artista(aid) -> str:
+    return f"https://api.deezer.com/artist/{aid}/albums?limit=50"
+
+
 def mismo_artista(titulos: set[str], suyos: set[str]) -> bool:
     """¿Algún disco de esa ficha de Deezer es uno de los que conocemos del artista? Es lo que distingue a dos con el mismo nombre."""
     return bool(titulos & suyos) or any(similitud(a, b) >= 0.86 for a in titulos for b in suyos)
@@ -324,7 +332,7 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
         return d
 
     def fichas(aid) -> list | None:
-        d = json_dz(f"https://api.deezer.com/artist/{aid}/albums?limit=50")
+        d = json_dz(url_discos_artista(aid))
         return None if d is None else d.get("data") or []
 
     def discos_de(aid, nombre, filas: list | None) -> list[Item]:
@@ -356,7 +364,7 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
 
     def buscar(k, nombre) -> list | None:
         """Busca su ficha y la apunta en `ids`. Con varios del mismo nombre elige el que tiene un disco de los nuestros; si no, no se adivina."""
-        d = json_dz(f"https://api.deezer.com/search/artist?limit=5&q={urllib.parse.quote(nombre)}")
+        d = json_dz(url_buscar_artista(nombre))
         if d is None:
             return None
         cands, filas = [a["id"] for a in d.get("data", []) if normalizar(a.get("name")) == k], None

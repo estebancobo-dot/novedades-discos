@@ -69,15 +69,16 @@ test('N9.645 · la tabla de «Lo mejor» se ordena por cualquier columna y vuelv
   await page.locator('th [data-col="puesto"]').click(); await expect.poll(puestos).toEqual(uno);
 });
 
-test('al bajar y volver a subir solo tapa la fila del buscador', async ({ page, datos, isMobile }) => {
+// mensaje 672: N9.564 dejaba solo la fila del buscador; desde el fondo de una lista de años no se podía cambiar de género ni quitar un filtro
+test('al bajar se esconde la cabecera y, al subir un poco y despacio, vuelve entera', async ({ page, datos, isMobile }) => {
   test.skip(!isMobile, 'en escritorio la cabecera se queda entera a propósito');
   await preparar(page);
   for (const caso of ['portada', 'familia', 'mejor']) await test.step(caso, async () => {
     await abrir(page, caso, datos); const fila = page.locator('.cab-fila');
     await page.evaluate(() => scrollTo(0, 900)); await expect(fila, `${caso}: al bajar se esconde`).not.toBeInViewport();
-    await page.evaluate(() => scrollTo(0, 700)); await expect(fila, `${caso}: al subir vuelve`).toBeInViewport({ ratio: 1 });
-    await expect(page.locator('#familias'), `${caso}: los géneros no se quedan pegados`).not.toBeInViewport();
-    expect((await fila.boundingBox()).height).toBeLessThanOrEqual(64);
+    await page.evaluate(async () => { for (let i = 1; i <= 40; i++) { scrollBy(0, -3); await new Promise(r => requestAnimationFrame(r)); } }); await expect(fila, `${caso}: al subir despacio vuelve`).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#familias'), `${caso}: con los géneros`).toBeInViewport();
+    expect((await page.locator('.cab').boundingBox()).height, `${caso}: sin tapar más de la quinta parte`).toBeLessThanOrEqual(165);
   });
 });
 
@@ -198,4 +199,15 @@ test('la reserva de fotos sigue con los discos que llegan después', async ({ pa
   const antes = await mira(); soltar(); await page.waitForFunction(() => !RESTO_PENDIENTE); const despues = await mira();
   expect(antes.pendiente).toBe(true); expect(antes.hay).toBe(antes.tocan);
   expect(despues.tocan).toBeGreaterThan(antes.tocan); expect(despues.hay).toBe(despues.tocan);
+});
+
+test('con los datos llegando despacio, la vista cambia al tocarla y la lista se completa después', async ({ page }) => {
+  let suelta; const llega = new Promise(f => { suelta = f; });
+  await preparar(page); await page.route(/data\/(genero|anio|mes|inicio_resto)/, async r => { await llega; await r.continue(); });
+  await page.goto('./?familia=country'); await expect(page.locator('#contenido .tarjeta').first()).toBeVisible();
+  const lista = page.locator('#contenido [data-vista-sel]:visible').first();
+  if (await lista.count()) await lista.selectOption('tabla'); else await page.locator('#contenido [data-vista="tabla"]:visible').first().click();
+  await expect(page.locator('#contenido .tabla-discos tbody tr').first()).toBeVisible({ timeout: 1000 }); await expect(page.locator('#contenido .barra-lista')).not.toContainText(/\+.*\+/);
+  suelta(); await expect.poll(() => page.locator('#contenido .tabla-discos tbody tr').count()).toBeGreaterThanOrEqual(100);
+  await expect(page.locator('#contenido')).not.toHaveAttribute('aria-busy', 'true');
 });

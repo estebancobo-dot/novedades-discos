@@ -444,3 +444,14 @@ def test_muchos_hilos_a_la_vez_encuentran_siempre_la_pagina_guardada(tmp_path):
     with ThreadPoolExecutor(8) as ex:
         textos = list(ex.map(lambda i: n.get(urls[i // 40 % 12]).texto.endswith(urls[i // 40 % 12]), range(2400)))
     assert all(textos) and red.llamadas == 12
+
+
+def test_se_cuentan_las_paginas_bajadas_dos_veces(nav):
+    """N9.679: pedir a la red la misma dirección dos veces en una fase es gasto; un reintento o una página guardada, no."""
+    Red(nav, lambda p: "bien")
+    nav.get("https://web.example/a")
+    nav.get("https://web.example/a")                          # de la caché
+    nav.get("https://web.example/b", usar_cache=False)
+    assert "repetidas" not in nav.contadores["web.example"]
+    nav.get("https://web.example/a", usar_cache=False)
+    assert nav.contadores["web.example"]["repetidas"] == 1

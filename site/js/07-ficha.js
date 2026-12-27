@@ -440,7 +440,7 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
     + parte("f-fuentes", t("ficha.fuentes"), `<ul class="f-lista">${fuentes}</ul>
       ${d.confianza ? `<p class="aviso confianza" data-confianza="${esc(d.confianza)}">${t("ficha.confianza." + d.confianza, { n: d.confianza_n })}</p>` : ""}${d.idioma ? "" : `<p class="aviso">${t("ficha.idioma_sin_verificar")}</p>`}
       ${proximo && !d.resenas.length ? "" : `<h3>${t("ficha.ver_nota_en")}</h3><div class="enlaces">${otras}</div>`}
-      <p class="a-enlaces">${d.enlaces?.musicbrainz ? `<a class="a-enl" href="${esc(d.enlaces.musicbrainz)}" target="_blank" rel="noopener">${t("ficha.musicbrainz")}</a>` : ""}<a class="a-enl avisar-error" href="${esc(urlAvisoError(d))}" target="_blank" rel="noopener">${t("ficha.avisar_error")}</a></p>`);
+      <p class="a-enlaces">${d.enlaces?.musicbrainz ? `<a class="a-enl" href="${esc(d.enlaces.musicbrainz)}" target="_blank" rel="noopener">${t("ficha.musicbrainz")}</a>` : ""}${/^https:\/\/[a-z-]+\.wikipedia\.org\//.test(d.enlaces?.wikipedia || "") ? `<a class="a-enl" data-enlace="wikipedia" href="${esc(d.enlaces.wikipedia)}" target="_blank" rel="noopener">${t("ficha.wikipedia")}</a>` : ""}<a class="a-enl avisar-error" href="${esc(urlAvisoError(d))}" target="_blank" rel="noopener">${t("ficha.avisar_error")}</a></p>`);
   const yaPintada = diferir && dlg.open && dlg.dataset.id === d.id ? $(".f-portada", dlg) : null;       // N9.500: la portada del esqueleto se queda tal cual (antes se tiraba y se pintaba otra: parpadeo)
   dlg.innerHTML = htmlCab + `<div class="f-cuerpo">${diferir ? "" : htmlCuerpo}</div>${menuFicha()}`;
   const vista = yaPintada?.querySelector("img");
@@ -472,7 +472,7 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
   const filtrarPor = (campo, valor) => {
     if (campo === "artista" && estado.artista && claveArtista(estado.artista) === claveArtista(valor)) { cerrarFicha(); return; }      // ya se está en su página
     nuevoPaso();      // N9.605: el disco conserva su paso: «atrás» vuelve a él y no directamente a la lista
-    Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha" });
+    Object.assign(estado, sinFiltros(), { milista: false, orden: "fecha" });
     if (campo === "sub") estado.subs = new Set([valor]); else estado[campo] = valor;
     $("#q").value = estado.q;
     FICHA_EN_HISTORIAL = false;

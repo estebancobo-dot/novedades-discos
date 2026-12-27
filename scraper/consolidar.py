@@ -403,6 +403,25 @@ def _unir_mismo_deezer(discos: list[dict], equivalentes: dict | None = None) -> 
     return lista, uniones
 
 
+def quitar_bandcamp_ajeno(discos: list[dict]) -> int:
+    """N9.668: MusicBrainz pone a veces a un disco la página de Bandcamp de otro («Amber Road» abría «A Quiet Place For Broken Satellites»). Si dos discos la comparten y
+    la dirección es, palabra por palabra, el título de uno solo, es de ese; los demás se quedan sin ese enlace (y sin la portada que salió de él)."""
+    palabras = lambda t: [p for p in normalizar(t).split() if p != "and"]
+    de, quitados = defaultdict(list), 0
+    for d in discos:
+        if m := re.search(r"/album/([^/?#]+)", (d.get("enlaces") or {}).get("bandcamp") or ""):
+            de[d["enlaces"]["bandcamp"]].append((d, palabras(d.get("titulo") or "") == palabras(m[1].replace("-", " "))))
+    for ds in de.values():
+        if len(ds) > 1 and sum(suyo for _, suyo in ds) == 1:
+            for d, suyo in ds:
+                if not suyo:
+                    del d["enlaces"]["bandcamp"]
+                    if "bcbits.com" in (d.get("portada") or ""):
+                        d["portada"] = d["portada_origen"] = None
+                    quitados += 1
+    return quitados
+
+
 def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
                     dias_identico: int = 200, equivalentes: dict | None = None, dias_subtitulo: int = 60) -> tuple[list[dict], int]:
     """→ (discos sin duplicados, nº de uniones). Con el título idéntico (tras quitar abreviaturas,
@@ -462,6 +481,7 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
     salida, mas = _unir_variantes(salida, umbral, dias, dias_identico, dias_subtitulo, equivalentes)
     salida, erratas = _unir_artista_con_errata(salida)
     salida, deezer = _unir_mismo_deezer(salida, equivalentes)
+    quitar_bandcamp_ajeno(salida)
     return salida, uniones + mas + erratas + al_reves + deezer
 
 

@@ -1,0 +1,102 @@
+// Mensajes 667 a 672: lo que se nota con el dedo y las demás pruebas no veían, porque movían la página por programa y solo miraban si cada foto había llegado.
+//   entrada: la primera pantalla sale entera (cabecera, pestañas, título, textos) en el primer dibujo y nada se mueve después · tira: no crece mientras se arrastra y se para donde la deja el dedo
+//   deprisa: bajando y subiendo de golpe por country de todos los años, la página no cambia de alto ni se queda en blanco · fotos: una foto sin guardar no espera al programa de guardado (sw.js)
+// Uso:  node tests/e2e/gestos.cjs [carpeta=site]      Topes: data/presupuesto_rendimiento.yaml, claves gestos_*
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
+const raiz = path.resolve(process.argv[2] || path.join(__dirname, '../../site'));
+const yaml = fs.readFileSync(path.join(__dirname, '../../data/presupuesto_rendimiento.yaml'), 'utf8'), tope = k => +yaml.match(new RegExp(`^${k}:\\s*([\\d.]+)`, 'm'))[1];
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2' };
+const servidor = http.createServer((q, r) => { let f = path.join(raiz, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (f.endsWith('/')) f += 'index.html';
+  fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream', 'cache-control': 'max-age=600', ...(e ? {} : { 'content-encoding': 'gzip' }) }); r.end(e ? '' : zlib.gzipSync(b, { level: 1 })); }); });
+const fallos = [], comprobar = (ok, texto) => { console.log(`${ok ? '  bien ' : '  FALLA'} ${texto}`); if (!ok) fallos.push(texto); };
+const espera = ms => new Promise(ok => setTimeout(ok, ms));
+// un dedo de verdad: baja, se mueve en `pasos` toques y se levanta; así la página sigue sola con su inercia
+async function dedo(c, x0, y0, x1, y1, pasos = 6) {
+  const t = (type, x, y) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  await t('touchStart', x0, y0);
+  for (let i = 1; i <= pasos; i++) { await t('touchMove', x0 + (x1 - x0) * i / pasos, y0 + (y1 - y0) * i / pasos); await espera(12); }
+  await t('touchEnd');
+}
+const MIRAR = () => {
+  window.__saltos = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) __saltos += e.value; }).observe({ type: 'layout-shift', buffered: true });
+  // cómo está la página la primera vez que se dibuja: lo que falte ahí es lo que aparece «a cachos»
+  const foto = () => { const s = q => (document.querySelector(q)?.textContent || '').replace(/\s/g, ''), v = document.querySelector('.previa .tarjeta[data-dias] , #contenido .tarjeta');
+    window.__entrada = { pestanas: document.querySelectorAll('#familias button').length, titulo: s('#contenido h2 > span').length, disco: s('#contenido .t-titulo').length, fecha: s('#contenido .t-fecha-res').length,
+      vinilo: !!v && !!v.querySelector('img') && !!v.querySelector('.vacia:not(.tono)'), barra: !!document.querySelector('.secciones') }; };
+  requestAnimationFrame(function f() { document.body && getComputedStyle(document.body).display !== 'none' && document.querySelector('.secciones') ? foto() : requestAnimationFrame(f); });
+};
+(async () => {
+  await new Promise(ok => servidor.listen(0, ok)); const URL_BASE = `http://localhost:${servidor.address().port}/`, b = await chromium.launch();
+  const nueva = async (ls = {}, idioma = 'es-ES') => {
+    const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true, locale: idioma, ignoreHTTPSErrors: true });
+    await ctx.addInitScript(MIRAR); await ctx.addInitScript(o => { for (const [k, v] of Object.entries(o)) localStorage.setItem(k, JSON.stringify(v)); }, ls);
+    const p = await ctx.newPage(); return { ctx, p, c: await ctx.newCDPSession(p) };
+  };
+  const lista = p => p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido .tarjeta, #contenido tbody tr'), null, { timeout: 30000 });
+  try {
+    for (const idioma of ['es-ES', 'en-US']) {
+      const { ctx, p, c } = await nueva({}, idioma); console.log(`entrada (${idioma})`); await c.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+      await p.goto(URL_BASE, { waitUntil: 'commit' }); await lista(p); await p.waitForTimeout(1500);
+      const { e, s } = await p.evaluate(() => ({ e: __entrada, s: __saltos }));
+      comprobar(e.pestanas > 3 && e.titulo > 3 && e.disco && e.fecha && e.barra, `al primer dibujo están las pestañas, el título, el disco y su fecha (${JSON.stringify(e)})`);
+      comprobar(!e.vinilo, 'el hueco de una foto que está de camino no es un vinilo'); comprobar(s <= tope('gestos_salto_entrada_max'), `nada se mueve al completarse (${s.toFixed(4)})`);
+      await ctx.close();
+    }
+    { const { ctx, p, c } = await nueva(); console.log('tira horizontal'); await p.goto(URL_BASE); await lista(p);
+      for (const q of ['[data-seccion="semana"] .carril', '.sellos-carril']) {
+        if (!await p.$(q)) continue;
+        await p.evaluate(q => document.querySelector(q).scrollIntoView({ block: 'center', behavior: 'instant' }), q); await p.waitForTimeout(1100);
+        const m = () => p.evaluate(q => { const x = document.querySelector(q), r = x.getBoundingClientRect(); return { ancho: x.scrollWidth, x: x.scrollLeft, y: r.top + r.height / 2 }; }, q), a = await m();
+        // despacio y parando antes de levantar el dedo: sin inercia, la tira se queda donde está el dedo; con «imán» se iba sola al borde del disco siguiente
+        const t = (type, x) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: a.y }] });
+        await t('touchStart', 300); for (let i = 1; i <= 12; i++) { await t('touchMove', 300 - 10 * i); await espera(16); } await espera(250); const conDedo = (await m()).x; await t('touchEnd'); await p.waitForTimeout(700);
+        const d = await m(); comprobar(d.ancho === a.ancho, `${q}: no crece mientras se arrastra (${a.ancho} → ${d.ancho})`); comprobar(d.x > 60 && Math.abs(d.x - conDedo) <= 3, `${q}: se queda donde la deja el dedo (${conDedo} → ${d.x})`);
+      }
+      await ctx.close(); }
+    for (const [estilo, tema, vista] of [['revista', 'light', 'grande'], ['vinilo', 'dark', 'rejilla'], ['escenario', 'dark', 'lista'], ['fanzine', 'light', 'tabla']]) {
+      const { ctx, p, c } = await nueva({ 'nd:estilo': estilo, 'nd:tema': tema, 'nd:vista': vista }); console.log(`country, todos los años, deprisa (${estilo}, ${tema}, ${vista})`);
+      await p.goto(URL_BASE + '?familia=country&desde='); await lista(p); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 });
+      for (let i = 0; i < 6; i++) { await dedo(c, 200, 700, 200, 150); await p.waitForTimeout(260); } await p.waitForTimeout(1500);
+      await p.evaluate(() => { __saltos = 0; const d = document.scrollingElement; let antes = d.scrollHeight; window.__encoge = 0; window.__blanco = 0; window.__cuadros = 0; window.__sigue = true;
+        requestAnimationFrame(function f() { const h = d.scrollHeight; if (h < antes) __encoge++; antes = h; __cuadros++;
+          // trozos a menos de tres pantallas que el navegador puede soltar: vuelve a dibujarlos cuando ya se ven y la pantalla se queda en blanco (hasta el 90 % de un fotograma, medido grabándola)
+          if ([...document.querySelectorAll('.trozo')].some(x => { const r = x.getBoundingClientRect(); return r.bottom > -3 * innerHeight && r.top < 4 * innerHeight && getComputedStyle(x).contentVisibility === 'auto'; })) __blanco++;
+          if (__sigue) requestAnimationFrame(f); }); });
+      for (let i = 0; i < 4; i++) { await dedo(c, 200, 150, 200, 750, 4); await p.waitForTimeout(200); } for (let i = 0; i < 4; i++) { await dedo(c, 200, 700, 200, 120, 4); await p.waitForTimeout(200); } await p.waitForTimeout(500);
+      const r = await p.evaluate(() => { __sigue = false; return { encoge: __encoge, blanco: Math.round(100 * __blanco / __cuadros), saltos: __saltos, medidos: document.querySelectorAll('.trozo.medido').length }; });
+      comprobar(r.encoge <= tope('gestos_encoge_max'), `la página no cambia de alto mientras se mueve (${r.encoge} veces)`); comprobar(r.blanco <= tope('gestos_blanco_pct_max'), `lo que se va a ver ya está dibujado (${r.blanco} % de los fotogramas con algo por dibujar cerca)`);
+      comprobar(r.saltos <= tope('gestos_salto_scroll_max'), `los discos no saltan de sitio (${r.saltos.toFixed(3)})`); await ctx.close();
+    }
+    // mensaje 672: la tabla y la lista siguen solas hasta el final, en orden y sin enseñar un botón; el panel no da un número de discos que no es
+    await Promise.all(['tabla', 'lista'].map(async vista => { const { ctx, p } = await nueva({ 'nd:vista': vista, 'nd:estilo': 'fanzine' }); await p.goto(URL_BASE + '?familia=country&desde='); await lista(p); await p.waitForTimeout(800);
+      const r = await p.evaluate(async () => { const fila = document.querySelector('#contenido .tarjeta, #contenido tbody tr'), foto = fila.querySelector('img, .vacia').getBoundingClientRect(), aire = fila.getBoundingClientRect().height - foto.height, boton = document.querySelector('#mas'), color = boton && getComputedStyle(boton).color;
+        // de golpe a la mitad: se queda ahí; lo que entra por encima de la rueda no arrastra la página
+        scrollTo(0, 9000); await new Promise(ok => setTimeout(ok, 500)); scrollTo(0, 9000); await new Promise(ok => setTimeout(ok, 900)); const arrastra = Math.abs(scrollY - 9000);
+        for (let i = 0; i < 160 && document.querySelector('#mas'); i++) { scrollTo(0, 1e7); await new Promise(ok => setTimeout(ok, 120)); }
+        const ids = [...document.querySelectorAll('#contenido :is(.tarjeta, tbody .abre-ficha)')].map(x => x.dataset.id), f = ids.map(i => POR_ID[i].fecha.slice(0, 7)).filter((_, i) => POR_ID[ids[i]].fecha <= HOY);
+        return { aire, color, arrastra, n: ids.length, total: +document.querySelector('.b-n').textContent.replace(/\D/g, ''), orden: f.every((x, i) => !i || x <= f[i - 1]) }; });
+      comprobar(!r.color || r.color === 'rgba(0, 0, 0, 0)', `${vista}: mientras llega lo siguiente no hay botón a la vista`); comprobar(r.n === r.total && r.n > 1000 && r.orden, `${vista}: llega sola hasta el último disco, en orden (${r.n} de ${r.total})`);
+      comprobar(r.arrastra < 30, `${vista}: al cargar más, la página no se mueve sola (${r.arrastra} px)`); comprobar(r.aire >= 14, `${vista}: las filas no van pegadas (${Math.round(r.aire)} px de aire)`); await ctx.close(); }));
+    // mensaje 675: sin límite de fechas: la portada sigue sola, semana a semana y enteras, hasta el primer disco; también después de abrir un género (que trae años a medias)
+    { const { ctx, p } = await nueva(); console.log('portada, hasta el fondo'); await p.goto(URL_BASE + '?familia=country'); await lista(p); await p.evaluate(() => irSeccion('novedades', {})); await p.waitForTimeout(800);
+      const r = await p.evaluate(async () => { const t0 = performance.now(); while (document.querySelector('#mas') && performance.now() - t0 < 60000) { scrollTo(0, 1e7); await new Promise(ok => setTimeout(ok, 100)); }
+        const semanas = [...document.querySelectorAll('[data-seccion="recientes"] > .semana')].map(s => JSON.parse(s.querySelector('.ver-todo').dataset.ver).desde), porSemana = new Map(), primera = DATOS.discos.reduce((m, d) => d.fecha < m ? d.fecha : m, HOY);
+        for (const d of DATOS.discos) { const k = lunes(d.fecha); if (d.fecha <= HOY) porSemana.set(k, (porSemana.get(k) || 0) + 1); }
+        const mal = [...document.querySelectorAll('[data-seccion="recientes"] > .semana')].filter((s, i) => { const n = new Set([...s.querySelectorAll('[data-id]')].map(x => x.dataset.id)); for (const c of s.querySelectorAll('template')) for (const x of c.content.querySelectorAll('[data-id]')) n.add(x.dataset.id); for (const x of s.querySelectorAll('[data-plegados]')) for (const id of x.dataset.plegados.split(' ').filter(Boolean)) n.add(id); return n.size !== porSemana.get(semanas[i]); }).length;
+        return { n: semanas.length, orden: semanas.every((x, i) => !i || x < semanas[i - 1]), ultima: semanas.at(-1), primera: lunes(primera), mal, todos: DATOS.discos.length === DATOS.total }; });
+      comprobar(r.n > 90 && r.orden && r.ultima === r.primera && r.todos, `la portada llega sola a la primera semana (${r.n} semanas, hasta ${r.ultima}; la primera es ${r.primera})`); comprobar(!r.mal, `cada semana sale con todos sus discos (${r.mal} a medias)`); await ctx.close(); }
+    { const { ctx, p } = await nueva(); console.log('panel de filtros'); await p.route('**/data/{anio,mes,genero}/*', async r => { await espera(1500); await r.continue(); }); await p.goto(URL_BASE + '?familia=country&desde='); await lista(p);
+      const r = await p.evaluate(async () => { const n = () => document.querySelector('#numResultados')?.textContent; document.querySelector('#abrirFiltros').click(); const vistos = new Set(); const t0 = performance.now(); while (performance.now() - t0 < 9000) { vistos.add(n()); if (/\d/.test(n()) && !necesitaCompleto()) break; await new Promise(ok => setTimeout(ok, 50)); }
+        return { vistos: [...vistos], real: FMT.num.format(DATOS.discos.filter(d => pasa(d)).length) }; });
+      comprobar(r.vistos.filter(x => /\d/.test(x)).every(x => x === r.real) && r.vistos.includes(r.real), `el botón solo enseña el número bueno (${r.vistos.join(' → ')}; hay ${r.real})`); await ctx.close(); }
+    { const { ctx, p } = await nueva(); console.log('fotos, con el guardado puesto'); await p.goto(URL_BASE); await lista(p);
+      const puesto = await p.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 15000 }).then(() => true, () => false); comprobar(puesto, 'el programa de guardado se pone solo antes de 15 s');
+      const ruta = await p.evaluate(async () => { const x = await caches.open('portadas-v1'), u = location.origin + '/portadas-2026/prueba.png';
+        const b = await (await fetch('icono-192.png')).blob(); await x.put(u, new Response(b, { headers: { 'content-type': 'image/png' } }));
+        const img = u => new Promise(ok => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = u; });
+        return { guardada: await img(u), sin: (await img(location.origin + '/portadas-2026/no-esta.png'), performance.getEntriesByName(location.origin + '/portadas-2026/no-esta.png')[0]?.workerFinalRouterSource ?? null, performance.getEntriesByName(u)[0]?.workerFinalRouterSource ?? null) }; });
+      comprobar(ruta.guardada, 'una foto guardada sale de lo guardado sin pedirla a la red'); console.log(`    camino de la foto guardada: ${ruta.sin}`); await ctx.close(); }
+  } finally { await b.close(); servidor.close(); }
+  console.log(fallos.length ? `\n${fallos.length} fallos` : '\nTodo bien'); process.exit(fallos.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(2); });

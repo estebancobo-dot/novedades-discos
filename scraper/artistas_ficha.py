@@ -38,7 +38,7 @@ def _cache_http(nav: Navegador, url: str) -> dict | None:
         return None
 
 
-VERSION_FICHA = 2          # N9.100: las fichas guardadas con otra versión se recargan, escalonadas (`wd_max_por_ejecucion`)
+VERSION_FICHA = 3          # 3: con `enlaces` (N9.686). N9.100: las fichas guardadas con otra versión se recargan, escalonadas (`wd_max_por_ejecucion`)
 
 
 def _anio(x) -> str | None:
@@ -87,8 +87,20 @@ def relaciones(info: dict, maxm: int = 30, maxc: int = 20) -> dict:
                               "colaboraciones": orden(colab, maxc)}.items() if v}
 
 
+def enlaces_de(info: dict, cuales: list[str]) -> dict:
+    """{servicio: dirección} de los enlaces del artista en MusicBrainz que están en `cuales` y en su orden: el primero de cada uno, sin los que MusicBrainz da por acabados."""
+    from .musicbrainz import servicio_de
+    res: dict[str, str] = {}
+    for r in info.get("relations") or []:
+        url = (r.get("url") or {}).get("resource") or ""
+        if r.get("ended") or not url.startswith(("https://", "http://")):
+            continue
+        res.setdefault("web" if r.get("type") == "official homepage" else servicio_de(url), url)
+    return {k: res[k] for k in cuales if k in res}
+
+
 def origen(info: dict, tax=None, cfg: dict | None = None) -> dict:
-    """{ciudad, pais (código ISO), tipo, inicio, fin, genero, miembros, miembro_de, colaboraciones, wikidata} a partir de la
+    """{ciudad, pais (código ISO), tipo, inicio, fin, genero, miembros, miembro_de, colaboraciones, wikidata, enlaces} a partir de la
     ficha del artista de MusicBrainz. Lo que MusicBrainz no sabe no se pone (nunca se inventa)."""
     cfg = cfg or {}
     area, inicio = info.get("area") or {}, info.get("begin-area") or {}
@@ -101,7 +113,7 @@ def origen(info: dict, tax=None, cfg: dict | None = None) -> dict:
                if r.get("type") == "wikidata"), None)          # N9.40: enlace a Wikidata (para la biografía de Wikipedia, sin buscar por nombre)
     base = {"ciudad": ciudad, "pais": pais, "tipo": info.get("type"), "inicio": anio, "fin": fin,
             "disuelto": True if vida.get("ended") and not fin else None, "wikidata": wd,
-            "genero": generos_de(info, tax, int(cfg.get("genero_max", 3)))}
+            "genero": generos_de(info, tax, int(cfg.get("genero_max", 3))), "enlaces": enlaces_de(info, cfg.get("enlaces") or [])}
     base.update(relaciones(info, int(cfg.get("max_miembros", 30)), int(cfg.get("max_colaboraciones", 20))))
     return {k: v for k, v in base.items() if v}
 

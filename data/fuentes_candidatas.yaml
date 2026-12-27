@@ -6,12 +6,12 @@ candidatas:
   # --- folk
   - {familia: folk, nombre: Folking.com, url: "https://www.folking.com/feed/", resultado: activada, id: folking, probada: 2026-12-06}
   - {familia: folk, nombre: Folk Radio UK, url: "https://www.folkradio.co.uk/feed/", resultado: descartada, motivo: "su robots.txt no permite leer", probada: 2026-12-06}
-  - {familia: folk, nombre: Folk Alley, url: "https://folkalley.com/feed/", resultado: descartada, motivo: "su robots.txt no permite leer", probada: 2026-12-06}
+  - {familia: folk, nombre: Folk Alley, url: "https://folkalley.com/feed/", resultado: activada, id: folkalley, motivo: "su robots.txt no permite el RSS; sus reseñas se leen de la parte que sí permite", probada: 2026-12-06}
   - {familia: folk, nombre: Fatea Magazine, url: "https://www.fatea-records.co.uk/magazine/feed/", resultado: descartada, motivo: "su RSS responde pero sin entradas", probada: 2026-12-06}
   # --- rock
-  - {familia: rock, nombre: Rock Sins, url: "https://rocksins.com/feed/", resultado: descartada, motivo: "su RSS está vacío (solo carga una pantalla de espera)", probada: 2026-12-06}
+  - {familia: rock, nombre: Rock Sins, url: "https://rocksins.com/feed/", resultado: activada, id: rocksins, motivo: "su RSS está vacío; sus reseñas se leen de la propia web", probada: 2026-12-06}
   - {familia: rock, nombre: Rock Sound, url: "https://www.rocksound.tv/feed", resultado: descartada, motivo: "su robots.txt no permite leer", probada: 2026-12-06}
-  - {familia: rock, nombre: Ultimate Classic Rock, url: "https://www.ultimateclassicrock.com/feed/", resultado: descartada, motivo: "solo noticias de giras y efemérides, sin discos nuevos", probada: 2026-12-06}
+  - {familia: rock, nombre: Ultimate Classic Rock, url: "https://www.ultimateclassicrock.com/feed/", resultado: activada, id: ucr_lanzamientos, motivo: "su RSS solo trae noticias; se lee su calendario de lanzamientos", probada: 2026-12-06}
   - {familia: rock, nombre: Classic Rock Review, url: "https://www.classicrockreview.com/feed/", resultado: descartada, motivo: "reseña discos antiguos y sus titulares no traen artista y título", probada: 2026-12-06}
   - {familia: rock, nombre: MusicRadar rock, url: "https://www.musicradar.com/feeds/tag/rock", resultado: descartada, motivo: "guías de guitarras, no discos", probada: 2026-12-06}
   # --- punk y garage
@@ -20,14 +20,13 @@ candidatas:
   - {familia: punkgarage, nombre: Punk Globe, url: "https://www.punkglobe.com/feed", resultado: descartada, motivo: "revista mensual: sus titulares son secciones, sin artista y título", probada: 2026-12-06}
   - {familia: punkgarage, nombre: New Noise, url: "https://www.newnoise.com/feed/", resultado: descartada, motivo: "no respondió en la prueba (502)", probada: 2026-12-06}
   # --- indie pop
-  - {familia: indiepop, nombre: Beats Per Minute, url: "https://www.beatsperminute.com/feed/", resultado: activada, id: beatsperminute, probada: 2026-12-06}
   - {familia: indiepop, nombre: Under the Radar, url: "https://www.undertheradarmag.com/rss", resultado: descartada, motivo: "pide una verificación a los programas las dos veces que se probó (la segunda, el 24-dic con permiso del usuario); no se insiste", probada: 2026-12-24}
   - {familia: indiepop, nombre: Gorilla vs. Bear, url: "https://www.gorillavsbear.net/feed/", resultado: descartada, motivo: "publica canciones sueltas, no discos", probada: 2026-12-06}
   - {familia: indiepop, nombre: PopMatters, url: "https://www.popmatters.com/feed", resultado: descartada, motivo: "mezcla cine, series y listas; titulares sin artista y título", probada: 2026-12-06}
   - {familia: indiepop, nombre: BrooklynVegan, url: "https://www.brooklynvegan.com/feed/", resultado: descartada, motivo: "su robots.txt no permite leer", probada: 2026-12-06}
   - {familia: indiepop, nombre: Indie Shuffle, url: "https://www.indieshuffle.com/feed/", resultado: descartada, motivo: "mapa web de canciones sueltas", probada: 2026-12-06}
   # --- synth y oscuro
-  - {familia: synthdark, nombre: Post-Punk.com, url: "https://post-punk.com/feed/", resultado: descartada, motivo: "su robots.txt no permite leer", probada: 2026-12-06}
+  - {familia: synthdark, nombre: Post-Punk.com, url: "https://post-punk.com/feed/", resultado: activada, id: postpunk_mejores, motivo: "su robots.txt no permite el RSS; se lee su lista del año, que sí permite", probada: 2026-12-06}
   - {familia: synthdark, nombre: Brutal Resonance, url: "https://www.brutalresonance.com/feed/", resultado: descartada, motivo: "su certificado de seguridad no es válido", probada: 2026-12-06}
   - {familia: synthdark, nombre: Peek-A-Boo Magazine, url: "https://www.peek-a-boo-magazine.be/en/feed/", resultado: descartada, motivo: "la dirección del RSS da 404", probada: 2026-12-06}
   # --- metal

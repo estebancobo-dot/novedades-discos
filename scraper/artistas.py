@@ -31,6 +31,7 @@ from .consolidar import quitar_artistas_especiales
 from .artistas_estado import Estado, Plazo, agotado, huella
 from .http import Bloqueado, Caida, Navegador, guardar_json
 from .musicbrainz import url_ficha
+from .artistas_deezer import numeros_de_musicbrainz
 from .artistas_fama import _fama_dz, _fama_lb, _guardar_fama, _popularidad, fama_artistas
 from .artistas_ficha import VERSION_FICHA, _cache_http, _clave_nombre, _leer_json, _taxonomia, caducado, discografia, discos_por_artista, fecha_repartida, necesita_repaginar, origen, principal, todos
 from .artistas_nombres import aplicar_resueltos, conciliar_nombres, nombres_resueltos, nombres_sin_mbid, resolver_nombres
@@ -306,6 +307,7 @@ def main(argv: list[str] | None = None) -> int:
     fama_p = ruta(R.get("fama_artistas", "data/fama_artistas.json"))
     fama = _leer_json(fama_p, {})
     fama.setdefault("lb", {}), fama.setdefault("dz", {}), fama.setdefault("dz_disco", {})
+    fama["dz_enlace"] = numeros_de_musicbrainz(config, discos)
     candado = threading.Lock()
     registrar_guardado(fama_p, fama, candado)          # N9.301: el `finally` de abajo NO corre con SIGTERM (os._exit): se vacía antes
     from .artistas_metricas import Medidor            # N9.103-5.12: segundos, peticiones, caché y errores de cada trabajo
@@ -355,7 +357,8 @@ def main(argv: list[str] | None = None) -> int:
         if not fama_cfg.get("activo", True):
             return None
         return subpaso("fama_deezer", lambda: [str((d.get("deezer") or {}).get("id") or principal(d)) for d in discos if (d.get("deezer") or {}).get("id") or principal(d)],
-                       W_DZ, lambda pl: _fama_dz(fama_cfg, discos, nav, fama, candado, fama_p, pl))
+                       W_DZ, lambda pl: _fama_dz(fama_cfg, discos, nav, fama, candado, fama_p, pl,
+                                                    _leer_json(ruta(R.get("cache_artistas", "data/cache/artistas.json")), {})))
 
     def mb():
         nombres = lambda: [_clave_nombre(n) for n in nombres_sin_mbid(discos)]

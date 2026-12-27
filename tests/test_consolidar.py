@@ -576,3 +576,15 @@ def test_al_unir_dos_fichas_queda_el_titulo_del_disco_y_no_el_de_la_edicion():
     for orden in (1, -1):
         r, n = unir_duplicados([disco("a", "Noemi Aurora", "Kintsugi (Disaster Version)", fuentes=2), disco("b", "Noemi Aurora", "Kintsugi")][::orden])
         assert n == 1 and r[0]["titulo"] == "Kintsugi" and motivo_no_nuevo(r[0], REGLAS) is None
+
+
+def test_la_pagina_de_bandcamp_de_otro_disco_se_quita_con_su_portada():
+    """N9.668: «Amber Road» abría, y enseñaba, «A Quiet Place For Broken Satellites» (MusicBrainz les pone la misma página)."""
+    from scraper.consolidar import quitar_bandcamp_ajeno
+    d = lambda t, slug, foto="https://f4.bcbits.com/img/a1_10.jpg": {"artista": "A", "titulo": t, "portada": foto, "enlaces": {"bandcamp": f"https://a.bandcamp.com/album/{slug}"}}
+    ajeno, suyo, caa = d("Amber Road", "a-quiet-place"), d("A Quiet Place", "a-quiet-place"), d("Otro", "a-quiet-place", "https://coverartarchive.org/x")
+    assert quitar_bandcamp_ajeno([ajeno, suyo, caa]) == 2
+    assert (ajeno["enlaces"], ajeno["portada"], caa["portada"]) == ({}, None, "https://coverartarchive.org/x") and suyo["enlaces"]["bandcamp"] and suyo["portada"]
+    uno_y_dos, dos = d("Far Out Country I", "far-out-country-i-ii"), d("Far Out Country I & II", "far-out-country-i-ii")
+    assert quitar_bandcamp_ajeno([uno_y_dos, dos]) == 1 and dos["enlaces"]["bandcamp"]
+    assert quitar_bandcamp_ajeno([d("Uno", "x"), d("Dos", "x")]) == 0 and quitar_bandcamp_ajeno([d("Raro", "otro-nombre")]) == 0      # no se sabe de quién es: no se toca

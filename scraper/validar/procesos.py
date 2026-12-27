@@ -14,8 +14,9 @@ from .comun import R, _documentado, _leer, _respuestas, _yaml, comprobacion
 
 @comprobacion
 def reglas_y_cache_al_dia(c):
-    """N9.99: aviso si hay discos clasificados con una versión de reglas (`version_reglas`) distinta de la actual, y si el
-    % de peticiones servidas desde la caché (`contadores` de estado_pipeline.json) baja del mínimo (`validacion.cache_minimo_pct`)."""
+    """N9.99: aviso si hay discos clasificados con una versión de reglas (`version_reglas`) distinta de la actual, y si la última
+    carga bajó de la red la misma página más de una vez en una fase (`repetidas`, tope `repetidas_max_pct`). Hasta el 27-dic miraba qué parte salía de la caché, y no
+    decía nada: 9 de cada 10 peticiones son a servicios que hay que preguntar siempre y lo ya leído ni se pide."""
     from ..clasificar import version_reglas
     actual = version_reglas(c.tax_datos, c.mapeo, c.config.get("reglas"))
     con = [d for d in c.discos if d.get("version_reglas")]
@@ -24,20 +25,17 @@ def reglas_y_cache_al_dia(c):
     if viejos:
         avisos.append(f"{len(viejos)} de {len(con)} discos con reglas de otra versión (la actual es {actual[:8]})")
         ej += [f"{d.get('artista')} – {d.get('titulo')}: {str(d['version_reglas'])[:8]}" for d in viejos[:5]]
-    minimo = float((c.umb.get("reglas_y_cache_al_dia") or {}).get("cache_minimo_pct", 50))
-    e = _leer(c.rutas.get("estado_pipeline", "data/estado_pipeline.json"), None) or {}
-    cont = e.get("contadores") or {}
-    red = sum(v.get("red", 0) for v in cont.values())
-    cache = sum(v.get("cache", 0) + v.get("304", 0) for v in cont.values())
-    pct = None
-    if red + cache >= 50:
-        pct = round(cache / (red + cache) * 100, 1)
-        if pct < minimo and e.get("modo") != "completa":       # una carga completa sale a la red a propósito
-            avisos.append(f"solo el {pct} % de las peticiones vino de la caché (mínimo {minimo:.0f} %)")
+    maximo = float((c.umb.get("reglas_y_cache_al_dia") or {}).get("repetidas_max_pct", 2))
+    cont = (_leer(c.rutas.get("estado_pipeline", "data/estado_pipeline.json"), None) or {}).get("contadores") or {}
+    red, dobles = (sum(v.get(k, 0) for v in cont.values()) for k in ("red", "repetidas"))
+    pct = round(dobles / red * 100, 1) if red >= 50 else None
+    if pct is not None and pct > maximo:
+        avisos.append(f"{dobles} páginas se bajaron más de una vez ({pct} % de las peticiones; tope {maximo:g} %)")
+        ej += [f"{h}: {v['repetidas']} de {v['red']}" for h, v in sorted(cont.items(), key=lambda x: -x[1].get("repetidas", 0))[:5] if v.get("repetidas")]
     if not con and pct is None:
-        return R("sin_datos", None, "ningún disco con version_reglas ni contadores de caché todavía")
-    return R("aviso" if avisos else "ok", {"discos_viejos": len(viejos), "cache_pct": pct},
-             "; ".join(avisos) or f"reglas al día ({actual[:8]})" + (f", caché {pct} %" if pct is not None else ""), ej)
+        return R("sin_datos", None, "ningún disco con version_reglas ni peticiones contadas todavía")
+    return R("aviso" if avisos else "ok", {"discos_viejos": len(viejos), "repetidas_pct": pct},
+             "; ".join(avisos) or f"reglas al día ({actual[:8]})" + (f", páginas bajadas dos veces: {pct} %" if pct is not None else ""), ej)
 
 
 @comprobacion
