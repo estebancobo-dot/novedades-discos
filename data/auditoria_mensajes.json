@@ -2,11 +2,11 @@
  "cuenta": {
   "datos": 183,
   "fallo": 4,
-  "navegador": 35,
+  "navegador": 39,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 65
+  "pendiente": 75
  },
  "peticiones": [
   {
@@ -4628,7 +4628,7 @@
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "X132 · web:X132: pasa en el navegador",
-    "faltan N9.683, N9.675"
+    "faltan N9.675"
    ]
   },
   {
@@ -4640,11 +4640,10 @@
     "X132",
     "X136"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
     "X132 · web:X132: pasa en el navegador",
-    "X136 · web:X136: pasa en el navegador",
-    "faltan N9.683"
+    "X136 · web:X136: pasa en el navegador"
    ]
   },
   {
@@ -4670,11 +4669,10 @@
     "X132",
     "X133"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
     "X132 · web:X132: pasa en el navegador",
-    "X133 · web:X133: pasa en el navegador",
-    "faltan N9.683"
+    "X133 · web:X133: pasa en el navegador"
    ]
   },
   {
@@ -4685,10 +4683,9 @@
    "requisitos": [
     "X132"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
-    "X132 · web:X132: pasa en el navegador",
-    "faltan N9.683"
+    "X132 · web:X132: pasa en el navegador"
    ]
   },
   {
@@ -4700,11 +4697,10 @@
     "P10",
     "X132"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "X132 · web:X132: pasa en el navegador",
-    "faltan N9.683"
+    "X132 · web:X132: pasa en el navegador"
    ]
   },
   {
@@ -4723,7 +4719,217 @@
     "R29 · web:filtros: pasa en el navegador",
     "R29 · web:X48: pasa en el navegador",
     "X48 · web:X48: pasa en el navegador",
-    "faltan N9.685, N9.686"
+    "faltan N9.686"
+   ]
+  },
+  {
+   "id": "Q321",
+   "mensaje": 677,
+   "tambien": [],
+   "pide": "Saber si se han pasado todas las pruebas completas de la web, cómo se ha medido y qué cubre el conjunto de pruebas automáticas",
+   "requisitos": [
+    "R13"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "R13 · coherencia_fuentes: ok (datos)",
+    "R13 · muestra_de_referencia: ok (datos)",
+    "R13 · acuerdo_wikipedia: ok (datos)",
+    "faltan N9.687"
+   ]
+  },
+  {
+   "id": "Q322",
+   "mensaje": 678,
+   "tambien": [],
+   "pide": "Que el final de una lista sea el final de verdad: hoy se llega abajo y luego aparecen discos que no se habían cargado, en todas las vistas",
+   "requisitos": [
+    "X48"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "X48 · web:X48: pasa en el navegador",
+    "faltan N9.688"
+   ]
+  },
+  {
+   "id": "Q323",
+   "mensaje": 680,
+   "tambien": [],
+   "pide": "La cabecera sale muy brusca y es muy grande: unir en algo compacto el número de discos, los géneros y el tipo de vista, con menos sitio para los iconos; revisarla en todas las pantallas, estilos y vistas contra apps y webs conocidas y los pantallazos que tenemos",
+   "requisitos": [
+    "X52"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "X52 · web:X52: pasa en el navegador",
+    "faltan N9.689"
+   ]
+  },
+  {
+   "id": "Q324",
+   "mensaje": 682,
+   "tambien": [],
+   "pide": "Los listados no pueden llamar a Deezer ni a ningún servidor de fuera que se atasque: el funcionamiento normal sirve solo datos nuestros; fuera, solo al pulsar o desplegar algo. Y decir dónde se sigue llamando",
+   "requisitos": [
+    "P10",
+    "X132"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "X132 · web:X132: pasa en el navegador",
+    "faltan N9.691"
+   ]
+  },
+  {
+   "id": "Q325",
+   "mensaje": 685,
+   "tambien": [],
+   "pide": "Publicar primero la cabecera y el final de las listas; después, analizar a fondo todo lo de Deezer (código, pruebas, configuración, procesos y web) y la mejor forma de que aguante fallos y no se note",
+   "requisitos": [
+    "P10",
+    "X48"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "X48 · web:X48: pasa en el navegador",
+    "faltan N9.691"
+   ]
+  },
+  {
+   "id": "Q326",
+   "mensaje": 686,
+   "tambien": [],
+   "pide": "Primero la portada en HD de Cover Art Archive, después las demás alternativas y Deezer la última; datos y fuentes de las imágenes normalizados",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.691, N9.692"
+   ]
+  },
+  {
+   "id": "Q327",
+   "mensaje": 688,
+   "tambien": [],
+   "pide": "Que todo elemento de la web y del código esté modelado y normalizado, también las imágenes, con su origen y cómo se asocian",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.692"
+   ]
+  },
+  {
+   "id": "Q328",
+   "mensaje": 689,
+   "tambien": [],
+   "pide": "Sin dibujos ni arreglos provisionales en las portadas y sin llamar a Deezer; las fichas de disco y artista, inmediatas y guardadas; una solución de verdad que escale",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.691, N9.692"
+   ]
+  },
+  {
+   "id": "Q329",
+   "mensaje": 690,
+   "tambien": [],
+   "pide": "Buscar alternativas a Deezer en todo internet sin dejar información incompleta en la web; revisar el modelo de datos entero; por qué no se puede guardar lo de Deezer",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.691, N9.692"
+   ]
+  },
+  {
+   "id": "Q330",
+   "mensaje": 693,
+   "tambien": [],
+   "pide": "En todas las pantallas, vistas y fichas: revisar a qué enlaza cada una, preparar antes esos datos y fotos (también las nuestras), no volver a pedir lo guardado, usar herramientas ya hechas y probarlo todo",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.691, N9.693"
+   ]
+  },
+  {
+   "id": "Q331",
+   "mensaje": 694,
+   "tambien": [],
+   "pide": "Estado de los bloques, los fallos y todo lo escrito desde las 10:00; por qué los listados enseñan discos con fecha futura, cuál es el límite y si deberían salir solo en Próximos",
+   "requisitos": [
+    "X48"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "X48 · web:X48: pasa en el navegador",
+    "faltan N9.694"
+   ]
+  },
+  {
+   "id": "Q332",
+   "mensaje": 695,
+   "tambien": [],
+   "pide": "Quitar los discos futuros de los listados como se propuso; acabar las tareas de los bloques que se puedan y las de fallos y mejoras; analizar entero el modelo de datos de la web y ponerlo en marcha; decir a qué hay que esperar, cómo están los procesos de datos y sus registros, y si hacen falta más almacenes de fotos",
+   "requisitos": [
+    "X48",
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "X48 · web:X48: pasa en el navegador",
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.692, N9.694"
+   ]
+  },
+  {
+   "id": "Q333",
+   "mensaje": 696,
+   "tambien": [
+    697
+   ],
+   "pide": "Quitar la fila fija de los listados y rehacer la cabecera con un uso moderno; que un disco se abra de una vez, sin entrar a trozos; que la foto del artista no salga vacía la primera vez",
+   "requisitos": [
+    "X48"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "X48 · web:X48: pasa en el navegador",
+    "faltan N9.696, N9.697, N9.698"
+   ]
+  },
+  {
+   "id": "Q334",
+   "mensaje": 699,
+   "tambien": [
+    700,
+    701,
+    702
+   ],
+   "pide": "Una prueba automática de toda la web, con todas sus combinaciones de opciones y aspectos, para que los fallos no los encuentre el usuario; no decir que algo va bien sin haberlo comprobado así",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.699"
    ]
   }
  ]

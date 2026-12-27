@@ -2,15 +2,15 @@
 
 Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/peticiones.yaml` con sus requisitos y con la evidencia real de la última validación (comprobaciones de datos y prueba en navegador). **Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); naranja = falta la prueba; rojo = falla.**
 
-**218 de 320 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
+**222 de 334 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
 
 | Evidencia | Peticiones |
 |---|---:|
-| 🟢 navegador | 35 |
+| 🟢 navegador | 39 |
 | 🟡 solo datos | 183 |
 | ⚪ sin comprobar: solo cita un requisito general | 26 |
 | 🟠 sin prueba | 6 |
-| ⏳ pendiente de una tarea | 65 |
+| ⏳ pendiente de una tarea | 75 |
 | 🔴 falla | 4 |
 | ⛔ rechazada por una regla tuya | 1 |
 
@@ -356,13 +356,27 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q312 | 658 | La lista de géneros se queda como está (no se juntan vecinos); el rediseño de géneros le decepciona: no ha cam | 🟡 solo datos | P10 |
 | Q313 | 659 | Resolver los géneros y no parar | 🟡 solo datos | P10 |
 | Q314 | 667 | Acabar las tareas de los seis bloques; al bajar y subir muy rápido la pantalla parpadea (probarlo con todos lo | ⏳ pendiente de una tarea | P10, X132 |
-| Q315 | 668 | Las imágenes tardan mucho en salir en todas las vistas, mucho peor que antes | ⏳ pendiente de una tarea | X132, X136 |
+| Q315 | 668 | Las imágenes tardan mucho en salir en todas las vistas, mucho peor que antes | 🟢 navegador | X132, X136 |
 | Q316 | 669 | Faltan muchos artistas sin foto | ⏳ pendiente de una tarea | P10 |
-| Q317 | 670 | La página tarda en cargar, no es suave y al entrar se carga a cachos | ⏳ pendiente de una tarea | X132, X133 |
-| Q318 | 671 | La tira horizontal de imágenes tiene un movimiento muy raro | ⏳ pendiente de una tarea | X132 |
-| Q319 | 672 | Fanzine con 2 discos por fila y no 3; las listas y la tabla sin botón de «ver más»; listas con márgenes y port | ⏳ pendiente de una tarea | P10, X132 |
+| Q317 | 670 | La página tarda en cargar, no es suave y al entrar se carga a cachos | 🟢 navegador | X132, X133 |
+| Q318 | 671 | La tira horizontal de imágenes tiene un movimiento muy raro | 🟢 navegador | X132 |
+| Q319 | 672 | Fanzine con 2 discos por fila y no 3; las listas y la tabla sin botón de «ver más»; listas con márgenes y port | 🟢 navegador | P10, X132 |
 | Q320 | 675 | Quitar el límite de 5 meses por defecto; cerrar bien los seis bloques y los fallos y mejoras vistos hoy; la si | ⏳ pendiente de una tarea | P10, R29, X48 |
+| Q321 | 677 | Saber si se han pasado todas las pruebas completas de la web, cómo se ha medido y qué cubre el conjunto de pru | ⏳ pendiente de una tarea | R13 |
+| Q322 | 678 | Que el final de una lista sea el final de verdad: hoy se llega abajo y luego aparecen discos que no se habían  | ⏳ pendiente de una tarea | X48 |
+| Q323 | 680 | La cabecera sale muy brusca y es muy grande: unir en algo compacto el número de discos, los géneros y el tipo  | ⏳ pendiente de una tarea | X52 |
+| Q324 | 682 | Los listados no pueden llamar a Deezer ni a ningún servidor de fuera que se atasque: el funcionamiento normal  | ⏳ pendiente de una tarea | P10, X132 |
+| Q325 | 685 | Publicar primero la cabecera y el final de las listas; después, analizar a fondo todo lo de Deezer (código, pr | ⏳ pendiente de una tarea | P10, X48 |
+| Q326 | 686 | Primero la portada en HD de Cover Art Archive, después las demás alternativas y Deezer la última; datos y fuen | ⏳ pendiente de una tarea | P10 |
+| Q327 | 688 | Que todo elemento de la web y del código esté modelado y normalizado, también las imágenes, con su origen y có | ⏳ pendiente de una tarea | P10 |
+| Q328 | 689 | Sin dibujos ni arreglos provisionales en las portadas y sin llamar a Deezer; las fichas de disco y artista, in | ⏳ pendiente de una tarea | P10 |
+| Q329 | 690 | Buscar alternativas a Deezer en todo internet sin dejar información incompleta en la web; revisar el modelo de | ⏳ pendiente de una tarea | P10 |
+| Q330 | 693 | En todas las pantallas, vistas y fichas: revisar a qué enlaza cada una, preparar antes esos datos y fotos (tam | ⏳ pendiente de una tarea | P10 |
+| Q331 | 694 | Estado de los bloques, los fallos y todo lo escrito desde las 10:00; por qué los listados enseñan discos con f | ⏳ pendiente de una tarea | X48 |
+| Q332 | 695 | Quitar los discos futuros de los listados como se propuso; acabar las tareas de los bloques que se puedan y la | ⏳ pendiente de una tarea | X48, P10 |
+| Q333 | 696 (+697) | Quitar la fila fija de los listados y rehacer la cabecera con un uso moderno; que un disco se abra de una vez, | ⏳ pendiente de una tarea | X48 |
+| Q334 | 699 (+700,701,702) | Una prueba automática de toda la web, con todas sus combinaciones de opciones y aspectos, para que los fallos  | ⏳ pendiente de una tarea | P10 |
 
-## Mensajes que no piden nada (366)
+## Mensajes que no piden nada (376)
 
-674, 673, 666, 665, 664, 663, 662, 661, 660, 657, 656, 655, 654, 652, 650, 649, 648, 647, 646, 645, 644, 643, 639, 638, 637, 633, 630, 629, 628, 624, 623, 622, 620, 615, 613, 612, 611, 607, 606, 604, 601, 600, 599, 598, 596, 593, 592, 589, 586, 585, 584, 582, 581, 580, 579, 578, 576, 575, 574, 571, 570, 569, 568, 567, 566, 560, 557, 554, 551, 549, 543, 541, 539, 538, 533, 532, 529, 525, 514, 509, 508, 504, 503, 354, 353, 303, 491, 490, 487, 485, 482, 481, 480, 475, 474, 473, 472, 471, 468, 462, 458, 457, 455, 454, 449, 447, 443, 441, 435, 421, 416, 417, 413, 414, 415, 408, 409, 410, 411, 406, 404, 405, 403, 402, 401, 400, 399, 398, 397, 396, 395, 394, 393, 390, 391, 392, 386, 387, 388, 389, 384, 385, 383, 382, 380, 381, 379, 378, 377, 376, 375, 373, 372, 371, 370, 369, 367, 366, 365, 364, 363, 361, 359, 358, 357, 356, 355, 352, 351, 350, 349, 348, 347, 346, 345, 344, 343, 342, 341, 338, 337, 336, 335, 334, 333, 332, 331, 330, 329, 328, 327, 326, 325, 324, 323, 322, 321, 320, 319, 318, 317, 316, 315, 314, 313, 312, 311, 310, 309, 308, 307, 301, 299, 295, 294, 291, 290, 289, 288, 286, 285, 284, 283, 282, 280, 279, 277, 276, 275, 273, 272, 271, 269, 268, 267, 264, 261, 258, 255, 253, 249, 248, 244, 240, 239, 238, 237, 231, 230, 229, 228, 227, 226, 225, 224, 223, 222, 220, 219, 217, 216, 215, 214, 213, 209, 208, 5, 7, 12, 162, 163, 165, 166, 167, 169, 170, 171, 173, 174, 176, 177, 178, 179, 180, 181, 183, 184, 185, 186, 187, 189, 190, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140, 149, 150, 151, 152, 153, 155, 157, 158
+703, 698, 692, 691, 687, 684, 683, 681, 679, 676, 674, 673, 666, 665, 664, 663, 662, 661, 660, 657, 656, 655, 654, 652, 650, 649, 648, 647, 646, 645, 644, 643, 639, 638, 637, 633, 630, 629, 628, 624, 623, 622, 620, 615, 613, 612, 611, 607, 606, 604, 601, 600, 599, 598, 596, 593, 592, 589, 586, 585, 584, 582, 581, 580, 579, 578, 576, 575, 574, 571, 570, 569, 568, 567, 566, 560, 557, 554, 551, 549, 543, 541, 539, 538, 533, 532, 529, 525, 514, 509, 508, 504, 503, 354, 353, 303, 491, 490, 487, 485, 482, 481, 480, 475, 474, 473, 472, 471, 468, 462, 458, 457, 455, 454, 449, 447, 443, 441, 435, 421, 416, 417, 413, 414, 415, 408, 409, 410, 411, 406, 404, 405, 403, 402, 401, 400, 399, 398, 397, 396, 395, 394, 393, 390, 391, 392, 386, 387, 388, 389, 384, 385, 383, 382, 380, 381, 379, 378, 377, 376, 375, 373, 372, 371, 370, 369, 367, 366, 365, 364, 363, 361, 359, 358, 357, 356, 355, 352, 351, 350, 349, 348, 347, 346, 345, 344, 343, 342, 341, 338, 337, 336, 335, 334, 333, 332, 331, 330, 329, 328, 327, 326, 325, 324, 323, 322, 321, 320, 319, 318, 317, 316, 315, 314, 313, 312, 311, 310, 309, 308, 307, 301, 299, 295, 294, 291, 290, 289, 288, 286, 285, 284, 283, 282, 280, 279, 277, 276, 275, 273, 272, 271, 269, 268, 267, 264, 261, 258, 255, 253, 249, 248, 244, 240, 239, 238, 237, 231, 230, 229, 228, 227, 226, 225, 224, 223, 222, 220, 219, 217, 216, 215, 214, 213, 209, 208, 5, 7, 12, 162, 163, 165, 166, 167, 169, 170, 171, 173, 174, 176, 177, 178, 179, 180, 181, 183, 184, 185, 186, 187, 189, 190, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140, 149, 150, 151, 152, 153, 155, 157, 158
