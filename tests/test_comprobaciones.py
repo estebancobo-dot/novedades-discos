@@ -41,6 +41,11 @@ real = lambda rel: open(os.path.join(RAIZ, rel), encoding="utf-8").read()
 est = lambda **k: {"estado_fuentes": {"fuentes": {i: {"estado": e, "nombre": i} for i, e in k.items()}}}
 fte = lambda **k: {"fuentes": {"f1": {**BASE["fuentes"]["f1"], **k}}}
 RES = [{"fuente": "f1", "nombre": "F"}]
+MB = lambda x: "-".join(x * n for n in (8, 4, 4, 4, 12))
+def DM(n=1, **k):       # un disco como los guardados de verdad (data/modelo.yaml) y aquello a lo que está unido
+    return D(n, **{"mbid": MB("a"), "mbid_artistas": [MB("b")], "resenas": RES, "fuentes": [{"id": "f1", "nombre": "F", "rol": "resena", "url": "https://x/1"}], **k})
+UNIDO = {"data/artistas.json": {MB("b"): ARTISTA}, "data/fuentes.yaml": 'fuentes: [{id: f1, nombre: F, web: "https://x", rol: resena, lector: rss}]',
+         "data/taxonomia.yaml": "familias: {country: {nombre: C, nombre_corto: C, nombre_en: C, nombre_corto_en: C, grupos: {G: {honky: {nombre: H, nombre_en: H, descripcion: d, descripcion_en: d}}}}}"}
 TERMINOS = {"por_defecto": {"revisado": "2026-10-01"}, "dominios": {}}
 SEMANAL = "on: {workflow_dispatch: {}}\njobs: {recoger: {}}\n"
 def WIKI(g):
@@ -62,8 +67,7 @@ IDIOMAS = lambda en: {"site/i18n/es.json": {"a.b": "{n} discos"}, "site/i18n/en.
 JERGA = lambda t: {"data/respuestas.yaml": json.dumps({"sin_jerga": {"docs": ["d.md"], "prohibidas": ["workflow"]}}), "d.md": t}
 CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar con los malos); las claves con «/» son ficheros
     # --- discos
-    "modelo_de_datos": ({"discos": [D(estado="publicado", mbid="a" * 36, mbid_artistas=["b" * 36], resenas=RES)], "data/modelo.yaml": real("data/modelo.yaml"), "data/artistas.json": {"m1": ARTISTA}},
-                        {"data/modelo.yaml": real("data/modelo.yaml"), "discos": [D(fecha="marzo")]}, "fallo"),
+    "modelo_de_datos": ({"discos": [DM()], **UNIDO}, {"discos": [DM(fecha="marzo")], **UNIDO}, "fallo"),
     "sellos_revisados": ({"discos": [D(1, sello="Epic"), D(2, sello="Sub Pop")], "data/sellos.yaml": "palabras_flojas: [music]"},
                          {"discos": [D(1, sello="Frontiers"), D(2, sello="Frontiers Music")], "data/sellos.yaml": "palabras_flojas: [music]"}, "aviso"),
     "cobertura_campos": ({"discos": [D(sello="Epic")], "umb": {"cobertura_min_pct": {"sello": 90}}}, {"umb": {"cobertura_min_pct": {"sello": 90}}}, "fallo"),
@@ -408,11 +412,12 @@ def test_cobertura_del_universo_con_descartados(vale, pasar):
     vale("cobertura_universo", {"data/universo_mb.json": {}}, "sin_datos", None, "falta data/universo_mb.json")
 
 
-def test_modelo_ids_y_sellos(vale):
-    datos = {"data/modelo.yaml": real("data/modelo.yaml"), "data/artistas.json": {"c" * 36: ARTISTA}}
-    bien = lambda n, **k: D(n, **{"mbid": "a" * 36, "mbid_artistas": ["b" * 36], "resenas": RES, **k})
-    texto = "datos que no cumplen data/modelo.yaml, de 3 discos y 1 artistas; sin unir a su artista 1; unidos a un artista sin ficha todavía 1"
-    vale("modelo_de_datos", {**datos, "discos": [bien(1), bien(2, mbid_artistas=[]), bien(3, mbid_artistas=["c" * 36, "d" * 36])]}, "ok", 0, texto, "d1")
+def test_modelo_ids_y_sellos(vale, pasar):
+    r = pasar("modelo_de_datos", {**UNIDO, "discos": [DM(1), DM(2, mbid_artistas=[], sello="Epic", sello_origen="fuente"), DM(3, mbid_artistas=[MB("c"), MB("d")], sello="Anti")]})
+    assert (r["estado"], r["valor"]) == ("ok", 0) and "de 14 guardados (" in r["detalle"], r
+    assert "discos sin artista 1, con un artista aún sin ficha 1; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 0.0 %, sello 50.0 %" in r["detalle"]
+    r = pasar("modelo_de_datos", {**UNIDO, "discos": [DM(7, subgeneros=["honky", "polka"], resenas=[{"fuente": 5, "nombre": "F"}])]})
+    assert (r["estado"], r["valor"], r["ejemplos"]) == ("fallo", 2, ["resena · disco/d7/0: fuente: 5 is not of type 'string'", "disco.subgeneros → subgenero «polka»: no existe (en 1)"])
     vale("ids_unicos", {"discos": [D(2), D(1), D(2), D(1), D(1), D(3)]}, "fallo", 2, "identificadores de disco repetidos", "d1 ×3", "d2 ×2")
     vale("sellos_revisados", {"discos": [D(1, sello="Frontiers"), D(2, sello="Frontiers Music")], "data/sellos.yaml": "palabras_flojas: [music]"}, "aviso", 1,
          "grupos de sellos con nombre parecido y sin revisar", "Frontiers | Frontiers Music")
@@ -451,8 +456,6 @@ def test_los_limites_de_cada_umbral(vale, pasar):
     assert pasar("reseñas_con_frase", {"fichas": {"a": {"resenas": [{"frase": "Bien"}]}}, "umb": {"frase_min_pct": 101}})["estado"] == "fallo"
     assert pasar("popularidad_discos", {"discos": varios(20), "data/popularidad.json": {"r1": 1}})["estado"] == "ok"                                       # justo el 5 %
     assert pasar("cobertura_portadas", {"discos": [D(1, portada="p"), D(2), D(3)]})["valor"] == 33.3
-    vale("modelo_de_datos", {"data/modelo.yaml": real("data/modelo.yaml"), "discos": [D(7, mbid="a" * 36, mbid_artistas=[], resenas=[{"fuente": 5, "nombre": "F"}])]}, "fallo", 1,
-         "datos que no cumplen data/modelo.yaml, de 1 discos y 0 artistas; sin unir a su artista 1; unidos a un artista sin ficha todavía 0", "d7: fuente: 5 is not of type 'string'")
     vale("duplicados", {"discos": [D(1, mbid="z"), D(2, mbid="z"), D(3, artista="A", titulo="Long Gone"), D(4, artista="A", titulo="LongGone")]}, "fallo", 2,
          "mismo artista y título, o mismo disco de MusicBrainz", "A – LongGone (2026-03-10 y 2026-03-10)", "MusicBrainz z repetido 2 veces")
     hoy = {"artista": "Dolly", "titulo": "Hoy", "nuestro": True, "fecha": HOY.isoformat()}

@@ -432,7 +432,7 @@ function pintarVista() {
   TURNO_PINTADO++;
   PRIORITARIAS = 4; ALTAS = 0; ESCRITOS = 0; FILA = null; olvidarHuecos();
   if (estado.generos) return estado.generos === "sellos" ? pintarSellos() : pintarGeneros();
-  const lista = DATOS.discos.filter(d => pasa(d)); VISTAS.seq = VISTAS.nuevos.length;
+  const lista = losQuePasan(); VISTAS.seq = VISTAS.nuevos.length;
   const main = $("#contenido"); CABECERA = cabeceraActual(); if (estado.sello && lista.length && paginaActual()?.[0] === "sello") $("#tituloPagina").textContent = lista[0].sello;
   main.classList.toggle("lista", VISTA === "lista"); main.classList.toggle("grande", VISTA === "grande");
   main.classList.toggle("tabla", VISTA === "tabla");

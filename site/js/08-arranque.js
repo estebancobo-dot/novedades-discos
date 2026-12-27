@@ -273,7 +273,7 @@ const IDIOMA_LISTO = cargarIdioma(idiomaInicial()).then(() => aplicarTextos()); 
 // N9.95 (B2): con `?artista=` (y sin ficha en la dirección) se piden solo base.json (el inicio sin discos, 7 KB) y el fichero del artista (que lleva sus discos);
 // si alguno falta (publicación antigua, artista sin fichero) se vuelve al camino de siempre: inicio.json.
 const ARTISTA_DIRECTO = new URLSearchParams(location.search).get("artista") && !/disco=/.test(location.hash) ? new URLSearchParams(location.search).get("artista") : "";
-const ARRANQUE = (ARTISTA_DIRECTO ? Promise.all([bajar("data/base.json"), datosArtista(ARTISTA_DIRECTO)]).then(([base, art]) => {
+const ARRANQUE = (ARTISTA_DIRECTO ? Promise.all([bajar("data/base.json"), datosArtista(ARTISTA_DIRECTO).then(x => { pedirFotoArtista(ARTISTA_DIRECTO); return x; })]).then(([base, art]) => {
   // N9.96: sin fichero de ese artista (y con base.json en la publicación) el artista no existe: se enseña vacío con solo base.json, sin bajar el inicio ni los años (1,8 MB)
   if (!art || !art.d) throw new Error("sin discos en el fichero del artista");      // N9.99: sin red (null) o publicación antigua → camino de siempre; un 404 ya es {d: []} (no existe)
   INICIO_PENDIENTE = true; const k = claveArtista(ARTISTA_DIRECTO); ARTISTA_PROBADO.add(k); ARTISTA_LISTO.add(k);
@@ -388,17 +388,19 @@ if ("serviceWorker" in navigator && window.PerformanceObserver) { let l = [], ti
   addEventListener("pagehide", mandar); }
 if ("serviceWorker" in navigator) { let ya = false; const poner = () => { if (!ya) { ya = true; navigator.serviceWorker.register("sw.js").catch(() => {}); } }; addEventListener("load", poner); setTimeout(poner, 5000); }
 
-// La cabecera del móvil (mensaje 680): se queda fija una sola fila (géneros, número, orden y vista; o «←» y el título) y la del nombre y la lupa se va y vuelve pegada al dedo, píxel a píxel.
-// Antes, con subir 8 px bajaban las dos solas, 97 px de golpe
+// La cabecera (mensaje 696): al bajar se esconde ENTERA y al subir vuelve entera, pegada al dedo, píxel a píxel. En el móvil, la página de un artista conserva su barra, que lleva «←».
+// Antes se quedaba siempre fija la fila de los géneros
 const CAB = { el: $(".cab"), alto: 0, sube: 0, y: scrollY };
 function medirCab() {
-  const fila = $(".cab-fila"), h = EN_MOVIL.matches && !CAB.el.classList.contains("buscando") ? fila.offsetHeight : 0;      // 0 si no se ve (artista, sello, búsqueda): su única fila no se mueve
-  CAB.alto = h && h - Math.max(0, parseFloat(getComputedStyle(fila).paddingTop) - 2);      // la franja de la hora del teléfono sigue tapada
+  const quieta = (estado.artista && EN_MOVIL.matches) || CAB.el.classList.contains("buscando");
+  CAB.alto = quieta ? 0 : CAB.el.offsetHeight;
   moverCab(Math.min(CAB.sube, CAB.alto));
 }
 function moverCab(sube, sola) {
-  CAB.sube = sube; CAB.el.classList.toggle("sola", !!sola); CAB.el.classList.toggle("oculta", sube > 0 && sube >= CAB.alto);
-  CAB.el.style.setProperty("--sube", -sube + "px"); CAB.el.style.setProperty("--se-ve", CAB.alto ? 1 - sube / CAB.alto : 1);
+  CAB.sube = sube;
+  CAB.el.classList.toggle("sola", !!sola);
+  CAB.el.classList.toggle("oculta", sube > 0 && sube >= CAB.alto);
+  CAB.el.style.setProperty("--sube", -sube + "px");
 }
 (() => {
   let pendiente = false, quieta, dedo = false, baja = false;
@@ -415,5 +417,5 @@ function moverCab(sube, sola) {
     });
   }, { passive: true });
   addEventListener("resize", medirCab);
-  $(".cab-fila").addEventListener("focusin", () => moverCab(0));
+  CAB.el.addEventListener("focusin", () => moverCab(0));
 })();

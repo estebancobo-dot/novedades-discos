@@ -35,7 +35,7 @@ Los 11 ficheros son scripts normales con `defer` y comparten variables globales:
 ### Pantallas
 - Cada pantalla sirve a un caso de uso de `data/modelo.yaml` (tabla en `docs/requisitos.md`). Si no ayuda a ninguno, no se añade.
 - **Cabecera** (N9.613), en móvil una fila: nombre, lupa y Filtros. En un artista, un género, un sello o una búsqueda: «←», dónde estás, lupa y Filtros (`paginaActual()`); lo que dice el título no se repite como chip.
-  El campo de buscar se abre con la lupa y ocupa la fila. Debajo, la única fila fija al bajar: géneros, número, orden y vista (`ponerMandos`); la otra se va y vuelve con el dedo (`moverCab`, N9.689). Fechas y filtros puestos, fuera de lo fijo. No añadir filas (`listados.spec.cjs`).
+  El campo de buscar se abre con la lupa y ocupa la fila. Debajo, géneros, número, orden y vista (`ponerMandos`). **Al bajar se esconde entera y al subir vuelve con el dedo** (`moverCab`, N9.696): nada fijo encima de una lista. En un artista, en el móvil, y en un disco queda la barra con «←». No añadir filas (`listados.spec.cjs`).
   En el ordenador cabe además el buscador. Sin pasos detrás, «←» sube: de un género a Géneros, de un sello a Sellos.
   Cinco destinos: Novedades, Lo mejor, Explorar (géneros y sellos), Próximos, Mi música. Barra inferior por debajo de 760 px; dentro de la cabecera desde ahí.
 - **Navegación** (N9.616, N9.636; mensajes 545 y 546; `01-base.js`, `NAV` y `mostrar()`, la única puerta para cambiar de pantalla). Dos direcciones. *Hacia dentro*: lista → disco → otro disco → artista; cada uno es un paso y «atrás» (la flecha de la web y la del móvil) deshace
@@ -241,10 +241,9 @@ Lo que queda es el peso de cada foto y que casi todas vienen de fuera: copias pr
 todo. Foto de artista: todo el ancho en AllMusic y RYM, círculo de 170-208 en las otras; aquí todo el ancho (antes 144). Discos del artista: AOTY 120, New Music Tracker 180; aquí 184 (antes 64). Lo mejor: aquí 184 (antes 64).
 **Formas de ver (N9.555):** solo Rate Your Music deja elegir, con cuatro botones; aquí las mismas cuatro, encima del listado: cuadros 184 px, portadas grandes 380 (un disco por fila), lista 88 y compacta 44.
 **Fotos por pantalla (N9.556):** Géneros lleva una portada por género (`caras` en `base.json`), los artistas parecidos su foto (`dz` en el fichero del artista) y el buscador la portada en las sugerencias.
-**Todas las pantallas (N9.557):** `tests/e2e/pantallas` (Playwright Test) recorre 30 pantallas y filtros por las cuatro vistas en cuatro proyectos (móvil en español, en inglés, móvil estrecho y escritorio), con la letra de Android; con `URL=…` mira la publicada, y `publicar.yml` lo hace siempre. Topes: primer disco antes del 48 % de la pantalla y cabecera pegada del 12 % como mucho. Los botones los pone `colocarBotonesVista()` en la fila del título.
+**Todas las pantallas (N9.557):** `tests/e2e/pantallas` (Playwright Test) recorre 30 pantallas y filtros por las cuatro vistas en cuatro proyectos (móvil en español, en inglés, móvil estrecho y escritorio), con la letra de Android; con `URL=…` mira la publicada, y `publicar.yml` lo hace siempre. Topes: primer disco antes del 48 % de la pantalla.
+**La web usada sola (N9.699, `tests/e2e/recorrer.cjs`):** opciones y topes en `data/recorrer.yaml`; todas las parejas en Pruebas y otras mezclas cada noche en la publicada (`recorrer.yml`). Un fallo da la línea que lo repite. **Antes de arreglar algo que se nota, tiene que fallar aquí.** Un disco y un artista salen enteros: se espera un instante a sus datos y su foto (`ESPERA_DISCO`, `ESPERA_ARTISTA`).
 **Sin foto:** «Lo mejor» y las listas de 2019 a 2024 se quedan con texto (22-dic: el usuario no quiere más años); en las de 2025 y 2026, los discos que no están en la web. Cover Art Archive tardó 4,3 s por foto (N9.503).
-**Publicado el 22-dic, antes → después** (Pixel 9a emulado, una medida; ms hasta ver todas las fotos de la pantalla): portada 2.312 → 804, género 2.738 → 1.357, familia 2.620 → 1.205, año 1.504 → 1.029, Lo mejor 1.132 → 929,
-calendario 1.774 → 1.260, buscar 1.336 → 822, artista 1.244 → 980, Mi música 774 → 587, sello 1.601 → 1.136, ficha 1.368 → 298. Géneros no tenía fotos: 1.020. Quedan lentas la portada de los discos que no son nuestros (más de 5 s) y el final de la ficha (2,2 s).
 **Móvil del usuario, medida principal:** Pixel 9a (412 × 923 px, densidad 2,625), Chrome o Brave, 5G o WiFi. La red de 1,6 Mbit/s queda como caso peor.
 **No accesibles con navegador automático (22-dic), no insistir:** Bandcamp, Discogs y Tidal; Qobuz lo prohíbe en `robots.txt`.
 
@@ -277,7 +276,7 @@ Lee los discos y escribe (`data/contratos.yaml:20-24`; rutas en `data/config.yam
 | `data/estado_artistas.json` | estado de cada subpaso: huella, pendientes, minutos | 7 subpasos |
 
 La web los convierte en un fichero por artista (`site/data/artistas/<clave>.json`) y una página fija para buscadores
-(`site/a/<clave>.html`) en `scraper/web/artistas.py`; los pinta `site/js/05-artista.js`. Los sellos usan `scraper/web/entidades.py`.
+(`site/a/<clave>.html`) en `scraper/web/artistas.py`; los pinta `site/js/05-artista.js`.
 
 ### Los siete subpasos
 

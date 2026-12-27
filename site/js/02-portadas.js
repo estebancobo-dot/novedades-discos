@@ -100,7 +100,7 @@ function crecer(porTanda, orden, ordenar, html, anadir) {
   // Si han llegado más discos, la lista se rehace (salvo que cambie algo de lo ya escrito: entonces hay que pintarla entera). También para la reserva de fotos: con la lista vieja se
   // quedaba sin nada que pedir hasta que se escribía otro trozo, y al bajar deprisa faltaban fotos (N9.668)
   const alDia = escritos => {
-    if (mirados !== DATOS.discos.length) { const otra = ordenar(DATOS.discos.filter(d => pasa(d))); mirados = DATOS.discos.length; vale = !orden.slice(0, escritos).some((x, i) => x !== otra[i]); if (vale) orden = otra; }
+    if (mirados !== DATOS.discos.length) { const otra = ordenar(losQuePasan()); mirados = DATOS.discos.length; vale = !orden.slice(0, escritos).some((x, i) => x !== otra[i]); if (vale) orden = otra; }
     return vale;
   };
   VISTAS.lista = n => {
@@ -179,7 +179,7 @@ function listaLarga(orden, ordenar, anadir) {
   let puestos = aSalvo(orden); const contar = () => { estado.tandas = Math.max(1, Math.ceil(puestos.length / discosPorTanda()) - 1); };
   contar();
   VISTAS.lista = () => {
-    const otra = aSalvo(ordenar(DATOS.discos.filter(d => pasa(d)))); if (otra.length < puestos.length || puestos.some((d, i) => d !== otra[i])) return null;
+    const otra = aSalvo(ordenar(losQuePasan())); if (otra.length < puestos.length || puestos.some((d, i) => d !== otra[i])) return null;
     ESCRITOS = Math.max(puestos.length, discosPorTanda()); const mas = otra.slice(puestos.length); if (!mas.length && aMedias()) return null;
     if (mas.length) anadir(mas); puestos = otra; contar(); const m = $("#mas"); if (m) m.dataset.faltan = Math.max(0, (totalPerezoso() ?? puestos.length) - puestos.length);
     return aMedias();

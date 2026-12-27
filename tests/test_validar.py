@@ -143,10 +143,11 @@ def test_titulos_casi_iguales_da_los_dos_discos_y_su_parecido():
 
 
 def test_fallos_del_modelo_dicen_disco_campo_y_motivo():
-    from scraper.validar.discos import fallos_de_modelo
+    from scraper.validar.modelo import fallos_de_modelo
     esquema = {"type": "object", "required": ["a"], "properties": {"a": {"type": "string"}, "l": {"type": "array", "items": {"type": "object", "properties": {"n": {"type": "integer"}}}}}}
-    assert fallos_de_modelo(esquema, [("d1", {"a": "x"}), ("d2", {}), ("d3", {"a": "x" * 5, "l": [{"n": 1}, {"n": "y" * 200}]})]) == [
-        "d2: campo que falta: 'a' is a required property", "d3: l.1.n: '" + "y" * 119]
+    assert fallos_de_modelo(esquema, [("d1", {"a": "x"}), ("d2", {}), ("d3", {"a": "x" * 5, "l": [{"n": 1}, {"n": "y" * 200}]})]) == (3, [
+        "d2: entero: 'a' is a required property", "d3: l.1.n: '" + "y" * 119])
+    assert fallos_de_modelo(esquema, [(i, {}) for i in range(9)], tope=2)[1] == ["0: entero: 'a' is a required property", "1: entero: 'a' is a required property"]
 
 
 def test_cobertura_del_universo_sin_etiquetas_o_con_generos_ajenos():

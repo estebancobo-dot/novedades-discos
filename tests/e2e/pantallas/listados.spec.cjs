@@ -70,19 +70,18 @@ test('N9.645 · la tabla de «Lo mejor» se ordena por cualquier columna y vuelv
 });
 
 // mensaje 672: N9.564 dejaba solo la fila del buscador; desde el fondo de una lista de años no se podía cambiar de género ni quitar un filtro
-// mensaje 680: volvía de golpe (97 px con subir 8). Se queda fija la fila de los géneros, con el número, el orden y la vista, y la otra sale pegada al dedo
-test('al bajar se esconde la fila del nombre y, al subir, vuelve pegada al dedo', async ({ page, datos, isMobile }) => {
-  test.skip(!isMobile, 'en escritorio la cabecera se queda entera a propósito');
+// mensaje 680: volvía de golpe (97 px con subir 8). Mensaje 696: la fila que se dejaba fija también se esconde; al bajar no queda nada tapando la lista, en ningún tamaño
+test('al bajar se esconde la cabecera entera y, al subir, vuelve pegada al dedo', async ({ page, datos, isMobile }) => {
   await preparar(page);
   for (const caso of ['portada', 'familia', 'mejor']) await test.step(caso, async () => {
     await abrir(page, caso, datos); const fila = page.locator('.cab-fila');
     await page.evaluate(() => scrollTo(0, 900)); await expect(fila, `${caso}: al bajar se esconde`).not.toBeInViewport();
-    const fijo = () => page.evaluate(() => Math.round(document.querySelector('.cab').getBoundingClientRect().bottom)); expect(await fijo(), `${caso}: lo que se queda fijo`).toBeLessThanOrEqual(48); await expect(page.locator('#mandos .vista-sel:not(.orden-sel)'), `${caso}: la vista, a mano`).toBeInViewport();
+    expect(await page.evaluate(() => Math.round(document.querySelector('.cab').getBoundingClientRect().bottom)), `${caso}: no queda nada fijo`).toBeLessThanOrEqual(0);
     const pasos = await page.evaluate(async () => { const c = document.querySelector('.cab'), o = [], cuadro = () => new Promise(requestAnimationFrame); dispatchEvent(new Event('touchstart')); await cuadro(); let a = c.getBoundingClientRect().bottom; for (let i = 0; i < 6; i++) { scrollBy(0, -4); await cuadro(); await cuadro(); const b = c.getBoundingClientRect().bottom; o.push(Math.round(b - a)); a = b; } dispatchEvent(new Event('touchend')); return o; });
     expect(Math.max(...pasos), `${caso}: baja lo que el dedo (${pasos})`).toBeLessThanOrEqual(9); expect(pasos.reduce((x, y) => x + y), `${caso}: y no se queda atrás (${pasos})`).toBeGreaterThanOrEqual(20);
     await page.evaluate(async () => { for (let i = 1; i <= 40; i++) { scrollBy(0, -3); await new Promise(r => requestAnimationFrame(r)); } }); await expect(fila, `${caso}: al subir despacio vuelve`).toBeInViewport({ ratio: 1 });
-    await expect(page.locator('#familias'), `${caso}: con los géneros`).toBeInViewport();
-    expect((await page.locator('.cab').boundingBox()).height, `${caso}: sin tapar más de la quinta parte`).toBeLessThanOrEqual(96);
+    await expect(page.locator('#familias'), `${caso}: con los géneros`).toBeInViewport(); if (isMobile) await expect(page.locator('#mandos .vista-sel:not(.orden-sel)'), `${caso}: y la vista, a mano`).toBeInViewport();
+    if (isMobile) expect((await page.locator('.cab').boundingBox()).height, `${caso}: sin tapar más de la quinta parte`).toBeLessThanOrEqual(96);
   });
 });
 

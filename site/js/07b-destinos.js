@@ -54,7 +54,7 @@ function loPrimero(n) {
   if (enListas() && !estado.lista) return (listaDe(estado.anio)?.l || []).slice(0, n / 2).map(caraLista).join("") + primerasDeMejor().map(([d, x]) => portadaHTML(d, false, x)).join("");
   if (enListas()) { const l = listaDe(`${estado.anio}-${estado.lista}`); if (!l) return ""; const { ds, caras } = discosDeLista(l, /^suma(-|$)/.test(estado.lista)); return mosaico(caras, TAMANOS_MOSAICO) + ds.slice(0, n).map(d => tarjeta(d)).join(""); }
   if (estado.orden === "mejor") return primerasDeMejor().map(([d, x]) => portadaHTML(d, false, x)).join("");
-  const lista = DATOS.discos.filter(d => pasa(d));
+  const lista = losQuePasan();
   if (estado.artista) { const x = quienEs(estado.artista, artistaDe(estado.artista)); return x.homonimos.length > 1 ? "" : fotoArtista(x, estado.artista, [...lista, ...artistaDe(estado.artista)?.d || []].map(d => { if (POR_ID[d.id]) return POR_ID[d.id]; const c = { ...d }; normalizar([c]); return c; }).sort((a, b) => b.fecha.localeCompare(a.fecha))); }
   if (estado.orden === "calendario") {
     if (estado.vistaProx === "esperados") return ordenFama(lista.filter(d => d.fecha > HOY)).slice(0, n).map((d, i) => i ? tarjeta(d) : heroe(d)).join("");

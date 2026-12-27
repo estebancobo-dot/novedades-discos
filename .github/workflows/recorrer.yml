@@ -1,0 +1,61 @@
+name: La web entera, usada sola
+
+# Mensaje 699: cada noche, varias máquinas usan la web PUBLICADA como lo haría una persona: abrir una pantalla, bajar, abrir un disco, ir a su artista y volver, mezclando pantallas,
+# estilos, formas de ver, idioma, tamaño, ritmo, red y primera o segunda visita (data/recorrer.yaml). La semilla es el día: cada noche son otras mezclas.
+# Un fallo enseña la línea que lo repite. Con cada cambio, antes de publicar, corre en pruebas.yml con todas las parejas de opciones.
+on:
+  workflow_dispatch:
+    inputs:
+      azar:
+        description: Cuántas mezclas al azar hace cada máquina
+        default: "60"
+  schedule:
+    - cron: "47 2 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recorrer
+  cancel-in-progress: false
+
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  recorrer:
+    name: recorrer (${{ matrix.maquina }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4               # GitHub Pages deja de contestar si se le pide demasiado a la vez
+      matrix:
+        maquina: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: {ref: main, persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with: {node-version: 22}
+      - name: Preparar el navegador
+        run: |
+          npm ci --ignore-scripts --omit=optional --no-audit --no-fund
+          scripts/instalar_chromium.sh
+      - name: Usar la web como una persona
+        env:
+          AZAR: ${{ github.event.inputs.azar || '60' }}
+          MAQUINA: ${{ matrix.maquina }}
+          PAGINA: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          set -o pipefail
+          node tests/e2e/recorrer.cjs "$PAGINA" --solo_azar "$AZAR" --semilla "$(date -u +%y%m%d)$MAQUINA" --json /tmp/recorrer.json | tee /tmp/recorrer.txt
+      - name: Resumen
+        if: always()
+        run: sed -n '/^Probadas/,$p' /tmp/recorrer.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: recorridos-${{ matrix.maquina }}
+          path: /tmp/recorrer.json
+          if-no-files-found: ignore

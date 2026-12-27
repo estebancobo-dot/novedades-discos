@@ -5,6 +5,7 @@ import datetime as dt
 import re
 import urllib.parse
 
+from .. import origenes
 from ..consolidar import SOBRAN_EN_EL_NOMBRE
 from ..util import mismos_numeros, normalizar, similitud
 from .comun import Servicio
@@ -77,7 +78,7 @@ def quitar_deezer(d: dict) -> None:
     if (d.get("enlaces") or {}).get("deezer") == viejo.get("url"):
         d["enlaces"].pop("deezer")
     if d.get("pistas") and d["pistas"] == viejo.get("pistas"):
-        d["pistas"] = None
+        origenes.poner(d, "pistas", None, None)
     if d.get("sello_origen") == "deezer":
         d["sello"] = d["sello_origen"] = None
     if d.get("fecha_origen") == "deezer":

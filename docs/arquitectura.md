@@ -34,7 +34,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 
 - `titulares`, `artistas`, `sellos`, `informe`, `portadas`, `referencias` y `auditoria` no son críticas: si fallan se apunta un aviso, la carga sigue y **no se reintentan** al reanudar.
 - Añadir una fase = un módulo con `main()` + una entrada en `data/fases.yaml` + su contrato en `data/contratos.yaml`.
-- Añadir una entidad (por ejemplo, sellos) = una entrada en `data/entidades.yaml`; usa la tabla genérica `entidad` del almacén. Hoy no hay ninguna.
+- Añadir una entidad = definirla en `data/modelo.yaml` con sus campos, su origen y las pantallas que la usan.
 
 ### El orquestador (`python -m scraper.pipeline`)
 - Opciones: `--incremental`, `--nueva`, `--git`, `--solo-reanudar`, `--recalcular`, `--con-motivo`, `--desde=`, `--fases=`, `--solo=` (fuentes), `--fechas=`, `--humo`.
@@ -123,7 +123,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 ## Modelo de datos (mensaje 524)
 La definición completa (tipo de cada campo, obligatorio u opcional, relaciones) está en `data/modelo.yaml`. **Una pantalla o un dato nuevo se define ahí antes de programarlo.**
 Lo comprueba solo `modelo_de_datos` en cada carga. Medido el 23-dic con la última carga (18.642 discos, 17.094 reseñas y 13.962 artistas): todos lo cumplen.
-Lo completan `data/campos.yaml` (fuente y licencia de cada campo), `data/contratos.yaml` (qué lee y deja cada fase) y `data/entidades.yaml` (molde para entidades nuevas, sin usar).
+Dice también de dónde sale cada campo y con qué licencia; el disco guarda en `origen` qué fuente dio su sello, idioma, duración y canciones (`scraper/origenes.py`). `data/contratos.yaml` dice qué lee y deja cada fase.
 
 ```mermaid
 erDiagram
@@ -209,7 +209,6 @@ Cada disco trae una dirección de foto. Un repositorio por año guarda nuestra c
 - Pesos: por disco 82 MB, artistas 44, buscar 37, fichas 29, género 20, años 6. Cada disco está en 8 clases de fichero.
 - `publicar.yml` genera la web entera otra vez, borra `discos.json`, publica y comprueba la web real en un móvil simulado. Antes compara con la web puesta y no publica si faltan más del 10 % de discos o reseñas, en total o en un año (`web.caida_maxima_pct`; un año futuro solo avisa; a propósito: «aceptar_menos»).
 - `discos.json` (6 MB) solo sirve a las pruebas y a la validación.
-- Las entidades nuevas se declaran en `data/entidades.yaml` (probado con una de juguete; los sellos aún no lo usan).
 
 ### Límites
 - GitHub Pages: 1 GiB por sitio y 100 GB al mes (orientativo). El 22-dic, unos 490 MB en local (aviso al 70 %, fallo al 90 %).

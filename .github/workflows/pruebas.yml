@@ -89,7 +89,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [A, B, C, fluidez, fluidez-2, pantallas, pantallas-2, pantallas-3, iphone, iphone-2]
+        parte: [A, B, C, fluidez, fluidez-2, pantallas, pantallas-2, pantallas-3, iphone, iphone-2, recorrer-1, recorrer-2, recorrer-3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
@@ -115,7 +115,7 @@ jobs:
           npm ci --ignore-scripts --omit=optional --no-audit --no-fund      # versiones exactas de todo: package-lock.json
           scripts/instalar_chromium.sh
       - name: Comprimir el código como al publicar (N9.625), para probar lo mismo que se publica
-        if: contains(fromJSON('["A", "B", "C"]'), matrix.parte) == false
+        if: contains(fromJSON('["A", "B", "C", "recorrer-1", "recorrer-2", "recorrer-3"]'), matrix.parte) == false      # sin comprimir se sabe qué funciones se usan
         run: scripts/comprimir_codigo.sh
       - name: La web en móvil y escritorio (trozo ${{ matrix.parte }})
         if: contains(fromJSON('["A", "B", "C"]'), matrix.parte)
@@ -138,6 +138,19 @@ jobs:
         # 24-dic: en dos máquinas. Según la que tocara, las 662 tardaban de 9 a 15 min, y dos veces el trabajo se cortó con todas en verde
         # 27-dic: en tres, y el reparto lo hace Playwright
         run: npx playwright test -c tests/e2e/pantallas --project=movil-es --project=movil-en --project=movil-estrecho --project=escritorio --shard=${{ matrix.parte == 'pantallas' && '1/3' || (matrix.parte == 'pantallas-2' && '2/3' || '3/3') }}
+      - name: La web entera, usada sola como una persona (mensaje 699; opciones y topes en data/recorrer.yaml)
+        if: startsWith(matrix.parte, 'recorrer')
+        env: {PARTE: "${{ matrix.parte }}"}
+        run: node tests/e2e/recorrer.cjs site --parte "${PARTE#recorrer-}/3" --cobertura /tmp/cobertura_web.json --json /tmp/recorridos.json
+      - name: Qué se ha recorrido y qué código de la web se ha usado
+        if: always() && startsWith(matrix.parte, 'recorrer')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: ${{ matrix.parte }}
+          path: |
+            /tmp/cobertura_web.json
+            /tmp/recorridos.json
+          if-no-files-found: ignore
       - name: Las mismas pantallas y los recorridos con el motor del iPhone (N9.605), la mitad en cada máquina
         if: startsWith(matrix.parte, 'iphone')
         run: |

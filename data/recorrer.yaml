@@ -1,0 +1,40 @@
+# La prueba que usa la web entera sola (tests/e2e/recorrer.cjs, mensaje 699): qué opciones se mezclan y qué no se admite.
+# Se prueban siempre todas las parejas (cada opción con cada valor de las demás) y, con `--azar n`, otras n mezclas distintas en cada ejecución.
+opciones:
+  pantalla: [portada, todas, familia, genero, dos_generos, mejor, mejor_mes, listas, una_lista, proximos, esperados, explorar,
+             sellos, sello, buscar, por_nota, por_artista, pais, medio, nota_minima, con_criticas, un_anio, semana, artista]
+  estilo: [revista, vinilo, escenario, fanzine]
+  tema: [light, dark]
+  vista: [rejilla, lista, tabla, grande]
+  idioma: [es, en]
+  tamano: [movil, movil_estrecho, tableta, ordenador]
+  ritmo: [rapido, pausado]        # rapido: toca en cuanto ve algo; pausado: mira un momento y luego toca
+  visita: [primera, segunda]      # segunda: con lo que el navegador guardó de la primera
+  red: [buena, normal]
+
+tamanos:                          # ancho, alto, y si se maneja con el dedo
+  movil: [412, 839, true]
+  movil_estrecho: [360, 640, true]
+  tableta: [820, 1180, true]
+  ordenador: [1440, 900, false]
+
+redes:                            # lo que tarda en contestar (ms) y lo que baja por segundo (bytes)
+  buena: {latencia: 25, bajada: 6000000}
+  normal: {latencia: 60, bajada: 1500000}
+
+ritmos:                           # cuánto mira la persona antes de tocar (ms)
+  rapido: 250
+  pausado: 1500
+
+procesador_lento: 2               # veces más lento que la máquina de las pruebas
+
+topes:
+  cambios: 1                      # al abrir algo: sale entero, o un aviso de carga y después todo de una vez
+  hueco_foto_ms: 300              # cuánto puede verse sin su foto lo que se acaba de abrir
+  respuesta_ms: 1200              # desde que se toca hasta que se ve
+  tapa_lista_px: 0                # lo que queda fijo arriba al bajar por una lista
+  tapa_pagina_px: 56              # en un artista o un disco: solo la barra con «←»
+  movimiento: 0.02                # lo que se mueve solo, sin tocar nada (CLS)
+  fuera_px: 1                     # lo que se sale por un lado
+  fotos_malas: 0                  # de las que se ven, un segundo después de pararse: sin llegar, rotas o borrosas
+  vuelta_px: 12                   # al volver atrás, cuánto puede quedar desplazado el sitio

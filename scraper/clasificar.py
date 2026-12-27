@@ -20,7 +20,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 
 from .ficheros import escribir
-from . import datos_io
+from . import datos_io, origenes
 from .config import cargar_config, cargar_yaml, ruta
 from .http import guardar_json
 from .consolidar import ampliaciones, fecha_por_fuentes, ids_unicos, leer_artistas, motivo_no_nuevo, quitar_etiquetas_sin_artista, unir_duplicados, versiones
@@ -519,7 +519,7 @@ def quitar_adelanto(d: dict) -> None:
     """Lo que era del sencillo (canciones, número de pistas, portada, enlace) no es del álbum."""
     dz = d["deezer"]
     if d.get("pistas") == dz.get("pistas") and not d.get("tipo_verificado"):
-        d["pistas"] = None
+        origenes.poner(d, "pistas", None, None)
     if d.get("canciones_origen") != "musicbrainz":
         d["canciones"] = [c for c in d.get("canciones") or [] if len(d["canciones"]) > int(dz.get("pistas") or 1)]
     if d.get("portada") and d["portada"] in (dz.get("portada"), dz.get("portada_grande")):

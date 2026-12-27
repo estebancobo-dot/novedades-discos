@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 
 from rapidfuzz.distance import Levenshtein
 
-from . import imagenes
+from . import imagenes, origenes
 from .config import cargar_yaml, ruta
 from .fusion import de_relleno, fusionar_etiquetas_extra, sin_repetir
 from .resenas import completar_resenas
@@ -71,8 +71,8 @@ def fusionar(base: dict, otro: dict) -> dict:
     if base.get("etiquetas_extra") and otro.get("etiquetas_extra"):        # 26-dic: 36 discos perdían las de una de sus dos fichas (BODEGA «Rot in Helvetica» se quedaba sin género)
         res["etiquetas_extra"] = fusionar_etiquetas_extra(base["etiquetas_extra"], otro["etiquetas_extra"])
     for k, v in otro.items():
-        if res.get(k) in (None, "", [], {}) and v not in (None, "", [], {}):
-            res[k] = v
+        if not origenes.es_origen(k) and res.get(k) in (None, "", [], {}) and v not in (None, "", [], {}):
+            origenes.pasar(res, otro, k)
     if not base.get("fecha_exacta") and (otro.get("fecha_exacta") or base.get("fecha_origen") == "lista" and otro.get("fecha")):
         res["fecha"], res["fecha_exacta"], res["fecha_origen"] = otro["fecha"], bool(otro.get("fecha_exacta")), otro.get("fecha_origen")
     if "requiere_subgenero" in base and "requiere_subgenero" in otro:         # N9.586: basta con que una de las dos venga de una fuente de género

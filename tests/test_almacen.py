@@ -50,6 +50,12 @@ def test_migraciones_versionadas_y_reapertura(tmp_path):
         almacen.abrir(db)
 
 
+def test_las_migraciones_no_tocan_las_tablas_de_discos(tmp_path):
+    with almacen.abrir(str(tmp_path / "a.db")) as a:
+        assert almacen.VERSION >= 5 and almacen.TABLAS == ("disco", "candidato", "descartado")
+        assert a.c.execute("SELECT name FROM sqlite_master WHERE name='entidad'").fetchone()
+
+
 def test_migracion_que_falla_no_cambia_la_version(tmp_path, monkeypatch):
     def mala(c):
         c.execute("CREATE TABLE nueva (x)")

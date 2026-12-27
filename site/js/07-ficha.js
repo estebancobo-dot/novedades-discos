@@ -303,7 +303,7 @@ const menuFicha = () => `<nav class="secciones en-ficha" aria-label="${esc(t("na
 // U1: al cerrar la ficha (antes un cierre dentro de abrirFicha; ahora a nivel global para que valga también para el esqueleto)
 let TITULO_FICHA = "";      // N9.471 (D4): el título de la pestaña con la ficha abierta es «Disco · Artista · Cara A»; al cerrar vuelve el de la sección
 function alCerrarFicha() {
-  if ($("#ficha").open) return;          // el aviso de cierre llega un poco después: si ya se abrió otra ficha, ese paso del historial es suyo (antes se cerraba sola)
+  if ($("#ficha").open || (ABRIENDO && ABRIENDO === seAbre(FICHA_ABIERTA))) return;          // el aviso de cierre llega un poco después: si ya se abrió otra ficha, ese paso del historial es suyo (antes se cerraba sola)
   const fuera = urlEstado() !== LISTA_AL_ABRIR; if (TITULO_FICHA) { if (!fuera) document.title = TITULO_FICHA; TITULO_FICHA = ""; }
   if (FICHA_EN_HISTORIAL) { FICHA_EN_HISTORIAL = false; if (location.hash.includes("disco=")) { VOLVIENDO = true; history.back(); } }
   else if (location.hash) history.replaceState(estadoPaso(), "", location.pathname + location.search);
@@ -328,6 +328,8 @@ function alCerrarFicha() {
 }
 // N9.115: al tocar un disco la ficha se abre YA con un esqueleto (barra, portada del listado, título y artista; lo que ya se sabe) y el detalle entra cuando llega
 const ICO_VOLVER = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// Mensaje 506: el foco, a la ficha y no a su primer botón: salía un recuadro en «←»
+function mostrarFicha(dlg) { ABRIENDO = ""; dlg.tabIndex = -1; dlg.showModal(); dlg.focus({ preventScroll: true }); }
 function abrirEsqueleto(dlg, id, d) {
   const linea = (w, h = 14) => `<div style="height:${h}px;width:${w}%;border-radius:7px;background:var(--linea);margin:14px 0"></div>`;
   dlg.innerHTML = `<div class="f-barra"><button class="f-cerrar volver" aria-label="${t("nav.atras")}">${ICO_VOLVER}</button><span class="f-barra-titulo">${d ? esc(d.titulo) : ""}</span></div>
@@ -337,14 +339,31 @@ function abrirEsqueleto(dlg, id, d) {
   dlg.dataset.id = id; dlg.dataset.esqueleto = "1";
   $(".f-cerrar", dlg).onclick = () => cerrarFicha();
   dlg.onclose = alCerrarFicha; dlg.onclick = e => { if (e.target === dlg) cerrarFicha(); };
-  dlg.setAttribute("autofocus", ""); dlg.showModal(); dlg.scrollTop = 0;      // mensaje 506: el foco, a la ficha y no a su primer botón: al venir del buscador salía un recuadro en «Volver»
+  mostrarFicha(dlg); dlg.scrollTop = 0;
   pasoFicha(id);
 }
-const unFotograma = () => new Promise(r => { const t = setTimeout(r, 120); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); r(); }, 0)); });
+// Un disco sale entero y de una vez (mensaje 696): se espera un instante a sus datos y a que su portada esté lista para pintarse. Si tardan más, sale el esqueleto y después todo junto
+const ESPERA_DISCO = 250;
+const enUnInstante = (promesa, hasta) => Promise.race([promesa.then(() => true, () => true), new Promise(listo => setTimeout(() => listo(false), Math.max(0, hasta - performance.now())))]);
+function portadaLlegada(d) {
+  const [foto] = fotosDe(portadaHTML(d, true)), im = new Image();
+  if (!foto) return Promise.resolve();
+  im.src = foto.src;
+  return im.decode().catch(() => {});
+}
 // Los discos por los que pasan las flechas, para guardarlos con el sitio (cien a cada lado: hasta cien pasos se guardan al recargar)
 function vecinosFicha() { const i = NAV_FICHA.indexOf(FICHA_ABIERTA); return i < 0 ? undefined : NAV_FICHA.slice(Math.max(0, i - 100), i + 101); }
 // `nivel`: se abre desde otro disco y «atrás» vuelve a él; `sitio`: al recargar o volver, por dónde se iba leyendo y los discos de las flechas
-async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
+// Un disco que se está abriendo (hasta que se ve) cuenta como abierto: al volver atrás, la dirección lo pedía otra vez y el cierre del anterior, que avisa tarde, lo daba por cerrado
+let ABRIENDO = "";
+const seAbre = id => `${NAV.paso}|${id}`;
+async function abrirFicha(id, opciones) {
+  const esta = seAbre(id);
+  if (!$("#ficha").open && ABRIENDO === esta) return;
+  ABRIENDO = esta;
+  try { await ponerFicha(id, opciones); } finally { if (ABRIENDO === esta) ABRIENDO = ""; }
+}
+async function ponerFicha(id, { nivel = false, sitio = null } = {}) {
   const dlg = $("#ficha"), alto = sitio?.ficha || 0; nivel &&= dlg.open && FICHA_EN_HISTORIAL;
   if (nivel) { apuntarSitio(); pasoFicha(id, true); }
   if (!dlg.open) {
@@ -358,17 +377,22 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
   let d = POR_ID[id];
   FICHA_ABIERTA = id;
   dlg.setAttribute("aria-busy", "true");          // N9.526: hasta que está entera (cabecera y cuerpo); las pruebas esperan a que se quite, igual que un lector de pantalla
-  if (!dlg.open && !d?._detalle) abrirEsqueleto(dlg, id, d);
+  const plazo = performance.now() + ESPERA_DISCO, paso = NAV.paso, sigo = () => FICHA_ABIERTA === id && (dlg.open || NAV.paso === paso);      // no se ha abierto otro ni se ha ido a otro sitio
+  const esperar = async promesa => {
+    if (!dlg.open && !await enUnInstante(promesa, plazo) && sigo() && !dlg.open) abrirEsqueleto(dlg, id, d);
+    await promesa; return sigo();
+  };
   if (!d) {          // N9.102-4.5: un enlace a un disco se abre con su fichero (2 KB), sin bajar los años enteros; solo si la publicación no lo tiene se baja lo de siempre
-    const x = await datosDisco(id);
-    if (x?.r) mezclarDiscos([x.r]); else await cargarCompleto();
-    if (FICHA_ABIERTA !== id) return;      // mientras tanto se ha abierto otra
+    const pedido = datosDisco(id); if (!await esperar(pedido)) return;
+    const x = await pedido; if (x?.r) mezclarDiscos([x.r]); else await cargarCompleto();
+    if (FICHA_ABIERTA !== id) return;
     d = POR_ID[id];
     if (!d) { if (dlg.dataset.esqueleto && dlg.open) dlg.close(); toast(t("ficha.no_abre")); return; }      // N9.484: antes no pasaba nada
   }
-  await (d._detalle || cargarDetalle(d));          // N3.2: la ficha sale con su detalle; el índice del año (0,5 MB) solo completa «Parecidos» y «Más del artista»
-  if (FICHA_ABIERTA !== id || (dlg.dataset.esqueleto && !dlg.open)) return;          // se cerró (o se pasó a otro disco) mientras llegaba el detalle
-  const diferir = (!dlg.open || dlg.dataset.esqueleto === "1");          // N9.115: la cabecera sale primero y el cuerpo, un fotograma después (la ficha entera de una vez costaba ~2 s con CPU lenta)
+  if (!d._detalle && !await esperar(Promise.resolve(cargarDetalle(d)))) return;          // N3.2: la ficha sale con su detalle; el índice del año (0,5 MB) solo completa «Parecidos» y «Más del artista»
+  if (!dlg.open && !dlg.dataset.esqueleto) { await enUnInstante(portadaLlegada(d), plazo); if (!sigo()) return; }
+  if (dlg.dataset.esqueleto && !dlg.open) return;          // se cerró mientras llegaba el detalle
+  const deEsqueleto = dlg.open && dlg.dataset.esqueleto === "1";
   delete dlg.dataset.esqueleto;
   const subs = d.subgeneros.map(s => `<button class="chip" data-filtro-sub="${esc(s)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(s) }))}">${esc(nombreSub(s))}</button>`).join(" ");
   const descs = d.subgeneros.filter(s => tx(SUB[s], "descripcion")).map(s => `<p class="sub-desc"><b>${esc(nombreSub(s))}:</b> ${esc(tx(SUB[s], "descripcion"))}</p>`).join("");
@@ -436,8 +460,8 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
       ${d.confianza ? `<p class="aviso confianza" data-confianza="${esc(d.confianza)}">${t("ficha.confianza." + d.confianza, { n: d.confianza_n })}</p>` : ""}${d.idioma ? "" : `<p class="aviso">${t("ficha.idioma_sin_verificar")}</p>`}
       ${proximo && !d.resenas.length ? "" : `<h3>${t("ficha.ver_nota_en")}</h3><div class="enlaces">${otras}</div>`}
       <p class="a-enlaces">${d.enlaces?.musicbrainz ? `<a class="a-enl" href="${esc(d.enlaces.musicbrainz)}" target="_blank" rel="noopener">${t("ficha.musicbrainz")}</a>` : ""}${/^https:\/\/[a-z-]+\.wikipedia\.org\//.test(d.enlaces?.wikipedia || "") ? `<a class="a-enl" data-enlace="wikipedia" href="${esc(d.enlaces.wikipedia)}" target="_blank" rel="noopener">${t("ficha.wikipedia")}</a>` : ""}<a class="a-enl avisar-error" href="${esc(urlAvisoError(d))}" target="_blank" rel="noopener">${t("ficha.avisar_error")}</a></p>`);
-  const yaPintada = diferir && dlg.open && dlg.dataset.id === d.id ? $(".f-portada", dlg) : null;       // N9.500: la portada del esqueleto se queda tal cual (antes se tiraba y se pintaba otra: parpadeo)
-  dlg.innerHTML = htmlCab + `<div class="f-cuerpo">${diferir ? "" : htmlCuerpo}</div>${menuFicha()}`;
+  const yaPintada = deEsqueleto && dlg.dataset.id === d.id ? $(".f-portada", dlg) : null;       // N9.500: la portada del esqueleto se queda tal cual (antes se tiraba y se pintaba otra: parpadeo)
+  dlg.innerHTML = htmlCab + `<div class="f-cuerpo">${htmlCuerpo}</div>${menuFicha()}`;
   const vista = yaPintada?.querySelector("img");
   if (vista) {          // (el esqueleto aún no sabía la dirección de la grande: se añade encima y entra con su fundido)
     const nueva = $(".f-portada", dlg), grande = nueva.querySelector("img.grande");
@@ -446,7 +470,6 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
   }
   if (!TITULO_FICHA) TITULO_FICHA = document.title; document.title = `${d.titulo} · ${d.artista} · ${t("marca")}`;
   dlg.dataset.id = d.id;              // qué disco muestra la ficha (lo usan las pruebas al saltar de una a otra)
-  const enlazar = () => {          // idempotente: con el cuerpo diferido se ejecuta tras la cabecera y otra vez tras el cuerpo (lo que aún no existe se ignora)
   $(".f-cerrar", dlg).onclick = () => cerrarFicha();
   const alPulsarEstado = e => {
     const b = e.currentTarget, id = b.id;
@@ -465,13 +488,13 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
   ponerSaltos(dlg, [["#fCritica", t("salto.critica")], ["#fListas", t("salto.listas")], ["#fCanciones", t("ficha.canciones")], ["#fOir", t("ficha.escuchar")], ["[data-seccion=f-mismo]", t("salto.mismo")], ["[data-seccion=f-parecidos]", t("salto.parecidos")], ["[data-seccion=f-datos]", t("artista.en_datos")]]);
   // artista y sello: cierran la ficha y filtran todos sus discos (sin límite de fechas)
   const filtrarPor = (campo, valor) => {
-    if (campo === "artista" && estado.artista && claveArtista(estado.artista) === claveArtista(valor)) { cerrarFicha(); return; }      // ya se está en su página
+    if (campo === "artista") { if (estado.artista && claveArtista(estado.artista) === claveArtista(valor)) cerrarFicha(); else irArtista(valor); return; }      // si ya se está en su página, basta con cerrar
     nuevoPaso();      // N9.605: el disco conserva su paso: «atrás» vuelve a él y no directamente a la lista
     Object.assign(estado, IR[campo](valor));
     $("#q").value = estado.q;
     FICHA_EN_HISTORIAL = false;
     dlg.close(); mostrar();
-    if (campo !== "artista") toast(t(campo === "q" ? "ficha.discos_de" : campo === "sub" ? "ficha.discos_sub" : "ficha.discos_sello",
+    toast(t(campo === "q" ? "ficha.discos_de" : campo === "sub" ? "ficha.discos_sub" : "ficha.discos_sello",
       { nombre: campo === "sub" ? nombreSub(valor) : valor }));
   };
   dlg.querySelectorAll("[data-filtro-sub]").forEach(b => { b.onclick = () => filtrarPor("sub", b.dataset.filtroSub); });
@@ -506,13 +529,11 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
     const abrir = () => ampliarPortada(dlg, d); caja.onclick = abrir; caja.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } }; }
   const selServicio = $("#fServicio", dlg); if (selServicio) selServicio.onchange = () => elegirServicio(d, selServicio.value);
   // U7: el reproductor de Deezer se carga solo al pulsar (antes, con cada ficha)
-  const escuchar = $("#fEscuchar", dlg);
-  if (escuchar) escuchar.onclick = () => {
-    escuchar.outerHTML = `<iframe title="${t("ficha.reproductor")}" src="https://widget.deezer.com/widget/auto/album/${enc(d.deezer_id)}?tracklist=true" allow="encrypted-media; clipboard-write"></iframe>`;
+  const oirAqui = $("#fEscuchar", dlg);
+  if (oirAqui) oirAqui.onclick = () => {
+    oirAqui.outerHTML = `<iframe title="${t("ficha.reproductor")}" src="https://widget.deezer.com/widget/auto/album/${enc(d.deezer_id)}?tracklist=true" allow="encrypted-media; clipboard-write"></iframe>`;
     $(".reproductor iframe", dlg)?.focus();
   };
-  };
-  enlazar();
   // U8: anterior / siguiente (botones y flechas del teclado)
   // (el foco se queda en el botón pulsado aunque la ficha se vuelva a pintar; las flechas, en eventosSeguir())
   const ir = (paso, boton) => { const otro = NAV_FICHA[pos + paso];
@@ -523,11 +544,10 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
   // U1: la ficha deja un paso en el historial: "atrás" (el botón del móvil) la cierra sin salir de la web
   dlg.onclose = alCerrarFicha;
   dlg.onclick = e => { if (e.target === dlg) cerrarFicha(); };
-  if (!dlg.open) { dlg.setAttribute("autofocus", ""); dlg.showModal(); }
+  if (!dlg.open) mostrarFicha(dlg);
+  $(".saltos", dlg)?.marcar?.();      // en qué parte se está: sin abrir, todo mide 0
   dlg.scrollTop = alto; dlg.querySelectorAll(".f-cuerpo").forEach(x => { x.scrollTop = 0; });   // N8.5: cada disco empieza arriba (antes heredaba el scroll del anterior)
   if (!nivel) pasoFicha(id);
-  if (diferir) { await unFotograma(); if (FICHA_ABIERTA !== id || !dlg.open) return;          // N9.115: el cuerpo (críticas, canciones, enlaces…) un fotograma después de la cabecera
-    $(".f-cuerpo", dlg).innerHTML = htmlCuerpo; enlazar(); dlg.scrollTop ||= alto; }
   dlg.removeAttribute("aria-busy");
   // al volver, por donde se iba leyendo; «Parecidos» llega después y hasta entonces puede no haber bastante página
   if (alto) { const fin = new AbortController(), poner = () => { if (!fin.signal.aborted && dlg.open && FICHA_ABIERTA === id && dlg.scrollTop < alto) dlg.scrollTop = alto; };
