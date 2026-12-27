@@ -6110,7 +6110,57 @@
 },
 "02c07d53-b51f-4e05-a1cf-a7feb7f4a18a": {
 "f": "2026-12-26",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "00395245-dd97-4075-bec5-a7aac10f2d2c",
+"n": "Jogging House"
+},
+{
+"m": "0049a814-951b-47b4-bf1e-36ae6ab24438",
+"n": "rctcque"
+},
+{
+"m": "004f293c-2c79-4536-a1d2-355373f1fed7",
+"n": "The Shits"
+},
+{
+"m": "00f58b1e-fdb3-4971-8cb0-dc5a3f188ade",
+"n": "灰野敬二"
+},
+{
+"m": "01cc9e13-bd4b-48ea-a550-402feddae3c1",
+"n": "Led"
+},
+{
+"m": "02009d2a-5fa5-4b9a-906c-42517f8522de",
+"n": "crying chiyo"
+},
+{
+"m": "03098741-08b3-4dd7-b3f6-1b0bfa2c879c",
+"n": "Liars"
+},
+{
+"m": "0370e884-4928-4e83-a096-375472f27b43",
+"n": "4 Golfers"
+},
+{
+"m": "0383dadf-2a4e-4d10-a46a-e9e041da8eb3",
+"n": "Queen"
+},
+{
+"m": "04c56c35-c7a3-4ea2-a72a-ed0a080649df",
+"n": "La Tène"
+},
+{
+"m": "055acf8a-1329-4b38-a295-3e0af1e5c6ba",
+"n": "Joviale"
+},
+{
+"m": "0568e321-d42b-4da4-a025-2643c9fc13dd",
+"n": "Faust"
+}
+]
 },
 "02c78165-640f-4c9c-98a1-5225a646b315": {
 "f": "2026-12-14",
@@ -14486,6 +14536,59 @@
 "f": "2026-12-14",
 "p": []
 },
+"06b0aa09-5b86-4d41-88a2-e86bd8df1555": {
+"f": "2026-12-27",
+"p": [
+{
+"m": "2ff0dfc6-0542-4bbc-a44a-60605c074ba6",
+"n": "Real Estate"
+},
+{
+"m": "4f416ed7-dda2-45de-a6f1-b986e861cf4b",
+"n": "Deerhunter"
+},
+{
+"m": "3df3818e-7984-4c62-bee3-81f95f8c6651",
+"n": "Beach Fossils"
+},
+{
+"m": "a181595e-5b84-4439-a5f4-f548ddfb64df",
+"n": "Wild Nothing"
+},
+{
+"m": "d5cc67b8-1cc4-453b-96e8-44487acdebea",
+"n": "Beach House"
+},
+{
+"m": "3a6d6481-142d-423f-91d4-55bbfff318ed",
+"n": "Toro y Moi"
+},
+{
+"m": "f2492c31-54a8-4347-a1fc-f81f72873bbf",
+"n": "Mac DeMarco"
+},
+{
+"m": "74a30f2a-dae6-4e99-8a75-cb0f93b31aa6",
+"n": "Washed Out"
+},
+{
+"m": "63aa26c3-d59b-4da4-84ac-716b54f1ef4d",
+"n": "Tame Impala"
+},
+{
+"m": "e2305342-0bde-4a2c-aed0-4b88694834de",
+"n": "Unknown Mortal Orchestra"
+},
+{
+"m": "b5ff61dd-0154-4e80-b46b-c733f87db602",
+"n": "DIIV"
+},
+{
+"m": "0c751690-c784-4a4f-b1e4-c1de27d47581",
+"n": "Animal Collective"
+}
+]
+},
 "06b3aaa5-2710-4fca-badb-8cb07306f4ff": {
 "f": "2026-12-14",
 "p": []
@@ -15738,6 +15841,10 @@
 "n": "College"
 }
 ]
+},
+"076df16f-cb08-4fa1-b323-e26bf839c7e4": {
+"f": "2026-12-27",
+"p": []
 },
 "077b8477-3380-4647-8d8f-5248926009df": {
 "f": "2026-12-25",
@@ -28313,7 +28420,57 @@
 },
 "0de98c8f-ae30-471a-ad27-72200338c6ed": {
 "f": "2026-12-26",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "003a80fe-1b0b-47ae-910b-7c8c41aa63bd",
+"n": "letterstoyou"
+},
+{
+"m": "005b11a6-bdca-4bb9-875d-bfd5a0732b07",
+"n": "American Standards"
+},
+{
+"m": "011bc548-be3d-496e-8dfe-90dcb819ff99",
+"n": "LIFE"
+},
+{
+"m": "012d28dd-4ca5-4526-a533-383df1972f9c",
+"n": "Wolfbrigade"
+},
+{
+"m": "01612542-01ec-4fc4-a9ad-b6a6e33f11d7",
+"n": "The Real McKenzies"
+},
+{
+"m": "017a3a59-8d78-4406-9474-f3f59d23f2eb",
+"n": "God's Favorite"
+},
+{
+"m": "02fd1aea-c55a-48e0-bb2a-cacd1801d047",
+"n": "Lion’s Share"
+},
+{
+"m": "03098741-08b3-4dd7-b3f6-1b0bfa2c879c",
+"n": "Liars"
+},
+{
+"m": "0322ce57-59fb-449b-8378-48645b107650",
+"n": "Rodeo Boys"
+},
+{
+"m": "034037d8-9635-453c-9089-61c710647d2f",
+"n": "Belted Sweater"
+},
+{
+"m": "0340f480-a1a3-4b1e-9b4d-d790c748a6ff",
+"n": "The Black Tartan Clan"
+},
+{
+"m": "039ab342-efb8-472e-817c-5800d3a70493",
+"n": "The Dirty Nil"
+}
+]
 },
 "0de9adba-b2b4-4d84-99d3-f043dc92b263": {
 "f": "2026-12-22",
@@ -56785,7 +56942,57 @@
 },
 "1bb07f27-4c0e-42d6-877c-972901922006": {
 "f": "2026-12-27",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "004e5eed-e267-46ea-b504-54526f1f377d",
+"n": "The Gathering"
+},
+{
+"m": "0246a3fd-a254-416d-8cd2-e31da4ac6f59",
+"n": "Haken"
+},
+{
+"m": "0354577c-db73-4e2b-9564-fe0eb3fbe397",
+"n": "Yak"
+},
+{
+"m": "052b43c2-2f6a-4e60-92ea-18b4de2be0d9",
+"n": "Naxatras"
+},
+{
+"m": "055b6082-b9cc-4688-85c4-8153c0ef2d70",
+"n": "Crippled Black Phoenix"
+},
+{
+"m": "0568e321-d42b-4da4-a025-2643c9fc13dd",
+"n": "Faust"
+},
+{
+"m": "06942e9b-567b-45c4-97a6-9d98265ba479",
+"n": "Solstice"
+},
+{
+"m": "070830d7-c129-4827-aa47-06e705f99f60",
+"n": "Red Eye"
+},
+{
+"m": "078a9376-3c04-4280-b7d7-b20e158f345d",
+"n": "A Perfect Circle"
+},
+{
+"m": "08631b50-7b52-4e4a-8ed4-1d8a23902010",
+"n": "Plackband"
+},
+{
+"m": "0a389268-6fd8-4f8c-ab6e-0dba5ecec66b",
+"n": "The Flower Kings"
+},
+{
+"m": "0a925118-40c2-4f2a-97c5-a2b35ae38875",
+"n": "Benthos"
+}
+]
 },
 "1bb28e46-46e3-4b05-b9a7-fdf8ebf785fa": {
 "f": "2026-12-25",
@@ -59094,7 +59301,57 @@
 },
 "1d0af5b0-3b49-4a1c-80ec-7591b70af672": {
 "f": "2026-12-14",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "003a80fe-1b0b-47ae-910b-7c8c41aa63bd",
+"n": "letterstoyou"
+},
+{
+"m": "005b11a6-bdca-4bb9-875d-bfd5a0732b07",
+"n": "American Standards"
+},
+{
+"m": "011bc548-be3d-496e-8dfe-90dcb819ff99",
+"n": "LIFE"
+},
+{
+"m": "012d28dd-4ca5-4526-a533-383df1972f9c",
+"n": "Wolfbrigade"
+},
+{
+"m": "01612542-01ec-4fc4-a9ad-b6a6e33f11d7",
+"n": "The Real McKenzies"
+},
+{
+"m": "017a3a59-8d78-4406-9474-f3f59d23f2eb",
+"n": "God's Favorite"
+},
+{
+"m": "02fd1aea-c55a-48e0-bb2a-cacd1801d047",
+"n": "Lion’s Share"
+},
+{
+"m": "03098741-08b3-4dd7-b3f6-1b0bfa2c879c",
+"n": "Liars"
+},
+{
+"m": "0322ce57-59fb-449b-8378-48645b107650",
+"n": "Rodeo Boys"
+},
+{
+"m": "034037d8-9635-453c-9089-61c710647d2f",
+"n": "Belted Sweater"
+},
+{
+"m": "0340f480-a1a3-4b1e-9b4d-d790c748a6ff",
+"n": "The Black Tartan Clan"
+},
+{
+"m": "039ab342-efb8-472e-817c-5800d3a70493",
+"n": "The Dirty Nil"
+}
+]
 },
 "1d0b063e-96d8-4905-88c8-f994fdc42f55": {
 "f": "2026-12-14",
@@ -79771,7 +80028,57 @@
 },
 "27ea4a5f-89bf-4052-b268-303e50cf297b": {
 "f": "2026-12-25",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "005b11a6-bdca-4bb9-875d-bfd5a0732b07",
+"n": "American Standards"
+},
+{
+"m": "012d28dd-4ca5-4526-a533-383df1972f9c",
+"n": "Wolfbrigade"
+},
+{
+"m": "017a3a59-8d78-4406-9474-f3f59d23f2eb",
+"n": "God's Favorite"
+},
+{
+"m": "07ef6bdd-20c8-4f2b-ac87-463f65b90768",
+"n": "Stick to Your Guns"
+},
+{
+"m": "0c636490-2821-4006-ab88-a481df62f37a",
+"n": "Care Free"
+},
+{
+"m": "0c9bfbdc-4e64-497d-bf80-5c891e6766a3",
+"n": "Discharge"
+},
+{
+"m": "0de9adba-b2b4-4d84-99d3-f043dc92b263",
+"n": "Alien Nosejob"
+},
+{
+"m": "143fd9a0-28a4-42fb-911e-e5c00baf06f9",
+"n": "Wormrot"
+},
+{
+"m": "19202b40-eb93-48a0-b6fc-fce9568182aa",
+"n": "Fucked Up"
+},
+{
+"m": "1bfdbf9d-e241-4ad7-8283-a3a7904bb6ca",
+"n": "Modern Life Is War"
+},
+{
+"m": "1ced821e-3201-4574-b21f-d3e93c2b21ec",
+"n": "Science Man"
+},
+{
+"m": "214df235-82d8-408a-bab3-43854e811800",
+"n": "Kid, Feral"
+}
+]
 },
 "27f77405-3319-4685-b093-12b9dd1ad783": {
 "f": "2026-12-25",
@@ -91116,6 +91423,59 @@
 {
 "m": "2d3fce56-b69f-4385-a2e4-0a70fbf5f2ee",
 "n": "Bong‐Ra"
+}
+]
+},
+"2d91fff5-460c-431b-a44c-21d345129a91": {
+"f": "2026-12-27",
+"p": [
+{
+"m": "3798b104-01cb-484c-a3b0-56adc6399b80",
+"n": "Rage Against the Machine"
+},
+{
+"m": "8bfac288-ccc5-448d-9573-c33ea2aa5c30",
+"n": "Red Hot Chili Peppers"
+},
+{
+"m": "cc0b7089-c08d-4c10-b6b0-873582c17fd6",
+"n": "System of a Down"
+},
+{
+"m": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+"n": "Nirvana"
+},
+{
+"m": "ac865b2e-bba8-4f5a-8756-dd40d5e39f46",
+"n": "Korn"
+},
+{
+"m": "65f4f0c5-ef9e-490c-aee3-909e7ae6b2ab",
+"n": "Metallica"
+},
+{
+"m": "9beb62b2-88db-4cea-801e-162cd344ee53",
+"n": "Beastie Boys"
+},
+{
+"m": "8f9d6bb2-dba4-4cca-9967-cc02b9f4820c",
+"n": "Limp Bizkit"
+},
+{
+"m": "be5fe2ab-007c-4610-8d53-d81675d06a09",
+"n": "Biohazard"
+},
+{
+"m": "36b7da58-858c-44e2-b3bd-d2e88bf02f7c",
+"n": "H-Blockx"
+},
+{
+"m": "ba0d6274-db14-4ef5-b28d-657ebde1a396",
+"n": "The Smashing Pumpkins"
+},
+{
+"m": "b2dbfc09-b332-408b-a235-1850e41971c5",
+"n": "Bloodhound Gang"
 }
 ]
 },
@@ -106632,7 +106992,57 @@
 },
 "35ae2b20-6824-45f5-aba9-2ecc1fa0a7b6": {
 "f": "2026-12-14",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "003a80fe-1b0b-47ae-910b-7c8c41aa63bd",
+"n": "letterstoyou"
+},
+{
+"m": "0189c612-39a5-485d-8fc2-eca025b73861",
+"n": "Cartel"
+},
+{
+"m": "01f9588a-8ceb-48d6-a8d0-e40a7f0cd5d8",
+"n": "My Callisto"
+},
+{
+"m": "03b794bb-e27b-41dc-b9f2-6e840f20de95",
+"n": "FearDorian"
+},
+{
+"m": "051f5167-0c74-4339-87b5-5e84f5a7469d",
+"n": "Movements"
+},
+{
+"m": "053c3c45-559a-4af7-adee-6cf3c7dd82c1",
+"n": "Sincere Engineer"
+},
+{
+"m": "06915bf4-cdd2-4c42-86c9-2a7fc9123bf4",
+"n": "ParkWalker"
+},
+{
+"m": "06fcbcc5-2546-42f3-a660-a34958a1cf44",
+"n": "Dead Butterflies"
+},
+{
+"m": "0712f52b-6fd2-43aa-9f35-d58b72ee27fa",
+"n": "you are an angel"
+},
+{
+"m": "08d73f28-a795-43f2-a9c9-d9e69d99ce51",
+"n": "STOMACH BOOK"
+},
+{
+"m": "0993e9a3-fa92-4353-9efb-896f977984ae",
+"n": "Seven Steps To Die"
+},
+{
+"m": "0acc305d-e58b-4e76-bc17-630345c14b38",
+"n": "Michael Cera Palin"
+}
+]
 },
 "35b3d499-508f-4cc7-97de-703b0ef7ea41": {
 "f": "2026-12-25",
@@ -113667,7 +114077,57 @@
 },
 "38c93d7c-6b97-49c2-8922-262e3e301971": {
 "f": "2026-12-14",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "000d6f71-54f0-4a6c-928b-b27dce7c324c",
+"n": "aklpda"
+},
+{
+"m": "0049a814-951b-47b4-bf1e-36ae6ab24438",
+"n": "rctcque"
+},
+{
+"m": "021aac93-26ac-4a9f-9906-f78d13735fea",
+"n": "Vampire Step-Dad"
+},
+{
+"m": "02bb63ae-01f3-4c18-a64d-ba3c66d39b5a",
+"n": "Gas‐Lab"
+},
+{
+"m": "02f814c6-3933-4785-b1eb-2b29fcfce4b4",
+"n": "Korine"
+},
+{
+"m": "0339c8ba-0d47-460a-aeb1-3ae802119ec4",
+"n": "vhstokyo"
+},
+{
+"m": "03ffe8a1-653d-4a46-91d2-2bf4898e3b54",
+"n": "LɅNights"
+},
+{
+"m": "06d3fe7f-b5c7-4af9-a96b-5a41675e29ce",
+"n": "John Carpenter"
+},
+{
+"m": "06efc032-646d-4192-b537-11cb24f921fc",
+"n": "Nina"
+},
+{
+"m": "06ff6561-a7a8-4666-8bab-0bdd19d5857a",
+"n": "Fief"
+},
+{
+"m": "076b616f-399d-41d6-881e-fcb47505912b",
+"n": "Sally Shapiro"
+},
+{
+"m": "08ac2f16-0e95-41d3-b386-92ec44299bf9",
+"n": "Stilz"
+}
+]
 },
 "38d02e9a-1539-4708-828f-7bd740b556c5": {
 "f": "2026-12-25",
@@ -123949,6 +124409,60 @@
 "3e48c720-496b-4d4e-83de-7411ab2b763f": {
 "f": "2026-12-26",
 "p": []
+},
+"3e4fc8b7-9fc1-4a44-8595-a52623850d60": {
+"f": "2026-12-27",
+"o": "local",
+"p": [
+{
+"m": "00467da8-2a92-498f-8b10-a80889bcded7",
+"n": "The Horrors"
+},
+{
+"m": "012d28dd-4ca5-4526-a533-383df1972f9c",
+"n": "Wolfbrigade"
+},
+{
+"m": "01809552-4f87-45b0-afff-2c6f0730a3be",
+"n": "Elvis Presley"
+},
+{
+"m": "0322ce57-59fb-449b-8378-48645b107650",
+"n": "Rodeo Boys"
+},
+{
+"m": "0412f7e3-6871-4327-88b5-523401106aa9",
+"n": "Natural Child"
+},
+{
+"m": "068bd7ab-c38e-4fae-8ed2-cb0c153ed68f",
+"n": "Carl Perkins"
+},
+{
+"m": "06ae2196-2139-40e6-a514-1e3b32f2074c",
+"n": "Drunk Jackals"
+},
+{
+"m": "07136810-624a-4632-91a3-35f89194d179",
+"n": "Hooveriii"
+},
+{
+"m": "07a17571-81fc-4cf8-a634-98f0d926d313",
+"n": "Ty Segall"
+},
+{
+"m": "07abe755-20ee-4e7a-bb85-635e5d13bb9f",
+"n": "India Tigers in Texas"
+},
+{
+"m": "08a7d5db-a498-45d5-bf8a-c38d9de95c1c",
+"n": "Trabants"
+},
+{
+"m": "08b736bb-1c82-40b4-8b0b-49e2182a067a",
+"n": "MC5"
+}
+]
 },
 "3e59a6d8-163d-41f6-a081-dfdd636346b8": {
 "f": "2026-12-27",
@@ -137143,6 +137657,10 @@
 }
 ]
 },
+"44a9d0d9-3a2f-452e-a70f-e918a8f3965e": {
+"f": "2026-12-27",
+"p": []
+},
 "44ab2401-0f93-4983-9f77-0bcf7a229224": {
 "f": "2026-12-23",
 "p": []
@@ -146712,7 +147230,57 @@
 },
 "49926332-e98d-442d-94bf-f360f349a08f": {
 "f": "2026-12-14",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "003a80fe-1b0b-47ae-910b-7c8c41aa63bd",
+"n": "letterstoyou"
+},
+{
+"m": "0189c612-39a5-485d-8fc2-eca025b73861",
+"n": "Cartel"
+},
+{
+"m": "01f9588a-8ceb-48d6-a8d0-e40a7f0cd5d8",
+"n": "My Callisto"
+},
+{
+"m": "03b794bb-e27b-41dc-b9f2-6e840f20de95",
+"n": "FearDorian"
+},
+{
+"m": "051f5167-0c74-4339-87b5-5e84f5a7469d",
+"n": "Movements"
+},
+{
+"m": "053c3c45-559a-4af7-adee-6cf3c7dd82c1",
+"n": "Sincere Engineer"
+},
+{
+"m": "06915bf4-cdd2-4c42-86c9-2a7fc9123bf4",
+"n": "ParkWalker"
+},
+{
+"m": "06fcbcc5-2546-42f3-a660-a34958a1cf44",
+"n": "Dead Butterflies"
+},
+{
+"m": "0712f52b-6fd2-43aa-9f35-d58b72ee27fa",
+"n": "you are an angel"
+},
+{
+"m": "08d73f28-a795-43f2-a9c9-d9e69d99ce51",
+"n": "STOMACH BOOK"
+},
+{
+"m": "0993e9a3-fa92-4353-9efb-896f977984ae",
+"n": "Seven Steps To Die"
+},
+{
+"m": "0acc305d-e58b-4e76-bc17-630345c14b38",
+"n": "Michael Cera Palin"
+}
+]
 },
 "49974114-7a90-4eb1-aa4e-f625366a2bc0": {
 "f": "2026-12-14",
@@ -183069,7 +183637,57 @@
 },
 "5b73e02f-01f0-4c91-b19e-c2b3a76288f7": {
 "f": "2026-12-14",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "08fc0f80-f7e7-4c26-b380-fb821982adf1",
+"n": "Silvia Passiflora"
+},
+{
+"m": "0fbdb23e-63b8-4ba7-9b91-60caf7f5b140",
+"n": "Chris Emmert"
+},
+{
+"m": "1369e5c7-9ebf-4539-8e1e-9f6265e519be",
+"n": "Marlene Oak"
+},
+{
+"m": "1e7a3ed9-42b6-4924-be6b-0575cbab3a5a",
+"n": "Liz Stringer"
+},
+{
+"m": "20227147-c3aa-44e5-aaf4-4bc5baa1ffaf",
+"n": "Aaron Lee Tasjan"
+},
+{
+"m": "21685b15-3074-446e-aa1d-ff7157014f53",
+"n": "Lucinda Williams"
+},
+{
+"m": "25c13ec7-fad4-4da4-8d98-9607ff615d68",
+"n": "Todd Snider"
+},
+{
+"m": "2b062b0c-5324-40a6-b437-0692a099cfa9",
+"n": "Denitia"
+},
+{
+"m": "2cdd6de7-ccb9-450e-a20d-382407689d6a",
+"n": "The Wood Brothers"
+},
+{
+"m": "2d236c0b-39fb-47a2-8875-653ce04429ea",
+"n": "Hannah Sanders & Ben Savage"
+},
+{
+"m": "2ff49515-1701-4bac-a53a-04345893f3f3",
+"n": "Gillian Welch"
+},
+{
+"m": "35ef61ca-43db-4772-ba27-0489e9ebcb69",
+"n": "Emmylou Harris"
+}
+]
 },
 "5b76c360-b447-4eb1-8746-1b45cee5ad8e": {
 "f": "2026-12-23",
@@ -193907,7 +194525,57 @@
 },
 "60edaa8d-ff42-44a0-9913-30347bd0982f": {
 "f": "2026-12-22",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "005b11a6-bdca-4bb9-875d-bfd5a0732b07",
+"n": "American Standards"
+},
+{
+"m": "007d5f99-8b45-44c4-95ea-e5af2cb9310d",
+"n": "Negative Blast"
+},
+{
+"m": "00b952be-6c97-4880-84f9-06de584b491b",
+"n": "Cancer Bats"
+},
+{
+"m": "012d28dd-4ca5-4526-a533-383df1972f9c",
+"n": "Wolfbrigade"
+},
+{
+"m": "017a3a59-8d78-4406-9474-f3f59d23f2eb",
+"n": "God's Favorite"
+},
+{
+"m": "044fd265-79dd-43eb-afc4-8b20becf7e17",
+"n": "Thundercat"
+},
+{
+"m": "06cd3013-82d9-4713-8d82-4b46aec62215",
+"n": "Fuming Mouth"
+},
+{
+"m": "078e4b63-747f-45e3-8bf3-11df848e567e",
+"n": "Dry Socket"
+},
+{
+"m": "07ef6bdd-20c8-4f2b-ac87-463f65b90768",
+"n": "Stick to Your Guns"
+},
+{
+"m": "0b8a67bc-ad38-4f3c-87a5-a00e50182ae5",
+"n": "RANK"
+},
+{
+"m": "0bfb9d2b-e732-4f28-b2fe-e1d3db9665f1",
+"n": "The Amity Affliction"
+},
+{
+"m": "0c636490-2821-4006-ab88-a481df62f37a",
+"n": "Care Free"
+}
+]
 },
 "60ef285c-f5f3-4e87-973b-f30c49703494": {
 "f": "2026-12-14",
@@ -195020,7 +195688,57 @@
 },
 "618ea6dd-8828-47f0-bfce-3e3c8ea35cec": {
 "f": "2026-12-14",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "07dbcf53-1b4b-4274-a158-8e3f6302d56e",
+"n": "Olhava"
+},
+{
+"m": "139eea10-dc4a-45c0-9f52-55dbe4040c1b",
+"n": "Cairiss"
+},
+{
+"m": "1d86a19b-8ddd-448c-a815-4f41350bea53",
+"n": "Fen"
+},
+{
+"m": "1e67157b-565e-47a5-a6c6-4b2dbca1ff5f",
+"n": "路傍の石"
+},
+{
+"m": "1ed3ac17-e193-4ba2-971a-edea551130dd",
+"n": "Domhain"
+},
+{
+"m": "1efff932-5b23-4c92-9d0b-0105886bb0fb",
+"n": "Unreqvited"
+},
+{
+"m": "24232a43-3aed-43e1-abbd-a4e390afa235",
+"n": "abriction"
+},
+{
+"m": "26325a2a-7fc1-41cc-b552-317e8fa617c6",
+"n": "Autumn Nostalgie"
+},
+{
+"m": "28c5d828-1b4e-4a22-9d0d-7a84c4498d63",
+"n": "Unverkalt"
+},
+{
+"m": "2abc7573-ca8f-4cdc-ab76-465116c0930d",
+"n": "Ashbringer"
+},
+{
+"m": "2e3882a3-cf74-4611-91c4-48859e09f671",
+"n": "Embrium"
+},
+{
+"m": "2ef8e9b2-5f7d-4cfb-899a-bc4544755371",
+"n": "Sadness"
+}
+]
 },
 "618f2f17-5bf2-451f-aad8-e250c04fe274": {
 "f": "2026-12-23",
@@ -206979,6 +207697,23 @@
 "f": "2026-12-14",
 "p": []
 },
+"66e8f2b9-69c3-4ded-8095-b65657940473": {
+"f": "2026-12-27",
+"p": [
+{
+"m": "91f603ca-b126-42a2-9c29-820ca687347c",
+"n": "Terence Trent D’Arby"
+},
+{
+"m": "9030ae90-4db2-4a9c-aa08-01cf17a86b58",
+"n": "Ben Watt"
+},
+{
+"m": "ccb8f30e-4d71-40c4-8b1d-846dafe73e2c",
+"n": "George Michael"
+}
+]
+},
 "66ea0139-149f-4a0c-8fbf-5ea9ec4a6e49": {
 "f": "2026-12-23",
 "p": [
@@ -213379,6 +214114,10 @@
 "n": "Public Image Ltd"
 }
 ]
+},
+"6a70c169-6b4f-4e60-a100-bbbf85da5293": {
+"f": "2026-12-27",
+"p": []
 },
 "6a726ac6-019e-455c-8bbb-571a77bed52e": {
 "f": "2026-12-14",
@@ -226381,7 +227120,57 @@
 },
 "704ece83-42c7-4463-95ff-0cbd960330d0": {
 "f": "2026-12-14",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "003a80fe-1b0b-47ae-910b-7c8c41aa63bd",
+"n": "letterstoyou"
+},
+{
+"m": "005b11a6-bdca-4bb9-875d-bfd5a0732b07",
+"n": "American Standards"
+},
+{
+"m": "011bc548-be3d-496e-8dfe-90dcb819ff99",
+"n": "LIFE"
+},
+{
+"m": "012d28dd-4ca5-4526-a533-383df1972f9c",
+"n": "Wolfbrigade"
+},
+{
+"m": "01612542-01ec-4fc4-a9ad-b6a6e33f11d7",
+"n": "The Real McKenzies"
+},
+{
+"m": "017a3a59-8d78-4406-9474-f3f59d23f2eb",
+"n": "God's Favorite"
+},
+{
+"m": "02fd1aea-c55a-48e0-bb2a-cacd1801d047",
+"n": "Lion’s Share"
+},
+{
+"m": "03098741-08b3-4dd7-b3f6-1b0bfa2c879c",
+"n": "Liars"
+},
+{
+"m": "0322ce57-59fb-449b-8378-48645b107650",
+"n": "Rodeo Boys"
+},
+{
+"m": "034037d8-9635-453c-9089-61c710647d2f",
+"n": "Belted Sweater"
+},
+{
+"m": "0340f480-a1a3-4b1e-9b4d-d790c748a6ff",
+"n": "The Black Tartan Clan"
+},
+{
+"m": "039ab342-efb8-472e-817c-5800d3a70493",
+"n": "The Dirty Nil"
+}
+]
 },
 "70561b84-4593-4ad4-85c6-76678188c73f": {
 "f": "2026-12-14",
@@ -251394,6 +252183,10 @@
 "f": "2026-12-23",
 "p": []
 },
+"7d5fa387-69d0-4410-bb28-18c0245ad020": {
+"f": "2026-12-27",
+"p": []
+},
 "7d60dfad-e7b8-41a8-a1bd-9c8b777771ee": {
 "f": "2026-12-14",
 "p": []
@@ -262794,7 +263587,57 @@
 },
 "82f65a06-11c8-44aa-b08e-a415cbfdd027": {
 "f": "2026-12-14",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "0039c7ae-e1a7-4a7d-9b49-0cbc716821a6",
+"n": "Death Cab for Cutie"
+},
+{
+"m": "00467da8-2a92-498f-8b10-a80889bcded7",
+"n": "The Horrors"
+},
+{
+"m": "00505f51-68a8-45fc-b6d6-51be64751378",
+"n": "Slow Pulp"
+},
+{
+"m": "0065b2cd-27b9-4c72-8601-57103c214154",
+"n": "DAIISTAR"
+},
+{
+"m": "01006d7d-7574-4a93-ba71-7c1853f84516",
+"n": "Hataalii"
+},
+{
+"m": "010300ac-2c99-4f18-b69e-550406b791cf",
+"n": "Luje"
+},
+{
+"m": "013fa897-86db-41d3-8e9f-386c8a34f4e6",
+"n": "Morrissey"
+},
+{
+"m": "01cc9e13-bd4b-48ea-a550-402feddae3c1",
+"n": "Led"
+},
+{
+"m": "02bb63ae-01f3-4c18-a64d-ba3c66d39b5a",
+"n": "Gas‐Lab"
+},
+{
+"m": "02eea9ea-fffb-47cf-8e9d-5ba2b60d3a69",
+"n": "Hang Him to the Scales"
+},
+{
+"m": "036912f5-c717-498d-8958-6058de17bb70",
+"n": "U.S. Girls"
+},
+{
+"m": "038bd27c-ebec-44e5-9880-1f5eb933db11",
+"n": "NewDad"
+}
+]
 },
 "82f84c09-7ebb-4c5f-bbd0-c4cc52bab4cc": {
 "f": "2026-12-14",
@@ -280303,7 +281146,57 @@
 },
 "8bd6b701-a1d0-49ce-8847-f2212734da96": {
 "f": "2026-12-14",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "003a80fe-1b0b-47ae-910b-7c8c41aa63bd",
+"n": "letterstoyou"
+},
+{
+"m": "005b11a6-bdca-4bb9-875d-bfd5a0732b07",
+"n": "American Standards"
+},
+{
+"m": "011bc548-be3d-496e-8dfe-90dcb819ff99",
+"n": "LIFE"
+},
+{
+"m": "012d28dd-4ca5-4526-a533-383df1972f9c",
+"n": "Wolfbrigade"
+},
+{
+"m": "01612542-01ec-4fc4-a9ad-b6a6e33f11d7",
+"n": "The Real McKenzies"
+},
+{
+"m": "017a3a59-8d78-4406-9474-f3f59d23f2eb",
+"n": "God's Favorite"
+},
+{
+"m": "02fd1aea-c55a-48e0-bb2a-cacd1801d047",
+"n": "Lion’s Share"
+},
+{
+"m": "03098741-08b3-4dd7-b3f6-1b0bfa2c879c",
+"n": "Liars"
+},
+{
+"m": "0322ce57-59fb-449b-8378-48645b107650",
+"n": "Rodeo Boys"
+},
+{
+"m": "034037d8-9635-453c-9089-61c710647d2f",
+"n": "Belted Sweater"
+},
+{
+"m": "0340f480-a1a3-4b1e-9b4d-d790c748a6ff",
+"n": "The Black Tartan Clan"
+},
+{
+"m": "039ab342-efb8-472e-817c-5800d3a70493",
+"n": "The Dirty Nil"
+}
+]
 },
 "8be12f7b-433d-402e-8394-2554824e2096": {
 "f": "2026-12-14",
@@ -285680,7 +286573,57 @@
 },
 "8ee7e176-3431-4cc1-94a0-bc0143aca773": {
 "f": "2026-12-14",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "003a80fe-1b0b-47ae-910b-7c8c41aa63bd",
+"n": "letterstoyou"
+},
+{
+"m": "0189c612-39a5-485d-8fc2-eca025b73861",
+"n": "Cartel"
+},
+{
+"m": "01f9588a-8ceb-48d6-a8d0-e40a7f0cd5d8",
+"n": "My Callisto"
+},
+{
+"m": "03b794bb-e27b-41dc-b9f2-6e840f20de95",
+"n": "FearDorian"
+},
+{
+"m": "051f5167-0c74-4339-87b5-5e84f5a7469d",
+"n": "Movements"
+},
+{
+"m": "053c3c45-559a-4af7-adee-6cf3c7dd82c1",
+"n": "Sincere Engineer"
+},
+{
+"m": "06915bf4-cdd2-4c42-86c9-2a7fc9123bf4",
+"n": "ParkWalker"
+},
+{
+"m": "06fcbcc5-2546-42f3-a660-a34958a1cf44",
+"n": "Dead Butterflies"
+},
+{
+"m": "0712f52b-6fd2-43aa-9f35-d58b72ee27fa",
+"n": "you are an angel"
+},
+{
+"m": "08d73f28-a795-43f2-a9c9-d9e69d99ce51",
+"n": "STOMACH BOOK"
+},
+{
+"m": "0993e9a3-fa92-4353-9efb-896f977984ae",
+"n": "Seven Steps To Die"
+},
+{
+"m": "0acc305d-e58b-4e76-bc17-630345c14b38",
+"n": "Michael Cera Palin"
+}
+]
 },
 "8ee7e799-1a89-43ea-addf-afc8663c836f": {
 "f": "2026-12-14",
@@ -291794,7 +292737,57 @@
 },
 "91bcefe5-4696-47c9-9507-c419c28fa6df": {
 "f": "2026-12-14",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "11f73ea3-c539-49f7-80fd-2bdc35a7de26",
+"n": "DrThestral"
+},
+{
+"m": "32eb103c-ef1d-41ce-9426-d0cf40747086",
+"n": "Primitive Man"
+},
+{
+"m": "3d96806d-2c29-4824-89c0-e0681dc5cf21",
+"n": "Wolvennest"
+},
+{
+"m": "4062412a-09fc-4fb3-83fd-b85f0884ed91",
+"n": "Escaping Aghartha"
+},
+{
+"m": "70d5e4d1-31aa-498f-9e9b-177d9349681f",
+"n": "Black Cilice"
+},
+{
+"m": "7d209631-ccb8-4a87-8516-64abe4c22dba",
+"n": "Ulver"
+},
+{
+"m": "844bc028-d3c5-4656-a874-57232df54630",
+"n": "Sigh"
+},
+{
+"m": "975ba6a7-babe-4913-873c-dde171172d74",
+"n": "Ba’al"
+},
+{
+"m": "a3dfd599-c84c-4588-b3a2-ebd98c8aeaa0",
+"n": "Liturgy"
+},
+{
+"m": "b607d087-e2ac-44bd-b61f-6823730c671f",
+"n": "Sutekh Hexen"
+},
+{
+"m": "d076610d-8c5c-4d14-9862-e4c17706cf14",
+"n": "Viscera///"
+},
+{
+"m": "dd363ad1-8d87-44ea-ad76-a22e8d5f62bc",
+"n": "Sea Mosquito"
+}
+]
 },
 "91c0e9e6-723d-401a-88da-6ed8947917da": {
 "f": "2026-12-14",
@@ -337814,6 +338807,10 @@
 "f": "2026-12-23",
 "p": []
 },
+"a9a23115-488f-4965-a12f-39d95572cb3a": {
+"f": "2026-12-27",
+"p": []
+},
 "a9ab6062-6a41-4206-aaaa-09eee3ee9126": {
 "f": "2026-12-14",
 "p": [
@@ -339669,7 +340666,57 @@
 },
 "aaa46248-b3c6-4fa4-847a-77b2c1c2b56e": {
 "f": "2026-12-14",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "003a80fe-1b0b-47ae-910b-7c8c41aa63bd",
+"n": "letterstoyou"
+},
+{
+"m": "0189c612-39a5-485d-8fc2-eca025b73861",
+"n": "Cartel"
+},
+{
+"m": "01f9588a-8ceb-48d6-a8d0-e40a7f0cd5d8",
+"n": "My Callisto"
+},
+{
+"m": "03b794bb-e27b-41dc-b9f2-6e840f20de95",
+"n": "FearDorian"
+},
+{
+"m": "051f5167-0c74-4339-87b5-5e84f5a7469d",
+"n": "Movements"
+},
+{
+"m": "053c3c45-559a-4af7-adee-6cf3c7dd82c1",
+"n": "Sincere Engineer"
+},
+{
+"m": "06915bf4-cdd2-4c42-86c9-2a7fc9123bf4",
+"n": "ParkWalker"
+},
+{
+"m": "06fcbcc5-2546-42f3-a660-a34958a1cf44",
+"n": "Dead Butterflies"
+},
+{
+"m": "0712f52b-6fd2-43aa-9f35-d58b72ee27fa",
+"n": "you are an angel"
+},
+{
+"m": "08d73f28-a795-43f2-a9c9-d9e69d99ce51",
+"n": "STOMACH BOOK"
+},
+{
+"m": "0993e9a3-fa92-4353-9efb-896f977984ae",
+"n": "Seven Steps To Die"
+},
+{
+"m": "0acc305d-e58b-4e76-bc17-630345c14b38",
+"n": "Michael Cera Palin"
+}
+]
 },
 "aaa4c138-e7cf-4455-9ac6-3cc50986f8e6": {
 "f": "2026-12-23",
@@ -353436,6 +354483,10 @@
 }
 ]
 },
+"b1b09145-846b-4688-b2a9-04ff91cf78b4": {
+"f": "2026-12-27",
+"p": []
+},
 "b1b61ba1-8040-4e18-a40e-e1f8891bacec": {
 "f": "2026-12-14",
 "p": [
@@ -359762,7 +360813,57 @@
 },
 "b52410e4-2d30-4d2a-a1d5-86090ac8dd57": {
 "f": "2026-12-14",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "003a80fe-1b0b-47ae-910b-7c8c41aa63bd",
+"n": "letterstoyou"
+},
+{
+"m": "0189c612-39a5-485d-8fc2-eca025b73861",
+"n": "Cartel"
+},
+{
+"m": "01f9588a-8ceb-48d6-a8d0-e40a7f0cd5d8",
+"n": "My Callisto"
+},
+{
+"m": "03b794bb-e27b-41dc-b9f2-6e840f20de95",
+"n": "FearDorian"
+},
+{
+"m": "051f5167-0c74-4339-87b5-5e84f5a7469d",
+"n": "Movements"
+},
+{
+"m": "053c3c45-559a-4af7-adee-6cf3c7dd82c1",
+"n": "Sincere Engineer"
+},
+{
+"m": "06915bf4-cdd2-4c42-86c9-2a7fc9123bf4",
+"n": "ParkWalker"
+},
+{
+"m": "06fcbcc5-2546-42f3-a660-a34958a1cf44",
+"n": "Dead Butterflies"
+},
+{
+"m": "0712f52b-6fd2-43aa-9f35-d58b72ee27fa",
+"n": "you are an angel"
+},
+{
+"m": "08d73f28-a795-43f2-a9c9-d9e69d99ce51",
+"n": "STOMACH BOOK"
+},
+{
+"m": "0993e9a3-fa92-4353-9efb-896f977984ae",
+"n": "Seven Steps To Die"
+},
+{
+"m": "0acc305d-e58b-4e76-bc17-630345c14b38",
+"n": "Michael Cera Palin"
+}
+]
 },
 "b5280a77-7cf7-464e-bb39-6fb53bc5f875": {
 "f": "2026-12-26",
@@ -387422,6 +388523,10 @@
 }
 ]
 },
+"c26b1801-3018-4e03-ba6a-3ae236cb943a": {
+"f": "2026-12-27",
+"p": []
+},
 "c26ba79c-dedc-4eae-b42f-1a68ddc3c104": {
 "f": "2026-12-14",
 "p": [
@@ -402147,6 +403252,59 @@
 }
 ]
 },
+"c9ae836d-3839-42f2-9f8b-edd0d77553a5": {
+"f": "2026-12-27",
+"p": [
+{
+"m": "e21857d5-3256-4547-afb3-4b6ded592596",
+"n": "Gorillaz"
+},
+{
+"m": "f181961b-20f7-459e-89de-920ef03c7ed0",
+"n": "The Strokes"
+},
+{
+"m": "9385f1a7-8623-4d0c-b171-f1e6e87220c5",
+"n": "Shygirl"
+},
+{
+"m": "f4abc0b5-3f7a-4eff-8f78-ac078dbce533",
+"n": "Billie Eilish"
+},
+{
+"m": "d786f59b-1836-4ddb-8393-ab753edbe984",
+"n": "Clairo"
+},
+{
+"m": "d2a76e1b-cecc-4500-b445-d55591821cd3",
+"n": "Mura Masa"
+},
+{
+"m": "d8f43dc5-4613-48ac-8c23-a62b82f8c67a",
+"n": "Caroline Polachek"
+},
+{
+"m": "d8915e13-d67a-4aa0-9c0b-1f126af951af",
+"n": "Hot Chip"
+},
+{
+"m": "e33c7d5a-7ad8-4ac8-a685-12e1a4e1d9c1",
+"n": "SOFT PLAY"
+},
+{
+"m": "19e1f789-033d-45e4-84ca-1f2d82813d11",
+"n": "Maurice"
+},
+{
+"m": "f4fdbb4c-e4b7-47a0-b83b-d91bbfcfa387",
+"n": "Ariana Grande"
+},
+{
+"m": "d0c7656d-8169-4f77-9dbe-b8f24e40105d",
+"n": "Kali Uchis"
+}
+]
+},
 "c9b06500-7b3f-44bd-9036-0a79651591d7": {
 "f": "2026-12-22",
 "p": []
@@ -404886,7 +406044,57 @@
 },
 "cb3b8365-4b2b-41e9-9a01-25beda5137be": {
 "f": "2026-12-22",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "000d6f71-54f0-4a6c-928b-b27dce7c324c",
+"n": "aklpda"
+},
+{
+"m": "0049a814-951b-47b4-bf1e-36ae6ab24438",
+"n": "rctcque"
+},
+{
+"m": "021aac93-26ac-4a9f-9906-f78d13735fea",
+"n": "Vampire Step-Dad"
+},
+{
+"m": "02bb63ae-01f3-4c18-a64d-ba3c66d39b5a",
+"n": "Gas‐Lab"
+},
+{
+"m": "02f814c6-3933-4785-b1eb-2b29fcfce4b4",
+"n": "Korine"
+},
+{
+"m": "0339c8ba-0d47-460a-aeb1-3ae802119ec4",
+"n": "vhstokyo"
+},
+{
+"m": "03ffe8a1-653d-4a46-91d2-2bf4898e3b54",
+"n": "LɅNights"
+},
+{
+"m": "06d3fe7f-b5c7-4af9-a96b-5a41675e29ce",
+"n": "John Carpenter"
+},
+{
+"m": "06efc032-646d-4192-b537-11cb24f921fc",
+"n": "Nina"
+},
+{
+"m": "06ff6561-a7a8-4666-8bab-0bdd19d5857a",
+"n": "Fief"
+},
+{
+"m": "076b616f-399d-41d6-881e-fcb47505912b",
+"n": "Sally Shapiro"
+},
+{
+"m": "08ac2f16-0e95-41d3-b386-92ec44299bf9",
+"n": "Stilz"
+}
+]
 },
 "cb3d3e49-bf08-4cdb-bfa8-4dc7c458cea1": {
 "f": "2026-12-26",
@@ -425211,7 +426419,57 @@
 },
 "d6849e9b-31be-4646-911f-c4e36a0c2feb": {
 "f": "2026-12-22",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "003a80fe-1b0b-47ae-910b-7c8c41aa63bd",
+"n": "letterstoyou"
+},
+{
+"m": "005b11a6-bdca-4bb9-875d-bfd5a0732b07",
+"n": "American Standards"
+},
+{
+"m": "011bc548-be3d-496e-8dfe-90dcb819ff99",
+"n": "LIFE"
+},
+{
+"m": "012d28dd-4ca5-4526-a533-383df1972f9c",
+"n": "Wolfbrigade"
+},
+{
+"m": "01612542-01ec-4fc4-a9ad-b6a6e33f11d7",
+"n": "The Real McKenzies"
+},
+{
+"m": "017a3a59-8d78-4406-9474-f3f59d23f2eb",
+"n": "God's Favorite"
+},
+{
+"m": "02fd1aea-c55a-48e0-bb2a-cacd1801d047",
+"n": "Lion’s Share"
+},
+{
+"m": "03098741-08b3-4dd7-b3f6-1b0bfa2c879c",
+"n": "Liars"
+},
+{
+"m": "0322ce57-59fb-449b-8378-48645b107650",
+"n": "Rodeo Boys"
+},
+{
+"m": "034037d8-9635-453c-9089-61c710647d2f",
+"n": "Belted Sweater"
+},
+{
+"m": "0340f480-a1a3-4b1e-9b4d-d790c748a6ff",
+"n": "The Black Tartan Clan"
+},
+{
+"m": "039ab342-efb8-472e-817c-5800d3a70493",
+"n": "The Dirty Nil"
+}
+]
 },
 "d68b5a04-eec7-4a5a-bfe0-58472b949327": {
 "f": "2026-12-23",
@@ -448818,7 +450076,57 @@
 },
 "e3ca329f-3e38-416f-905c-173d5837752d": {
 "f": "2026-12-22",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "000b1990-4dd8-4835-abcd-bb6038c13ac7",
+"n": "Hayden"
+},
+{
+"m": "00a1e786-e620-4586-b2cd-d1d9ac27fc7f",
+"n": "Jacken Elswyth"
+},
+{
+"m": "0110e63e-0a9b-4818-af8e-41e180c20b9a",
+"n": "Devendra Banhart"
+},
+{
+"m": "038e1788-f5da-48b6-9ebd-02add9ffa279",
+"n": "π. Διονύσιος Ταμπάκης"
+},
+{
+"m": "04073f0b-a1e5-4cef-9b36-c1978e5d7d23",
+"n": "Stornoway"
+},
+{
+"m": "04c56c35-c7a3-4ea2-a72a-ed0a080649df",
+"n": "La Tène"
+},
+{
+"m": "053a5441-8d53-44f3-b01a-311ec6e25abf",
+"n": "BAILEN"
+},
+{
+"m": "05d60163-95a2-44e9-9c4e-83b0677d3200",
+"n": "Damon & Naomi"
+},
+{
+"m": "06ae569e-0b5b-4cd7-aded-98c3ad743ca3",
+"n": "Marissa Nadler"
+},
+{
+"m": "0881daf1-20df-4a3e-a84f-6476a84bb172",
+"n": "Badly Drawn Boy"
+},
+{
+"m": "08c7863c-715d-475d-b726-2cc925f151e1",
+"n": "Dove Ellis"
+},
+{
+"m": "09d13fa7-ce48-4300-be4c-0a8eff2cdb98",
+"n": "Hazlett"
+}
+]
 },
 "e3ca7413-e25e-4137-a735-9d3deab4ae7d": {
 "f": "2026-12-22",
@@ -480216,7 +481524,57 @@
 },
 "f2ea62d3-a325-4860-a467-fd0e8f71c26e": {
 "f": "2026-12-22",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "06ae2196-2139-40e6-a514-1e3b32f2074c",
+"n": "Drunk Jackals"
+},
+{
+"m": "07136810-624a-4632-91a3-35f89194d179",
+"n": "Hooveriii"
+},
+{
+"m": "07a17571-81fc-4cf8-a634-98f0d926d313",
+"n": "Ty Segall"
+},
+{
+"m": "07abe755-20ee-4e7a-bb85-635e5d13bb9f",
+"n": "India Tigers in Texas"
+},
+{
+"m": "10017fb7-c3b0-41c6-9bc5-719cf51c9ce6",
+"n": "The Blues Project"
+},
+{
+"m": "191de76f-a224-445d-b041-54df16d65bf7",
+"n": "The Yardbirds"
+},
+{
+"m": "194272cc-dcc8-4640-a4a6-66da7d250d5c",
+"n": "Osees"
+},
+{
+"m": "1964494f-9f1a-41c1-b054-80ef3b95025c",
+"n": "13th Floor Elevators"
+},
+{
+"m": "2ddac23f-58b9-4cad-9549-9c6be4d0bf17",
+"n": "Wine Lips"
+},
+{
+"m": "3136f4a3-f711-4729-a722-363610056681",
+"n": "GHOSTWOMAN"
+},
+{
+"m": "31966832-b4b5-45b3-8c93-1c41955e7daa",
+"n": "The Crystal Teardrop"
+},
+{
+"m": "38e89263-3d3c-4ccb-ae29-9c31dcff0777",
+"n": "L.A. Witch"
+}
+]
 },
 "f2eef649-a6d5-4114-afba-e50ab26254d2": {
 "f": "2026-12-22",
@@ -483131,7 +484489,57 @@
 },
 "f47a42bc-8519-4344-a174-9acf415b7464": {
 "f": "2026-12-22",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "003a80fe-1b0b-47ae-910b-7c8c41aa63bd",
+"n": "letterstoyou"
+},
+{
+"m": "0189c612-39a5-485d-8fc2-eca025b73861",
+"n": "Cartel"
+},
+{
+"m": "01f9588a-8ceb-48d6-a8d0-e40a7f0cd5d8",
+"n": "My Callisto"
+},
+{
+"m": "03b794bb-e27b-41dc-b9f2-6e840f20de95",
+"n": "FearDorian"
+},
+{
+"m": "051f5167-0c74-4339-87b5-5e84f5a7469d",
+"n": "Movements"
+},
+{
+"m": "053c3c45-559a-4af7-adee-6cf3c7dd82c1",
+"n": "Sincere Engineer"
+},
+{
+"m": "06915bf4-cdd2-4c42-86c9-2a7fc9123bf4",
+"n": "ParkWalker"
+},
+{
+"m": "06fcbcc5-2546-42f3-a660-a34958a1cf44",
+"n": "Dead Butterflies"
+},
+{
+"m": "0712f52b-6fd2-43aa-9f35-d58b72ee27fa",
+"n": "you are an angel"
+},
+{
+"m": "08d73f28-a795-43f2-a9c9-d9e69d99ce51",
+"n": "STOMACH BOOK"
+},
+{
+"m": "0993e9a3-fa92-4353-9efb-896f977984ae",
+"n": "Seven Steps To Die"
+},
+{
+"m": "0acc305d-e58b-4e76-bc17-630345c14b38",
+"n": "Michael Cera Palin"
+}
+]
 },
 "f47fc54d-b334-4321-8218-00c5b11d4dd1": {
 "f": "2026-12-22",
@@ -486534,7 +487942,57 @@
 },
 "f646b24a-00af-4bad-973f-3fa323b88f14": {
 "f": "2026-12-22",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "0039c7ae-e1a7-4a7d-9b49-0cbc716821a6",
+"n": "Death Cab for Cutie"
+},
+{
+"m": "00505f51-68a8-45fc-b6d6-51be64751378",
+"n": "Slow Pulp"
+},
+{
+"m": "0065b2cd-27b9-4c72-8601-57103c214154",
+"n": "DAIISTAR"
+},
+{
+"m": "007188c6-2cd6-4060-9629-151433847ddf",
+"n": "Jessie Murph"
+},
+{
+"m": "00a8bd6b-4cb2-491c-8fe5-3fca06909973",
+"n": "Chanel Beads"
+},
+{
+"m": "01202233-d155-4cfa-83bf-55dc776bc309",
+"n": "Electric Guest"
+},
+{
+"m": "012151a8-0f9a-44c9-997f-ebd68b5389f9",
+"n": "Imagine Dragons"
+},
+{
+"m": "013fa897-86db-41d3-8e9f-386c8a34f4e6",
+"n": "Morrissey"
+},
+{
+"m": "01612542-01ec-4fc4-a9ad-b6a6e33f11d7",
+"n": "The Real McKenzies"
+},
+{
+"m": "019cad35-f5f4-45c4-b2cd-283b0183d531",
+"n": "Amy Umbra"
+},
+{
+"m": "0211be88-dc0f-4002-a1de-4001bb359d51",
+"n": "Artemas"
+},
+{
+"m": "02358117-01ea-4ede-b949-b6b93ad9f944",
+"n": "Rob Cantor"
+}
+]
 },
 "f64da283-5134-4d8a-8d2d-8b3d0be06374": {
 "f": "2026-12-22",
@@ -487605,6 +489063,59 @@
 "f": "2026-12-26",
 "p": []
 },
+"f6dfc44d-5da4-4ed1-949b-32715630dff4": {
+"f": "2026-12-27",
+"p": [
+{
+"m": "a16371b9-7d36-497a-a9d4-42b0a0440c5e",
+"n": "Slowdive"
+},
+{
+"m": "697801d1-68b2-4413-a7e4-0ef507d21cc1",
+"n": "Lush"
+},
+{
+"m": "e938a15c-b17e-4e7a-9f68-ff0d536cab44",
+"n": "The Jesus and Mary Chain"
+},
+{
+"m": "60ef8ddb-7676-4056-a357-9a8c228d03a6",
+"n": "This Mortal Coil"
+},
+{
+"m": "ccda046a-2674-4f7d-97e6-f23d6c156432",
+"n": "Dead Can Dance"
+},
+{
+"m": "c95d5fb3-03d4-4b5e-93da-a57bd7e26db0",
+"n": "Chapterhouse"
+},
+{
+"m": "8d07f60f-b9f4-46c0-9c27-31de0fb9b671",
+"n": "The Chameleons"
+},
+{
+"m": "1584532a-62ed-4cbe-ad95-6def0af7df35",
+"n": "Pale Saints"
+},
+{
+"m": "104d65cc-ac4e-4351-b62d-32438c84259f",
+"n": "Curve"
+},
+{
+"m": "1fc54353-dcd0-47b1-bb59-7bd2974df829",
+"n": "Clan of Xymox"
+},
+{
+"m": "cc433a77-176b-4d02-857b-2bfb68b3219c",
+"n": "Asobi Seksu"
+},
+{
+"m": "37e3dd97-73f9-4c69-b50d-0c0e3c47c40c",
+"n": "Catherine Wheel"
+}
+]
+},
 "f6e4ddc2-b75d-45d7-a90d-dce0ea8f4499": {
 "f": "2026-12-25",
 "p": [
@@ -487834,7 +489345,57 @@
 },
 "f703c668-fb24-42ab-8cc9-7debfd6ba783": {
 "f": "2026-12-22",
-"p": []
+"o": "local",
+"p": [
+{
+"m": "07dbcf53-1b4b-4274-a158-8e3f6302d56e",
+"n": "Olhava"
+},
+{
+"m": "139eea10-dc4a-45c0-9f52-55dbe4040c1b",
+"n": "Cairiss"
+},
+{
+"m": "1d86a19b-8ddd-448c-a815-4f41350bea53",
+"n": "Fen"
+},
+{
+"m": "1e67157b-565e-47a5-a6c6-4b2dbca1ff5f",
+"n": "路傍の石"
+},
+{
+"m": "1ed3ac17-e193-4ba2-971a-edea551130dd",
+"n": "Domhain"
+},
+{
+"m": "1efff932-5b23-4c92-9d0b-0105886bb0fb",
+"n": "Unreqvited"
+},
+{
+"m": "24232a43-3aed-43e1-abbd-a4e390afa235",
+"n": "abriction"
+},
+{
+"m": "26325a2a-7fc1-41cc-b552-317e8fa617c6",
+"n": "Autumn Nostalgie"
+},
+{
+"m": "28c5d828-1b4e-4a22-9d0d-7a84c4498d63",
+"n": "Unverkalt"
+},
+{
+"m": "2abc7573-ca8f-4cdc-ab76-465116c0930d",
+"n": "Ashbringer"
+},
+{
+"m": "2e3882a3-cf74-4611-91c4-48859e09f671",
+"n": "Embrium"
+},
+{
+"m": "2ef8e9b2-5f7d-4cfb-899a-bc4544755371",
+"n": "Sadness"
+}
+]
 },
 "f7062112-ecda-40da-a2b0-8cb30a790e62": {
 "f": "2026-12-22",
@@ -496403,6 +497964,59 @@
 {
 "m": "f01c98b3-df54-434f-9bfd-fd9cbfa57cda",
 "n": "Alex McKinnon"
+}
+]
+},
+"fb9023ef-a0f7-41c7-a088-eb2bd3d4cd57": {
+"f": "2026-12-27",
+"p": [
+{
+"m": "0105c851-8780-42fe-96f4-0abdb2ab48fe",
+"n": "Sad Lovers and Giants"
+},
+{
+"m": "b2c36d47-e5e3-4ac8-a967-10e0265d3fff",
+"n": "The Sound"
+},
+{
+"m": "9fa3dd7d-a8ae-463c-a4a2-22bbd91c826c",
+"n": "For Against"
+},
+{
+"m": "ac8f8330-1270-4a56-89c4-3318f8fa5c3b",
+"n": "Red Lorry Yellow Lorry"
+},
+{
+"m": "66c82752-3488-472e-8bc1-89b853da56df",
+"n": "Pink Turns Blue"
+},
+{
+"m": "75ede374-68bb-4429-85fb-4b3b1421dbd1",
+"n": "The Danse Society"
+},
+{
+"m": "f5aca88c-e3c1-4bc2-af33-68a9a9f7b56a",
+"n": "Killing Joke"
+},
+{
+"m": "8bbbbdb3-544d-447a-b22c-327550e157b3",
+"n": "The Names"
+},
+{
+"m": "ff3a293a-76d1-49a7-a5c5-fede02e7e648",
+"n": "Tones on Tail"
+},
+{
+"m": "edccc6cc-a517-4cee-89d1-a8bbc38c66eb",
+"n": "And Also the Trees"
+},
+{
+"m": "f6dfc44d-5da4-4ed1-949b-32715630dff4",
+"n": "Cranes"
+},
+{
+"m": "c2314623-e863-4fde-af8c-d6e00fec5f2c",
+"n": "The Wake"
 }
 ]
 },

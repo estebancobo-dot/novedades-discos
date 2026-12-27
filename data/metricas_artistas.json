@@ -2077,6 +2077,113 @@
      "5xx": 0
     }
    }
+  },
+  {
+   "inicio": "2026-12-27T20:57:33+00:00",
+   "trabajos": {
+    "popularidad": {
+     "segundos": 1.24,
+     "peticiones": 1,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 0,
+     "por_web": {
+      "labs.api.listenbrainz.org": {
+       "red": 1
+      }
+     }
+    },
+    "fama_listenbrainz": {
+     "segundos": 1.09,
+     "peticiones": 2,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 13286,
+     "por_web": {
+      "api.listenbrainz.org": {
+       "ms": 1046,
+       "bytes": 1467,
+       "red": 1,
+       "hallados": 1
+      },
+      "labs.api.listenbrainz.org": {
+       "ms": 1234,
+       "bytes": 11819,
+       "red": 1,
+       "hallados": 2
+      }
+     },
+     "ms_por_peticion": 1140,
+     "ms_p90": 1046,
+     "5xx": 0
+    },
+    "parecidos": {
+     "segundos": 14.77,
+     "peticiones": 14,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 85061,
+     "por_web": {
+      "labs.api.listenbrainz.org": {
+       "ms": 4730,
+       "bytes": 85061,
+       "red": 14,
+       "hallados": 14
+      }
+     },
+     "ms_por_peticion": 338,
+     "ms_p90": 325,
+     "5xx": 0
+    },
+    "resolver_nombres": {
+     "segundos": 106.05,
+     "peticiones": 10,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 4979,
+     "por_web": {
+      "musicbrainz.org": {
+       "intentos_503_global": 4,
+       "5xx": 8,
+       "ms": 2221,
+       "intentos_503_search": 4,
+       "bytes": 4979,
+       "red": 10,
+       "hallados": 2
+      }
+     },
+     "ms_por_peticion": 222,
+     "ms_p90": 529,
+     "5xx": 8
+    },
+    "fama_deezer": {
+     "segundos": 234.59,
+     "peticiones": 585,
+     "cache": 221,
+     "errores": 0,
+     "bytes": 14960410,
+     "por_web": {
+      "api.deezer.com": {
+       "ms": 210466,
+       "bytes": 14960410,
+       "red": 585,
+       "hallados": 585,
+       "cache": 221
+      }
+     },
+     "ms_por_peticion": 360,
+     "ms_p90": 504,
+     "5xx": 0
+    },
+    "fichas_y_discografias": {
+     "segundos": 242.95,
+     "peticiones": 0,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 0,
+     "por_web": {}
+    }
+   }
   }
  ]
 }
