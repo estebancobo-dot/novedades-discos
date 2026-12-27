@@ -47,7 +47,7 @@ def test_pipeline_solo_reanudar_sin_nada_pendiente(tmp_path, monkeypatch):
     import pytest
     p_estado, p_fu, pers = tmp_path / "estado.json", tmp_path / "fuentes.json", {}
     p_fu.write_text(json.dumps({"fecha": dt.date.today().isoformat()}))
-    monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(p_estado), "estado_fuentes": str(p_fu)}, "persistencia": pers})
+    monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(p_estado), "estado_pipeline_manual": str(tmp_path / "manual.json"), "estado_fuentes": str(p_fu)}, "persistencia": pers})
     monkeypatch.setattr(pipeline, "ruta", lambda r: r)
     monkeypatch.setattr(pipeline, "_correr", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no debía ejecutar")))
     assert pipeline.main(["--solo-reanudar"]) == pipeline.NADA

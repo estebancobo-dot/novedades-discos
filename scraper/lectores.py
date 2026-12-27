@@ -855,8 +855,8 @@ _RX_OG_DATOS = re.compile(r'<meta[^>]+property=["\']og:image:(alt|width|height)[
 def portada_de_pagina(html_pagina: str, titulo: str | None) -> str | None:
     """J1 (4-dic): la imagen principal (og:image) de la página de una reseña como portada: si el nombre del archivo lleva el título del disco o "cover", si la
     página dice que la imagen es ese disco (og:image:alt), o si es cuadrada (27-dic: 16 de 16 vistas eran la portada). Si no, suele ser una foto del grupo."""
-    dice = {k: html.unescape(v) for k, v in _RX_OG_DATOS.findall(html_pagina or "")}
-    ancho, alto = (int(dice.get(k) or 0) for k in ("width", "height"))
+    dice = {k: html.unescape(v) for k, v in reversed(_RX_OG_DATOS.findall(html_pagina or ""))}      # con varias imágenes, lo de la primera
+    ancho, alto = (int(v) if (v := dice.get(k) or "").isdecimal() else 0 for k in ("width", "height"))
     cuadrada = min(ancho, alto) >= 300 and abs(ancho - alto) <= 0.02 * alto
     es_el_disco = bool(titulo) and normalizar(dice.get("alt")) == normalizar(titulo)
     for m in _RX_OG_IMAGEN.finditer(html_pagina or ""):
