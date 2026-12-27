@@ -151,7 +151,7 @@ def _escribir_lista(dir_listas: str, nombre: str, ficha: dict, discos: list, suy
     """`d`: sus discos ([artista, título, id si está en la web, en cuántas listas (solo en la suma)]); `x`: los que están, como en el índice, para pintar sus tarjetas sin pedir nada más."""
     d = [[a, t, x["id"] if x else "", *resto] if x or resto else [a, t] for (a, t, *resto), x in zip(discos, suyos)]
     with escribir(os.path.join(dir_listas, f"{nombre}.json")) as f:
-        json.dump({**ficha, "n": len(d), "h": sum(map(bool, suyos)), "d": d, "x": con_tono([x for x in suyos if x])}, f, ensure_ascii=False, separators=(",", ":"))
+        f.write(json.dumps({**ficha, "n": len(d), "h": sum(map(bool, suyos)), "d": d, "x": con_tono([x for x in suyos if x])}, ensure_ascii=False, separators=(",", ":")))
 
 
 def _sumas(dir_listas: str, anio: str, entradas: dict, nuestros: DeLaWeb, cfg: dict) -> list[str]:
@@ -194,6 +194,6 @@ def ficheros_listas(dir_listas: str, listas: dict, indice: list[dict], cfg: dict
         if not ls:
             continue
         with escribir(os.path.join(dir_listas, f"{anio}.json")) as f:
-            json.dump({"l": sorted(ls, key=lambda x: (-x["h"], -x["n"], x["k"])), "s": _sumas(dir_listas, anio, entradas, nuestros, cfg)}, f, ensure_ascii=False, separators=(",", ":"))
+            f.write(json.dumps({"l": sorted(ls, key=lambda x: (-x["h"], -x["n"], x["k"])), "s": _sumas(dir_listas, anio, entradas, nuestros, cfg)}, ensure_ascii=False, separators=(",", ":")))
         cuantas[anio] = len(ls)
     return cuantas

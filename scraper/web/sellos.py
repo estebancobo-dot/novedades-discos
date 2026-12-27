@@ -87,5 +87,5 @@ def ficheros_sellos(base: str, info: dict[str, dict], nombres: dict[str, str | N
     carpeta = _carpeta_nueva(base, "data/sello")
     for i in range(TROZOS):                      # todos, también los vacíos: «no hay ficha» no es un fallo de red
         with escribir(os.path.join(carpeta, f"{i}.json")) as f:
-            json.dump(trozos.get(i, {}), f, ensure_ascii=False, separators=ESPACIOS)
+            f.write(json.dumps(trozos.get(i, {}), ensure_ascii=False, separators=ESPACIOS))
     return pequenos

@@ -1,9 +1,11 @@
 """Fichas por disco (data/d/<id>.json) y páginas para compartir (d/<id>.html)."""
 from __future__ import annotations
 
+import collections
 import datetime as dt
 import json
 import heapq
+import itertools
 import os
 from xml.sax.saxutils import escape
 from ..ficheros import escribir
@@ -36,11 +38,8 @@ def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas:
     for i, d in enumerate(salida):
         if solo_ids is not None and d["id"] not in solo_ids:
             continue
-        cuenta: dict[int, int] = {}
         comunes = [por_sub[s] for s in set(d.get("subgeneros") or [])] or [por_familia[x] for x in set(d.get("familias") or [])]      # sin subgénero, los de su género grande
-        for grupo in comunes:
-            for j in grupo:
-                cuenta[j] = cuenta.get(j, 0) + 1
+        cuenta = collections.Counter(itertools.chain.from_iterable(comunes))
         cands = ((-n, abs(dias[j] - dias[i]), j) for j, n in cuenta.items() if claves[j] != claves[i])
         par = [salida[j]["id"] for _, _, j in heapq.nsmallest(n_parecidos, cands)]
         mismos = sorted((j for j in por_artista[claves[i]] if j != i), key=lambda j: (salida[j]["fecha"], j), reverse=True)[:n_mismo]
@@ -50,7 +49,7 @@ def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas:
         if mismos:
             x["m"] = [reg[salida[j]["id"]] for j in mismos]
         with escribir(os.path.join(carpeta, f'{d["id"]}.json')) as f:
-            json.dump(x, f, ensure_ascii=False, separators=(",", ":"))
+            f.write(json.dumps(x, ensure_ascii=False, separators=(",", ":")))
     return len(salida) if solo_ids is None else sum(1 for d in salida if d["id"] in solo_ids)
 
 

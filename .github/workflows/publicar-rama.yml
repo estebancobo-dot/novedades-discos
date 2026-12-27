@@ -39,11 +39,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: ${{ github.event.workflow_run.head_branch || github.ref_name }}
-          fetch-depth: 0
       - name: ¿Hay algo que fusionar y ningún proceso de datos a medias?
         id: previo
         run: |
-          git fetch -q origin main
+          # N9.680: solo la historia de la rama y de main, y sin los ficheros viejos (se piden si hacen falta). Con `fetch-depth: 0` venían todas las ramas,
+          # también `datos` con sus copias: 74 s de cada fusión.
+          git fetch -q --filter=blob:none --unshallow origin "+refs/heads/$RAMA:refs/remotes/origin/$RAMA" +refs/heads/main:refs/remotes/origin/main
           n=$(git rev-list --count origin/main..HEAD)
           echo "Commits por delante de main: $n"
           # (desde N1.2 las cargas de datos viven en la rama `datos`: ya no hay que esperar a que acaben)
@@ -61,7 +62,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           pip install -r requirements.txt
           python -m scraper.unir_main
-          git fetch -q --depth=1 origin datos
+          git fetch -q --no-filter --depth=1 origin datos      # esta, con sus ficheros: hacen falta todos
           python -m scraper.ramas superponer --excluir=data/cache/http/        # N1.3: el código no guarda datos; la prueba usa los de la rama `datos`
           git show origin/datos:data/validacion.json > /tmp/validacion_base.json     # N9.479: con qué se compara la puerta
           python -m scraper.portadas_anio --listas      # N9.681: lo copiado desde la última carga; si no contesta, sigue la lista de `datos`
@@ -78,8 +79,9 @@ jobs:
           # N9.103-7.8: si tras unir main el código es el mismo que acaba de probar `Pruebas` (main no traía nada nuevo), el resultado del navegador
           # ya existe (artefactos validacion_web-A/B/C) y no se repite (≈ 5 min y una instalación de Chromium).
           # N9.516: se compara el contenido, no el SHA: main siempre lleva la fusión de la publicación anterior, el SHA nunca coincidía y se repetía siempre.
+          # N9.680: los apuntes no cuentan (los mismos que no lanzan Pruebas): 7 de 24 fusiones repetían 5 min de navegador por un cambio en data/tareas.yaml.
           reutiliza=no
-          if [ -n "$SHA_PROBADO" ] && git diff --quiet "$SHA_PROBADO" HEAD; then
+          if [ -n "$SHA_PROBADO" ] && git diff --quiet "$SHA_PROBADO" HEAD -- . ':(exclude)docs' ':(exclude)*.md' ':(exclude)data/peticiones.yaml' ':(exclude)data/tareas.yaml' ':(exclude)data/tareas_cerradas.yaml'; then
             mkdir -p /tmp/vw
             if gh run download "$RUN_PRUEBAS" -p 'validacion_web-*' -D /tmp/vw && [ "$(ls /tmp/vw/*/*.json 2>/dev/null | wc -l)" = 3 ]; then
               python3 - <<'P'

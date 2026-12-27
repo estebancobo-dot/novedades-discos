@@ -84,3 +84,13 @@ def test_un_disco_de_otra_musica_no_guarda_un_genero_general_suelto():
     """N9.676: la medida contra Wikipedia contaba como inventados 8 discos que la web enseña sin género (Celeste, soul, con un «Metal» suelto)."""
     r = _clas(["soul", "r&b", "neo soul", "contemporary r&b"], etiquetas_extra=[{"etiqueta": e, "origen": "theaudiodb"} for e in ("Metal", "Black Metal")])
     assert r["subgeneros"] == [] and r["familias_genericas"] == []
+
+
+def test_la_seccion_de_la_revista_vale_si_nada_mas_dice_el_genero():
+    """N9.679: 100%WET, Emma Tricca o The Family Men se descartaban por no saberse su género, y Louder Than War los pone en «Shoegaze News», «Folk Reviews», «Industrial Music Reviews»."""
+    r = lambda *e, **k: clasificar_disco({"artista": "A", "titulo": "T", "etiquetas_originales": list(e), **k}, TAX, MAPEO)
+    assert r("Album Reviews", "Psych Rock News", "Shoegaze News")["subgeneros"] == ["psychedelic-rock", "shoegaze"]
+    assert r("ALBUM REVIEWS", "Folk Music News")["subgeneros"] == ["contemporary-folk"]
+    assert r("Album Reviews", "Punk Reviews", etiquetas_musicbrainz_bandcamp=["shoegaze"])["subgeneros"] == ["shoegaze"]      # si algo más lo dice, no se mezcla
+    assert r("Punk Reviews", etiquetas_musicbrainz_bandcamp=["k-pop", "hip hop"])["subgeneros"] == []                         # y si dice que es de otra música, tampoco
+    assert r("Album Reviews", "Music News", "Reviews", "Metal Blade Records")["subgeneros"] == []                             # secciones sin género y sellos

@@ -178,7 +178,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.salida:
         pausada = en_curso(snap, cfg, ahora) and previo is not None       # carga viva: no se mueve la base de «rojos nuevos»
         with escribir(a.salida) as f:
-            json.dump({"fecha": ahora.isoformat(timespec="seconds"), "rojos": (previo or {}).get("rojos") if pausada else rojos(snap["validacion"]), "alertas": [x["id"] for x in alertas]}, f)
+            f.write(json.dumps({"fecha": ahora.isoformat(timespec="seconds"), "rojos": (previo or {}).get("rojos") if pausada else rojos(snap["validacion"]), "alertas": [x["id"] for x in alertas]}))
     for x in alertas:
         print(f"!! {x['id']}: {x['texto']}")
     if alertas:

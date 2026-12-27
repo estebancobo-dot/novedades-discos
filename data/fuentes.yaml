@@ -809,8 +809,8 @@ fuentes:
   no_resena_si_url: '-(announce|reveal|unveil)s?-(?!.*review)'      # N9.594: «… announce new album …» da el disco, pero no es su crítica (13 casos el 23-dic)
   frase_quitar: '^(?:\([^)]{2,70}\)\s*|[^.|]{2,50}?\s(?=(?:\d?(?:x|X)?(?:LP|CDr?)|DL|D/L|ST|Vinyl|Cassette|Tape|MC|Digital|Download|Stream(?:ing)?|Box ?set|All [Ff]ormats)\s*[|/]|All [Ff]ormats))(?:(?:(?:\d?(?:x|X)?(?:LP|CDr?)|DL|D/L|ST|Vinyl|Cassette|Tape|MC|Digital|Download|Stream(?:ing)?|Box ?set|All [Ff]ormats)|[Aa]vailable|AVAILABLE|Bandcamp|O(?:ut|UT)|N(?:ow|OW)|now|Rel(?:eased?|EASED)?(?: [Dd]ate)?|B(?:uy|UY)|P(?:re|RE)-?[Oo](?:rder|RDER)|Order|H(?:ere|ERE)|here|and|on|at|from|via|Ltd|Limited|Edition|Physical|\[[^\]]*\]|[|/,:+&•.–-]|\d{1,2}(?:st|nd|rd|th)?|(?:Jan|Febr)uary|March|April|May|June|July|August|(?:Sept|Nov|Dec)ember|October|20\d\d|(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|Fri)(?![a-z’])\s*)*(?=[A-Z“‘"])'      # N9.588: sello, formatos y «buy here» del principio
   patrones:
-    # "Armitage Shanks: Charge Of The Shite Brigade – album review"
-    - '(?i)^(?P<artista>[^:\n]{2,60}):\s*(?P<titulo>.+?)\s+[–-]\s+album review\b'
+    # "Armitage Shanks: Charge Of The Shite Brigade – album review" · "ALBUM OF THE WEEK! Upchuck: I’m Nice Now – album review"
+    - '(?i)^(?:album of the (?:week|month)\W+)?(?P<artista>[^:\n]{2,60}):\s*(?P<titulo>.+?)\s+[–-]\s+album review\b'
     - '(?i)^{{ART}}\s+{{VERBO}}\b[^“"‘\n]*?\b(?:album|LP|record|full-length)\b[,:]?\s*{{T}}'
     - '(?i)^{{ART}}\s+{{VERBO}}\s+{{T}}\s*(?:new\s+|debut\s+|studio\s+)*(?:album|LP|record)\b'
     # "Aerial Salad announce new album Ideal World" (sin comillas, al final del titular)

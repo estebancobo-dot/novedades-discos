@@ -20,9 +20,14 @@ def codigo_web() -> str:
     return "\n".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(ruta("site/js/*.js"))))
 
 
+def leer_yaml(texto):
+    """`yaml.safe_load` con el lector en C de la propia librería: da lo mismo y tarda diez veces menos (N9.680)."""
+    return yaml.load(texto, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+
+
 def cargar_yaml(rel: str):
     with open(ruta(rel), encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        return leer_yaml(f)
 
 
 def cargar_config() -> dict:

@@ -3,6 +3,8 @@ source = scraper
 # las pruebas de extremo a extremo ejecutan las fases como procesos aparte: también se miden
 patch = subprocess
 parallel = true
+# N9.680: el contador de Python 3.12+ (sys.monitoring): mide las mismas líneas y gasta la mitad
+core = sysmon
 # herramientas de uso manual, no forman parte del proceso automático
 omit =
     scraper/probar.py

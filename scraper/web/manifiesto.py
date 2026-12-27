@@ -106,7 +106,7 @@ def escribir_manifiesto(base: str, actualizado: str, presupuesto: dict | None = 
         if t in pres:
             m["presupuesto"] = int(pres[t])
     with escribir(os.path.join(base, "data/manifiesto.json")) as f:
-        json.dump({"esquema": ESQUEMA, "actualizado": actualizado, **({"cuentas": cuentas(discos)} if discos is not None else {}), "tipos": medidas}, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write(json.dumps({"esquema": ESQUEMA, "actualizado": actualizado, **({"cuentas": cuentas(discos)} if discos is not None else {}), "tipos": medidas}, ensure_ascii=False, indent=1, sort_keys=True))
     fallos = comprobar_presupuesto(medidas, pres)
     if fallos:
         print("::warning title=Presupuesto de bytes superado::" + " · ".join(fallos) + " (web.presupuesto_bytes en data/config.yaml)", flush=True)

@@ -116,7 +116,7 @@ def main():
         tar = [lambda: abrir("mbdump-derived.tar.bz2"), lambda: abrir("mbdump.tar.bz2")]      # el segundo pesa ~8 GB: va en streaming
     datos = resumen(*_leer_con_reintento(tar, desde), nuestras)
     with escribir(ruta(u.get("salida", "data/universo_mb.json"))) as f:
-        json.dump(datos, f, ensure_ascii=False, indent=1)
+        f.write(json.dumps(datos, ensure_ascii=False, indent=1))
     print(sum(m["albumes"] for m in datos["meses"].values()), "álbumes,", len(datos["discos"]), "con etiquetas de nuestros géneros")
 
 

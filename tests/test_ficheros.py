@@ -51,6 +51,8 @@ def test_nadie_escribe_un_fichero_directamente():
                 continue
             nombre = getattr(n.func, "id", getattr(n.func, "attr", ""))
             modo = next((a.value for a in [*n.args[1:2], *(k.value for k in n.keywords if k.arg == "mode")] if isinstance(a, ast.Constant)), "")
+            if nombre == "dump" and getattr(n.func.value, "id", "") == "json":          # N9.680: la misma salida que `json.dumps`, pero sin el código en C: un tercio de lo que tardaba en montarse la web
+                mal.append(f"{rel}:{n.lineno}: f.write(json.dumps(…))")
             if nombre in ("write_text", "write_bytes") or (nombre == "open" and isinstance(modo, str) and "w" in modo):
                 mal.append(f"{rel}:{n.lineno}")
     assert mal == [], "usa scraper.ficheros.escribir"

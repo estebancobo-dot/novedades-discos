@@ -9,10 +9,9 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-import yaml
 
 from ..ficheros import escribir
-from ..config import cargar_config, ruta
+from ..config import cargar_config, leer_yaml, ruta
 from ..http import guardar_json
 from .clasificacion import COLUMNAS_ALIAS, RUTA_ALIAS, RUTA_MUESTRA, construir_muestra_ciega, construir_revision_alias, escribir_muestra
 from .comun import COMPROBACIONES, Contexto, ICONO, NOMBRE_ESTADO, ORDEN, R, _leer, _yaml
@@ -24,7 +23,7 @@ SEVERIDADES = ("bloquea", "vigila", "info")
 
 def cargar_requisitos() -> dict:
     """data/requisitos.yaml leído UNA vez y con su forma comprobada: un requisito mal escrito es un error, no un ⚫ silencioso."""
-    datos = yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8"))
+    datos = leer_yaml(open(ruta("data/requisitos.yaml"), encoding="utf-8"))
     problemas = problemas_de_forma(datos)
     if problemas:
         raise ValueError("data/requisitos.yaml mal formado: " + "; ".join(problemas[:10]))
