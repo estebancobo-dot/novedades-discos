@@ -2,7 +2,7 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**38 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 703 hechas, 106 unidas a otra y 159 descartadas.
+**42 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 703 hechas, 106 unidas a otra y 159 descartadas.
 
 ## 0. Ciclo de datos: análisis antes de seguir (14)
 
@@ -37,7 +37,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 37. **N9.692** — Mensajes 686, 688 y 695 (27-dic; ordenada en el 695): todo dato e imagen de la web, modelado y con su origen. HECHO EN EL CÓDIGO: las fotos, en una sola tabla (data/imagenes.yaml) que usan la recogida y el navegador; al unificarlas aparecieron 134 discos con la portada grande borrosa (250 px), corregidos. Cómo estaba: `data/modelo.yaml` define 8 entidades y la imagen no es una de ellas: la portada es un texto dentro del disco, la grande y la de respaldo se calculan al montar la web, la foto del artista vive en `fama_artistas.json` y las copias en `portadas_anio.json`. `portada_origen` está en 202 discos de 21.682 con portada. De los demás campos, solo fecha, canciones y sello guardan de dónde salen. `modelo_de_datos` comprueba discos, reseñas y artistas; no sellos, ni imágenes, ni los ficheros que lee la web. Propuesta: entidad imagen (de qué disco, artista o sello es; origen; dirección y página; edición; permiso de copia; autor; medidas; estado y fecha; copias; color; por qué se eligió), guardando TODAS las que se conozcan de cada disco y eligiendo con una sola regla en `data/config.yaml`; y procedencia (fuente, modo y fecha) para cada campo · Inventario del 27-dic (todos los ficheros): disco, 25 de sus 44 datos definidos; artista, 5 de 12, y los 17 de su origen sin definir; reseña, los 10; sello, medio, familia, género y Mi música, sin ningún campo definido; sin entidad: imagen, canción, crédito, escuchas, parecidos y lista del año; y ninguno de los ficheros que lee la web se compara con el modelo
    - Se comprueba: una comprobación en cada carga: toda imagen que enseña la web está en el modelo, con origen, permiso y fecha, y es la primera de su orden; ningún campo publicado sin procedencia
 
-## 1. Fotos y rapidez en todas las pantallas (10)
+## 1. Fotos y rapidez en todas las pantallas (14)
 
 3. **N9.644** · en curso — Página de un sello como en las webs de música (mensaje 547): logotipo o foto, país, año, de quién depende, web, descripción, discos mejor valorados, artistas, géneros y próximos. No hay fuente gratuita de ventas: se dice y se ponen reseñas, listas del año y nota media. 2.013 de 18.643 discos no tienen sello en los datos y 1.763 son autoeditados
    - Se comprueba: tests/e2e/pantallas/estilos.spec.cjs (N9.644) y tests/test_sellos_ficha.py; después de la fase `sellos` en GitHub, mirarla en la web publicada. Prueba de navegador con un sello con ficha y otro sin ella (sin huecos); nunca un logotipo de otro sello con el mismo nombre
@@ -85,6 +85,14 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: `tests/e2e/pantallas/precarga.spec.cjs` en móvil y ordenador, español e inglés; `tests/e2e/enlaces.cjs` contra la web publicada, con las cifras de antes y después; `tests/e2e/huecos.cjs` con Deezer lento
 38. **N9.694** · en curso — Mensaje 694 (27-dic): los discos con fecha futura salen en los listados. Medido en la web publicada: 337 anunciados (hasta el 4-jun-2027; se recogen hasta 6 meses por delante, `ventana.meses_adelante`); en metal, por meses, son los 70 últimos de 4.183, detrás de los más antiguos; por nota, artista o escuchas salen mezclados, y los contadores los suman. Propuesta: listados y contadores hasta hoy; los futuros, en Próximos y, señalados, en la página del artista, la del sello y el buscador (aprobada, mensaje 695) · 27-dic, en el código: `conFuturos` y `recuento` (site/js/06-busqueda-datos.js), `futuros` en base.json y tests/e2e/pantallas/futuros.spec.cjs. La fila «Próximos» de la portada se queda. Falta verlo publicado
    - Se comprueba: En la web publicada, ningún listado ni contador incluye un disco con fecha posterior a hoy; Próximos, artista, sello y buscador sí, señalados
+39. **N9.696** — Mensaje 696.1 (27-dic): la cabecera de los listados deja siempre una fila fija de 45 px; lo decidí yo en N9.689 y la prueba exigía esa fila. Hacerla como las aplicaciones de ahora: al bajar se esconde entera, al subir un poco vuelve entera pegada al dedo; en artista y disco queda solo la barra con «←» y no una segunda fila de pestañas debajo
+   - Se comprueba: tests/e2e/recorrer.cjs: al bajar, nada tapa la parte de arriba en ningún listado, estilo ni tamaño; en Pruebas y en la web publicada
+40. **N9.697** — Mensaje 696.2 (27-dic): al abrir un disco, la información y la foto entran a trozos, según el disco. Medido en la publicada: hueco gris, cabecera sin cuerpo, cuerpo y la foto grande fundiéndose encima, de 2 a 4 cambios a la vista. Debe salir entera, de una vez; si faltan los datos, un solo cambio
+   - Se comprueba: tests/e2e/recorrer.cjs: como mucho un cambio a la vista al abrir un disco, con y sin preparar; en Pruebas y en la web publicada
+41. **N9.698** — Mensajes 696.3 y 697 (27-dic): la primera vez, la foto del artista sale vacía y tarda. Medido en la publicada con seis artistas: sus datos llegan a 0,2-0,3 s, la web no pide la foto hasta 0,55-0,65 s y Deezer tarda 0,2-0,5 s. Pedirla en cuanto se sabe cuál es y no enseñar el hueco
+   - Se comprueba: tests/e2e/recorrer.cjs: la foto del artista, sin hueco a la vista la primera vez; en Pruebas y en la web publicada
+42. **N9.699** — Mensaje 699 (27-dic): una prueba automática que use la web entera como una persona. La que mezcla filtros prueba 60 combinaciones, siempre las mismas, y solo mira qué discos salen; ninguna mira en todas las pantallas si algo entra a trozos, salta o tapa. Mezclar pantallas, estilos, formas de ver, filtros, idioma, tamaño, ritmo y primera o segunda visita: todas las parejas de opciones siempre y, además, otras distintas en cada ejecución; con cada cambio y cada noche sobre la publicada. Primero tiene que fallar con las tres quejas del 696
+   - Se comprueba: tests/e2e/recorrer.cjs falla con la web del 27-dic 16:38 por las tres quejas y pasa con el arreglo; corre en Pruebas y cada noche
 
 ## 5. Discos y géneros correctos y completos (2)
 
