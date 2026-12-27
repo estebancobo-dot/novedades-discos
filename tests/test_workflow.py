@@ -298,6 +298,13 @@ def test_el_indice_de_artistas_tiene_su_propio_tiempo_y_no_depende_de_los_detall
     assert trae["key"] == guarda["key"].replace("steps.ultimo", "needs.volcado")          # el que se acaba de construir, también con `forzar`
 
 
+def test_los_paquetes_del_iphone_no_se_reintentan_a_la_vez():
+    """27-dic: `timeout` corta npx pero no el apt que lanzó; el segundo intento chocaba con su cerrojo. Los reintentos son de apt."""
+    r = next(p["run"] for p in _wf("pruebas.yml")["jobs"]["web"]["steps"] if "install webkit" in p.get("run", ""))
+    bucle = r[r.index("for i in"):r.index("done")]
+    assert "--with-deps" not in r and "install-deps" not in bucle and r.count("install-deps webkit") == 1 and "Acquire::Retries" in r
+
+
 def test_pruebas_cancela_la_ejecucion_anterior_de_la_misma_rama():
     """D.7.5-1: dos envíos seguidos no ejecutan dos veces todo."""
     c = _wf("pruebas.yml")["concurrency"]

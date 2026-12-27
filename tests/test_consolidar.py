@@ -195,6 +195,7 @@ def test_titulares_de_noticia_no_son_discos():
     assert motivo_no_nuevo({"artista": "The Wild High", "titulo": "Listen to The Wild High"}, REGLAS)
     assert motivo_no_nuevo({"artista": "New Found Glory", "titulo": "Listen Up!"}, REGLAS) is None
     assert motivo_no_nuevo({"artista": "Mega Colossus", "titulo": "Watch Out!"}, REGLAS) is None
+    assert motivo_no_nuevo({"artista": "Compulsion", "titulo": "The Future Is Medium (30 years on"}, REGLAS) and motivo_no_nuevo({"artista": "X", "titulo": "Ten Years Later"}, REGLAS) is None
 
 
 def test_ediciones_ampliadas_de_un_disco_anterior():

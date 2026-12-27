@@ -141,10 +141,12 @@ jobs:
       - name: Las mismas pantallas y los recorridos con el motor del iPhone (N9.605), la mitad en cada máquina
         if: startsWith(matrix.parte, 'iphone')
         run: |
-          # la descarga de WebKit se cuelga a veces (1 de 50 ejecuciones): tres intentos con tope. Si no llega, en rojo: hasta el 26-dic salía verde sin
-          # haber probado nada; se arregla repitiendo solo este trabajo («Re-run failed jobs»)
-          for i in 1 2 3; do echo "intento $i"; timeout 150 npx playwright install --with-deps webkit && listo=1 && break; done
-          if [ -z "${listo:-}" ]; then echo "::error title=iPhone sin probar::no se pudo descargar WebKit en tres intentos: repetir este trabajo"; exit 1; fi
+          # El navegador, con tres intentos (se cuelga 1 de cada 50 veces). Sus paquetes de Ubuntu, en uno solo y largo, y que cada descarga parada la repita apt:
+          # el 27-dic se cortó a los 150 s un servidor lento, ese apt siguió vivo con el cerrojo puesto y los otros dos intentos fallaron al momento.
+          # Si no llega, en rojo: hasta el 26-dic salía verde sin haber probado nada; se arregla repitiendo solo este trabajo («Re-run failed jobs»)
+          printf 'Acquire::Retries "5";\nAcquire::http::Timeout "20";\nDPkg::Lock::Timeout "120";\n' | sudo tee /etc/apt/apt.conf.d/99-lento > /dev/null
+          for i in 1 2 3; do echo "intento $i"; timeout --kill-after=10 90 npx playwright install webkit && listo=1 && break; done
+          if [ -z "${listo:-}" ] || ! timeout 420 npx playwright install-deps webkit; then echo "::error title=iPhone sin probar::no se pudo instalar WebKit: repetir este trabajo"; exit 1; fi
           npx playwright test -c tests/e2e/pantallas --project=iphone --shard=${{ matrix.parte == 'iphone' && '1/2' || '2/2' }}
       - name: Informe con capturas de lo que falla
         if: (startsWith(matrix.parte, 'pantallas') || startsWith(matrix.parte, 'iphone')) && failure()

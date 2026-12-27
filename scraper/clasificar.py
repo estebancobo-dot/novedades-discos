@@ -440,7 +440,13 @@ def decidir(d: dict, tax: Taxonomia, lectura: dict) -> dict:
 def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict) -> dict:
     """Decide los subgéneros de un disco (modelo «puntos»): interpretar → decidir (N9.103-4.13). Además de la decisión devuelve su rastro
     (N9.102-2.3): `evidencia` (qué etiqueta, de qué fuente, con qué peso y a qué subgénero apunta) y `motivo_sin_subgenero`."""
-    return decidir(d, tax, interpretar(d, tax, mapeo))
+    lectura = interpretar(d, tax, mapeo)
+    if not lectura["puntos"] and not lectura["ajenas"]:            # nada dice de qué es: se mira en qué sección lo puso la revista («Punk Reviews»)
+        sin = [" ".join(p[:-1]) if len(p := e.split()) > 1 and p[-1].lower() in tax.regla("secciones_de_genero") else e for e in d.get("etiquetas_originales", [])]
+        if sin != d.get("etiquetas_originales", []):
+            d = {**d, "etiquetas_originales": sin}
+            lectura = interpretar(d, tax, mapeo)
+    return decidir(d, tax, lectura)
 
 
 def _evidencia_final(evid: list[dict], subs: set[str], tax: Taxonomia) -> list[dict]:
