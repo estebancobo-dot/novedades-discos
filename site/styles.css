@@ -607,10 +607,11 @@ dialog.leyenda .lista-badge { position: static; }
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
 .mas.menos-conocidos { margin-top: 12px; }
 /* mensaje 672: las listas siguen solas; mientras llega lo siguiente se ve una rueda, no un botón (con el teclado, sí) */
-#mas:not(:focus-visible) { border-color: transparent; background: none; color: transparent; pointer-events: none; position: relative; min-height: 60vh; width: 100%; }
-#mas:not(:focus-visible)::after { content: ""; position: absolute; top: 24px; left: 50%; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; border: 3px solid var(--linea); border-top-color: var(--acento); }
+#mas:not(:focus-visible) { border-color: transparent; background: none; color: transparent; pointer-events: none; position: relative; display: flex; justify-content: center; align-items: flex-start; min-height: max(60vh, var(--falta, 0px)); width: 100%; font-size: 0; }
+#mas:not(:focus-visible)::after { content: ""; position: sticky; top: 45vh; width: 24px; height: 24px; margin-top: 24px; border-radius: 50%; border: 3px solid var(--linea); border-top-color: var(--acento); }
 #mas.espera:not(:focus-visible)::after { animation: girar 1s linear infinite; }      /* solo cuando de verdad se está esperando */
 #mas, #mas ~ *, footer { overflow-anchor: none; }      /* lo nuevo entra por encima: si el navegador se agarra a esto, arrastra la página hacia abajo y no para de cargar */
+body:has(#mas) footer { visibility: hidden; }      /* mensaje 678: el pie es el final; si aún falta algo por bajar, no se enseña */
 @keyframes girar { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) { #mas::after { animation: none !important; } }
 
@@ -1418,7 +1419,8 @@ select, button, input { font-family: var(--letra); }
 [data-estilo="escenario"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista, .carril) > .tarjeta { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; align-items: center; padding: 0 12px 0 0; border-radius: var(--radio); overflow: hidden; background: color-mix(in srgb, var(--tono, var(--superficie)) var(--tono-pct), var(--superficie)); --tinta-suave: var(--tinta); }
 [data-estilo="escenario"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista, .carril) .portada { border-radius: 0; box-shadow: none; }
 /* listas largas en trozos (02-portadas.js, N9.635): entre trozo y trozo, el mismo aire que entre filas; los que ya se han medido no se colocan ni se pintan mientras están lejos */
-.trozo + .trozo { margin-top: var(--aire-filas, 26px); }
+:is(.trozo, div.hueco) + :is(.trozo, div.hueco) { margin-top: var(--aire-filas, 26px); }
+.hueco { display: block; margin: 0; padding: 0; border: 0; visibility: hidden; }
 main.lista, main.tabla { --aire-filas: 0; }
 main.grande { --aire-filas: 28px; }
 @media (min-width: 1100px) { main.lista { --aire-filas: 26px; } }

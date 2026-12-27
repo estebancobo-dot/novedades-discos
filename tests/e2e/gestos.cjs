@@ -1,10 +1,11 @@
 // Mensajes 667 a 672: lo que se nota con el dedo y las demás pruebas no veían, porque movían la página por programa y solo miraban si cada foto había llegado.
 //   entrada: la primera pantalla sale entera (cabecera, pestañas, título, textos) en el primer dibujo y nada se mueve después · tira: no crece mientras se arrastra y se para donde la deja el dedo
+//   final: el final de una lista es el de verdad (mensaje 678)
 //   deprisa: bajando y subiendo de golpe por country de todos los años, la página no cambia de alto ni se queda en blanco · fotos: una foto sin guardar no espera al programa de guardado (sw.js)
-// Uso:  node tests/e2e/gestos.cjs [carpeta=site]      Topes: data/presupuesto_rendimiento.yaml, claves gestos_*
+// Uso:  node tests/e2e/gestos.cjs [carpeta=site | https://la-web-publicada/]      Topes: data/presupuesto_rendimiento.yaml, claves gestos_*
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
-const raiz = path.resolve(process.argv[2] || path.join(__dirname, '../../site'));
+const PUBLICADA = /^https?:/.test(process.argv[2] || '') && process.argv[2].replace(/\/?$/, '/'), raiz = path.resolve(!PUBLICADA && process.argv[2] || path.join(__dirname, '../../site'));
 const yaml = fs.readFileSync(path.join(__dirname, '../../data/presupuesto_rendimiento.yaml'), 'utf8'), tope = k => +yaml.match(new RegExp(`^${k}:\\s*([\\d.]+)`, 'm'))[1];
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2' };
 const servidor = http.createServer((q, r) => { let f = path.join(raiz, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (f.endsWith('/')) f += 'index.html';
@@ -27,7 +28,7 @@ const MIRAR = () => {
   requestAnimationFrame(function f() { document.body && getComputedStyle(document.body).display !== 'none' && document.querySelector('.secciones') ? foto() : requestAnimationFrame(f); });
 };
 (async () => {
-  await new Promise(ok => servidor.listen(0, ok)); const URL_BASE = `http://localhost:${servidor.address().port}/`, b = await chromium.launch();
+  await new Promise(ok => servidor.listen(0, ok)); const URL_BASE = PUBLICADA || `http://localhost:${servidor.address().port}/`, b = await chromium.launch();
   const nueva = async (ls = {}, idioma = 'es-ES') => {
     const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true, locale: idioma, ignoreHTTPSErrors: true });
     await ctx.addInitScript(MIRAR); await ctx.addInitScript(o => { for (const [k, v] of Object.entries(o)) localStorage.setItem(k, JSON.stringify(v)); }, ls);
@@ -74,10 +75,23 @@ const MIRAR = () => {
         // de golpe a la mitad: se queda ahí; lo que entra por encima de la rueda no arrastra la página
         scrollTo(0, 9000); await new Promise(ok => setTimeout(ok, 500)); scrollTo(0, 9000); await new Promise(ok => setTimeout(ok, 900)); const arrastra = Math.abs(scrollY - 9000);
         for (let i = 0; i < 160 && document.querySelector('#mas'); i++) { scrollTo(0, 1e7); await new Promise(ok => setTimeout(ok, 120)); }
-        const ids = [...document.querySelectorAll('#contenido :is(.tarjeta, tbody .abre-ficha)')].map(x => x.dataset.id), f = ids.map(i => POR_ID[i].fecha.slice(0, 7)).filter((_, i) => POR_ID[ids[i]].fecha <= HOY);
+        const ids = idsLista(), f = ids.map(i => POR_ID[i].fecha.slice(0, 7)).filter((_, i) => POR_ID[ids[i]].fecha <= HOY);
         return { aire, color, arrastra, n: ids.length, total: +document.querySelector('.b-n').textContent.replace(/\D/g, ''), orden: f.every((x, i) => !i || x <= f[i - 1]) }; });
       comprobar(!r.color || r.color === 'rgba(0, 0, 0, 0)', `${vista}: mientras llega lo siguiente no hay botón a la vista`); comprobar(r.n === r.total && r.n > 1000 && r.orden, `${vista}: llega sola hasta el último disco, en orden (${r.n} de ${r.total})`);
       comprobar(r.arrastra < 30, `${vista}: al cargar más, la página no se mueve sola (${r.arrastra} px)`); comprobar(r.aire >= 14, `${vista}: las filas no van pegadas (${Math.round(r.aire)} px de aire)`); await ctx.close(); }));
+    // mensaje 678: el final de una lista es el final. En los 4 estilos y las 4 vistas: mide lo suyo desde que se abre, el pie solo sale debajo del último disco, están todos y de un salto nunca se ve en blanco
+    { console.log('el final es el final (4 estilos × 4 vistas)'); const casos = ['revista', 'vinilo', 'escenario', 'fanzine'].flatMap(e => ['rejilla', 'lista', 'tabla', 'grande'].map(v => [e, v]));
+      const uno = async () => { for (let x; (x = casos.shift());) { const [estilo, vista] = x, { ctx, p } = await nueva({ 'nd:estilo': estilo, 'nd:vista': vista }); await p.goto(URL_BASE + '?familia=country'); await lista(p); await p.waitForTimeout(600);
+        const r = await p.evaluate(async () => { const h = document.documentElement, pie = document.querySelector('footer'), cuadro = () => new Promise(requestAnimationFrame), t0 = performance.now(), o = { abre: h.scrollHeight, falso: 0, blanco: 0 };
+          const seVe = () => { const r = pie.getBoundingClientRect(); return getComputedStyle(pie).visibility === 'visible' && r.top < innerHeight && r.bottom > 0; };
+          for (;;) { scrollTo(0, 1e9); await cuadro(); if (seVe() && document.querySelector('#mas')) o.falso++; if (!document.querySelector('#mas') && scrollY + innerHeight >= h.scrollHeight - 2) break; if (performance.now() - t0 > 20000) { o.sinFin = true; break; } }
+          o.fin = h.scrollHeight; o.ms = Math.round(performance.now() - t0); const ids = idsLista(), ult = ids.at(-1), c = [...document.querySelectorAll('#contenido [data-id]')].filter(x => x.dataset.id === ult).at(-1); o.n = ids.length; o.total = DATOS.discos.filter(d => pasa(d)).length;
+          o.junto = !!c && pie.getBoundingClientRect().top - c.getBoundingClientRect().bottom < 160;
+          for (const s of [-1, 1]) for (let i = 1; i < 40; i++) { scrollTo(0, (s < 0 ? 40 - i : i) / 40 * (h.scrollHeight - innerHeight)); await cuadro(); if (![200, 400, 600].some(y => document.elementFromPoint(innerWidth / 4, y)?.closest('[data-id], tr, h2, h3'))) o.blanco++; }
+          return o; });
+        const dif = Math.round(100 * Math.abs(r.fin - r.abre) / r.fin);
+        comprobar(!r.sinFin && !r.falso && r.n === r.total && r.n > 1000 && r.junto && !r.blanco && dif <= 15, `${estilo}, ${vista}: ${r.n} de ${r.total} discos, al final en ${r.ms} ms, ${r.falso} finales falsos, ${r.blanco} saltos en blanco, el alto al abrir difiere un ${dif} %`); await ctx.close(); } };
+      await Promise.all([uno(), uno(), uno(), uno()]); }
     // mensaje 675: sin límite de fechas: la portada sigue sola, semana a semana y enteras, hasta el primer disco; también después de abrir un género (que trae años a medias)
     { const { ctx, p } = await nueva(); console.log('portada, hasta el fondo'); await p.goto(URL_BASE + '?familia=country'); await lista(p); await p.evaluate(() => irSeccion('novedades', {})); await p.waitForTimeout(800);
       const r = await p.evaluate(async () => { const t0 = performance.now(); while (document.querySelector('#mas') && performance.now() - t0 < 60000) { scrollTo(0, 1e7); await new Promise(ok => setTimeout(ok, 100)); }

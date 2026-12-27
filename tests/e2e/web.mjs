@@ -65,7 +65,7 @@ const aceptacion = (ok, texto, clave) => { console.log(`${ok ? '✓' : '✗'} [$
 // el botón de filtros está en la fila del nombre o, en una página con «←» (género, sello, búsqueda), en la suya
 const abrirFiltros = async p => { if (await p.locator('#cerrarBuscar').isVisible()) await p.click('#cerrarBuscar'); await p.locator('#abrirFiltros:visible, #filtrosPagina:visible').first().click(); };
 // un listado enseña 30 y añade más al bajar: esto lo despliega entero, para comprobar todos sus discos y no solo los primeros
-async function verEntera(p) { for (let i = 0; i < 60 && await p.$('#mas'); i++) { await p.evaluate(() => document.querySelector('#mas')?.click()); await p.waitForTimeout(80); } }
+async function verEntera(p) { for (let i = 0; i < 60 && await p.$('#mas'); i++) { await p.evaluate(() => document.querySelector('#mas')?.click()); await p.waitForTimeout(80); } await p.evaluate(() => rellenarTodo()); }
 async function enFiltros(p, fn) { await abrirFiltros(p); await p.waitForTimeout(150); await fn(); await p.click('#cerrarFiltros'); await p.waitForTimeout(250); }
 // N9.614: Filtros es una lista de líneas plegadas; «linea» abre la que contiene lo que se va a tocar
 const linea = async (p, sel) => { const l = p.locator('#panel .linea', { has: p.locator(sel) }).first(); if (!await l.evaluate(e => e.open)) await l.locator('summary').first().click(); };
@@ -339,7 +339,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // ficha (se abre de forma asíncrona: espera a que esté abierta y con sus detalles). Un disco con nota: las
   // comprobaciones de la nota grande (C4, C15) necesitan reseñas con nota (el primero de la semana puede no tenerlas)
   // (N8.1: la lista de un filtro va por fecha y lo más reciente aún no tiene notas: se pide «Ver más» hasta que haya una)
-  for (let i = 0; i < 12 && (await p.locator('.tarjeta[data-nota]').count()) === 0; i++) { await p.evaluate(() => document.querySelector('#mas')?.click()); await p.waitForTimeout(500); }
+  for (let i = 0; i < 12 && (await p.locator('.tarjeta[data-nota]').count()) === 0; i++) { await p.evaluate(() => { if (SIN_ESCRIBIR.length) escribirHueco(0, false); else document.querySelector('#mas')?.click(); }); await p.waitForTimeout(100); }
   await p.locator('.tarjeta[data-nota]').first().click();
   await p.locator('dialog#ficha[open]:not([aria-busy]) h3').first().waitFor({ timeout: 10000 }).catch(() => {});
   comprobar(await p.locator('dialog#ficha[open]:not([aria-busy])').count() === 1, 'abre la ficha');
@@ -1830,7 +1830,7 @@ async function estable(p, medir) {
     await p.evaluate(x => irSeccion('mejor', { orden: 'mejor', anio: x, periodo: 'listas' }), a); await p.waitForSelector('.listas-clases', { timeout: 15000 });
     const r = await p.evaluate(async () => { const ind = pedirLista(String(estado.anio)); let k = 0; for (const c of CLASES_LISTA) { estado.listaClase = c; pintar(); k += document.querySelectorAll('.listas-rejilla [data-ir-lista]').length; } return { n: ind.l.length, k, una: ind.l[0].k, discos: ind.l[0].n }; });
     await p.evaluate(k => irLista(k), r.una); await p.waitForSelector('[data-seccion="lista"]', { timeout: 15000 });
-    const l = await p.evaluate(() => { const x = pedirLista(`${estado.anio}-${estado.lista}`); while ($('#mas')) pintarMas(); return { nombre: document.querySelector('.a-nombre').textContent, d: x.d.length, ve: document.querySelectorAll('#discosLista .tarjeta, .lista-fuera li').length }; });
+    const l = await p.evaluate(() => { const x = pedirLista(`${estado.anio}-${estado.lista}`); rellenarTodo(); return { nombre: document.querySelector('.a-nombre').textContent, d: x.d.length, ve: document.querySelectorAll('#discosLista .tarjeta, .lista-fuera li').length }; });
     det.push(`${a}: ${r.k}/${n} listas, «${l.nombre.slice(0, 30)}» con ${l.ve}/${l.d} discos`);
     if (r.k !== n || r.n !== n || l.ve !== l.d || l.d < 1) ok = false;
   }
@@ -2723,6 +2723,7 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
     const n = await p.evaluate(() => { const b = document.querySelector('.genero'), n = b.dataset.n; b.click(); return n; }); await p.waitForTimeout(1500);
     const cab = await p.evaluate(() => Number(document.querySelector('[data-seccion="resultados"] .b-n').textContent.replace(/\D/g, '')));      // lo antiguo se baja al llegar a ello (N9.488): se baja hasta el final de la lista
     for (let i = 0; i < 60 && await p.$('#mas'); i++) { await p.evaluate(() => document.querySelector('#mas')?.click()); await p.waitForTimeout(100); }
+    await p.evaluate(() => rellenarTodo());
     return [Number(n), cab, await p.evaluate(() => new Set([...document.querySelectorAll('[data-seccion="resultados"] .tarjeta')].map(x => x.dataset.id)).size)]; })();
   if (g[0] !== g[1] || g[0] !== g[2]) mal.push(`el género dice ${g[0]}, su lista ${g[1]} y al final salen ${g[2]}`);
   comprobar(!mal.length, `N9.484: cambiar de pantalla no arrastra filtros ${mal.join(' · ')}`, 'X290');
@@ -2756,6 +2757,7 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   comprobar(g.n === real.length && g.total === todos.length && !pet.length, `N9.488: Géneros cuenta bien (${sub} ${g.n} de ${real.length}; total ${g.total} de ${todos.length}) sin bajar discos (${pet.join()})`, 'X294');
   await p.click(`.genero[data-sub="${sub}"]`); await p.waitForSelector('[data-seccion="resultados"]'); const n1 = await cab();
   for (let i = 0; i < 60 && await p.$('#mas'); i++) { await p.evaluate(() => document.querySelector('#mas')?.click()); await p.waitForTimeout(80); }
+  await p.evaluate(() => rellenarTodo());
   const v = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta')].filter(x => !x.closest('.carril')).map(x => x.dataset.id)), n2 = await cab();
   comprobar(n1 === real.length && n2 === real.length && v.length === real.length && new Set(v).size === v.length && real.every(d => v.includes(d.id)) && !anios(),
     `N9.488: ${sub} en todas las fechas dice ${n1} y al final enseña ${v.length} de ${real.length}, sin repetir y sin los años enteros (${anios()})`, 'X295');

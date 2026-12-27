@@ -143,7 +143,7 @@ function sitioActual() {
   const s = { y: Math.round(scrollY), tandas: estado.tandas }; if (!s.y) return s;
   for (let y = 70; y < innerHeight - 80; y += 45) for (const x of [.25, .6]) {
     const c = document.elementFromPoint(innerWidth * x, y)?.closest("#contenido [data-id]");
-    if (c) return { ...s, id: c.dataset.id, top: Math.round(c.getBoundingClientRect().top) };
+    if (c) { const de = c.closest(".trozo")?.dataset.de; return { ...s, ...(de ? { tandas: Math.ceil((+de + 60) / discosPorTanda()) } : {}), id: c.dataset.id, top: Math.round(c.getBoundingClientRect().top) }; }
   }
   return s;
 }
@@ -159,9 +159,10 @@ function ponerSitio() {
   if (cab.classList.contains("oculta") !== (s.y >= 160 && EN_MOVIL.matches)) { partes.forEach(x => x.classList.add("al-momento")); cab.classList.toggle("oculta"); cab.offsetHeight; partes.forEach(x => x.classList.remove("al-momento")); }      // sin deslizarse (mensaje 597)
   if (!s.y) { NAV.sitio = null; scrollTo(0, 0); return; }
   if (Math.abs(scrollY - s.y) > 1) scrollTo(0, s.y);
+  if (s.id) escribirDisco(s.id);
   const cs = s.id ? [...document.querySelectorAll(`#contenido [data-id="${CSS.escape(s.id)}"]`)].map(c => c.getBoundingClientRect().top - s.top) : [];
   const dif = cs.sort((a, b) => Math.abs(a) - Math.abs(b))[0] || 0; if (Math.abs(dif) > 1) scrollBy(0, dif);
-  if (cs.length || VISTAS.actual?.ok) NAV.sitio = null;
+  if (cs.length || VISTAS.actual?.ok) NAV.sitio = null; rellenar();
 }
 for (const ev of ["wheel", "touchmove", "keydown"]) addEventListener(ev, () => { if (DATOS) NAV.sitio = null; }, { passive: true, capture: true });
 // La única puerta para cambiar de pantalla: arriba del todo si es nueva, en su sitio si se vuelve

@@ -177,12 +177,12 @@ for (const [nombre, ruta, vista] of [['la portada', './'], ['todas las fechas', 
   test(`al bajar por ${nombre} solo se escribe lo que se añade`, async ({ page }, info) => {
     test.skip(!/^(movil-es|escritorio)$/.test(info.project.name), 'ni el idioma ni el motor cambian lo que se escribe');
     if (vista) await page.addInitScript(v => localStorage.setItem('nd:vista', JSON.stringify(v)), vista);
-    await page.goto(ruta); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#mas')); await page.waitForLoadState('networkidle');
+    await page.goto(ruta); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#mas, .hueco')); await page.waitForLoadState('networkidle');
     const r = await page.evaluate(async () => {
       const ids = () => { const l = [], ver = n => { for (const e of n.querySelectorAll('img, .vacia')) if (e.tagName === 'IMG' || !e.parentNode.querySelector('img')) l.push(e.closest('[data-id], tr')); for (const t of n.querySelectorAll('template')) ver(t.content); }; ver(document.querySelector('#contenido')); return l; };
       observadorMas?.disconnect(); await cargarResto(true); const original = portadaHTML, pasos = [];
-      for (let i = 0; i < 5 && document.querySelector('#mas') && VISTAS.actual.lista; i++) { const antes = new Set(ids()); let escritas = 0; window.portadaHTML = (...a) => { escritas++; return original(...a); };
-        pintarMas(); observadorMas?.disconnect(); window.portadaHTML = original; const ahora = ids(), quedan = new Set(ahora); pasos.push({ escritas, nuevas: ahora.filter(e => !antes.has(e)).length, quitadas: [...antes].filter(e => !quedan.has(e)).length }); }
+      for (let i = 0; i < 5 && (SIN_ESCRIBIR.length || document.querySelector('#mas')); i++) { if (!SIN_ESCRIBIR.length && !document.querySelector('#mas[data-resto]')) { pintarMas(); observadorMas?.disconnect(); } const antes = new Set(ids()); let escritas = 0; window.portadaHTML = (...a) => { escritas++; return original(...a); };
+        if (SIN_ESCRIBIR.length) escribirHueco(0, false); else pintarMas(); observadorMas?.disconnect(); window.portadaHTML = original; const ahora = ids(), quedan = new Set(ahora); pasos.push({ escritas, nuevas: ahora.filter(e => !antes.has(e)).length, quitadas: [...antes].filter(e => !quedan.has(e)).length }); }
       const todos = [...document.querySelectorAll('#contenido [data-seccion="resultados"] .tarjeta, #contenido [data-seccion="orden"] .tarjeta, #contenido [data-seccion="dia"] .tarjeta, #contenido tbody button[data-id]')].map(e => e.dataset.id);
       return { pasos, repetidos: todos.length - new Set(todos).size }; });
     expect(r.pasos.length).toBeGreaterThan(1); expect(r.repetidos).toBe(0);
@@ -195,10 +195,9 @@ test('la reserva de fotos sigue con los discos que llegan después', async ({ pa
   await page.route(u => u.pathname.endsWith('/data/inicio_resto.json'), async r => { await espera; await r.continue().catch(() => {}); });
   await preparar(page, {}); await page.goto('?familia=country');
   await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && VISTAS.actual?.lista);
-  const mira = () => page.evaluate(() => { let n = estado.tandas + 1; while (VISTAS.actual.lista.fotos(n)) n++; return { hay: n - 1, tocan: Math.ceil(DATOS.discos.filter(d => pasa(d)).length / DISCOS_POR_TANDA), pendiente: RESTO_PENDIENTE }; });
-  const antes = await mira(); soltar(); await page.waitForFunction(() => !RESTO_PENDIENTE); const despues = await mira();
-  expect(antes.pendiente).toBe(true); expect(antes.hay).toBe(antes.tocan);
-  expect(despues.tocan).toBeGreaterThan(antes.tocan); expect(despues.hay).toBe(despues.tocan);
+  const mira = () => page.evaluate(() => ({ hay: idsLista().length, tocan: aSalvo(DATOS.discos.filter(d => pasa(d))).length, pendiente: RESTO_PENDIENTE }));
+  const antes = await mira(); expect(antes.pendiente).toBe(true); expect(antes.hay).toBe(antes.tocan); soltar(); await page.waitForFunction(() => !RESTO_PENDIENTE); await page.evaluate(() => scrollBy(0, 3000));
+  await expect.poll(async () => { const d = await mira(); return d.hay === d.tocan && d.hay > antes.hay; }).toBe(true);
 });
 
 test('con los datos llegando despacio, la vista cambia al tocarla y la lista se completa después', async ({ page }) => {

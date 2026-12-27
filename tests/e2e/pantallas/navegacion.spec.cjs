@@ -89,7 +89,7 @@ test('una lista larga no se rehace al guardar un disco: solo sale su marca: ni u
     await abrirDisco(page); await page.locator('#fGuardar').click(); await page.locator('#ficha .f-cerrar').click(); await expect(page.locator('#ficha')).toBeHidden(); await expect(marcas).toHaveCount(cuantas);
     expect(await page.evaluate(() => VIEJAS.every(x => x.isConnected))).toBe(true); expect((await sitio(page)).id).toBe(antes.id);
   }
-  await page.evaluate(() => document.querySelector('#mas').click()); await expect.poll(() => page.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length > VIEJAS.length)).toBe(true); expect(await page.evaluate(() => VIEJAS.every(x => x.isConnected))).toBe(true);
+  await page.evaluate(() => scrollBy(0, 9000)); await expect.poll(() => page.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length > VIEJAS.length)).toBe(true); expect(await page.evaluate(() => VIEJAS.every(x => x.isConnected))).toBe(true);
 });
 
 test('dos «atrás» seguidos, sin esperar a que se cierre la ficha: ninguno se pierde', async ({ page }) => {

@@ -61,7 +61,7 @@ function restaurarVista(k) {
   VISTAS.pendiente = k; VISTAS.familia = v.f;
   guardarVista(main);      // (la que se ve ahora, si es de otra familia, también queda guardada)
   main.className = v.clases; main.replaceChildren(...v.nodos);      // (las clases, las de cuando se pintó: al guardarla ya son las de la pantalla siguiente, y volvía con la maquetación del artista)
-  estado.tandas = v.tandas;
+  estado.tandas = v.tandas; olvidarHuecos(); FILA = null;
   const { nodos, aviso, ...actual } = v; VISTAS.actual = actual;
   anunciar(v.aviso); pintarMeses(); conectarMas(); seguirPerezosa();
   for (const n of main.querySelectorAll(".saltos")) if (n.marcar) PESTANAS.add(n);
@@ -113,20 +113,81 @@ function crecer(porTanda, orden, ordenar, html, anadir) {
 // N9.635: una lista larga va en trozos de filas enteras. En cuanto un trozo se ha colocado una vez se apunta su alto y el navegador deja de colocarlo y pintarlo mientras está lejos
 // (content-visibility, styles.css; sigue en la página: «buscar en la página» lo encuentra). Con 3.000 discos recorridos bajaba a 14 fotogramas por segundo y volver a la pestaña tardaba 1,6 s.
 const ANCHA = matchMedia("(min-width: 900px)"), ESTRECHA = matchMedia("(max-width: 559px)");
-const htmlTrozo = (ds, caben) => `<div class="rejilla trozo" data-caben="${caben}">${ds.map(d => tarjeta(d)).join("")}</div>`;
-function enTrozos(ds, grande = false) {      // 12 y 60 dan filas enteras con cualquier número de columnas; el disco grande ocupa dos sitios o, si va a todo el ancho, su propio trozo
+function enTrozos(ds, grande = false, una = d => tarjeta(d)) {      // 12 y 60 dan filas enteras con cualquier número de columnas; el disco grande ocupa dos sitios o, si va a todo el ancho, su propio trozo
   const max = ANCHA.matches ? 60 : 12, solo = grande && VISTA === "rejilla" && (ESTRECHA.matches || document.documentElement.dataset.estilo === "escenario");
-  let h = ""; for (let i = 0, n = solo ? 1 : grande && VISTA === "rejilla" ? max - 1 : max; i < ds.length; i += n, n = max) h += htmlTrozo(ds.slice(i, i + n), n);
+  let h = ""; for (let i = 0, n = solo ? 1 : grande && VISTA === "rejilla" ? max - 1 : max; i < ds.length; i += n, n = max) { const de = ESCRITOS, l = ds.slice(i, i + n); h += trozo(l, () => `<div class="rejilla trozo" data-de="${de}">${l.map(una).join("")}</div>`); }
   return h;
 }
-function seguirTrozos(ultimo, ds) {      // completa el último trozo y sigue con otros
-  const caben = ultimo.dataset.caben - ultimo.children.length, ya = ds.slice(0, caben), resto = ds.slice(caben);
-  if (resto.length) ultimo.after(plantilla(enTrozos(resto)));
-  if (ya.length) anadirHTML(ultimo, ya.map(d => tarjeta(d)).join(""));
+// Mensaje 678: una lista mide desde el principio lo que ocupan TODOS sus discos. Antes solo contaban los ya escritos: se llegaba a un final falso, con el pie de la página, y salían más.
+// Los primeros se escriben; los demás dejan un hueco con su alto, que se escribe al acercarse. La diferencia entre el alto calculado y el de verdad la absorbe el hueco vecino: nada se mueve
+const HUECOS = new Map(), SIN_ESCRIBIR = $("#contenido").getElementsByClassName("hueco"), LEJANOS = $("#contenido").getElementsByClassName("lejos"); let N_HUECO = 0, ESCRITOS = 0, RELLENO = 0, FILA = null;
+function trozo(ds, html, tag = "div", n = ds.length) {      // `n`: los que se ven (en un día, los menos conocidos van plegados)
+  const de = ESCRITOS; ESCRITOS += ds.length; if (de < discosPorTanda()) return html();
+  HUECOS.set(++N_HUECO, { ds, html, n }); return `<${tag} class="hueco" data-hueco="${N_HUECO}"></${tag}>`;
 }
+const deHueco = el => HUECOS.get(+el.dataset.hueco);
+function olvidarHuecos() {      // los de pantallas que ya no existen
+  if (HUECOS.size < 6000) return; const vivos = new Set();
+  for (const n of [$("#contenido"), ...[...VISTAS.guardadas.values()].flatMap(v => v.nodos)]) n.querySelectorAll?.(".hueco").forEach(x => vivos.add(+x.dataset.hueco));
+  for (const k of HUECOS.keys()) if (!vivos.has(k)) HUECOS.delete(k);
+}
+// Cuánto mide cada fila, según las que ya están escritas: de ahí sale el alto de cada hueco y el de lo que aún no se ha bajado (`#mas`)
+function reservar() {
+  const main = $("#contenido"), mas = $("#mas"), semanas = [...main.querySelectorAll('[data-seccion="recientes"] > .semana')]; if (!SIN_ESCRIBIR.length && !mas) return;
+  if (mas?.dataset.semanas) { if (semanas.length) mas.style.setProperty("--falta", `${Math.round(mas.dataset.semanas * (semanas.at(-1).getBoundingClientRect().bottom - semanas[0].getBoundingClientRect().top) / semanas.length)}px`); return; }
+  if (!FILA) {      // se mide una vez por pantalla: si cambiara al llegar datos, la página cambiaría de alto con el dedo puesto
+    const todas = [...main.querySelectorAll(".trozo, .dia > .rejilla:not([hidden]), .ranking-lista")], l = todas.filter(x => !x.previousElementSibling?.matches(".con-grande")).slice(0, 8);
+    let alto = 0, filas = 0, aire = 0, col = 1;
+    for (const x of l.length ? l : todas) {
+      const c = getComputedStyle(x), n = [...x.children].filter(h => !h.matches(".hueco")); if (!n.length) continue;
+      col = c.display === "grid" ? c.gridTemplateColumns.split(" ").length : 1; aire = parseFloat(c.rowGap) || 0;
+      alto += n.at(-1).getBoundingClientRect().bottom - n[0].getBoundingClientRect().top + aire; filas += Math.ceil(n.length / col);
+    }
+    if (!alto) return; FILA = { alto: alto / filas, aire, col };
+  }
+  const mide = n => Math.max(0, Math.ceil(n / FILA.col) * FILA.alto - FILA.aire);
+  for (const x of SIN_ESCRIBIR) if (!x.style.height) x.style.height = `${mide(deHueco(x)?.n || 0)}px`;
+  if (mas) mas.style.setProperty("--falta", `${Math.round(mide(+mas.dataset.faltan || 0))}px`);
+}
+const primerHueco = (y, l = SIN_ESCRIBIR) => { let a = 0, b = l.length; while (a < b) { const m = (a + b) >> 1; if (l[m].getBoundingClientRect().bottom > y) b = m; else a = m + 1; } return a; };
+function escribirHueco(i, arriba) {
+  const el = SIN_ESCRIBIR[i], h = deHueco(el), vecino = SIN_ESCRIBIR[arriba ? i - 1 : i + 1], antes = el.getBoundingClientRect().height; HUECOS.delete(+el.dataset.hueco);
+  const nuevo = h && plantilla(h.html()), n = nuevo ? [...nuevo.children] : []; el.replaceWith(...n);
+  const dif = n.length ? n.at(-1).getBoundingClientRect().bottom - n[0].getBoundingClientRect().top - antes : -antes;
+  if (vecino && Math.abs(dif) > .5) vecino.style.height = `${Math.max(0, parseFloat(vecino.style.height) - dif)}px`;
+}
+function rellenar() {      // lo que se ve, ya; lo que viene, con el móvil libre y empezando por lo más cercano
+  const alto = innerHeight;
+  for (;;) { const i = primerHueco(-alto / 2), el = SIN_ESCRIBIR[i]; if (!el || el.getBoundingClientRect().top > alto * 1.5) break; escribirHueco(i, el.getBoundingClientRect().bottom < alto / 2); }
+  for (let i = primerHueco(-alto, LEJANOS), el; (el = LEJANOS[i]) && el.getBoundingClientRect().top < alto * 2;) el.classList.remove("lejos");      // de un salto, el aviso de `LEJOS` llega un fotograma tarde: en blanco
+  if (SIN_ESCRIBIR.length) RELLENO ||= alVagar(seguirRellenando);
+}
+function seguirRellenando(plazo) {
+  RELLENO = 0; let hecho = 0;
+  do {
+    const i = primerHueco(0), abajo = SIN_ESCRIBIR[i], encima = SIN_ESCRIBIR[i - 1];
+    if (abajo && abajo.getBoundingClientRect().top < innerHeight + MARGEN_LISTA) escribirHueco(i, false); else if (encima && encima.getBoundingClientRect().bottom > -MARGEN_LISTA) escribirHueco(i - 1, true); else { if (hecho) alVagar(medirTrozos); return; }
+    hecho++;
+  } while (plazo?.timeRemaining?.() > 8);
+  RELLENO = alVagar(seguirRellenando); alVagar(medirTrozos);
+}
+function rellenarTodo() { while (SIN_ESCRIBIR.length) escribirHueco(0, false); }      // para las pruebas que cuentan todos los discos
+function escribirDisco(id) { const i = [...SIN_ESCRIBIR].findIndex(x => deHueco(x)?.ds.some(d => d.id === id)); if (i >= 0) escribirHueco(i, true); }
+const idsLista = () => [...new Set([...document.querySelectorAll("#contenido :is([data-id], .hueco)")].flatMap(x => x.dataset.id || (deHueco(x)?.ds || []).map(d => d.id)))];
+// Una lista larga: todo lo que ya se tiene (`aSalvo`), y lo demás se añade cuando se baja. Devuelve si falta algo por bajar; `null` si cambia algo de lo ya puesto: se pinta entera
+function listaLarga(orden, ordenar, anadir) {
+  let puestos = aSalvo(orden); const contar = () => { estado.tandas = Math.max(1, Math.ceil(puestos.length / discosPorTanda()) - 1); };
+  contar();
+  VISTAS.lista = () => {
+    const otra = aSalvo(ordenar(DATOS.discos.filter(d => pasa(d)))); if (otra.length < puestos.length || puestos.some((d, i) => d !== otra[i])) return null;
+    ESCRITOS = Math.max(puestos.length, discosPorTanda()); const mas = otra.slice(puestos.length); if (!mas.length && aMedias()) return null;
+    if (mas.length) anadir(mas); puestos = otra; contar(); const m = $("#mas"); if (m) m.dataset.faltan = Math.max(0, (totalPerezoso() ?? puestos.length) - puestos.length);
+    return aMedias();
+  };
+}
+const botonMas = (puestos, total) => aMedias() ? `<button class="mas" id="mas" data-faltan="${Math.max(0, (total ?? 0) - puestos)}">${t("comun.ver_mas")}</button>` : "";
 function medirTrozos() {
-  const l = [...document.querySelectorAll("#contenido .trozo:not(.medido)")], fin = l.at(-1);
-  if (fin && $("#mas") && fin.children.length < fin.dataset.caben) l.pop();      // al último aún le faltan discos
+  const l = [...document.querySelectorAll("#contenido .trozo:not(.medido)")];
   l.map(x => [x, x.getBoundingClientRect().height]).forEach(([x, alto]) => { if (alto) { x.style.containIntrinsicHeight = `auto ${alto}px`; x.classList.add("medido"); LEJOS.observe(x); } });
 }
 // Mensaje 667: el navegador vuelve a dibujar un trozo cuando ya casi se ve y, bajando o subiendo deprisa, la pantalla se quedaba en blanco. Se decide aquí, con mucho más margen
@@ -135,13 +196,15 @@ let ANCHO_TROZOS = innerWidth;
 addEventListener("resize", () => {      // girar el móvil cambia el alto de todos, también en las pantallas guardadas
   if (innerWidth === ANCHO_TROZOS) return; ANCHO_TROZOS = innerWidth;
   for (const n of [$("#contenido"), ...[...VISTAS.guardadas.values()].flatMap(v => v.nodos)]) n.querySelectorAll?.(".trozo.medido").forEach(x => { LEJOS.unobserve(x); x.classList.remove("medido", "lejos"); x.style.containIntrinsicHeight = ""; });
+  for (const x of SIN_ESCRIBIR) x.style.height = ""; FILA = null; reservar(); rellenar();
   alVagar(medirTrozos);
 });
 for (const m of [ANCHA, ESTRECHA]) m.addEventListener("change", () => { if (DATOS && $("#contenido .trozo")) pintar(); });      // otras columnas: otros trozos
 function pintarMas() {
-  estado.tandas++;
+  if ($("#mas[data-resto]")) estado.tandas++;
   const a = VISTAS.actual, quedan = a?.lista && a.ver === VISTAS.ver ? a.lista(estado.tandas) : null;
-  if (quedan !== null) { a.tandas = estado.tandas; if (quedan || ($("#mas[data-resto]") && faltaPortada())) conectarMas(); else { observadorMas?.disconnect(); $("#mas")?.remove(); alVagar(medirTrozos); } return; }
+  if (quedan !== null) { a.tandas = estado.tandas; const m = $("#mas[data-semanas]"); if (m) m.dataset.semanas = Math.max(1, m.dataset.semanas - 1); if (quedan || ($("#mas[data-resto]") && faltaPortada())) conectarMas(); else { observadorMas?.disconnect(); $("#mas")?.remove(); reservar(); rellenar(); alVagar(medirTrozos); } return; }
+  if (!$("#mas[data-resto]")) { NAV.sitio = sitioActual(); pintar(); return; }
   AMPLIANDO = true; try { pintar(); } finally { AMPLIANDO = false; }
 }
 // lo que se añade al final de una pantalla (el resto de la portada, tras las primeras tarjetas) reutiliza igual las imágenes
@@ -210,8 +273,13 @@ function pedirFotos() {
   const pedir = im => { if (im.loading === "lazy") { im.loading = "eager"; enCurso(im); } };
   let faltan = tope;
   for (let i = a; i < imgs.length && faltan > 0; i++) { if (!libre()) return; pedir(imgs[i]); faltan -= hueco(imgs[i]) || .25; }
+  if (!ficha?.open) for (let i = primerHueco(0); i < SIN_ESCRIBIR.length && faltan > 0; i++) {      // los trozos que aún no están escritos
+    const h = deHueco(SIN_ESCRIBIR[i]); if (!h) continue; h.fotos ||= fotosDe(h.html());
+    while (h.fotos.length) { if (!libre()) return; prepararFoto(h.fotos.shift()); } faltan -= h.ds.length * (VISTA === "tabla" ? .25 : 1);
+  }
+  const mas = $("#mas:not([data-resto])"); if (!ficha?.open && faltan > 0 && mas?.onclick && (FOTOS.movida || listaParcialValida(estado.tandas + 1))) mas.onclick();      // se acaba lo bajado: el año siguiente, antes de llegar
   const v = VISTAS.actual;
-  if (!ficha?.open && faltan > 0 && v?.lista) {      // las tandas que aún no están escritas, de una en una: cada una se mira una sola vez
+  if (!ficha?.open && faltan > 0 && v?.lista?.fotos) {      // las tandas que aún no están escritas, de una en una: cada una se mira una sola vez
     const de = [v.k, DATOS.discos.length].join("|"); if (FOTOS.de !== de) Object.assign(FOTOS, { de, cola: [], tanda: 0 });
     FOTOS.tanda = Math.max(FOTOS.tanda, estado.tandas + 1);
     for (;;) {
@@ -225,7 +293,7 @@ function pedirFotos() {
   if (!FOTOS.otras) { FOTOS.otras = true; fotosDeOtrasPestanas().then(l => { FOTOS.otras = l; revisarFotos(); }); }
   else while (FOTOS.otras.length) { if (!libre()) return; prepararFoto(FOTOS.otras.shift()); }
 }
-addEventListener("scroll", () => { FOTOS.movida = true; revisarFotos(); }, { passive: true, capture: true });
+addEventListener("scroll", () => { FOTOS.movida = true; rellenar(); revisarFotos(); }, { passive: true, capture: true });
 document.addEventListener("visibilitychange", revisarFotos); { const ya = () => { ABIERTA = true; revisarFotos(); }; addEventListener("load", ya); setTimeout(ya, 2500); }      // con tope: una sola foto lenta de otra web retenía el «load» más de 9 s
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") revisarFotos(); }, true);      // (en `document`: el «load» de una foto no llega a `window`)
 for (const d of [$("#contenido"), $("#ficha")]) new MutationObserver(revisarFotos).observe(d, { childList: true, subtree: true });
