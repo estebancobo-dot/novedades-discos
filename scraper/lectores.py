@@ -930,6 +930,7 @@ def deduplicar_variantes(items: list[Item]) -> tuple[list[Item], int]:
             previo = vistos[k]
             if it.fecha and (not previo.fecha or it.fecha < previo.fecha):
                 previo.fecha, previo.fecha_publicacion = it.fecha, it.fecha_publicacion or it.fecha
+            previo.portada = previo.portada or it.portada
             continue
         vistos[k] = it
     unicos = list(vistos.values())
@@ -943,12 +944,13 @@ def leer_shopify(nav, cfg, hoy, desde=None) -> ResultadoFuente:
 
         lector: shopify
         urls: [https://tienda.example/collections/new-releases]       # sin /products.json
-        shopify: {limit: 250, max_paginas: 6, tipos_excluidos: [Merch, T-shirt]}
+        shopify: {limit: 250, max_paginas: 6, tipos_excluidos: [Merch, T-shirt], tipos_portada: [CD]}
+    tipos_portada: los productos cuya foto es la carátula (la de un vinilo es un montaje con el disco asomando). Solo si es cuadrada.
     """
     res = ResultadoFuente(cfg["id"])
     s = cfg.get("shopify") or {}
     patrones, excluir = _compilar(cfg.get("patrones")), _rx(cfg.get("excluir"))
-    tipos_fuera = {t.lower() for t in (s.get("tipos_excluidos") or [])}
+    tipos_fuera, tipos_foto = ({t.lower() for t in (s.get(k) or [])} for k in ("tipos_excluidos", "tipos_portada"))
     limite = max(1, min(250, int(s.get("limit", 250))))
     crudos: list[Item] = []
     res.fin = "tope"
@@ -990,6 +992,9 @@ def leer_shopify(nav, cfg, hoy, desde=None) -> ResultadoFuente:
                         it.extra = limpiar(g["extra"])
                     if p.get("vendor") and not cfg.get("sello"):
                         it.sello = limpiar(p["vendor"])
+                    foto = (p.get("images") or [{}])[0]
+                    if (p.get("product_type") or "").lower() in tipos_foto and foto.get("src") and foto.get("width") and foto["width"] == foto.get("height"):
+                        it.portada = foto["src"]
                     crudos.append(it)
                     break
             if len(productos) < limite:
