@@ -30,7 +30,7 @@ from .ficheros import escribir
 def guardar_json(ruta: str, datos, **kw) -> None:
     """Escritura atómica: si el proceso se corta a medias, el archivo anterior queda intacto."""
     with escribir(ruta) as f:
-        json.dump(datos, f, **kw)
+        f.write(json.dumps(datos, **kw))
 
 
 def guardar_lineas(ruta: str, filas: list, default=None) -> None:

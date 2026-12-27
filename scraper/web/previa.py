@@ -48,7 +48,7 @@ def marcar_publicada(base: str | None = None, ahora: str | None = None) -> str:
     with escribir(p) as f:
         f.write(re.sub(r'(<meta name="publicada" content=")[^"]*', rf"\g<1>{ahora}", html))
     with escribir(os.path.join(base, "version.json")) as f:
-        json.dump({"publicada": ahora}, f)
+        f.write(json.dumps({"publicada": ahora}))
     return ahora
 
 

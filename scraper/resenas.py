@@ -257,6 +257,8 @@ def url_limpia(url: str | None) -> str | None:
 
 def normalizar_resenas(d: dict, medios: dict | None = None) -> None:
     """Pone en cada reseña del disco `medio_id` y `nota_10` (idempotente; el resto de campos no se toca) y deja una por medio."""
+    if any(r.get("nombre") and not re.search(r"\w", r["nombre"]) for r in d.get("resenas") or []):      # «'»: un medio que no se supo leer (27-dic)
+        d["resenas"] = [r for r in d["resenas"] if not r.get("nombre") or re.search(r"\w", r["nombre"])]
     deduplicar_medios(d, medios)
     for r in d.get("resenas") or []:
         if r.get("url"):
@@ -326,7 +328,8 @@ def fusionar_resenas(d: dict, resenas: list[dict], agregador: str) -> int:
         if r:
             if x.get("frase") and not r.get("frase"):
                 r["frase"] = x["frase"]
-            if x.get("nota") and not r.get("nota"):
+            suya = str(r.get("fuente") or "").startswith(f"{agregador}:")      # la trajo él: si hoy se lee otra nota, vale la de hoy («9.1/108.0/10» seguía puesta tras corregir la lectura)
+            if x.get("nota") and (suya or not r.get("nota")):
                 r["nota"] = x["nota"]
             if x.get("fecha") and not r.get("fecha"):
                 r["fecha"] = x["fecha"]

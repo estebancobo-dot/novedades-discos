@@ -10,7 +10,7 @@ import re
 from .. import fusion
 from ..lectores import Item, primera_frase
 from ..resenas import es_anuncio_por_url, es_resena_por_url
-from ..util import clave, limpiar, normalizar
+from ..util import clave, limpiar, normalizar, sin_la_edicion
 from .lecturas import _iso
 
 
@@ -95,6 +95,7 @@ def _args_bandcamp(d: dict, por_id: dict):
     titulo = m.get("titulo") or cand[0].titulo
     if _mayusculas(titulo) and not _mayusculas(cand[0].titulo):
         titulo = cand[0].titulo
+    titulo = sin_la_edicion(titulo, [m.get("titulo"), *(i.titulo for i in cand)])
     enl = (m.get("enlaces") or {}).get("bandcamp")
     art = {}
     for a in d.get("mb_artistas") or []:
@@ -296,6 +297,7 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
         artista = cand[0].artista
     if _mayusculas(titulo) and not _mayusculas(cand[0].titulo):
         titulo = cand[0].titulo
+    titulo = sin_la_edicion(titulo, [m.get("titulo"), *(i.titulo for i in cand)])
     if not m.get("artista") and por_id[cand[0].fuente].get("titulares_en_mayusculas"):      # nadie más lo escribe de otra manera
         artista, titulo = sin_mayusculas(artista), sin_mayusculas(titulo)
     sello = (m.get("sellos") or [None])[0] or next((i.sello for i in cand if i.sello), None) \

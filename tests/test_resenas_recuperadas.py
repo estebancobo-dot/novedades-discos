@@ -161,3 +161,15 @@ def test_una_lectura_de_un_tramo_de_fechas_no_cuenta_como_caida():
     from scraper.recogida.lecturas import cuenta_en_historial
     r = NS(estado="ok", leida="2026-12-23T15:46", detalle="")
     assert cuenta_en_historial(r, None) and not cuenta_en_historial(r, None, tramo=True)
+
+
+def test_el_disco_de_la_semana_no_se_pega_al_nombre_del_artista():
+    """N9.679: «ALBUM OF THE WEEK! Upchuck» era un artista."""
+    import re
+    from scraper.config import cargar_yaml
+    from scraper.lectores import expandir
+    rx = [expandir(p) for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f["id"] == "louderthanwar" for p in f["patrones"]]
+    lee = lambda t: next((m["artista"], m["titulo"]) for p in rx if (m := re.search(p, t)))
+    assert lee("ALBUM OF THE WEEK! Upchuck: I’m Nice Now – album review") == ("Upchuck", "I’m Nice Now")
+    assert lee("Album of the Month: Upchuck: I’m Nice Now – album review")[0] == "Upchuck"
+    assert lee("Armitage Shanks: Charge Of The Shite Brigade – album review")[0] == "Armitage Shanks"

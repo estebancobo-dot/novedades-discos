@@ -1,10 +1,10 @@
 // La ficha de un disco y las listas de fin de año: cada disco con su hueco para la foto, y nada fuera de la pantalla.
-const { test, expect, preparar, abrir } = require('./web.cjs');
+const { abrirConParecidos, test, expect, preparar, abrir } = require('./web.cjs');
 const sinDesborde = page => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
 test('ficha: portada a todo el ancho y fotos en los otros discos', async ({ page, datos, isMobile }) => {
   await preparar(page); await abrir(page, 'mejor', datos);
-  await page.locator('#contenido [data-id]').first().click();
+  await abrirConParecidos(page);
   const ficha = page.locator('#ficha'), otros = ficha.locator('.con-miniatura, .mini');
   await expect(ficha).toBeVisible(); await expect(ficha).not.toHaveAttribute('aria-busy', 'true'); await expect(otros.first()).toBeAttached();
   if (isMobile) expect.soft((await ficha.locator('.f-portada').boundingBox()).width, 'ancho de la portada').toBeGreaterThanOrEqual(page.viewportSize().width - 40);

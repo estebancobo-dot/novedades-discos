@@ -28,7 +28,7 @@ entidades:
         detectado: {type: string, pattern: '^\d{4}-\d{2}-\d{2}$', que: día en que entró}
         sello: {type: [string, 'null'], que: nombre del sello}
         portada: {type: [string, 'null'], que: dirección de la foto}
-        idioma: {enum: [eng, mul, zxx, null], que: inglés, varios idiomas o sin letra}
+        idioma: {type: [string, 'null'], pattern: '^[a-z]{3}$', que: 'código de tres letras (mul: varios; zxx: sin letra); que solo entre inglés, salvo en las listas de lo mejor del año, lo mira la comprobación de reglas'}
         pistas: {type: [integer, 'null'], minimum: 1}
         canciones: {type: [array, 'null'], que: 'título y duración en segundos, de MusicBrainz (las escuchas de cada una, de ListenBrainz, van en data/popularidad.json)'}
         mbid: {type: [string, 'null'], pattern: '^[0-9a-f-]{36}$', que: identificador en MusicBrainz}

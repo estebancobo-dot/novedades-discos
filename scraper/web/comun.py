@@ -87,7 +87,7 @@ def marcar_modo(base: str, modo: str, **extra) -> None:
     modo genera (la previa no escribe las páginas de disco: no tiene sentido decir que «faltan»)."""
     os.makedirs(os.path.join(base, "data"), exist_ok=True)
     with escribir(os.path.join(base, "data/generado.json")) as f:
-        json.dump({"modo": modo, **extra}, f, ensure_ascii=False)
+        f.write(json.dumps({"modo": modo, **extra}, ensure_ascii=False))
 
 
 def exigir_entradas(rutas: list[str], permitir: bool) -> None:

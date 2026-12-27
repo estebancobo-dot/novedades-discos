@@ -82,7 +82,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | `vigilante.yml` | cada día 07:23 | datos viejos (8 días), carga a medias (36 h), volcado viejo (14 días), caché (70 %) o repositorio (50 % de 10 GB) llenos, fallos nuevos; comenta en la petición #30 |
 | `volcados.yml` | viernes 06:41 | construye los índices del volcado de MusicBrainz |
 | `universo.yml` | día 8, 03:17 | cuenta cuántos discos existen de nuestros géneros |
-| `pruebas.yml` | al subir código | pytest (cobertura mínima 70 %), análisis de workflows, web en 4 trozos |
+| `pruebas.yml` | al subir código | pytest (cobertura mínima 70 %), análisis de workflows, la web en 10 máquinas a la vez |
 | `publicar-rama.yml` | tras Pruebas en verde | puerta de validación y fusión a `main` |
 | `publicar.yml` | cambios de `site/` en `main`, tras una carga o a mano | datos + web + despliegue + prueba en vivo |
 | `aviso.yml` | cuando termina un workflow | comentario en la petición #30 |

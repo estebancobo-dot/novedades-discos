@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import difflib
+import functools
 import hashlib
 import html
 import re
@@ -39,6 +40,7 @@ CALIFICADORES = re.compile(
 )
 
 
+@functools.lru_cache(maxsize=1 << 18)          # montar la web la pide 1,1 millones de veces para unos pocos cientos de miles de nombres
 def normalizar(s: str | None) -> str:
     """Clave de comparación: minúsculas, sin acentos, sin artículos ni signos."""
     if not s:
@@ -51,6 +53,14 @@ def normalizar(s: str | None) -> str:
     s = re.sub(r"[^a-z0-9]+", " ", s)
     s = re.sub(r"^(the|a|an) ", "", s.strip())
     return re.sub(r"\s+", " ", s).strip()
+
+
+def sin_la_edicion(titulo: str | None, otros) -> str | None:
+    """El título normal del disco si alguna de sus lecturas lo da: el catálogo de Deezer trae la «(Deluxe)» que salió a la vez, su título tapaba al del disco y
+    la regla de reediciones lo echaba (27-dic: «OCMS XMAS», «Perfect Strangers», «American Palm»)."""
+    if not titulo or not CALIFICADORES.search(titulo):
+        return titulo
+    return next((t for t in otros if t and not CALIFICADORES.search(t) and normalizar(t) == normalizar(titulo)), titulo)
 
 
 ABREVIATURAS = {"pt": "part", "pts": "parts", "vol": "volume", "vols": "volumes"}

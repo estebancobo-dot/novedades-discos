@@ -90,7 +90,7 @@ def test_una_pagina_de_resena_sin_portada_no_se_vuelve_a_pedir():
     portada_de_resena(d, Nav(), {"r": "resena"}, vistas, 180)
     assert len(pedidas) == 2
     # N9.576: con una regla mejor para reconocer la portada, lo recordado con la anterior no cuenta
-    portada_de_resena(d, Nav(), {"r": "resena"}, {k.replace("sinp2", "sinp"): v.replace("2020", "2099") for k, v in vistas.items()}, 180)
+    portada_de_resena(d, Nav(), {"r": "resena"}, {"sinp:" + k.split(":", 1)[1]: v.replace("2020", "2099") for k, v in vistas.items()}, 180)
     assert len(pedidas) == 3
 
 

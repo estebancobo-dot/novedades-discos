@@ -849,13 +849,22 @@ _RX_OG_IMAGEN = re.compile(r'<meta[^>]+(?:property|name)=["\']og:image["\'][^>]+
                            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image["\']', re.I)
 
 
+_RX_OG_DATOS = re.compile(r'<meta[^>]+property=["\']og:image:(alt|width|height)["\'][^>]+content="([^"]*)"', re.I)
+
+
 def portada_de_pagina(html_pagina: str, titulo: str | None) -> str | None:
-    """J1 (4-dic): la imagen principal (og:image) de la página de una reseña como portada, con la regla "titulo":
-    solo si el nombre del archivo lleva el título del disco o "cover" (si no, suele ser una foto del grupo)."""
+    """J1 (4-dic): la imagen principal (og:image) de la página de una reseña como portada: si el nombre del archivo lleva el título del disco o "cover", si la
+    página dice que la imagen es ese disco (og:image:alt), o si es cuadrada (27-dic: 16 de 16 vistas eran la portada). Si no, suele ser una foto del grupo."""
+    dice = {k: html.unescape(v) for k, v in _RX_OG_DATOS.findall(html_pagina or "")}
+    ancho, alto = (int(dice.get(k) or 0) for k in ("width", "height"))
+    cuadrada = min(ancho, alto) >= 300 and abs(ancho - alto) <= 0.02 * alto
+    es_el_disco = bool(titulo) and normalizar(dice.get("alt")) == normalizar(titulo)
     for m in _RX_OG_IMAGEN.finditer(html_pagina or ""):
         url = m.group(1) or m.group(2)
         if url and portada_de_rss(f'<img src="{url}">', "titulo", titulo):
             return portada_de_rss(f'<img src="{url}">', "titulo", titulo)
+        if url and (cuadrada or es_el_disco) and not re.search(r"logo|default|placeholder|avatar", url, re.I):
+            return _RX_TAMANO_WP.sub("", re.sub(r"^http://", "https://", html.unescape(url)))
     return None
 
 

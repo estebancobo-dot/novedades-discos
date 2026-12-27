@@ -38,6 +38,9 @@ reglas:
   raices_de_genero: [core, wave, gaze, grass, metal, rock, punk, folk, blues, pop, jazz, soul, funk, tronic, psych, goth, doom, thrash, grind]
   # Lo que acaba así es un sello o una sección de la revista, aunque lleve un género dentro: «Metal Blade Records», «Hard Rock Reviews», «Folk Music News».
   finales_que_no_son_genero: [records, recordings, reviews, news, interviews, interview, posts]
+  # De esos, los que son una sección por géneros («Punk Reviews», «Shoegaze News»): cuentan solo si nada más dice de qué es el disco. Mezclados con las demás etiquetas
+  # no mejoran (27-dic: 74 discos cambian y la muestra revisada pasa de 181 a 180); así, 15 descartados por no saberse su género entran con el suyo.
+  secciones_de_genero: [reviews, review, news]
 
 # Evidencia guardada por disco (N9.102-2.3): qué etiqueta, de qué fuente y con qué peso apoya cada decisión.
 evidencia:

@@ -44,6 +44,13 @@ def test_dos_notas_en_dos_lineas_no_se_pegan():
     assert r[0]["nota"] == "9.1/10 8.0/10" and 8 < nota_10(r[0]["nota"]) < 9.1
 
 
+def test_un_medio_con_enlace_a_otra_wikipedia_conserva_su_nombre():
+    """Metalitalia, Soundi o Powermetal.de salían como «'» y se tomaban por el mismo medio (27-dic)."""
+    r = criticas("{{Album ratings|rev1=''{{ill|Metalitalia|it}}''|rev1Score=8/10|rev2={{Interlanguage link|Soundi (lehti)|fi|lt=''Soundi''}}|rev2Score=3/5"
+                 "|rev3=''{{desconocida|x}}''|rev3Score=1/5}}", N)[0]
+    assert [(x["medio"], x["nota"]) for x in r] == [("Metalitalia", "8/10"), ("Soundi", "3/5")]
+
+
 def test_las_criticas_contadas_en_el_texto_tambien_cuentan():
     """N9.673: sin tabla, las reseñas del apartado de recepción; ni noticias, ni listas, ni Metacritic, ni lo de otros apartados."""
     from scraper.config import cargar_config

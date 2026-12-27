@@ -123,3 +123,9 @@ def test_la_misma_resena_y_la_misma_fuente_una_sola_vez():
     nuevo, viejo = completo(), completo()
     nuevo["resenas"], viejo["resenas"] = [dict(a), dict(b)], []
     assert len(fusion.sumar(nuevo, viejo, dt.date(2026, 6, 1))["resenas"]) == 1
+
+
+def test_el_titulo_guardado_no_se_cambia_por_el_de_su_edicion_ampliada():
+    """27-dic: el catálogo de Deezer trajo «OCMS XMAS (Deluxe)» y el disco, ya publicado, salió de la web por reedición."""
+    assert fusion.sumar(disco(titulo="T (Deluxe)"), disco(titulo="T"), HOY)["titulo"] == "T"
+    assert fusion.sumar(disco(titulo="T"), disco(titulo="T (Deluxe)"), HOY)["titulo"] == "T"          # y se arregla al volver a leerlo

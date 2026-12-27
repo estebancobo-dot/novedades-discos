@@ -94,13 +94,12 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
                     dz = max((a["dz"] for a in grupos[kk]["artistas"].values() if a.get("dz")), key=lambda z: z.get("fans") or 0, default=None)
                     par.append({"k": kk, "n": grupos[kk]["nombre"], **({"dz": dz["id"], **({"foto": dz["foto"]} if "foto" in dz else {})} if dz and dz.get("foto") != "" else {})})          # N9.556: con su foto, como AOTY
         with escribir(os.path.join(carpeta, f"{k}.json")) as f:
-            json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {}),
-                       **({"d": sorted(por_clave[k], key=lambda x: (x["fecha"], x["id"]), reverse=True)} if k in por_clave else {})},
-                      f, ensure_ascii=False, separators=(",", ":"))
+            f.write(json.dumps({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {}),
+                       **({"d": sorted(por_clave[k], key=lambda x: (x["fecha"], x["id"]), reverse=True)} if k in por_clave else {})}, ensure_ascii=False, separators=(",", ":")))
     # Índice de artistas (site/data/artistas/indice.json): clave, nombre y número de discos de Cara A; lo usan el buscador y las páginas de artista
     with escribir(os.path.join(carpeta, "indice.json")) as f:
-        json.dump([{"k": k, "n": g["nombre"], "d": len(por_clave.get(k) or []) or len({i for a in g["artistas"].values() for i in a["discos"]})}
-                   for k, g in sorted(grupos.items())], f, ensure_ascii=False, separators=(",", ":"))
+        f.write(json.dumps([{"k": k, "n": g["nombre"], "d": len(por_clave.get(k) or []) or len({i for a in g["artistas"].values() for i in a["discos"]})}
+                   for k, g in sorted(grupos.items())], ensure_ascii=False, separators=(",", ":")))
     if indice is not None:
         _paginas_artista_html(base, grupos, por_clave)
 

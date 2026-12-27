@@ -151,7 +151,7 @@ def _escribir_metricas(destino: str, campos: dict) -> None:
                 actual = json.load(f)
         actual.update(campos)
         with escribir(destino) as f:
-            json.dump(actual, f)
+            f.write(json.dumps(actual))
     except (OSError, ValueError):
         pass
 

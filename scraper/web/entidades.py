@@ -82,7 +82,7 @@ def escribir_entidades(base: str, almacen_ruta: str | None = None, declaradas: d
                 excedidas.append(f"{e['carpeta']}/{nombre}.html")
         os.makedirs(os.path.join(base, "data", "entidades"), exist_ok=True)
         with escribir(os.path.join(base, "data", "entidades", f"{tipo}.json")) as f:
-            json.dump({"tipo": tipo, "n": len(pares), "registros": [r for _, r in pares]}, f, ensure_ascii=False, separators=(",", ":"))
+            f.write(json.dumps({"tipo": tipo, "n": len(pares), "registros": [r for _, r in pares]}, ensure_ascii=False, separators=(",", ":")))
         rutas += [f"{e['carpeta']}/"] + [f"{e['carpeta']}/{k}.html" for k, _ in pares]
         salida[tipo] = {"paginas": len(pares) + 1, "excedidas": excedidas}
     _anadir_al_sitemap(base, rutas)

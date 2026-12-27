@@ -10,11 +10,10 @@ import os
 import re
 from functools import cached_property
 
-import yaml
 
 from .. import candidatos_io
 from ..clasificar import Taxonomia, cargar_mapeo
-from ..config import cargar_config, cargar_yaml, ruta
+from ..config import cargar_config, cargar_yaml, leer_yaml, ruta
 from ..consolidar import publicables
 from ..util import clave_nombre
 
@@ -120,7 +119,7 @@ def _publicados(c):
 
 def _yaml(rel, defecto=None):
     p = ruta(rel)
-    return yaml.safe_load(open(p, encoding="utf-8")) if os.path.exists(p) else defecto
+    return leer_yaml(open(p, encoding="utf-8")) if os.path.exists(p) else defecto
 
 
 def _clave_titulo(t: str) -> str:
@@ -133,7 +132,7 @@ def _respuestas(c):
 
 def _leer_yaml(rel):
     p = ruta(rel)
-    return yaml.safe_load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+    return leer_yaml(open(p, encoding="utf-8")) if os.path.exists(p) else None
 
 
 def _documentado(clave):

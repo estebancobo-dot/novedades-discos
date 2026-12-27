@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import datetime as dt
 
-from .util import normalizar
+from .util import normalizar, sin_la_edicion
 
 FECHA = ("fecha", "fecha_exacta", "fecha_origen")
 IDENTIDAD = ("mbid", "mbid_artistas", "artista", "titulo", "tipo", "tipo_verificado")      # van juntas: son de un mismo disco de MusicBrainz
@@ -85,6 +85,8 @@ def sumar(nuevo: dict, viejo: dict, hoy: dt.date, max_descripciones: int = 5) ->
     nuevo["estado"] = "proximamente" if (nuevo.get("fecha") or "") > hoy.isoformat() else "publicado"
     if viejo.get("mbid") and nuevo.get("mbid") != viejo["mbid"]:
         nuevo.update({k: viejo[k] for k in IDENTIDAD if k in viejo})
+    if nuevo.get("titulo"):
+        nuevo["titulo"] = sin_la_edicion(nuevo["titulo"], [viejo.get("titulo")])
     for k in viejo:
         if k not in PROPIAS and viejo[k] not in vacio and (otro or nuevo.get(k) in vacio):
             nuevo[k] = viejo[k]
