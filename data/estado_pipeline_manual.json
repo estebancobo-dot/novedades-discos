@@ -2475,10 +2475,46 @@
    "desviacion_pct": 39.4
   },
   "referencias": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-27T13:08:43+00:00",
-   "segundos": 0,
-   "estimado_seg": 433
+   "segundos": 94,
+   "estimado_seg": 433,
+   "fin": "2026-12-27T13:10:21+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -78.3,
+   "servicios": {
+    "metacritic.com": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2369,
+     "hallados": 4,
+     "bytes": 1518778
+    },
+    "api.listenbrainz.org": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "musicbrainz.org": {
+     "red": 11,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2003,
+     "5xx": 8,
+     "intentos_503_global": 5,
+     "hallados": 3,
+     "bytes": 3149,
+     "intentos_503_search": 3
+    }
+   },
+   "peticiones": 15
   }
  },
  "ejecucion": {
@@ -2504,17 +2540,17 @@
  ],
  "contadores": {
   "musicbrainz.org": {
-   "red": 775,
+   "red": 786,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 31,
-   "ms": 409629,
-   "5xx": 478,
-   "intentos_503_search": 170,
-   "intentos_503_global": 308,
-   "hallados": 296,
-   "bytes": 144889,
+   "ms": 411632,
+   "5xx": 486,
+   "intentos_503_search": 173,
+   "intentos_503_global": 313,
+   "hallados": 299,
+   "bytes": 148038,
    "intentos_sin_respuesta": 1
   },
   "teddyswims.bandcamp.com": {
@@ -4327,7 +4363,7 @@
   },
   "api.listenbrainz.org": {
    "red": 4,
-   "cache": 0,
+   "cache": 1,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
@@ -4365,7 +4401,17 @@
    "no_hallados": 1,
    "hallados": 6,
    "bytes": 1824436
+  },
+  "metacritic.com": {
+   "red": 4,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 2369,
+   "hallados": 4,
+   "bytes": 1518778
   }
  },
- "renovada": "2026-12-27T13:08:40+00:00"
+ "renovada": "2026-12-27T13:10:21+00:00"
 }
