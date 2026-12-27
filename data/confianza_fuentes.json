@@ -30,8 +30,8 @@
   "exactitud": 94.0
  },
  "pauseandplay": {
-  "con_fecha": 3041,
-  "coinciden": 2824,
+  "con_fecha": 3057,
+  "coinciden": 2839,
   "exactitud": 92.9
  },
  "pitchfork_proximos": {
@@ -40,9 +40,9 @@
   "exactitud": 96.4
  },
  "radar_deezer": {
-  "con_fecha": 6733,
-  "coinciden": 6097,
-  "exactitud": 90.6
+  "con_fecha": 6736,
+  "coinciden": 6099,
+  "exactitud": 90.5
  },
  "radar_listenbrainz": {
   "con_fecha": 365,
