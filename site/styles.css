@@ -607,8 +607,8 @@ dialog.leyenda .lista-badge { position: static; }
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
 .mas.menos-conocidos { margin-top: 12px; }
 /* mensaje 672: las listas siguen solas; mientras llega lo siguiente se ve una rueda, no un botón (con el teclado, sí) */
-#mas:not(:focus-visible) { border-color: transparent; background: none; color: transparent; pointer-events: none; position: relative; display: flex; justify-content: center; align-items: flex-start; min-height: max(60vh, var(--falta, 0px)); width: 100%; font-size: 0; }
-#mas:not(:focus-visible)::after { content: ""; position: sticky; top: 45vh; width: 24px; height: 24px; margin-top: 24px; border-radius: 50%; border: 3px solid var(--linea); border-top-color: var(--acento); }
+#mas:not(:focus-visible) { border-color: transparent; background: none; color: transparent; pointer-events: none; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: max(60vh, var(--falta, 0px)); width: 100%; }
+#mas:not(:focus-visible)::after { content: ""; position: sticky; top: 45vh; flex: none; width: 24px; height: 24px; margin-top: 8px; border-radius: 50%; border: 3px solid var(--linea); border-top-color: var(--acento); }
 #mas.espera:not(:focus-visible)::after { animation: girar 1s linear infinite; }      /* solo cuando de verdad se está esperando */
 #mas, #mas ~ *, footer { overflow-anchor: none; }      /* lo nuevo entra por encima: si el navegador se agarra a esto, arrastra la página hacia abajo y no para de cargar */
 body:has(#mas) footer { visibility: hidden; }      /* mensaje 678: el pie es el final; si aún falta algo por bajar, no se enseña */

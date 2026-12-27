@@ -250,7 +250,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       const m = r.url().match(/\/data\/anio\/(\d{4})\.json/); if (m) anios.push(m[1]);
       const n = r.url().match(/\/data\/mes\/([\d-]{7})\.json/); if (n) meses.push(n[1]); });
     await q.goto(BASE, { waitUntil: 'networkidle' });
-    const pie = await q.locator('#actualizado').innerText();
+    const pie = await q.locator('#actualizado').textContent();
     const soloInicio = { tarjetas: await q.locator('[data-seccion="semana"] .tarjeta').count(), completo: pedidas.length,
       total: pie.replace(/\D/g, '').includes(String(completoJ.discos.length)),
       previa: await q.locator('[data-seccion="semana"] img[data-previa="1"]').count() };
@@ -974,7 +974,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const salto = await p.evaluate(() => { const b = [...document.querySelectorAll('.linea-tiempo button[data-dia]:not([data-dia="sin"])')].pop();
     const s = b && document.getElementById('dia-' + b.dataset.dia), r = s?.getBoundingClientRect();
     return !!r && r.top < innerHeight && r.bottom > 0; });
-  comprobar(e10.botones === w8.dias && e10.secciones >= 1 && e10.secciones <= 7 && salto,
+  comprobar(e10.botones === w8.dias && e10.secciones >= w8.dias && e10.secciones <= w8.dias + 1 && salto,
     `un mes se agrupa por día (${e10.botones} días, ${e10.secciones} pintados) y la línea de tiempo salta a la fecha`, 'E10');
   if (nombre === 'escritorio') {
     await p.goto(BASE, { waitUntil: 'networkidle' });
@@ -2120,6 +2120,7 @@ for (const ancho of [360, 412, 768, 1280]) {
     localStorage.setItem('nd:milista', JSON.stringify({ 'x-1': { a: 'Artista de Prueba', t: 'Disco' } }));
     localStorage.setItem('nd:servicio', JSON.stringify('tidal'));
   });
+  await p.click('#secciones [data-destino="mia"], #btnLista'); await p.locator('#copiaGuardar').waitFor({ timeout: 8000 });      // en Mi música, donde el pie se ve sin bajar (mensaje 678: en la portada, solo al final)
   const [descarga] = await Promise.all([p.waitForEvent('download'), p.click('#copiaGuardar')]);
   const ruta = await descarga.path();
   const cont = JSON.parse(fs.readFileSync(ruta, 'utf8'));

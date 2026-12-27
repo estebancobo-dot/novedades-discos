@@ -636,6 +636,7 @@ function pintarPorDias(lista, main) {
   $(".linea-tiempo", main).onclick = e => {
     const b = e.target.closest("button[data-dia]"); if (!b) return;
     const sec = document.getElementById("dia-" + b.dataset.dia);
-    if (sec) { sec.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); sec.querySelector(".tarjeta")?.focus({ preventScroll: true }); }
+    if (sec) { sec.scrollIntoView(); rellenar(); sec.scrollIntoView();      // directo: deslizarse por un mes entero eran segundos, y al escribirse lo de en medio se quedaba corto
+      sec.querySelector(".tarjeta")?.focus({ preventScroll: true }); }
   };
 }
