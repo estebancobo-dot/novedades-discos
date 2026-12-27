@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-27 20:41 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-27T13:17:15+00:00.
+Escrito solo el 2026-12-27 20:56 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-27T13:17:15+00:00.
 
 ## Cuánto está hecho
 
@@ -47,7 +47,7 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - 🟢 **ListenBrainz**: 15332 de 16659 artistas con oyentes (92,0 %) · última carga: 122 peticiones, 0 errores
 - 🟢 **Deezer**: 15864 de 19236 artistas con seguidores (82,5 %) · última carga: 5207 peticiones, 0 errores
 - 🟢 **Wikidata**: 5474 de 6153 biografías con texto (89,0 %) · última carga: 1 peticiones, 0 errores
-- 🟢 **TheAudioDB**: 2095 de 10219 artistas con género o estilo (20,5 %)
+- 🟢 **TheAudioDB**: 2095 de 10220 artistas con género o estilo (20,5 %)
 
 ## Tus peticiones pendientes
 
