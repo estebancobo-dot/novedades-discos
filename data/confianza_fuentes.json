@@ -20,19 +20,19 @@
   "exactitud": 100.0
  },
  "lineofbestfit": {
-  "con_fecha": 74,
-  "coinciden": 73,
-  "exactitud": 98.6
+  "con_fecha": 75,
+  "coinciden": 74,
+  "exactitud": 98.7
  },
  "loudwire": {
-  "con_fecha": 1602,
-  "coinciden": 1504,
-  "exactitud": 93.9
+  "con_fecha": 1609,
+  "coinciden": 1513,
+  "exactitud": 94.0
  },
  "pauseandplay": {
-  "con_fecha": 3043,
-  "coinciden": 2825,
-  "exactitud": 92.8
+  "con_fecha": 3040,
+  "coinciden": 2823,
+  "exactitud": 92.9
  },
  "pitchfork_proximos": {
   "con_fecha": 28,
@@ -40,24 +40,29 @@
   "exactitud": 96.4
  },
  "radar_deezer": {
-  "con_fecha": 3341,
-  "coinciden": 3031,
-  "exactitud": 90.7
+  "con_fecha": 6733,
+  "coinciden": 6097,
+  "exactitud": 90.6
  },
  "radar_listenbrainz": {
-  "con_fecha": 359,
-  "coinciden": 356,
-  "exactitud": 99.2
+  "con_fecha": 365,
+  "coinciden": 363,
+  "exactitud": 99.5
  },
  "radar_musicbrainz": {
-  "con_fecha": 336,
-  "coinciden": 334,
+  "con_fecha": 345,
+  "coinciden": 343,
   "exactitud": 99.4
+ },
+ "roar": {
+  "con_fecha": 23,
+  "coinciden": 23,
+  "exactitud": 100.0
  },
  "scm_radar": {
   "con_fecha": 1201,
-  "coinciden": 1130,
-  "exactitud": 94.1
+  "coinciden": 1134,
+  "exactitud": 94.4
  },
  "silverlining": {
   "con_fecha": 5,
@@ -65,18 +70,18 @@
   "exactitud": 0.0
  },
  "titulares_revistas": {
-  "con_fecha": 989,
-  "coinciden": 988,
+  "con_fecha": 1042,
+  "coinciden": 1041,
   "exactitud": 99.9
  },
  "ucr_lanzamientos": {
-  "con_fecha": 228,
-  "coinciden": 187,
-  "exactitud": 82.0
+  "con_fecha": 230,
+  "coinciden": 188,
+  "exactitud": 81.7
  },
  "wikipedia": {
-  "con_fecha": 2955,
-  "coinciden": 2835,
+  "con_fecha": 3002,
+  "coinciden": 2880,
   "exactitud": 95.9
  }
 }
