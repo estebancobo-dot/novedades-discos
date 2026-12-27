@@ -1921,6 +1921,162 @@
      "5xx": 0
     }
    }
+  },
+  {
+   "inicio": "2026-12-27T12:44:26+00:00",
+   "trabajos": {
+    "popularidad": {
+     "segundos": 2.86,
+     "peticiones": 4,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 40268,
+     "por_web": {
+      "api.listenbrainz.org": {
+       "hallados": 2,
+       "bytes": 29154,
+       "ms": 1195,
+       "red": 2
+      },
+      "labs.api.listenbrainz.org": {
+       "hallados": 2,
+       "bytes": 11114,
+       "ms": 1540,
+       "red": 2
+      }
+     },
+     "ms_por_peticion": 684,
+     "ms_p90": 1296,
+     "5xx": 0
+    },
+    "fama_listenbrainz": {
+     "segundos": 1.79,
+     "peticiones": 4,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 22550,
+     "por_web": {
+      "api.listenbrainz.org": {
+       "hallados": 2,
+       "bytes": 11950,
+       "ms": 697,
+       "red": 2
+      },
+      "labs.api.listenbrainz.org": {
+       "hallados": 2,
+       "bytes": 10600,
+       "ms": 560,
+       "red": 2
+      }
+     },
+     "ms_por_peticion": 314,
+     "ms_p90": 1296,
+     "5xx": 0
+    },
+    "parecidos": {
+     "segundos": 116.69,
+     "peticiones": 114,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 777585,
+     "por_web": {
+      "labs.api.listenbrainz.org": {
+       "hallados": 114,
+       "bytes": 777585,
+       "ms": 34225,
+       "red": 114
+      }
+     },
+     "ms_por_peticion": 300,
+     "ms_p90": 347,
+     "5xx": 0
+    },
+    "resolver_nombres": {
+     "segundos": 213.48,
+     "peticiones": 40,
+     "cache": 0,
+     "errores": 2,
+     "bytes": 33382,
+     "por_web": {
+      "musicbrainz.org": {
+       "intentos_503_search": 5,
+       "5xx": 27,
+       "hallados": 13,
+       "bytes": 33382,
+       "ms": 8824,
+       "intentos_503_global": 22,
+       "errores": 2,
+       "red": 40
+      }
+     },
+     "ms_por_peticion": 221,
+     "ms_p90": 336,
+     "5xx": 27
+    },
+    "fichas_y_discografias": {
+     "segundos": 354.28,
+     "peticiones": 22,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 17899,
+     "por_web": {
+      "musicbrainz.org": {
+       "hallados": 13,
+       "ms": 17946,
+       "intentos_503_global": 9,
+       "5xx": 9,
+       "bytes": 17899,
+       "red": 22
+      }
+     },
+     "ms_por_peticion": 816,
+     "ms_p90": 658,
+     "5xx": 9
+    },
+    "biografias": {
+     "segundos": 1.38,
+     "peticiones": 2,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 10338,
+     "por_web": {
+      "query.wikidata.org": {
+       "hallados": 1,
+       "bytes": 3013,
+       "ms": 193,
+       "red": 1
+      },
+      "en.wikipedia.org": {
+       "hallados": 1,
+       "bytes": 7325,
+       "ms": 173,
+       "red": 1
+      }
+     },
+     "ms_por_peticion": 183,
+     "ms_p90": 746,
+     "5xx": 0
+    },
+    "fama_deezer": {
+     "segundos": 1352.62,
+     "peticiones": 5207,
+     "cache": 291,
+     "errores": 0,
+     "bytes": 19149797,
+     "por_web": {
+      "api.deezer.com": {
+       "cache": 291,
+       "hallados": 5207,
+       "bytes": 19149797,
+       "ms": 1246893,
+       "red": 5207
+      }
+     },
+     "ms_por_peticion": 239,
+     "ms_p90": 319,
+     "5xx": 0
+    }
+   }
   }
  ]
 }
