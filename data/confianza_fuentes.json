@@ -40,8 +40,8 @@
   "exactitud": 96.4
  },
  "radar_deezer": {
-  "con_fecha": 6737,
-  "coinciden": 6099,
+  "con_fecha": 6763,
+  "coinciden": 6122,
   "exactitud": 90.5
  },
  "radar_listenbrainz": {
@@ -80,8 +80,8 @@
   "exactitud": 81.7
  },
  "wikipedia": {
-  "con_fecha": 3003,
-  "coinciden": 2880,
+  "con_fecha": 3004,
+  "coinciden": 2881,
   "exactitud": 95.9
  }
 }

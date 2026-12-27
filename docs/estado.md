@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-27 13:07 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-27T08:21:01+00:00.
+Escrito solo el 2026-12-27 13:08 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-27T08:21:01+00:00.
 
 ## Cuánto está hecho
 
@@ -16,7 +16,7 @@ Escrito solo el 2026-12-27 13:07 UTC (proceso y validación: `python -m scraper.
 ## Fase siguiente: revisarlo todo, uno a uno
 
 - 966 de las 966 tareas cerradas, por volver a comprobar (`data/tareas_cerradas`).
-- 0 de los 347 ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`).
+- 1 de los 347 ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`).
 
 ## En marcha
 
