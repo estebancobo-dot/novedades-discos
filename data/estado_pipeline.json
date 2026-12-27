@@ -6123,10 +6123,356 @@
    "peticiones": 11842
   },
   "enriquecer": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-27T03:21:42+00:00",
-   "segundos": 0,
-   "estimado_seg": 2283
+   "segundos": 1179,
+   "estimado_seg": 2283,
+   "fin": "2026-12-27T03:41:25+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -48.4,
+   "unidades": {
+    "hechas": 30559,
+    "total": 30559,
+    "muestras": [
+     [
+      573.2,
+      11210
+     ],
+     [
+      588.6,
+      11756
+     ],
+     [
+      594.1,
+      12001
+     ],
+     [
+      601.2,
+      12189
+     ],
+     [
+      607.6,
+      12487
+     ],
+     [
+      614.2,
+      12774
+     ],
+     [
+      625.2,
+      12931
+     ],
+     [
+      638.4,
+      13086
+     ],
+     [
+      647.2,
+      13378
+     ],
+     [
+      653.8,
+      13579
+     ],
+     [
+      659.1,
+      13601
+     ],
+     [
+      671.4,
+      13773
+     ],
+     [
+      676.5,
+      14011
+     ],
+     [
+      704.0,
+      14080
+     ],
+     [
+      741.5,
+      14320
+     ],
+     [
+      761.3,
+      14534
+     ],
+     [
+      785.5,
+      15023
+     ],
+     [
+      794.3,
+      15249
+     ],
+     [
+      800.9,
+      15276
+     ],
+     [
+      822.9,
+      15414
+     ],
+     [
+      836.2,
+      15584
+     ],
+     [
+      842.8,
+      15771
+     ],
+     [
+      856.0,
+      15783
+     ],
+     [
+      864.8,
+      15966
+     ],
+     [
+      870.9,
+      16001
+     ],
+     [
+      884.3,
+      16033
+     ],
+     [
+      897.5,
+      16136
+     ],
+     [
+      915.1,
+      16221
+     ],
+     [
+      941.5,
+      16283
+     ],
+     [
+      952.5,
+      16396
+     ],
+     [
+      981.2,
+      16666
+     ],
+     [
+      987.7,
+      17295
+     ],
+     [
+      994.4,
+      17393
+     ],
+     [
+      1000.7,
+      18001
+     ],
+     [
+      1005.9,
+      18242
+     ],
+     [
+      1017.4,
+      18478
+     ],
+     [
+      1027.0,
+      20001
+     ],
+     [
+      1032.4,
+      20642
+     ],
+     [
+      1039.5,
+      21248
+     ],
+     [
+      1045.6,
+      21727
+     ],
+     [
+      1052.3,
+      22001
+     ],
+     [
+      1058.6,
+      22040
+     ],
+     [
+      1064.1,
+      23390
+     ],
+     [
+      1069.4,
+      23611
+     ],
+     [
+      1074.4,
+      23953
+     ],
+     [
+      1079.7,
+      24037
+     ],
+     [
+      1085.0,
+      24054
+     ],
+     [
+      1090.2,
+      24873
+     ],
+     [
+      1095.8,
+      25105
+     ],
+     [
+      1103.5,
+      26001
+     ],
+     [
+      1109.4,
+      26362
+     ],
+     [
+      1115.2,
+      26934
+     ],
+     [
+      1120.5,
+      27310
+     ],
+     [
+      1126.6,
+      27807
+     ],
+     [
+      1133.0,
+      28001
+     ],
+     [
+      1138.0,
+      28042
+     ],
+     [
+      1147.4,
+      28591
+     ],
+     [
+      1155.7,
+      30001
+     ],
+     [
+      1175.1,
+      30349
+     ],
+     [
+      1175.1,
+      30559
+     ]
+    ]
+   },
+   "servicios": {
+    "wikidata.org": {
+     "red": 49,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 5784,
+     "hallados": 49,
+     "bytes": 6208256
+    },
+    "api.deezer.com": {
+     "red": 3890,
+     "cache": 184,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 741222,
+     "hallados": 3890,
+     "bytes": 49852734
+    },
+    "theaudiodb.com": {
+     "red": 434,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 41117,
+     "hallados": 434,
+     "bytes": 452851
+    },
+    "api.discogs.com": {
+     "red": 411,
+     "cache": 126,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 84773,
+     "hallados": 408,
+     "bytes": 4704639,
+     "no_hallados": 3
+    },
+    "tidal.com": {
+     "red": 213,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 29912,
+     "otros": 103,
+     "hallados": 103,
+     "bytes": 1045066,
+     "no_hallados": 7
+    },
+    "dyingscene.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 288,
+     "hallados": 2,
+     "bytes": 83097
+    },
+    "anydecentmusic.com": {
+     "red": 5,
+     "cache": 15,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 1,
+     "ms": 853,
+     "hallados": 2,
+     "bytes": 44640,
+     "intentos_sin_respuesta": 3
+    },
+    "getreadytorock.me.uk": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 9570,
+     "hallados": 3,
+     "bytes": 308173
+    },
+    "folking.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1237,
+     "hallados": 2,
+     "bytes": 98504
+    }
+   },
+   "peticiones": 5009
   }
  },
  "ejecucion": {
@@ -6215,14 +6561,14 @@
    "bytes": 1627375
   },
   "dyingscene.com": {
-   "red": 2,
+   "red": 4,
    "cache": 4,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 529,
-   "hallados": 2,
-   "bytes": 34492
+   "ms": 817,
+   "hallados": 4,
+   "bytes": 117589
   },
   "northerntransmissions.com": {
    "red": 82,
@@ -6297,14 +6643,14 @@
    "bytes": 3080392
   },
   "folking.com": {
-   "red": 50,
+   "red": 52,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 44828,
-   "hallados": 50,
-   "bytes": 2236780
+   "ms": 46065,
+   "hallados": 52,
+   "bytes": 2335284
   },
   "velvetthunder.co.uk": {
    "red": 38,
@@ -6741,11 +7087,14 @@
    "errores": 0
   },
   "getreadytorock.me.uk": {
-   "red": 0,
+   "red": 3,
    "cache": 8,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 0,
+   "ms": 9570,
+   "hallados": 3,
+   "bytes": 308173
   },
   "loudwire.com": {
    "red": 0,
@@ -6790,11 +7139,15 @@
    "errores": 0
   },
   "anydecentmusic.com": {
-   "red": 0,
-   "cache": 3,
+   "red": 5,
+   "cache": 18,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 1,
+   "ms": 853,
+   "hallados": 2,
+   "bytes": 44640,
+   "intentos_sin_respuesta": 3
   },
   "daily.bandcamp.com": {
    "red": 0,
@@ -7014,14 +7367,14 @@
    "bytes": 3255570
   },
   "api.deezer.com": {
-   "red": 7655,
-   "cache": 31,
+   "red": 11545,
+   "cache": 215,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 1550423,
-   "hallados": 7655,
-   "bytes": 87389175
+   "ms": 2291645,
+   "hallados": 11545,
+   "bytes": 137241909
   },
   "entropicrot.bandcamp.com": {
    "red": 2,
@@ -11901,7 +12254,50 @@
    "ms": 633,
    "hallados": 3,
    "bytes": 382307
+  },
+  "wikidata.org": {
+   "red": 49,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 5784,
+   "hallados": 49,
+   "bytes": 6208256
+  },
+  "theaudiodb.com": {
+   "red": 434,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 41117,
+   "hallados": 434,
+   "bytes": 452851
+  },
+  "api.discogs.com": {
+   "red": 411,
+   "cache": 126,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 84773,
+   "hallados": 408,
+   "bytes": 4704639,
+   "no_hallados": 3
+  },
+  "tidal.com": {
+   "red": 213,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 29912,
+   "otros": 103,
+   "hallados": 103,
+   "bytes": 1045066,
+   "no_hallados": 7
   }
  },
- "renovada": "2026-12-27T03:21:28+00:00"
+ "renovada": "2026-12-27T03:41:25+00:00"
 }

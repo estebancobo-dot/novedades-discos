@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-27 03:21 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T23:57:53+00:00.
+Escrito solo el 2026-12-27 03:41 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T23:57:53+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
@@ -22,7 +22,7 @@ Escrito solo el 2026-12-27 03:21 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-27 00:51 UTC: fase **enriquecer** (3 de 14). Faltan: criticas, busqueda_inversa, clasificar, artistas, sellos, informe, portadas, web, referencias, validar, auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-27 00:51 UTC: fase **—** (3 de 14). Faltan: criticas, busqueda_inversa, clasificar, artistas, sellos, informe, portadas, web, referencias, validar, auditoria.
 
 ## Qué falta para terminar
 
@@ -49,7 +49,7 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - 🟢 **ListenBrainz**: 14816 de 16109 artistas con oyentes (92,0 %) · última carga: 47 peticiones, 0 errores
 - 🟢 **Deezer**: 14908 de 18547 artistas con seguidores (80,4 %) · última carga: 1 peticiones, 0 errores
 - 🟢 **Wikidata**: 5262 de 5906 biografías con texto (89,1 %) · última carga: 11 peticiones, 0 errores
-- 🟢 **TheAudioDB**: 2031 de 9901 artistas con género o estilo (20,5 %)
+- 🟢 **TheAudioDB**: 2094 de 10214 artistas con género o estilo (20,5 %)
 
 ## Tus peticiones pendientes
 
