@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import difflib
+import functools
 import hashlib
 import html
 import re
@@ -39,6 +40,7 @@ CALIFICADORES = re.compile(
 )
 
 
+@functools.lru_cache(maxsize=1 << 18)          # montar la web la pide 1,1 millones de veces para unos pocos cientos de miles de nombres
 def normalizar(s: str | None) -> str:
     """Clave de comparación: minúsculas, sin acentos, sin artículos ni signos."""
     if not s:

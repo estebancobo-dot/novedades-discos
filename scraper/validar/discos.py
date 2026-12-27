@@ -31,7 +31,7 @@ def modelo_de_datos(c):
     malos += fallos_de_modelo(ent["resena"]["esquema"], ((d.get("id"), r) for d in c.discos for r in d.get("resenas") or []))
     malos += fallos_de_modelo(ent["artista"]["esquema"], artistas.items())
     sin = sum(1 for d in c.discos if not d.get("mbid_artistas"))
-    sueltos = [d["id"] for d in c.discos if d.get("mbid_artistas") and not set(d["mbid_artistas"]) & set(artistas)]
+    sueltos = [d["id"] for d in c.discos if d.get("mbid_artistas") and artistas.keys().isdisjoint(d["mbid_artistas"])]
     return R("fallo" if malos else "ok", len(malos),
              f"datos que no cumplen data/modelo.yaml, de {len(c.discos)} discos y {len(artistas)} artistas; sin unir a su artista {sin}; "
              f"unidos a un artista sin ficha todavía {len(sueltos)}", malos[:50] or sueltos[:20])

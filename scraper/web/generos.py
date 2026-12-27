@@ -27,5 +27,5 @@ def ficheros_genero(base: str, indice: list[dict]) -> dict[str, dict[str, int]]:
     for c, anios in trozos.items():
         for a, ds in anios.items():
             with escribir(os.path.join(carpeta, f"{c}-{a}.json")) as f:
-                json.dump(ds, f, ensure_ascii=False, separators=(",", ":"))
+                f.write(json.dumps(ds, ensure_ascii=False, separators=(",", ":")))
     return {c: {a: len(ds) for a, ds in sorted(anios.items())} for c, anios in sorted(trozos.items())}

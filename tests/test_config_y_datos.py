@@ -244,3 +244,13 @@ def test_yaml_sin_claves_repetidas():
             yaml.load(open(f, encoding="utf-8"), Loader=Estricto)
         except AssertionError as e:
             raise AssertionError(f"{f}: {e}")
+
+
+def test_el_lector_rapido_de_yaml_da_lo_mismo():
+    """N9.680: el lector en C de la librería tarda diez veces menos; si un fichero nuestro se leyera distinto, se vería aquí."""
+    import glob
+    import yaml
+    from scraper.config import leer_yaml
+    for f in glob.glob("data/*.yaml"):
+        texto = open(f, encoding="utf-8").read()
+        assert repr(leer_yaml(texto)) == repr(yaml.safe_load(texto)), f

@@ -102,11 +102,17 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
 
   # ---- La web PUBLICADA funciona (navegador real, español e inglés): si no, la ejecución sale en rojo ----
+  # N9.680: en tres máquinas a la vez; en una tardaban 12,6 min, 8 de ellos las pantallas. Cada una pide sus ficheros una sola vez (web.cjs)
   comprobar:
+    name: comprobar (${{ matrix.parte }})
     needs: publicar
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    concurrency: {group: comprobar-publicada, cancel-in-progress: true}      # si se publica otra versión, se comprueba esa
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [medidas, movil-es, movil-en]
+    concurrency: {group: "comprobar-publicada-${{ matrix.parte }}", cancel-in-progress: true}      # si se publica otra versión, se comprueba esa
     env:
       PAGINA: ${{ needs.publicar.outputs.url }}
       URL: ${{ needs.publicar.outputs.url }}
@@ -115,29 +121,32 @@ jobs:
         with: {ref: main, persist-credentials: false}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with: {node-version: 22}
-      - name: Comprobar la web publicada
+      - name: Preparar el navegador y dar tiempo a GitHub Pages
         run: |
           npm ci --ignore-scripts --omit=optional --no-audit --no-fund      # versiones exactas de todo: package-lock.json
           scripts/instalar_chromium.sh
           sleep 30                         # GitHub Pages tarda unos segundos en servir la versión nueva
-          node tests/e2e/vivo.mjs "$PAGINA"
+      - name: Comprobar la web publicada
+        if: matrix.parte == 'medidas'
+        run: node tests/e2e/vivo.mjs "$PAGINA"
       - name: Medir la web publicada en un móvil (N9.480)
+        if: matrix.parte == 'medidas' && !cancelled()
         run: node tests/e2e/publicada.cjs "$PAGINA"
       - name: Ningún hueco al bajar, en las 18 pantallas publicadas (N9.635)
-        if: "!cancelled()"
+        if: matrix.parte == 'medidas' && !cancelled()
         run: node tests/e2e/huecos.cjs "$PAGINA"
       - name: Primera visita con un móvil lento y artista directo (N9.625)
-        if: "!cancelled()"
+        if: matrix.parte == 'medidas' && !cancelled()
         env:
           PERFILES: movil_medio,movil_lento
         run: node tests/e2e/rendimiento.cjs "$PAGINA"
       - name: Todas las pantallas de la web publicada, en español e inglés (N9.565)
-        if: "!cancelled()"
-        run: npx playwright test -c tests/e2e/pantallas --project=movil-es --project=movil-en
+        if: matrix.parte != 'medidas'
+        run: npx playwright test -c tests/e2e/pantallas --project=${{ matrix.parte }}
       - name: Informe con capturas de lo que falla
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: informe-pantallas
+          name: informe-${{ matrix.parte }}
           path: playwright-report
           if-no-files-found: ignore

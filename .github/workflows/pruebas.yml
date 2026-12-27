@@ -81,6 +81,7 @@ jobs:
   # N9.109-CI (20-dic): antes un solo job ejecutaba los tres trozos A/B/C de web.mjs como 3 procesos en 2 núcleos (≈ 281 s) y luego
   # la fluidez (≈ 109 s) en serie. Ahora cada trozo y la fluidez son jobs paralelos con su propia máquina: el camino crítico pasa
   # de preparar + A+B+C + fluidez a preparar + el trozo más largo. Se mantienen todas las comprobaciones.
+  # N9.680 (27-dic): fluidez, pantallas e iphone, partidos en más máquinas (eran los más largos: 8,3, 7,8 y 8,6 min de mediana). GitHub deja 20 a la vez.
   web:
     name: web (${{ matrix.parte }})
     runs-on: ubuntu-latest
@@ -88,7 +89,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [A, B, C, fluidez, pantallas, pantallas-2, iphone]
+        parte: [A, B, C, fluidez, fluidez-2, pantallas, pantallas-2, pantallas-3, iphone, iphone-2]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
@@ -114,13 +115,13 @@ jobs:
           npm ci --ignore-scripts --omit=optional --no-audit --no-fund      # versiones exactas de todo: package-lock.json
           scripts/instalar_chromium.sh
       - name: Comprimir el código como al publicar (N9.625), para probar lo mismo que se publica
-        if: contains(fromJSON('["fluidez", "pantallas", "pantallas-2", "iphone"]'), matrix.parte)
+        if: contains(fromJSON('["A", "B", "C"]'), matrix.parte) == false
         run: scripts/comprimir_codigo.sh
       - name: La web en móvil y escritorio (trozo ${{ matrix.parte }})
-        if: ${{ !contains(fromJSON('["fluidez", "pantallas", "pantallas-2", "iphone"]'), matrix.parte) }}
+        if: contains(fromJSON('["A", "B", "C"]'), matrix.parte)
         run: WEB_PARTE=${{ matrix.parte }} node tests/e2e/web.mjs site
       - name: Resultado del trozo (lo reutiliza publicar-rama si el código no cambia)
-        if: ${{ !contains(fromJSON('["fluidez", "pantallas", "pantallas-2", "iphone"]'), matrix.parte) && always() }}
+        if: always() && contains(fromJSON('["A", "B", "C"]'), matrix.parte)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: validacion_web-${{ matrix.parte }}
@@ -135,45 +136,49 @@ jobs:
       - name: Todas las pantallas con Playwright Test, en dos idiomas y tres tamaños (N9.565)
         if: startsWith(matrix.parte, 'pantallas')
         # 24-dic: en dos máquinas. Según la que tocara, las 662 tardaban de 9 a 15 min, y dos veces el trabajo se cortó con todas en verde
-        run: npx playwright test -c tests/e2e/pantallas ${{ matrix.parte == 'pantallas' && '--project=movil-es --project=movil-en' || '--project=movil-estrecho --project=escritorio' }}
-      - name: Las mismas pantallas y los recorridos con el motor del iPhone (N9.605)
-        if: matrix.parte == 'iphone'
+        # 27-dic: en tres, y el reparto lo hace Playwright
+        run: npx playwright test -c tests/e2e/pantallas --project=movil-es --project=movil-en --project=movil-estrecho --project=escritorio --shard=${{ matrix.parte == 'pantallas' && '1/3' || (matrix.parte == 'pantallas-2' && '2/3' || '3/3') }}
+      - name: Las mismas pantallas y los recorridos con el motor del iPhone (N9.605), la mitad en cada máquina
+        if: startsWith(matrix.parte, 'iphone')
         run: |
           # la descarga de WebKit se cuelga a veces (1 de 50 ejecuciones): tres intentos con tope. Si no llega, en rojo: hasta el 26-dic salía verde sin
           # haber probado nada; se arregla repitiendo solo este trabajo («Re-run failed jobs»)
           for i in 1 2 3; do echo "intento $i"; timeout 150 npx playwright install --with-deps webkit && listo=1 && break; done
           if [ -z "${listo:-}" ]; then echo "::error title=iPhone sin probar::no se pudo descargar WebKit en tres intentos: repetir este trabajo"; exit 1; fi
-          npx playwright test -c tests/e2e/pantallas --project=iphone
+          npx playwright test -c tests/e2e/pantallas --project=iphone --shard=${{ matrix.parte == 'iphone' && '1/2' || '2/2' }}
       - name: Informe con capturas de lo que falla
-        if: (startsWith(matrix.parte, 'pantallas') || matrix.parte == 'iphone') && failure()
+        if: (startsWith(matrix.parte, 'pantallas') || startsWith(matrix.parte, 'iphone')) && failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: informe-${{ matrix.parte }}
           path: playwright-report
           if-no-files-found: ignore
       - name: Ningún hueco al bajar, en las 18 pantallas (N9.635; topes en data/presupuesto_rendimiento.yaml)
-        if: matrix.parte == 'fluidez' && !cancelled()
+        if: matrix.parte == 'fluidez-2' && !cancelled()
         run: node tests/e2e/huecos.cjs site
       - name: Segunda visita y sin conexión (N9.532)
-        if: matrix.parte == 'fluidez' && !cancelled()
+        if: matrix.parte == 'fluidez-2' && !cancelled()
         run: node tests/e2e/sw.cjs site
       - name: Core Web Vitals, prioridad de imágenes y axe (N9.470; presupuestos laxos en data/presupuesto_rendimiento.yaml)
-        if: matrix.parte == 'fluidez' && !cancelled()
+        if: matrix.parte == 'fluidez-2' && !cancelled()
         run: node tests/e2e/vitales.cjs site --json /tmp/vitales.json
         env:
           NODE_PATH: ${{ github.workspace }}/node_modules
-      - name: Fluidez con WebKit (informativa, N9.328/N9.470; se salta sola si WebKit no está)
-        if: matrix.parte == 'fluidez'
+      # N9.680: en la máquina que ya tiene WebKit. En la de fluidez lo instalaba otra vez (45 s) y, si Ubuntu iba lento, se cortaba a los 4 min sin medir nada
+      - name: Fluidez con WebKit (informativa, N9.328/N9.470)
+        id: fluidez_webkit
+        if: matrix.parte == 'iphone-2' && !cancelled()
         continue-on-error: true
         timeout-minutes: 4              # 22-dic: la descarga de WebKit se colgó, agotó los 15 min del trabajo y dejó sin publicar una subida con todo en verde
-        run: |
-          npx playwright install --with-deps webkit || true
-          node tests/e2e/fluidez.cjs site --motor webkit --veces 1 --json /tmp/fluidez_webkit.json
+        run: node tests/e2e/fluidez.cjs site --motor webkit --veces 1 --json /tmp/fluidez_webkit.json
+      - name: Avisar si la medida informativa no ha salido      # en verde no se veía: `continue-on-error` lo tapa
+        if: steps.fluidez_webkit.outcome != 'success' && steps.fluidez_webkit.outcome != 'skipped' && !cancelled()
+        run: echo "::warning title=Fluidez con WebKit sin medir o fuera de sus topes::No para la publicación; el motivo está en el registro del paso «Fluidez con WebKit»"
       - name: Fluidez (medidas)
-        if: matrix.parte == 'fluidez' && always()
+        if: always() && (startsWith(matrix.parte, 'fluidez') || matrix.parte == 'iphone-2')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: fluidez
+          name: ${{ matrix.parte == 'iphone-2' && 'fluidez-webkit' || matrix.parte }}
           path: |
             /tmp/fluidez.json
             /tmp/fluidez_webkit.json

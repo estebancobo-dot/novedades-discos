@@ -130,8 +130,13 @@ def test_publicar_tiene_su_propia_cola_distinta_de_la_de_datos():
     assert cola["group"] == "publicar" and cola["cancel-in-progress"] is False and "concurrency" not in pub
     assert "'datos'" in sem["concurrency"]["group"] and cola["group"] not in sem["concurrency"]["group"]     # humo tiene su cola, el resto «datos»
     # 26-dic: comprobar la web publicada (10 min) no hace esperar a la siguiente publicación, y si sale otra versión se comprueba esa
-    assert vigila == {"group": "comprobar-publicada", "cancel-in-progress": True} and pub["jobs"]["comprobar"]["needs"] == "publicar"
+    assert vigila == {"group": "comprobar-publicada-${{ matrix.parte }}", "cancel-in-progress": True} and pub["jobs"]["comprobar"]["needs"] == "publicar"
     assert "tests/e2e" not in str(pub["jobs"]["publicar"]["steps"]) and len([p for p in pub["jobs"]["comprobar"]["steps"] if "tests/e2e/" in str(p.get("run"))]) == 5
+    # N9.680: repartido en tres máquinas; cada paso corre en alguna, y las pantallas, en los dos idiomas de siempre
+    partes, pasos = pub["jobs"]["comprobar"]["strategy"]["matrix"]["parte"], [p for p in pub["jobs"]["comprobar"]["steps"] if "tests/e2e/" in str(p.get("run"))]
+    assert partes == ["medidas", "movil-es", "movil-en"] and pub["jobs"]["comprobar"]["strategy"]["fail-fast"] is False
+    assert [("matrix.parte == 'medidas'" in p["if"], "--project=${{ matrix.parte }}" in p["run"]) for p in pasos] == [(True, False)] * 4 + [(False, True)] and pasos[4]["if"] == "matrix.parte != 'medidas'"
+    assert 'startswith("comprobar") | not' in open(os.path.join(RAIZ, ".github/workflows/aviso.yml"), encoding="utf-8").read(), "si se corta por otra publicación más nueva, no se avisa"
 
 
 def test_la_semanal_ya_no_despliega_ni_se_lanza_por_cambios_de_la_web():
@@ -180,7 +185,7 @@ def test_las_pruebas_ponen_encima_los_datos_de_datos_antes_de_probar():
     """N1.3/N1.8: el código no guarda datos generados, así que cada sitio que prueba los trae de la rama `datos`."""
     for wf in ("pruebas.yml", "publicar-rama.yml"):
         txt = open(os.path.join(RAIZ, ".github/workflows", wf), encoding="utf-8").read()
-        assert "scraper.ramas superponer" in txt and re.search(r"git fetch -q( --depth=1)? origin datos", txt), wf
+        assert "scraper.ramas superponer" in txt and re.search(r"git fetch -q( --no-filter)?( --depth=1)? origin datos", txt), wf
     pr = open(os.path.join(RAIZ, ".github/workflows/pruebas.yml"), encoding="utf-8").read()
     assert "branches-ignore: [datos, datos-humo]" in pr, "las cargas suben fase a fase a `datos`: no se prueban"
 
@@ -303,7 +308,9 @@ def test_pruebas_web_corre_en_jobs_paralelos_y_publicar_rama_reutiliza_su_result
     """N9.109-CI / N9.103-7.8: los trozos A, B, C de web.mjs y la fluidez son jobs paralelos (nada se quita), y publicar-rama
     reutiliza el resultado del navegador solo si lo unido tiene el mismo contenido que ya probó Pruebas."""
     web = _wf("pruebas.yml")["jobs"]["web"]
-    assert set(web["strategy"]["matrix"]["parte"]) == {"A", "B", "C", "fluidez", "pantallas", "pantallas-2", "iphone"}
+    assert set(web["strategy"]["matrix"]["parte"]) == {"A", "B", "C", "fluidez", "fluidez-2", "pantallas", "pantallas-2", "pantallas-3", "iphone", "iphone-2"}
+    trozos = [sorted(re.findall(r"'(\d/\d)'", p["run"])) for p in web["steps"] if "--shard" in str(p.get("run"))]
+    assert trozos == [["1/3", "2/3", "3/3"], ["1/2", "2/2"]], "todos los trozos, uno en cada máquina: si falta uno, sus pantallas no las prueba nadie"
     assert web["strategy"]["fail-fast"] is False
     txt = open(os.path.join(RAIZ, ".github/workflows/pruebas.yml"), encoding="utf-8").read()
     assert "WEB_PARTE=${{ matrix.parte }} node tests/e2e/web.mjs" in txt and "fluidez.cjs" in txt
@@ -316,6 +323,30 @@ def test_pruebas_web_corre_en_jobs_paralelos_y_publicar_rama_reutiliza_su_result
     assert "validacion_web-*" in pub and "github.event.workflow_run.head_sha" in pub
     assert "tests/e2e/web_paralelo.sh site" in pub, "con otro contenido se sigue probando en el navegador"
     assert 'git diff --quiet "$SHA_PROBADO" HEAD' in pub, "N9.516: por SHA no coincidía nunca (main lleva la fusión anterior)"
+
+
+def test_un_apunte_no_repite_la_prueba_en_navegador():
+    """N9.680: 7 de 24 fusiones repitieron 5 min de navegador porque la rama llevaba después un cambio en data/tareas.yaml. Lo que no cuenta es, en los dos pasos, lo que no lanza Pruebas."""
+    wf = _wf("pruebas.yml")
+    ignora = {x.removesuffix("/**") for x in (wf.get("on") or wf[True])["push"]["paths-ignore"]}
+    ordenes = [o for p in _wf("publicar-rama.yml")["jobs"]["fusionar"]["steps"] for o in re.findall(r'git diff --quiet "\$SHA_PROBADO" (?:HEAD|FETCH_HEAD)(.*?); then', str(p.get("run")))]
+    assert len(ordenes) == 2 and all(set(re.findall(r"':\(exclude\)([^']+)'", o)) == ignora for o in ordenes)
+
+
+def test_la_fusion_no_se_baja_las_ramas_enteras():
+    """N9.680: con `fetch-depth: 0` el checkout traía la historia de `datos`, que nadie mira ahí: 74 s de los 3,6 min de una fusión."""
+    pasos = _wf("publicar-rama.yml")["jobs"]["fusionar"]["steps"]
+    assert "fetch-depth" not in pasos[0]["with"]
+    orden = pasos[1]["run"]
+    assert "--unshallow" in orden and "refs/heads/main:" in orden and "refs/heads/$RAMA:" in orden, "sin la historia de las dos no se puede unir main"
+
+
+def test_un_paso_informativo_que_falla_se_ve():
+    """N9.680: `continue-on-error` deja el paso en verde; la medida del iPhone estuvo rota días sin que se viera."""
+    for t in _wf("pruebas.yml")["jobs"].values():
+        for i, p in enumerate(t["steps"]):
+            if p.get("continue-on-error"):
+                assert f"steps.{p['id']}.outcome != 'success'" in t["steps"][i + 1]["if"] and "::warning" in t["steps"][i + 1]["run"]
 
 
 # ---- N9.302 / N9.303 (21-dic-2026): infraestructura de la carga (informes 06-infra y ea-01) ----
@@ -601,7 +632,7 @@ def test_lo_que_importa_el_programa_esta_en_requirements():
 
 def test_un_paso_de_fluidez_en_rojo_no_tapa_los_siguientes():
     """26-dic: «Core Web Vitals» no corría si fallaba uno anterior, y su rojo salió dos tandas más tarde."""
-    pasos = [p for p in _wf("pruebas.yml")["jobs"]["web"]["steps"] if "node tests/e2e/" in str(p.get("run")) and p.get("if", "").startswith("matrix.parte == 'fluidez'")]
+    pasos = [p for p in _wf("pruebas.yml")["jobs"]["web"]["steps"] if "node tests/e2e/" in str(p.get("run")) and p.get("if", "").startswith("matrix.parte == 'fluidez")]
     assert len(pasos) >= 5 and not [p["name"] for p in pasos[1:] if "!cancelled()" not in p["if"] and not p.get("continue-on-error")]
 
 

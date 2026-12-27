@@ -51,7 +51,7 @@ jobs:
         run: |
           extra=""
           if [ "$CONCLUSION" = cancelled ] && [ "$NOMBRE" != "Actualización de datos y web" ]; then      # ¿se cortó a mitad o solo dejó paso a otra más nueva antes de empezar?
-            cortados=$(gh api "repos/$REPO/actions/runs/$ID/jobs" --jq '[.jobs[] | select(.name != "comprobar") | .steps[]? | select(.conclusion=="cancelled") | .name] | join("; ")' || echo "no se sabe")
+            cortados=$(gh api "repos/$REPO/actions/runs/$ID/jobs" --jq '[.jobs[] | select(.name | startswith("comprobar") | not) | .steps[]? | select(.conclusion=="cancelled") | .name] | join("; ")' || echo "no se sabe")
             [ -n "$cortados" ] || exit 0
             extra=" Cortado en: $cortados."
           fi

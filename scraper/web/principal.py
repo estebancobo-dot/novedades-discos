@@ -86,7 +86,7 @@ def ficheros_por_fecha(base: str, indice: list[dict]) -> tuple[dict, dict]:
         carpeta = _carpeta_nueva(base, rel)
         for clave, xs in trozos.items():
             with escribir(os.path.join(carpeta, f"{clave}.json")) as f:
-                json.dump(con_esquema({"discos": xs}), f, ensure_ascii=False, separators=(",", ":"))
+                f.write(json.dumps(con_esquema({"discos": xs}), ensure_ascii=False, separators=(",", ":")))
     return por_anio, por_mes
 
 
@@ -105,7 +105,7 @@ def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maxi
         for fam in ["todas", *familias]:
             elegidos = [x for x in del_anio if fam == "todas" or fam in x["familias"]][:maximo]
             with escribir(os.path.join(carpeta, f"{anio}-{fam}.json")) as f:
-                json.dump(con_tono(elegidos), f, ensure_ascii=False, separators=(",", ":"))
+                f.write(json.dumps(con_tono(elegidos), ensure_ascii=False, separators=(",", ":")))
             n += 1
     return n
 
@@ -240,7 +240,7 @@ def main():
     base = comun.ruta("site")
     os.makedirs(os.path.join(base, "data"), exist_ok=True)
     with escribir(comun.ruta("data/confianza_fuentes.json")) as fc:      # K5
-        json.dump(exactitud_fuentes(discos), fc, ensure_ascii=False, indent=1)
+        fc.write(json.dumps(exactitud_fuentes(discos), ensure_ascii=False, indent=1))
     # "Lo mejor de cada año": con nuestros discos si el año tiene datos; si no, con las listas de fin de año
     mejores, cfg_ranking = {}, (config.get("web") or {}).get("ranking_max")
     anios_discos = {}
@@ -299,7 +299,7 @@ def main():
     for anio, n in ficheros_listas(dir_listas, listas, indice, cfg_listas).items():
         mejores.setdefault(anio, {"tipo": "discos"})["n_listas"] = n
     with escribir(os.path.join(base, "data/discos.json")) as f:
-        json.dump({"esquema": ESQUEMA, "actualizado": actualizado, "familias": familias, "mejores": mejores,
+        f.write(json.dumps({"esquema": ESQUEMA, "actualizado": actualizado, "familias": familias, "mejores": mejores,
                    "cifras": {"fuentes": len(ids_fuentes), "listas": sum(i.get("n_listas", 0) for i in mejores.values())},
                    "ponderacion": {"media": round(media_global, 2), "peso": peso_prior},
                    "imprescindible": cfg_web.get("imprescindible") or {"nota": 8.0, "resenas": 3},
@@ -310,8 +310,8 @@ def main():
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
                    **({"hosts_imagen": hosts_img} if hosts_img else {}),          # N9.102-4.2: la web también cierra los hosts de portada
                    "fama_cortes": cortes_fama(famas, niveles),
-                   "discos": indice}, f,
-                  ensure_ascii=False, separators=(",", ":"))
+                   "discos": indice},
+                  ensure_ascii=False, separators=(",", ":")))
     # U10: índice de inicio con lo que enseña la portada (desde un poco antes de los últimos 5 meses, y los próximos);
     # el completo (data/discos.json) se pide después, solo cuando hace falta. Debe cubrir el filtro por defecto de app.js.
     desde_inicio = ventana_desde(dt.date.fromisoformat(actualizado), int(cfg_web.get("inicio_meses", 5)))
@@ -324,7 +324,7 @@ def main():
     hoy_i = dt.date.fromisoformat(actualizado)
     desde_primera = max(desde_inicio, primera_pantalla_desde(hoy_i, int(cfg_web.get("inicio_primera_dias", 45))))
     with escribir(os.path.join(base, "data/inicio_resto.json")) as f:
-        json.dump(con_esquema({"discos": sin_familias([x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera], completo["familias"])}), f, ensure_ascii=False, separators=(",", ":"))
+        f.write(json.dumps(con_esquema({"discos": sin_familias([x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera], completo["familias"])}), ensure_ascii=False, separators=(",", ":")))
     # «Under the radar» se calcula sobre toda la ventana de inicio, no solo sobre `inicio.json`: sus discos (el criterio de `under_radar`) van aparte en
     # `radar_discos`, así la portada los pinta ya y no cambia cuando llega `inicio_resto.json` (que se pide en silencio). Igual con los «Imprescindibles» del mes anterior
     ur = completo.get("under_radar") or {}
@@ -340,10 +340,10 @@ def main():
     for clave in ("discos", "radar_discos"):
         inicio[clave] = con_tono(inicio[clave])
     with escribir(os.path.join(base, "data/inicio.json")) as f:
-        json.dump(con_esquema(inicio), f, ensure_ascii=False, separators=(",", ":"))
+        f.write(json.dumps(con_esquema(inicio), ensure_ascii=False, separators=(",", ":")))
     # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)
     with escribir(os.path.join(base, "data/base.json")) as f:
-        json.dump(con_esquema({k: v for k, v in inicio.items() if k not in ("discos", "radar_discos")}), f, ensure_ascii=False, separators=(",", ":"))
+        f.write(json.dumps(con_esquema({k: v for k, v in inicio.items() if k not in ("discos", "radar_discos")}), ensure_ascii=False, separators=(",", ":")))
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
     _previa_portada(base, salida, actualizado, int(cfg_web.get("previa_tarjetas", 6)))

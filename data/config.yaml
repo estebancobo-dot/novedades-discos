@@ -87,6 +87,7 @@ peticiones:
   crawl_delay_maximo: 30        # tope en segundos al Crawl-delay que pide robots.txt (se respeta siempre hasta este tope)
   intervalos:                    # excepciones por web
     musicbrainz.org: 1.1
+    estebancobo-dot.github.io: 0.2   # nuestra propia web: a 2 s, las listas de portadas costaban 12 s en cada prueba, fusión y publicación (N9.680)
     thumb.wikimedia.org: 5       # N9.644: con las 18 primeras seguidas contestó 429 (24-dic)
     upload.wikimedia.org: 5
     bandcamp.com: 4.0

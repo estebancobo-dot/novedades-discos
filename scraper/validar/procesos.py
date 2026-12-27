@@ -7,9 +7,8 @@ import os
 import re
 import subprocess
 
-import yaml
 
-from ..config import RAIZ, ruta
+from ..config import RAIZ, leer_yaml, ruta
 from .comun import R, _documentado, _leer, _respuestas, _yaml, comprobacion
 
 
@@ -103,7 +102,7 @@ def pruebas_web_que_faltan(c):
     (sin esa prueba el requisito se queda en «sin comprobar» para siempre). Excluye los requisitos `descartado`. Es estático: no ejecuta
     el navegador ni mira data/validacion_web.json. Aviso (nunca fallo) con el recuento; el motivo para retirar un requisito va en
     `descartado:`, no se quita en silencio. No inventa pruebas: solo dice cuántas faltan."""
-    datos = yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8"))
+    datos = leer_yaml(open(ruta("data/requisitos.yaml"), encoding="utf-8"))
     pedidas = {}
     for r in datos.get("requisitos") or []:
         if r.get("descartado"):
@@ -171,7 +170,7 @@ def peticiones_registradas(c):
     pet = _yaml("data/peticiones.yaml")
     if not pet:
         return R("fallo", 0, "falta data/peticiones.yaml")
-    ids = {r["id"] for r in yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8"))["requisitos"]}
+    ids = {r["id"] for r in leer_yaml(open(ruta("data/requisitos.yaml"), encoding="utf-8"))["requisitos"]}
     malas = [f"{p['id']}: sin requisitos" for p in pet["peticiones"] if not p.get("requisitos")]
     malas += [f"{p['id']}: requisito desconocido {r}" for p in pet["peticiones"] for r in p.get("requisitos", []) if r not in ids]
     from .. import tareas
@@ -226,7 +225,7 @@ def trabajo_largo_en_github(c):
     if not os.path.exists(p):
         return R("fallo", None, "falta .github/workflows/semanal.yml")
     with open(p, encoding="utf-8") as f:
-        wf = yaml.safe_load(f)
+        wf = leer_yaml(f)
     disparadores = wf.get("on") or wf.get(True) or {}
     malos = []
     if "workflow_dispatch" not in disparadores:
