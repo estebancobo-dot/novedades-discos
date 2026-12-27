@@ -72,7 +72,7 @@ const PARTES = {
     // N9.483 y N9.102-4.9: buscar encuentra lo de hace años y no baja los años enteros
     const p2 = await abrir(b); await lista(p2); await p2.waitForTimeout(2500); p2.datos.length = 0;
     if (!await p2.locator('#q').isVisible()) await p2.click('#abrirBuscar'); await p2.fill('#q', 'deftones'); await p2.locator('#contenido .tarjeta', { hasText: 'Deftones' }).first().waitFor({ timeout: 15000 }).catch(() => {});      // las tarjetas de la portada ya están: se espera a la buscada
-    const nw = await p2.locator('#contenido .tarjeta', { hasText: 'Deftones' }).count();       // «Private Music», de agosto de 2025: fuera de los 5 meses
+    const nw = await p2.locator('#contenido .tarjeta', { hasText: 'Deftones' }).count();       // «Private Music», de agosto de 2025: no está en lo primero que se baja
     di('N9.483', nw > 0, `buscar «deftones» encuentra ${nw} discos suyos`); di('N9.102-4.9 (buscar)', kb(p2) <= MAX.buscarKB, `buscar pide ${kb(p2)} KB ${p2.datos.map(r => r.u.split('/').pop()).join(', ')}`);
     await p2.context().close();
     // N9.494: al bajar por la portada nada se quita ni se descarga dos veces (reintentar una foto que falló está bien, y lo que sale de la copia del móvil no se descarga)

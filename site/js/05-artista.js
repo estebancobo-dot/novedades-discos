@@ -295,7 +295,7 @@ function pintarArtista(lista, main) {
   main.querySelectorAll("[data-reintentar-ficha]").forEach(b => { b.onclick = () => { const k = claveArtista(nombre); ARTISTAS.delete(k); ARTISTA_PROBADO.delete(k); conFoco(actualizar); }; });
   main.querySelectorAll("[data-artista-orden]").forEach(x => { x.onchange = () => { estado.artistaOrden = x.value; conFoco(pintar); }; });
   main.querySelectorAll("[data-filtro-sub]").forEach(b => { b.onclick = () => {
-    nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([b.dataset.filtroSub]), desde: "", hasta: "" }); mostrar(); }; });
+    nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([b.dataset.filtroSub]) }); mostrar(); }; });
 }
 // los controles de la discografía entera
 function enlazarDiscografia(main) {

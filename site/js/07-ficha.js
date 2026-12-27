@@ -472,7 +472,7 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
   const filtrarPor = (campo, valor) => {
     if (campo === "artista" && estado.artista && claveArtista(estado.artista) === claveArtista(valor)) { cerrarFicha(); return; }      // ya se está en su página
     nuevoPaso();      // N9.605: el disco conserva su paso: «atrás» vuelve a él y no directamente a la lista
-    Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha" });
+    Object.assign(estado, sinFiltros(), { milista: false, orden: "fecha" });
     if (campo === "sub") estado.subs = new Set([valor]); else estado[campo] = valor;
     $("#q").value = estado.q;
     FICHA_EN_HISTORIAL = false;

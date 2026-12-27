@@ -350,7 +350,7 @@ button.cal-dia { cursor: pointer; }
 /* vista de lista con la tarjeta nueva */
 
 .lista .t-img .nota-caja { position: static; min-width: 30px; height: 24px; font-size: 13px; margin-top: 4px; }
-.lista .t-texto { padding-top: 0; display: grid; gap: 4px; }
+.lista .t-texto { padding-top: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
 @media (min-width: 900px) { .rejilla { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } }
 /* La portada siempre encima del marcador (antes el marcador, con position:absolute, tapaba la imagen
    aunque hubiera cargado: "la web no tiene carátulas"). */
@@ -609,7 +609,8 @@ dialog.leyenda .lista-badge { position: static; }
 .mas.menos-conocidos { margin-top: 12px; }
 /* mensaje 672: las listas siguen solas; mientras llega lo siguiente se ve una rueda, no un botón (con el teclado, sí) */
 #mas:not(:focus-visible) { border-color: transparent; background: none; color: transparent; pointer-events: none; position: relative; min-height: 60vh; width: 100%; }
-#mas:not(:focus-visible)::after { content: ""; position: absolute; top: 24px; left: 50%; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; border: 3px solid var(--linea); border-top-color: var(--acento); animation: girar 1s linear infinite; }
+#mas:not(:focus-visible)::after { content: ""; position: absolute; top: 24px; left: 50%; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; border: 3px solid var(--linea); border-top-color: var(--acento); }
+#mas.espera:not(:focus-visible)::after { animation: girar 1s linear infinite; }      /* solo cuando de verdad se está esperando */
 #mas, #mas ~ *, footer { overflow-anchor: none; }      /* lo nuevo entra por encima: si el navegador se agarra a esto, arrastra la página hacia abajo y no para de cargar */
 @keyframes girar { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) { #mas::after { animation: none !important; } }
@@ -1020,7 +1021,8 @@ button.f-ins { cursor: pointer; }
 @media (min-width: 900px) { .lista .ranking-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } }
 .lista .ranking-disco { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--linea); }
 .lista .ranking-disco .t-img { margin: 0; }
-.lista .ranking-disco .r-texto { display: grid; gap: 4px; justify-items: start; align-content: start; }
+.lista .ranking-disco .r-texto { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; align-content: start; }
+.lista .ranking-disco .r-texto > .imprescindible { justify-self: start; }
 .lista .ranking-disco .portada { width: auto; }
 .lista .ranking-disco .puesto { font-size: 13px; padding: 1px 7px; }
 

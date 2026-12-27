@@ -234,7 +234,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const leer = r => JSON.parse(fs.readFileSync(path.join(RAIZ, r), 'utf8'));
   const inicioJ = leer('data/inicio.json'), completoJ = leer('data/discos.json');
   const pesoInicio = fs.statSync(path.join(RAIZ, 'data/inicio.json')).size;
-  const desdeDefecto = await p.evaluate(() => restarMeses(HOY, 5));
+  const desdeDefecto = await p.evaluate(() => recientes());
   const restoJ = leer('data/inicio_resto.json');            // N9.102-4.9: la ventana de inicio va en dos trozos (primera pantalla y resto)
   const enInicio = completoJ.discos.filter(d => d.fecha >= inicioJ.desde_inicio).length;
   const cubre = inicioJ.desde_inicio <= desdeDefecto && enInicio === inicioJ.discos.length + restoJ.discos.length
@@ -1613,22 +1613,23 @@ async function estable(p, medir) {
   comprobar(!!id && malos.length === 0, `ficha completa (${id}): portada, artista, título, fecha, sello, subgéneros, nota, reseñas y enlaces (faltan: ${malos.join(', ') || 'ninguno'})`, 'X47');
   await ctx.close();
 }
-// X48 (R29): los filtros empiezan en 5 meses y dos subgéneros a la vez suman sus discos (cuenta hecha aparte, con los datos)
+// X48 (R29; mensaje 675): los filtros empiezan en todas las fechas y dos subgéneros a la vez suman sus discos (cuenta hecha aparte, con los datos)
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
   const p = await ctx.newPage();
   await p.goto(BASE, { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
-  const defecto = await p.evaluate(() => { const h = new Date(HOY + 'T12:00:00Z'); h.setUTCMonth(h.getUTCMonth() - 5);
-    const esperado = h.toISOString().slice(0, 10), meses = (Date.parse(HOY) - Date.parse(estado.desde)) / 864e5 / 30.4; return { esperado, desde: estado.desde, meses: Math.round(meses * 10) / 10 }; });
+  const defecto = await p.evaluate(() => ({ desde: estado.desde, hasta: estado.hasta, chip: document.querySelector('#rapidos [aria-pressed=true]')?.dataset.rapido, total: DATOS.total }));
   await abrirFiltros(p); await p.locator('#panel').waitFor({ state: 'visible' }); await p.waitForTimeout(400);
+  defecto.boton = +(await p.locator('#numResultados').textContent()).replace(/\D/g, '');      // sin nada elegido, el catálogo entero, sin bajarlo
   const dos = await p.evaluate(() => [...document.querySelectorAll('#subgeneros .chip[data-s]')].filter(b => +b.dataset.vacio === 0 && b.dataset.s !== '_sin').slice(0, 2).map(b => b.dataset.s));
   await linea(p, '#subgeneros'); for (const sub of dos) { await p.click(`#subgeneros .chip[data-s="${sub}"]`); await p.waitForTimeout(250); }
-  const r = await p.evaluate(subs => { const desde = estado.desde;
-    const esperados = DATOS.discos.filter(d => d.fecha >= desde && d.subgeneros.some(s => subs.includes(s))).length;
+  await p.waitForFunction(() => /\d/.test(document.querySelector('#numResultados').textContent) && !necesitaCompleto(), null, { timeout: 30000 });
+  const r = await p.evaluate(async subs => { await cargarCompleto();
+    const esperados = DATOS.discos.filter(d => d.subgeneros.some(s => subs.includes(s))).length;
     return { esperados, boton: +document.querySelector('#numResultados').textContent.replace(/\D/g, ''), activos: estado.subs.size }; }, dos);
-  comprobar(defecto.desde === defecto.esperado && dos.length === 2 && r.activos === 2 && r.boton === r.esperados,
-    `filtros: por defecto desde ${defecto.desde} (5 meses); con ${dos.join(' + ')} el botón dice ${r.boton} y la cuenta aparte ${r.esperados}`, 'X48');
+  comprobar(!defecto.desde && !defecto.hasta && defecto.chip === 'todo' && defecto.boton === defecto.total && dos.length === 2 && r.activos === 2 && r.boton === r.esperados,
+    `filtros: por defecto todas las fechas (${defecto.boton} de ${defecto.total} discos); con ${dos.join(' + ')} el botón dice ${r.boton} y la cuenta aparte ${r.esperados}`, 'X48');
   await ctx.close();
 }
 // X49 (F5): «Lo mejor» está ponderado por nº de reseñas: un disco con 1 reseña solo va por encima de otro con ≥ 3 si su nota es mayor

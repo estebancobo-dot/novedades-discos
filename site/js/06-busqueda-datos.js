@@ -7,7 +7,7 @@ function leerURL(de = location.search) {      // `de`: la dirección de una list
   const p = new URLSearchParams(de.startsWith("?") ? de : "");
   estado.familia = p.get("familia") || "todas";
   estado.subs = new Set((p.get("sub") || p.get("genero") || "").split(",").filter(Boolean));       // N5.2: «?genero=» es un alias de «?sub=»
-  estado.desde = p.get("desde") ?? restarMeses(HOY, 5);
+  estado.desde = p.get("desde") || "";
   estado.hasta = p.get("hasta") || "";
   estado.sello = p.get("sello") || "";
   estado.q = p.get("q") || "";
@@ -20,7 +20,6 @@ function leerURL(de = location.search) {      // `de`: la dirección de una list
   estado.artista = p.get("artista") || "";
   estado.pais = p.get("pais") || "";
   estado.medio = p.get("medio") || "";
-  if (estado.artista) estado.desde = p.get("desde") || "";       // la página del artista no tiene fechas
   estado.anio = p.get("anio") || "";
   // N9.88 (A11): tipo, orden y búsqueda de la discografía del artista viven en la dirección
   estado.discoTipo = TIPOS_DISCO.includes(p.get("dtipo")) ? p.get("dtipo") : "";
@@ -38,7 +37,7 @@ function urlEstado() {
   const p = new URLSearchParams();
   if (estado.familia !== "todas") p.set("familia", estado.familia);
   if (estado.subs.size) p.set("sub", [...estado.subs].join(","));
-  if (estado.desde !== restarMeses(HOY, 5) && !(estado.artista && !estado.desde)) p.set("desde", estado.desde);      // N9.88 (A11): en el artista, «desde=» vacío sobraba
+  if (estado.desde) p.set("desde", estado.desde);
   if (estado.hasta) p.set("hasta", estado.hasta);
   if (estado.sello) p.set("sello", estado.sello);
   if (estado.q) p.set("q", estado.q);
@@ -89,9 +88,6 @@ function empiezaPalabra(texto, p) {
   return false;
 }
 const casaPalabras = (d, palabras) => { const texto = d._tx ??= norm(`${d.artista} ${d.titulo} ${d.sello || ""}`); return palabras.every(p => empiezaPalabra(texto, p)); };
-// N9.483: «Reciente» (5 meses) no se enseña al buscar, así que tampoco recorta: «wilco» decía «Nada para wilco. Se busca en todos los años». Un rango elegido sí, y se ve su etiqueta
-let DESDE_DEFECTO = "";
-const rangoPorDefecto = () => !estado.hasta && estado.desde === (DESDE_DEFECTO ||= restarMeses(HOY, 5));
 function pasaSinFechas(d, ignorar = "", conFechas = false) {
   if (estado.milista && !MI_LISTA[d.id]) return false;
   if (estado.notaMin && (d.nota == null || d.nota < estado.notaMin)) return false;      // U3
@@ -105,7 +101,7 @@ function pasaSinFechas(d, ignorar = "", conFechas = false) {
     if (!ok) return false;
   }
   if (estado.destacados && !d.destacado) return false;
-  if (conFechas && !estado.milista && !((estado.q || estado.sello) && rangoPorDefecto())) {
+  if (conFechas && !estado.milista) {
     if (estado.desde && d.fecha < estado.desde) return false;
     if (estado.hasta && d.fecha > estado.hasta) return false;
   }
@@ -279,7 +275,7 @@ function elegirSugerencia(li) {
 
 function irSello(nombre) {
   nuevoPaso(); $("#q").value = "";
-  Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha", sello: nombre });
+  Object.assign(estado, sinFiltros(), { milista: false, orden: "fecha", sello: nombre });
   mostrar();
 }
 
@@ -291,7 +287,7 @@ function pintarLineas() {
     fechas: rapido ? t("rapido." + rapido[0]) : `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`,
     nota: [estado.notaMin && estado.notaMin + "+", estado.destacados && t("cab.destacados"), estado.conResenas && t("panel.con_resenas"), estado.misArtistas && t("panel.mis_artistas")].filter(Boolean).join(", "),
     sello: estado.sello, pais: op("#fPais"), medio: op("#fMedio") };
-  document.querySelectorAll("#panel [data-valor]").forEach(e => { const x = v[e.dataset.valor]; e.textContent = x || t("panel.cualquiera"); e.classList.toggle("elegido", !!x && e.dataset.valor !== "orden" && !(e.dataset.valor === "fechas" && rapido?.[0] === "recientes")); });
+  document.querySelectorAll("#panel [data-valor]").forEach(e => { const x = v[e.dataset.valor]; e.textContent = x || t("panel.cualquiera"); e.classList.toggle("elegido", !!x && e.dataset.valor !== "orden" && !(e.dataset.valor === "fechas" && rapido?.[0] === "todo")); });
 }
 // los avisos (RSS y calendario), en Ajustes de Mi música
 function pintarSuscribir() {
@@ -307,10 +303,11 @@ function pintarSuscribir() {
 let PANEL_PIDE = "";
 function pintarPanel() {
   // mensaje 672: con parte de los años sin bajar, el panel contaba solo lo que había («Ver 723 discos» de 2.530) y ahí se quedaba. Ahora no da un número hasta tenerlos todos
-  const falta = estado.orden !== "mejor" && necesitaCompleto(), pide = [urlEstado(), DATOS.discos.length].join("|");
+  const falta = estado.orden !== "mejor" && !enPortada() && necesitaCompleto(), pide = [urlEstado(), DATOS.discos.length].join("|");
   if (falta && PANEL_PIDE !== pide) { PANEL_PIDE = pide; Promise.all([sobraInicio() ? null : cargarInicio(), cargarNecesario()]).then(() => { if (!$("#panel").hidden) pintarPanel(); }); }
   const contando = falta && PANEL_PIDE === pide;
-  const sinDiscos = !COMPLETO && soloSubs() && cuentasGenero();      // N9.488: con solo subgéneros elegidos, las cuentas ya vienen hechas
+  const portada = !COMPLETO && !!DATOS.cuentas && enPortada();      // N9.685: sin nada elegido, los números son los del catálogo, que ya vienen hechos
+  const sinDiscos = !COMPLETO && (portada || soloSubs()) && cuentasGenero();      // N9.488: con solo subgéneros elegidos, las cuentas ya vienen hechas
   const base = sinDiscos ? [] : DATOS.discos.filter(d => pasa(d, "subs"));
   const cuenta = sinDiscos || {};
   for (const d of base) { for (const s of d.subgeneros) cuenta[s] = (cuenta[s] || 0) + 1; if (!d.subgeneros.length) cuenta[SIN_SUB] = (cuenta[SIN_SUB] || 0) + 1; }
@@ -333,7 +330,7 @@ function pintarPanel() {
   $("#misArtistas").checked = estado.misArtistas;
   $("#unoEnPanel").checked = estado.unoPorArtista; $("#unoEnPanel").closest("label").hidden = estado.orden !== "mejor";      // N9.611: en el móvil no cabía en la fila de «Lo mejor»
   pintarPaises(); pintarMedios(); pintarLineas();
-  const nRes = DATOS.discos.filter(d => pasa(d)).length;
+  const nRes = portada ? DATOS.total : DATOS.discos.filter(d => pasa(d)).length;
   $("#panel").classList.toggle("contando", contando); $("#aplicar").setAttribute("aria-busy", contando);
   $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${contando ? "…" : m}</span>`);
 }
@@ -342,14 +339,14 @@ function pintarPanel() {
 function hayBusqueda() {
   return !!(estado.q || estado.familia !== "todas" || estado.subs.size || estado.sello || estado.notaMin || estado.conResenas
     || estado.misArtistas || estado.pais || estado.medio || estado.destacados
-    || estado.hasta || estado.desde !== restarMeses(HOY, 5));      // X23: también un rango de fechas («Este año», «Todas las fechas»)
+    || estado.hasta || estado.desde);      // X23: también un rango de fechas («Este año», «Todas las fechas»)
 }
 
 function contarFiltros() {
   const enTitulo = paginaActual()?.[0] || "";
-  const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta || estado.desde !== restarMeses(HOY, 5) ? 1 : 0)
+  const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta || estado.desde ? 1 : 0)
     + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0) + (estado.pais ? 1 : 0) + (estado.medio ? 1 : 0)
-    - (/^(sub:|sello)/.test(enTitulo) ? 1 + (!estado.desde && !estado.hasta ? 1 : 0) : 0);      // el género o el sello de la página, y sus fechas abiertas, ya están en el título
+    - (/^(sub:|sello)/.test(enTitulo) ? 1 : 0);      // el género o el sello de la página ya está en el título
   for (const id of ["#numFiltros", "#numFiltrosPagina"]) { const el = $(id); el.hidden = !n; el.textContent = n || ""; }
   const nl = Object.keys(MI_LISTA).length; for (const n of document.querySelectorAll(".contador-nav")) { n.textContent = nl || ""; n.hidden = !nl; }
   $("#btnDest").setAttribute("aria-pressed", estado.destacados);
@@ -373,7 +370,7 @@ function pintarActivos() {
   if (estado.medio) etiqueta("medio", t("filtros.medio", { n: (DATOS.medios || []).find(m => m.id === estado.medio)?.n || estado.medio }));
   const rapido = rangosRapidos().find(([, d, h]) => estado.desde === d && estado.hasta === h);
   if (estado.destacados && ($("#rapidos").hidden || EN_MOVIL.matches)) etiqueta("destacados", t("cab.destacados"));
-  if (rapido && rapido[0] !== "recientes" && !porDias() && !(enTitulo && rapido[0] === "todo") && ($("#rapidos").hidden || EN_MOVIL.matches || !RAPIDOS_ARRIBA.includes(rapido[0]))) etiqueta("fechas", t("rapido." + rapido[0]));
+  if (rapido && rapido[0] !== "todo" && !porDias() && ($("#rapidos").hidden || EN_MOVIL.matches || !RAPIDOS_ARRIBA.includes(rapido[0]))) etiqueta("fechas", t("rapido." + rapido[0]));
   if (!rapido && !porDias()) etiqueta("fechas", `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`);
   // X11: «Quitar filtros» en cuanto hay alguno, el primero (a la vista sin desplazar la fila)
   if (et.length) et.unshift(`<button class="chip chip-sm quitar-todo" data-quitar="todo">${t("filtros.quitar_todo")}</button>`);
@@ -550,7 +547,7 @@ function aniosNecesarios() {
   if ((INICIO_PENDIENTE || (RESTO_PENDIENTE && estado.desde < DATOS.desde_primera)) && soloGeneros() && estado.desde) return todos.filter(a => a >= estado.desde.slice(0, 4) && a <= (estado.hasta || "9999").slice(0, 4));      // N9.115: sin el índice de inicio entero, el género sale de sus ficheros
   if (estado.generos || estado.artista || estado.q || estado.sello || estado.milista) return todos;          // buscar: en todos los años
   if (estado.orden === "mejor") return todos.filter(a => a === String(estado.anio));
-  if (estado.desde && estado.desde >= DATOS.desde_inicio) return [];
+  if ((estado.desde && estado.desde >= DATOS.desde_inicio) || (!estado.desde && (estado.orden === "calendario" || (enPortada() && VISTA !== "tabla")))) return [];      // (la portada baja sus semanas al llegar a ellas: traerSemanas)
   const desde = (estado.desde || "0000").slice(0, 4), hasta = (estado.hasta || "9999").slice(0, 4);
   return todos.filter(a => a >= desde && a <= hasta);
 }
@@ -650,7 +647,7 @@ function coberturaDesde() {
   return cov;
 }
 function listaParcialValida(tandas = estado.tandas) {
-  if (COMPLETO || estado.q || estado.sello || estado.milista || estado.artista || estado.generos || estado.orden !== "fecha" || !hayBusqueda() || porDias()) return false;
+  if (COMPLETO || estado.q || estado.sello || estado.milista || estado.artista || estado.generos || estado.orden !== "fecha" || porDias() || (enPortada() && VISTA !== "tabla")) return false;
   if (VISTA === "tabla" && estado.tabla && !(estado.tabla.campo === "fecha" && estado.tabla.dir === "desc")) return false;      // por artista, sello…: hacen falta todos
   let cov = coberturaDesde();
   if (cov >= HOY) return false;
@@ -697,10 +694,14 @@ function totalPerezoso() {      // el total de la lista si aún está a medias y
   const n = (clavesGenero().length ? DATOS.cuentas[clavesGenero()[0]] : DATOS.anios) || {};
   return aniosNecesarios().reduce((s, a) => s + (n[a] || 0), 0);
 }
+const mesQueFalta = (cov = coberturaDesde()) => porMeses() && Object.keys(DATOS.meses).sort().reverse().find(k => k + "-01" < cov && k >= estado.desde.slice(0, 7) && !mesListo(k));      // el mes más reciente que falta por bajar
+// N9.685: la portada sigue hacia atrás, semana a semana, hasta el primer disco: un mes cada vez (unos 70 KB)
+const faltaPortada = () => !COMPLETO && (RESTO_PENDIENTE || (porMeses() ? !!mesQueFalta() : todosLosAnios().some(a => !anioListo(a))));
+const traerSemanas = () => { if (RESTO_PENDIENTE) return cargarResto(true); const m = mesQueFalta(); return m ? cargarMes(m) : cargarAnios(todosLosAnios()); };
 async function avanzarPerezosa(mas = 1) {          // lo justo para una tanda más: primero el resto del inicio y luego un año cada vez, del más reciente al más antiguo
   while (necesitaCompleto() && !listaParcialValida(estado.tandas + mas)) {
     if ((INICIO_PENDIENTE || RESTO_PENDIENTE) && !sobraInicio()) { await cargarInicio(); continue; }
-    const cov = coberturaDesde(), m = porMeses() && Object.keys(DATOS.meses).sort().reverse().find(k => k + "-01" < cov && k >= estado.desde.slice(0, 7) && !mesListo(k));
+    const m = mesQueFalta();
     if (m) { await cargarMes(m); continue; }
     const faltan = aniosNecesarios().filter(a => !anioListo(a)).reverse(), hoy = HOY.slice(0, 4);
     await cargarNecesario([faltan.find(a => a <= hoy) || faltan[0]]);

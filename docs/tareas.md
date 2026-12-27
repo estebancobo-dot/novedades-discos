@@ -2,9 +2,9 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**34 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 697 hechas, 106 unidas a otra y 159 descartadas.
+**36 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 697 hechas, 106 unidas a otra y 159 descartadas.
 
-## 0. Ciclo de datos: análisis antes de seguir (13)
+## 0. Ciclo de datos: análisis antes de seguir (15)
 
 1. **N9.651** · en curso — Análisis a bajo nivel del ciclo de datos (mensaje 562): arquitectura general y fase de recogida, fichero a fichero (código, configuración y procesos de GitHub): cómo funciona hoy, fuentes, cachés, volcados sin conexión, qué no se vuelve a pedir, cómo se salta una fase, cómo se elige el tramo de fechas, y alternativas (servicios, programas, proyectos, modelos). Las demás fases, después de que el usuario lo vea
    - Se comprueba: Cada pregunta del mensaje 562 contestada con cifras de la última carga; ficheros de la fase leídos enteros y apuntados (python -m scraper.repaso); lo encontrado, en tareas
@@ -37,6 +37,10 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: `tests/e2e/gestos.cjs` en verde en Pruebas y las mismas medidas repetidas en la web publicada
 34. **N9.684** — Artistas sin foto (mensaje 669): 3.839 de 17.499. Contado: 135 tienen la foto en otro de sus discos y no se usaba (Buck Owens, Sturgill Simpson); 2.274 no están identificados en Deezer pero tienen su discografía de MusicBrainz, así que se pueden identificar comparando los títulos (no solo el nombre, que se confunde con otros grupos); 1.151 no están en MusicBrainz; 698 están en Deezer sin foto. Para los que queden, la foto libre de Wikimedia Commons (Wikidata) y, si no, la portada de su último disco
    - Se comprueba: menos artistas sin foto que los 3.839 del 27-dic, contados sobre la web publicada, y ninguna foto de otro artista en una muestra de 50
+35. **N9.685** — Todas las fechas por defecto (mensaje 675). Un género o una familia enseña todos los años y baja lo antiguo al llegar a ello; la portada sigue semana a semana hasta la primera de 2025, un mes cada vez y con cada semana entera; la tabla, el catálogo entero; los filtros dicen el total sin bajar nada (recuentos ya hechos) y los países y medios con su número al abrir su línea. «5 meses» queda como un rango más y es el que usan los «Ver todo» de lo reciente
+   - Se comprueba: X48 en verde y `tests/e2e/gestos.cjs` («portada, hasta el fondo») en verde en Pruebas, y lo mismo visto en la web publicada
+36. **N9.686** — Datos guardados que la web no enseña y fotos falsas (mensajes 667 y 675; contado el 27-dic sobre 22.310 discos y 17.499 artistas): enlaces del artista que ya da MusicBrainz (Spotify, Instagram, YouTube, web…: al menos 8.431 artistas); el artículo de Wikipedia del disco (1.173 discos); 106 artistas con la silueta gris de Deezer guardada como foto; y la vista de portadas grandes pide 800 px a Deezer cuando el móvil necesita unos 995
+   - Se comprueba: contados en la web publicada: enlaces en 8.000 artistas o más, 1.100 discos o más con su artículo, ninguna silueta como foto y la vista grande pidiendo 1.000 px
 
 ## 1. Fotos y rapidez en todas las pantallas (7)
 

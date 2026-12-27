@@ -22,9 +22,9 @@ function eventosContenido() {
       r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
     const f = e.target.closest("button[data-semana]"); if (f) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: f.dataset.hasta, }); mostrar(); return; }
     if (e.target.closest("[data-compartir-sello]")) { compartir(estado.sello, estado.sello, location.href); return; }
-    const sg = e.target.closest("[data-sub-pagina]"); if (sg) { nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([sg.dataset.subPagina]), desde: "", hasta: "" }); mostrar(); return; }
+    const sg = e.target.closest("[data-sub-pagina]"); if (sg) { nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([sg.dataset.subPagina]) }); mostrar(); return; }
     const v = e.target.closest(".ver-todo[data-ver]");
-    if (v) { e.preventDefault(); nuevoPaso(); Object.assign(estado, JSON.parse(v.dataset.ver), { }); mostrar(); return; }
+    if (v) { e.preventDefault(); nuevoPaso(); Object.assign(estado, JSON.parse(v.dataset.ver)); RANGO_PREVIO = null; mostrar(); return; }
     const vb = e.target.closest("[data-vista]"); if (vb) { ponerVista(vb.dataset.vista); return; }
     const is = e.target.closest("[data-ir-sello]"); if (is) { irSello(is.dataset.irSello); return; }
     const ir = e.target.closest("[data-ir-artista]"); if (ir) { irArtista(ir.dataset.irArtista); return; }
@@ -47,7 +47,7 @@ function eventosBuscador() {
       const q = e.target.value.trim(); ESCRIBIENDO = false;
       const fuera = estado.artista || estado.generos || ["mejor", "calendario"].includes(estado.orden);
       if (q && (fuera || !estado.q)) { nuevoPaso(); NAV.busca = true; }
-      if (q && fuera) { Object.assign(estado, { artista: "", generos: false, orden: "fecha" }, fechasRecientes()); }
+      if (q && fuera) { Object.assign(estado, { artista: "", generos: false, orden: "fecha", desde: "", hasta: "" }); }
       estado.q = q; mostrar(); }, corta && v.trim() ? 900 : COMPLETO || claveBuscar(v, false) ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
   });
   $("#q").addEventListener("keydown", e => {
@@ -132,13 +132,15 @@ function eventosFiltros() {
   $("#fHasta").onchange = e => { estado.hasta = e.target.value; mostrar(); };
   $("#fSello").onchange = e => { estado.sello = e.target.value.trim(); mostrar(); };
   // «Limpiar» deja la página como al entrar: también la búsqueda, el género de arriba y el artista (antes seguían puestos)
-  $("#limpiar").onclick = () => { clearTimeout(TEMP_Q); ESCRIBIENDO = false; pasoFiltro(); Object.assign(estado, sinFiltros(), fechasRecientes(), { orden: "fecha" }); mostrar(); };
+  $("#limpiar").onclick = () => { clearTimeout(TEMP_Q); ESCRIBIENDO = false; pasoFiltro(); Object.assign(estado, sinFiltros(), { orden: "fecha" }); mostrar(); };
   // U3: nota mínima y solo con reseñas
   $("#notaMin").onclick = e => { const b = e.target.closest("button[data-nmin]"); if (!b) return;
     estado.notaMin = +b.dataset.nmin || 0; mostrar(); };
   $("#unoEnPanel").onchange = e => { estado.unoPorArtista = e.target.checked; mostrar(); };
   $("#conResenas").onchange = e => { estado.conResenas = e.target.checked; mostrar(); };
   $("#misArtistas").onchange = e => { estado.misArtistas = e.target.checked; mostrar(); };
+  // N9.685: al abrir «País» o «Reseñado por» desde la portada se bajan los demás años (al elegir uno harían falta igual) y salen todas las opciones con su número
+  for (const x of document.querySelectorAll("#panel [data-linea=pais], #panel [data-linea=medio]")) x.addEventListener("toggle", () => { if (x.open && !COMPLETO && enPortada()) cargarCompleto().then(() => { if (!$("#panel").hidden) pintarPanel(); }); });
   $("#fPais").onchange = e => { estado.pais = e.target.value; mostrar(); };
   $("#fMedio").onchange = e => { estado.medio = e.target.value; mostrar(); };
   // U2: quitar un filtro activo desde su etiqueta
@@ -146,8 +148,8 @@ function eventosFiltros() {
     const b = e.target.closest("button[data-quitar]"); if (!b) return;
     const [tipo, valor] = b.dataset.quitar.split(":"); pasoFiltro();
     if (tipo === "sub") estado.subs.delete(valor);
-    else if (tipo === "fechas") { estado.desde = restarMeses(HOY, 5); estado.hasta = ""; }
-    else if (tipo === "todo") clearTimeout(TEMP_Q), ESCRIBIENDO = false, Object.assign(estado, sinFiltros(), fechasRecientes());
+    else if (tipo === "fechas") { estado.desde = estado.hasta = ""; }
+    else if (tipo === "todo") clearTimeout(TEMP_Q), ESCRIBIENDO = false, Object.assign(estado, sinFiltros());
     else if (tipo === "q") { estado.q = ""; $("#q").value = ""; }
     else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" || tipo === "pais" || tipo === "medio" ? "" : false;
     mostrar();
@@ -161,7 +163,7 @@ function eventosVista() {
   // el año de «Lo mejor» está en su propia cabecera (W9)
   document.addEventListener("click", e => { const l = e.target.closest("[data-ir-lista]"); if (l) irLista(l.dataset.irLista, l.dataset.anio || estado.anio); });      // N9.643: también desde un disco
   $("#contenido").addEventListener("click", e => {
-    const q = e.target.closest("[data-buscar]"); if (q) { nuevoPaso(); Object.assign(estado, sinFiltros(), { q: q.dataset.buscar, orden: "fecha", desde: "", hasta: "" }); mostrar(); }
+    const q = e.target.closest("[data-buscar]"); if (q) { nuevoPaso(); Object.assign(estado, sinFiltros(), { q: q.dataset.buscar, orden: "fecha" }); mostrar(); }
   });
   $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { pasoFiltro(); estado.anio = e.target.value; estado.listaClase = ""; mostrar(); } });
   document.addEventListener("click", e => { if (e.target.closest("[data-reintentar-carga]")) reintentarCarga(); });      // N9.533: en el aviso fijo o dentro de una pantalla vacía

@@ -32,7 +32,7 @@ function plantilla(html) {       // el HTML ya hecho nodos, con las imágenes de
 // guardan sin tocar (imágenes, manejadores, estado) y «Atrás» o volver a la sección los pone de nuevo sin rehacer HTML (sin parpadeo y con el desplazamiento de antes).
 // Se guarda solo una pantalla completa (no «cargando» ni a medias) y se descarta si cambió algo guardado o los datos (VISTAS.ver). Dentro de una misma familia
 // (filtrar, ordenar, buscar) se sigue reutilizando la piscina de imágenes de arriba.
-const familiaVista = () => { if (estado.generos) return null; const p = paginaActual(); return p ? (p[0] === "q" ? "q" : p.join(" ")) : seccionActual() === "novedades" && estado.orden === "fecha" && !hayBusqueda() ? "portada" : seccionActual(); };
+const familiaVista = () => { if (estado.generos) return null; const p = paginaActual(); return p ? (p[0] === "q" ? "q" : p.join(" ")) : enPortada() ? "portada" : seccionActual(); };
 function claveVista() {
   if (estado.generos) return null;
   // (cada campo con su valor por defecto igual al que deja leerURL(): al volver con «Atrás» la clave debe salir idéntica; «tandas» no entra, se guarda aparte)
@@ -107,6 +107,7 @@ function crecer(porTanda, orden, ordenar, html, anadir) {
     const ya = (n - 1) * porTanda; if (!alDia(ya)) return null;
     const quedan = orden.length > n * porTanda; anadir(deTanda(orden, n, porTanda), { ultimo: orden[ya - 1], quedan }); return quedan;
   };
+  VISTAS.lista.hay = n => !alDia((n - 1) * porTanda) || orden.length > (n - 1) * porTanda;
   VISTAS.lista.fotos = n => alDia(estado.tandas * porTanda) && (n - 1) * porTanda < orden.length ? fotosDe(html(deTanda(orden, n, porTanda))) : null;      // las fotos de la tanda n, sin escribirla
 }
 // N9.635: una lista larga va en trozos de filas enteras. En cuanto un trozo se ha colocado una vez se apunta su alto y el navegador deja de colocarlo y pintarlo mientras está lejos
@@ -140,7 +141,7 @@ for (const m of [ANCHA, ESTRECHA]) m.addEventListener("change", () => { if (DATO
 function pintarMas() {
   estado.tandas++;
   const a = VISTAS.actual, quedan = a?.lista && a.ver === VISTAS.ver ? a.lista(estado.tandas) : null;
-  if (quedan !== null) { a.tandas = estado.tandas; if (quedan) conectarMas(); else { observadorMas?.disconnect(); $("#mas")?.remove(); alVagar(medirTrozos); } return; }
+  if (quedan !== null) { a.tandas = estado.tandas; if (quedan || ($("#mas[data-resto]") && faltaPortada())) conectarMas(); else { observadorMas?.disconnect(); $("#mas")?.remove(); alVagar(medirTrozos); } return; }
   AMPLIANDO = true; try { pintar(); } finally { AMPLIANDO = false; }
 }
 // lo que se añade al final de una pantalla (el resto de la portada, tras las primeras tarjetas) reutiliza igual las imágenes
