@@ -472,16 +472,17 @@ function cargarTop(k) {
 }
 // N9.102-4.9: buscar pide data/buscar/<clave>.json (los discos con una palabra que empieza así; scraper/web/buscar.py) en vez de los años enteros (1,5 MB).
 const urlBuscar = k => `data/buscar/${k}.json`;
-function claveBuscar(q, corrientes = true) {      // la de la palabra más larga; las muy corrientes («the», «live»), solo si no hay otra; "" si todo está en otro alfabeto
+function claveBuscar(q, corrientes = true) {      // la de la palabra más larga; las muy corrientes («the», «live»), solo si no hay otra; lo escrito en otro alfabeto, en un solo fichero (N9.703)
   const c = DATOS.buscar; if (!c) return "";
-  let mejor = "", largo = 0, comun = "", largoComun = 0;
+  let mejor = "", largo = 0, comun = "", largoComun = 0, otro = "";
   for (const p of norm(q).split(/\s+/)) {
     const m = p.match(/[\p{L}\p{N}]+/u); if (!m) continue;
     const k = m[0].slice(0, c.letras), entera = m[0].length >= c.letras || m.index + m[0].length < p.length;      // «ma» puede seguir («margo»); «r» en «r.e.m.», no
-    if (!(entera || p === norm(q).trim()) || !/^[a-z0-9]+$/.test(k)) continue;
+    if (!/^[a-z0-9]+$/.test(k)) { otro = c.otro || ""; continue; }
+    if (!(entera || p === norm(q).trim())) continue;
     if (c.sin.includes(k)) { if (m[0].length > largoComun) { comun = k; largoComun = m[0].length; } } else if (m[0].length > largo) { mejor = k; largo = m[0].length; }
   }
-  return mejor || (corrientes ? comun : "");
+  return mejor || otro || (corrientes ? comun : "");
 }
 function cargarBuscar(q) {
   const k = claveBuscar(q);

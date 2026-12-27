@@ -269,3 +269,12 @@ test('portada: al recargar abajo del todo se vuelve al mismo disco', async ({ pa
   await page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * .6)); await expect.poll(async () => (await visto()).id).toBeTruthy(); await page.waitForLoadState('networkidle'); const antes = await visto();
   await page.reload(); await expect.poll(async () => (await visto()).id, { timeout: 8000 }).toBe(antes.id); expect(Math.abs((await visto()).top - antes.top)).toBeLessThan(3);
 });
+
+// 27-dic, encontrado por la prueba que toca todo (N9.699): la página daba error y se quedaba la lista de antes
+test('«Lo mejor» del mes, con un país cuyos discos no tienen ninguna reseña: lo dice y deja quitar el filtro', async ({ page, request }) => {
+  const resp = await request.get('data/discos.json'); test.skip(!resp.ok(), 'la web publicada no lleva discos.json');
+  const { discos, actualizado } = await resp.json(), anio = actualizado.slice(0, 4), de = discos.filter(d => d.pais && d.fecha.startsWith(anio) && d.fecha <= actualizado.slice(0, 10)), con = new Set(de.filter(d => d.n_resenas || d.listas?.length).map(d => d.pais)), pais = de.find(d => !con.has(d.pais))?.pais; test.skip(!pais, 'todos los países tienen alguna reseña este año');
+  await preparar(page); await page.goto(`./?orden=mejor&anio=${anio}&periodo=mes&pais=${pais}`);
+  await expect(page.locator('#contenido [data-seccion="ranking"] .estado')).toBeVisible(); await expect(page.locator('#mesRanking option')).toHaveCount(1);
+  await page.locator('#activos [data-quitar="pais"]').click(); await expect(page.locator('#contenido .ranking-disco, #contenido .tabla-discos').first()).toBeVisible();
+});

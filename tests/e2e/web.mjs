@@ -174,7 +174,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     + Object.values(JSON.parse(fs.readFileSync(path.join(RAIZ, 'i18n/es.json'), 'utf8'))).join(' ')).match(/\p{Extended_Pictographic}/gu) || [];
   comprobar(emojisCodigo.length === 0, `sin emojis en ninguna pantalla de la web (${emojisCodigo.join(' ') || 'ninguno'})`, 'I4');
   const w1 = await p.evaluate(() => {
-    const secciones = [...document.querySelectorAll('#contenido section')];
+    const secciones = [...document.querySelectorAll('#contenido section:not(.hueco, .semana-falta)')], guardadas = [...document.querySelectorAll('#contenido section:is(.hueco, .semana-falta)')];      // las semanas de más abajo guardan su sitio con su título (N9.702)
     const tarjetas = [...document.querySelectorAll('.tarjeta')];
     const seguir = [...document.querySelectorAll('[data-seccion="a-seguir"] li')];
     // paleta: colores con saturación en la interfaz (sin portadas ni cuadros de nota) → tonos distintos
@@ -191,7 +191,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const fs = sel => parseFloat(getComputedStyle(document.querySelector(sel) || document.body).fontSize);
     return {
       verTodo: secciones.length > 0 && secciones.every(s => s.querySelector('h2 .ver-todo[href]')), nSecciones: secciones.length,
-      unH2: secciones.every(s => s.querySelectorAll(':scope > h2').length === 1),
+      unH2: secciones.every(s => s.querySelectorAll(':scope > h2').length === 1) && guardadas.every(s => /\d{4}$/.test(s.dataset.titulo)),
       separadas: secciones.every(s => parseFloat(getComputedStyle(s).marginTop) + parseFloat(getComputedStyle(s).marginBottom) >= 20),
       jerarquia: fs('.carril .t-titulo') > fs('.carril .t-artista') && fs('.carril .t-artista') >= fs('.carril .t-meta') && fs('#irInicio') > fs('.carril .t-titulo') && fs('.protagonista .t-titulo') > fs('#irInicio'),
       tonos: [...tonos],

@@ -215,7 +215,7 @@ function ordenRanking(lista) {
   const cuentan = lista.filter(d => d.fecha <= HOY && (d.n_resenas || d.listas?.length));        // un lunes, o el día 1, lo nuevo aún no tiene reseñas: se abre el último mes o semana que sí
   const meses = [...new Set(cuentan.map(d => d.fecha.slice(0, 7)))].sort();
   if (estado.periodo === "mes" && !meses.includes(estado.mesRanking))
-    estado.mesRanking = meses.includes(HOY.slice(0, 7)) ? HOY.slice(0, 7) : meses[meses.length - 1] || "";
+    estado.mesRanking = meses.includes(HOY.slice(0, 7)) ? HOY.slice(0, 7) : meses.at(-1) || (estado.mesRanking.startsWith(estado.anio) ? estado.mesRanking : `${estado.anio}-01`);      // con un filtro que deja el año sin discos se dice que no hay; vacío, la página daba error
   const semana = lunes(cuentan.map(d => d.fecha).sort().pop() || HOY);
   let ds = lista, titulo = t("mejores.titulo", { anio: String(estado.anio) });
   if (estado.periodo === "mes") {
@@ -231,7 +231,7 @@ function ordenRanking(lista) {
   if (estado.unoPorArtista) {          // F6 (como RYM): solo el mejor disco de cada artista
     const vistos = new Set(); orden = orden.filter(d => { const k = norm(d.artista); if (vistos.has(k)) return false; vistos.add(k); return true; });
   }
-  return { orden: orden.slice(0, max[estado.periodo] || 50), titulo, meses };
+  return { orden: orden.slice(0, max[estado.periodo] || 50), titulo, meses: meses.length ? meses : [estado.mesRanking] };
 }
 function pintarRanking(lista, main) {
   let { orden, titulo, meses } = ordenRanking(lista);

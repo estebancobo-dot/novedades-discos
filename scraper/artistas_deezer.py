@@ -118,8 +118,14 @@ class Enlaces:
         return [x[-1] for x in sorted(suyos)]
 
     def opciones(self, quien: str, nombre: str) -> list[int]:
-        """Sus números de Deezer, el más seguro primero."""
-        return list(dict.fromkeys(self._de_sus_discos(quien, nombre) + _de_fuera(quien, self.fama)))
+        """Sus números de Deezer, el más seguro primero. Deezer tiene páginas repetidas del mismo artista: si el disco lleva a una con menos seguidores que la que
+        enlaza MusicBrainz, manda la de MusicBrainz (Danheim, 128 contra 38.330)."""
+        ids, e = list(dict.fromkeys(self._de_sus_discos(quien, nombre) + _de_fuera(quien, self.fama))), self._enlazado(quien)
+        fans = lambda a: self.ficha(a).get("fans") or 0
+        return [e, *(a for a in ids if a != e)] if e in ids and self.ficha(e).get("foto") and fans(e) > fans(ids[0]) else ids
+
+    def _enlazado(self, quien: str) -> int | None:
+        return ((self.fama.get("dz_enlace") or {}).get(quien) or {}).get("id")
 
     def de_fuera(self) -> list[int]:
         """Los números que no salen de los discos, de quien por sus discos no tiene foto: hay que pedir su ficha aparte."""
@@ -138,7 +144,8 @@ class Enlaces:
     def por_confirmar(self) -> list[int]:
         """Los que solo se pueden dar por buenos sabiendo cómo se llaman en Deezer: discos con otra firma o de quien no está en MusicBrainz."""
         su = {q: _clave(self.nombres.get(q)) for q in self.por}
-        return sorted({a for q, firmas in self.por.items() for firma, ids in firmas.items() for a in ids
+        otros = {e for q, firmas in self.por.items() if (e := self._enlazado(q)) and "n" not in self.ficha(e) and not any(e in ids for ids in firmas.values())}      # la otra página del mismo artista
+        return sorted(otros | {a for q, firmas in self.por.items() for firma, ids in firmas.items() for a in ids
                        if (q not in self.en_mb or su[q] and firma != su[q]) and "n" not in self.ficha(a)})
 
 
