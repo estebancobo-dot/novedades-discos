@@ -214,7 +214,11 @@ def test_la_portada_se_busca_en_la_resena_y_luego_en_bandcamp(crear, monkeypatch
     dice["bandcamp"] = "b.jpg"
     assert f() == ("b.jpg", "bandcamp", ["resena", "bandcamp"]) and f({"portada_de_resena": False}) == ("b.jpg", "bandcamp", ["bandcamp"])
     dice["resena"] = "r.jpg"
-    assert f() == ("r.jpg", "resena", ["resena"]) and f(portada="p.jpg") == ("p.jpg", None, []) and f(deezer={"portada": "dz.jpg"}) == (None, None, []) and f(deezer={})[0] == "r.jpg"
+    assert f() == ("r.jpg", "resena", ["resena"]) and f(portada="p.jpg") == ("p.jpg", None, []) and f(deezer={})[0] == "r.jpg"
+    dz = "https://cdn-images.dzcdn.net/images/cover/a/250x250-000000-80-0-0.jpg"          # mensaje 686: Deezer, la última: aunque la tenga, se busca otra que se pueda copiar
+    assert f(portada=dz, deezer={"portada": dz}) == ("r.jpg", "resena", ["resena"])
+    dice.clear()
+    assert f(portada=dz, deezer={"portada": dz}) == (dz, None, ["resena", "bandcamp"])
 
 
 def test_wikidata_se_precarga_para_los_que_no_tienen_subgenero(crear):

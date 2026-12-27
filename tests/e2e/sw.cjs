@@ -8,8 +8,8 @@ const VERSION = /const VERSION\s*=\s*"(v\d+)"/.exec(fs.readFileSync(path.join(ro
 // N9.503: una portada propia y una de «portadas-<año>» (otro repositorio, mismo dominio)
 const RG = '01234567-89ab-cdef-0123-456789abcdef', FOTOS = ['/img/p/0123456789abcdef.webp', `/portadas-2025/p/01/${RG}-400.avif`];
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
-fs.mkdirSync(path.join(tmp, 'data'), { recursive: true }); fs.writeFileSync(path.join(tmp, 'data/inicio.json'), '{"v":1}'); fs.writeFileSync(path.join(tmp, 'data/prueba.json'), '{"v":1}');      // la página pide inicio.json por su cuenta, a veces dos veces: se cuenta uno que solo pide la prueba
-const hits = {}; let fallos = 0;
+fs.mkdirSync(path.join(tmp, 'data'), { recursive: true }); fs.writeFileSync(path.join(tmp, 'data/inicio.json'), '{"v":1}'); fs.writeFileSync(path.join(tmp, 'data/prueba.json'), '{"v":1}'); fs.writeFileSync(path.join(tmp, 'data/reciente.json'), '{"v":1}');      // la página pide inicio.json por su cuenta, a veces dos veces: se cuenta uno que solo pide la prueba
+const hits = {}; let fallos = 0, vieja = true;      // `vieja`: lo que sirve tiene una hora; lo de hace menos de diez minutos no se vuelve a preguntar (mensaje 693)
 const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALLA ') + m); if (!c) fallos++; };
 const tipos = { json: 'application/json', js: 'text/javascript', html: 'text/html', css: 'text/css' };
 const srv = http.createServer((q, r) => {
@@ -18,7 +18,7 @@ const srv = http.createServer((q, r) => {
   if (u === '/data/parcial.json') { r.statusCode = 206; r.setHeader('content-range', 'bytes 0-1/3'); return r.end('{}'); }
   const f = path.join(tmp, u === '/' ? 'index.html' : u);
   if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.statusCode = 404; return r.end('no'); }
-  r.setHeader('content-type', tipos[f.split('.').pop()] || 'application/octet-stream'); r.setHeader('cache-control', 'max-age=600');
+  r.setHeader('content-type', tipos[f.split('.').pop()] || 'application/octet-stream'); r.setHeader('cache-control', 'max-age=600'); if (vieja) r.setHeader('date', new Date(Date.now() - 36e5).toUTCString());
   r.end(fs.readFileSync(f));
 }).listen(0, async () => {
   const base = 'http://127.0.0.1:' + srv.address().port + '/';
@@ -35,6 +35,8 @@ const srv = http.createServer((q, r) => {
   fs.writeFileSync(path.join(tmp, 'data/prueba.json'), '{"v":2}'); n = h0();
   ok(await get() === 1, '2ª lectura tras cambiar el servidor: sirve lo guardado (1)'); await p.waitForTimeout(800); ok(h0() === n + 1, '  → y revalidó detrás (1 petición)');
   ok(await get() === 2, '3ª lectura: ya es lo nuevo (2)'); await p.waitForTimeout(500);
+  vieja = false; await get('data/reciente.json'); await p.waitForTimeout(500); const r0 = hits['/data/reciente.json']; ok(await get('data/reciente.json') === 1, 'recién bajado: sale lo guardado'); await p.waitForTimeout(800);
+  ok(hits['/data/reciente.json'] === r0, '  → sin preguntar a la red'); vieja = true;
   // con ?v= (una clave distinta por versión) no rompe y no acumula claves viejas
   ok(await get('data/prueba.json?v=aaa') === 2, 'prueba.json?v=aaa funciona'); await p.waitForTimeout(500); ok(await get('data/prueba.json?v=bbb') === 2, 'prueba.json?v=bbb funciona'); await p.waitForTimeout(500);
   const conV = await p.evaluate(async v => (await (await caches.open(v)).keys()).filter(k => k.url.includes('/data/prueba.json')).map(k => new URL(k.url).search), VERSION);

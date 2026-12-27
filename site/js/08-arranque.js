@@ -5,24 +5,13 @@
 // ------------------------------------------------------------ eventos
 // tocar un disco, un artista o un enlace de la pantalla
 function eventosContenido() {
-  // N3.6: al apoyar el dedo (o pasar el ratón) sobre un disco ya se piden su detalle y su portada grande, antes de abrirlo
-  // (80 ms después: quien apoya el dedo para bajar no la pide, el navegador avisa con `pointercancel`)
-  let esperaFicha = 0;
-  const precargarFicha = e => { const b = e.target.closest?.("[data-id]"), d = b && POR_ID[b.dataset.id]; clearTimeout(esperaFicha); if (!d || d._precargado) return;
-    esperaFicha = setTimeout(() => { d._precargado = true; adelantarFicha(d); }, 80); };
-  for (const ev of ["pointerdown", "mouseover"]) $("#contenido").addEventListener(ev, precargarFicha, { passive: true });
-  $("#contenido").addEventListener("pointercancel", () => clearTimeout(esperaFicha), { passive: true });
-  // N9.77: lo mismo con el artista: al acercarse a su nombre (ficha, chips de «parecidos», sugerencias) ya se pide su fichero data/artistas/<clave>.json
-  const precargarArtista = e => { const b = e.target.closest?.("[data-ir-artista],#fichaArtista,[data-migas-artista],[data-artista]"); if (!b) return;
-    const n = b.dataset.irArtista || b.dataset.artista || (b.id === "fichaArtista" || b.hasAttribute("data-migas-artista") ? POR_ID[FICHA_ABIERTA]?.artista : ""); if (n) datosArtista(n); };
-  for (const ev of ["pointerdown", "mouseover", "touchstart"]) { $("#contenido").addEventListener(ev, precargarArtista, { passive: true }); $("#ficha")?.addEventListener(ev, precargarArtista, { passive: true }); }
   $("#contenido").addEventListener("click", e => {
     const mc = e.target.closest(".menos-conocidos");
     if (mc) { const r = mc.nextElementSibling; if (r.dataset.plegados) { r.innerHTML = r.dataset.plegados.split(" ").map(i => tarjeta(POR_ID[i])).join(""); r.removeAttribute("data-plegados"); }      // N9.635: se escriben al desplegarlos; antes, unas cien tarjetas por semana que nadie veía
       r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
     const f = e.target.closest("button[data-semana]"); if (f) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: f.dataset.hasta, }); mostrar(); return; }
     if (e.target.closest("[data-compartir-sello]")) { compartir(estado.sello, estado.sello, location.href); return; }
-    const sg = e.target.closest("[data-sub-pagina]"); if (sg) { nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([sg.dataset.subPagina]) }); mostrar(); return; }
+    const sg = e.target.closest("[data-sub-pagina]"); if (sg) { nuevoPaso(); Object.assign(estado, IR.sub(sg.dataset.subPagina)); mostrar(); return; }
     const v = e.target.closest(".ver-todo[data-ver]");
     if (v) { e.preventDefault(); nuevoPaso(); Object.assign(estado, JSON.parse(v.dataset.ver)); RANGO_PREVIO = null; mostrar(); return; }
     const vb = e.target.closest("[data-vista]"); if (vb) { ponerVista(vb.dataset.vista); return; }
@@ -227,10 +216,7 @@ function eventosAjustes() {
   $("#rapidos").onclick = $("#rapidosPanel").onclick = e => {
     if (e.target.closest("button[data-dest-barra]")) { pasoFiltro(); estado.destacados = !estado.destacados; mostrar(); return; }
     const b = e.target.closest("button[data-rapido]"); if (!b) return;
-    const [, desde, hasta] = rangosRapidos().find(r => r[0] === b.dataset.rapido); pasoFiltro();
-    Object.assign(estado, { desde, hasta, destacados: false });      // también si ya era ese: «Todas» es todo
-    if (estado.orden === "mejor") estado.orden = "fecha";
-    mostrar();
+    pasoFiltro(); Object.assign(estado, IR.rapido(b.dataset.rapido)); mostrar();
   };
   // X10: el logo vuelve al inicio (Novedades, sin filtros)
   $("#irInicio").onclick = e => {
@@ -286,16 +272,15 @@ function eventos() {
 const IDIOMA_LISTO = cargarIdioma(idiomaInicial()).then(() => aplicarTextos());   // los textos fijos ya en su idioma, sin esperar a los datos
 // N9.95 (B2): con `?artista=` (y sin ficha en la dirección) se piden solo base.json (el inicio sin discos, 7 KB) y el fichero del artista (que lleva sus discos);
 // si alguno falta (publicación antigua, artista sin fichero) se vuelve al camino de siempre: inicio.json.
-const pedirJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 const ARTISTA_DIRECTO = new URLSearchParams(location.search).get("artista") && !/disco=/.test(location.hash) ? new URLSearchParams(location.search).get("artista") : "";
-const ARRANQUE = (ARTISTA_DIRECTO ? Promise.all([pedirJSON("data/base.json"), datosArtista(ARTISTA_DIRECTO)]).then(([base, art]) => {
+const ARRANQUE = (ARTISTA_DIRECTO ? Promise.all([bajar("data/base.json"), datosArtista(ARTISTA_DIRECTO)]).then(([base, art]) => {
   // N9.96: sin fichero de ese artista (y con base.json en la publicación) el artista no existe: se enseña vacío con solo base.json, sin bajar el inicio ni los años (1,8 MB)
   if (!art || !art.d) throw new Error("sin discos en el fichero del artista");      // N9.99: sin red (null) o publicación antigua → camino de siempre; un 404 ya es {d: []} (no existe)
   INICIO_PENDIENTE = true; const k = claveArtista(ARTISTA_DIRECTO); ARTISTA_PROBADO.add(k); ARTISTA_LISTO.add(k);
   return { ...base, discos: art ? art.d : [] };
-}).catch(() => { INICIO_PENDIENTE = false; ARTISTA_PROBADO.clear(); ARTISTA_LISTO.clear(); return pedirJSON("data/inicio.json"); })
+}).catch(() => { INICIO_PENDIENTE = false; ARTISTA_PROBADO.clear(); ARTISTA_LISTO.clear(); return bajar("data/inicio.json"); })
   // N9.115: un enlace a «Lo mejor», Mi música, un género o un año antiguo sale de su propio fichero (index.html ya lo pide): basta base.json; el inicio se pide después
-  : window.SOLO_BASE ? pedirJSON("data/base.json").then(base => { INICIO_PENDIENTE = true; return { ...base, discos: [] }; }).catch(() => pedirJSON("data/inicio.json")) : pedirJSON("data/inicio.json"));
+  : window.SOLO_BASE ? bajar("data/base.json").then(base => { INICIO_PENDIENTE = true; return { ...base, discos: [] }; }).catch(() => bajar("data/inicio.json")) : bajar("data/inicio.json"));
 Promise.all([ARRANQUE, IDIOMA_LISTO])
   .then(([datos]) => {
     DATOS = datos;

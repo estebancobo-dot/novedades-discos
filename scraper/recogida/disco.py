@@ -114,10 +114,10 @@ def _bc_seguro(bc, titulo, url_disco, url_artista) -> None:
 
 
 def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str], conocidos: set[str] = frozenset()) -> dict[str, int]:
-    """N9.653: rellena lo que falta (nunca pisa lo que hay) con los detalles de la copia completa de MusicBrainz, también en los discos que hoy no se
+    """N9.653: rellena lo que falta (nunca pisa lo que hay, salvo la portada, que va primero la de Cover Art Archive) con los detalles de la copia completa de MusicBrainz, también en los discos que hoy no se
     han leído. Un idioma que no es de los nuestros solo se cuenta: quitar un disco no se decide aquí.
     N9.672: las canciones son siempre las suyas (dominio público); las que se guardaron de Deezer se quitan, que sus condiciones prohíben tener copia."""
-    n = {"sellos": 0, "números de canciones": 0, "idiomas": 0, "créditos": 0, "en otro idioma": 0, "listas de canciones": 0, "listas de Deezer quitadas": 0}
+    n = {"sellos": 0, "números de canciones": 0, "idiomas": 0, "créditos": 0, "en otro idioma": 0, "listas de canciones": 0, "listas de Deezer quitadas": 0, "portadas de Cover Art Archive": 0}
     for d in discos:
         de_deezer = bool(d.get("canciones")) and d.get("canciones_origen") != "musicbrainz"
         if de_deezer:
@@ -130,6 +130,10 @@ def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str], conocid
             if valor and not d.get(campo):
                 d[campo] = valor
                 n[nombre] += 1
+        if x["portada"] and "coverartarchive.org" not in (d.get("portada") or ""):      # mensaje 686: la suya va primero aunque ya hubiera otra
+            d["portada"] = x["portada"]
+            d.pop("portada_origen", None)
+            n["portadas de Cover Art Archive"] += 1
         if lista := copia.canciones(d["mbid"]):
             # sus títulos dicen el idioma si antes ya lo decían los de Deezer o si el disco es nuevo: rellenar uno que ya estaba no lo quita
             if de_deezer or (d.get("canciones_origen") != "musicbrainz" and d["mbid"] not in conocidos):

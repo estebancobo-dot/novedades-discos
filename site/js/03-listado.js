@@ -21,9 +21,7 @@ function pintarFamilias() {
   for (const b of nav.children) b.setAttribute("aria-selected", estado.familia === b.dataset.f);
   nav.onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
-    nav.tocada = true; pasoFiltro(); estado.generos = false;
-    estado.familia = b.dataset.f;
-    if (estado.familia !== "todas") estado.subs = new Set([...estado.subs].filter(s => s === SIN_SUB || SUB[s]?.familias?.includes(estado.familia)));
+    nav.tocada = true; pasoFiltro(); Object.assign(estado, IR.familia(b.dataset.f));
     mostrar();
   };
   // N9.3: un degradado avisa de que hay más a los lados
@@ -177,8 +175,7 @@ function pintarMeses() {
       <div class="chips">${meses.map(m => boton(m + "-01", finMes(m), FMT.mesLargo.format(comoFecha(m + "-01")), porMes[m], "chip-sm")).join("")}</div></div>`; }).join("");
   nav.onclick = e => {
     const b = e.target.closest("button[data-desde]"); if (!b) return;
-    Object.assign(estado, { desde: b.dataset.desde, hasta: b.dataset.hasta, tandas: 1 });
-    if (estado.orden === "mejor") estado.orden = "fecha";          // en "lo mejor" manda el año, no las fechas
+    Object.assign(estado, IR.fechas(b.dataset.desde, b.dataset.hasta));
     mostrar(); if (!$("#panel").hidden) $("#cerrarFiltros").click();
   };
 }
@@ -226,6 +223,7 @@ const indiceHTML = cual => `<nav class="g-saltos g-indices" aria-label="${esc(t(
 function irIndice(k) { if (estado.generos === k) return; nuevoPaso(); estado.generos = k; mostrar(); }
 // todos los sellos con su número de discos (data/nombres.json, el mismo fichero del buscador); al tocar uno, sus discos (su trozo de data/buscar)
 const SELLOS = { q: "", orden: "discos", ver: 60 };
+const cargarFotosSellos = () => pedirDatos("data/sellos.json", { alLlegar: f => { SELLOS.fotos = f; } }).catch(() => { /* sin fotos la lista vale igual */ });
 function pintarSellos() {
   const main = $("#contenido"); main.classList.remove("lista", "tabla", "grande");
   const falta = !NOMBRES;
@@ -249,7 +247,7 @@ function pintarSellos() {
   $("#sellosMas").onclick = () => { const n = SELLOS.ver; SELLOS.ver += 120; filas(); $("#sellosLista").children[n]?.focus({ preventScroll: true }); };
   main.onclick = e => { const i = e.target.closest("[data-indice]"); if (i) irIndice(i.dataset.indice); };
   filas();
-  if (!SELLOS.fotos) pedirJSON("data/sellos.json").then(f => { SELLOS.fotos = f; if (estado.generos === "sellos" && $("#sellosLista")) filas(); }, () => { /* sin fotos la lista vale igual */ });
+  if (!SELLOS.fotos) cargarFotosSellos().then(() => { if (SELLOS.fotos && estado.generos === "sellos" && $("#sellosLista")) filas(); });
   if (falta) cargarNombres().then(() => { if (estado.generos !== "sellos" || !$("#sellosLista")) return;
     if (NOMBRES) filas(); else { main.innerHTML = htmlFallo("data-reintentar-sellos"); $("[data-reintentar-sellos]").onclick = pintarSellos; } });
 }
@@ -278,7 +276,7 @@ function pintarGeneros() {
     if (salto) { document.getElementById("fam-" + salto.dataset.salto)?.scrollIntoView({ behavior: "auto", block: "start" }); return; }
     const b = e.target.closest(".genero"); if (!b) return;
     nuevoPaso();
-    Object.assign(estado, sinFiltros(), { subs: new Set([b.dataset.sub]), milista: false, orden: "fecha" });
+    Object.assign(estado, IR.sub(b.dataset.sub));
     mostrar();
   };
 }
@@ -328,22 +326,20 @@ const filaMejores = (titulo, ds) => { ds = ds.filter(d => pasa(d)); const l = ds
   return VISTA !== "rejilla" || ds.length < 12 || l.length < 4 ? "" : `<section class="semana" data-seccion="lo-mejor-de"><h2><span>${esc(titulo)}</span></h2>${carril(l.map(d => tarjeta(d)))}</section>`; };
 // lo que abre la página de un género o de un sello; se escribe a la vez que su lista (ponerHTML)
 let CABECERA = "";
+const TAMANOS_CARA = "(min-width: 900px) 240px, 120px";
 function cabeceraActual() {
   const p = paginaActual()?.[0] || "", limpia = estado.orden === "fecha";
   if (p === "sello") return cabeceraSello(estado.sello, limpia);
   if (!p.startsWith("sub:")) return "";
   const id = p.slice(4), cara = expandirPortada(DATOS.caras?.[id]), desde = recientes(), n = DATOS.cuentas?.["s-" + id], a = +HOY.slice(0, 4), por = k => n?.[k] ? FMT.num.format(n[k]) : "";
-  return cabeceraPagina({ seccion: "genero", tipo: t("dato.genero"), nombre: tituloPagina(), foto: `<span class="portada">${portadaHTML({ portada: cara }, false, "(min-width: 900px) 240px, 120px")}</span>`, de: { portada: cara }, texto: esc(tx(SUB[id] || {}, "descripcion") || ""),
+  return cabeceraPagina({ seccion: "genero", tipo: t("dato.genero"), nombre: tituloPagina(), foto: `<span class="portada">${portadaHTML({ portada: cara }, false, TAMANOS_CARA)}</span>`, de: { portada: cara }, texto: esc(tx(SUB[id] || {}, "descripcion") || ""),
     datos: n && [dato("discos", FMT.num.format(Object.values(n).reduce((x, y) => x + y, 0))), por(a) && `<div><dt>${a}</dt><dd>${por(a)}</dd></div>`, por(a - 1) && `<div><dt>${a - 1}</dt><dd>${por(a - 1)}</dd></div>`] || [] })
     + (limpia ? filaMejores(t("pagina.mejor_reciente"), DATOS.discos.filter(d => d.fecha >= desde && d.subgeneros.includes(id))) : "");
 }
 // N9.644 (mensaje 547): la ficha de cada sello (data/sello/<trozo>.json; scraper/web/sellos.py). Baja a la vez que sus discos; si no está o falla, la página sale sin esos datos
-const FICHAS_SELLO = new Map();      // trozo → sus fichas, o la promesa de tenerlas
 const trozoSello = k => [...k].reduce((n, c) => (n * 31 + c.codePointAt(0)) % 199, 0);
-function cargarFichaSello(nombre) {
-  const n = trozoSello(claveSello(nombre)); if (!FICHAS_SELLO.has(n)) FICHAS_SELLO.set(n, pedirJSON(`data/sello/${n}.json`).catch(() => ({})).then(x => { FICHAS_SELLO.set(n, x); }));
-  return Promise.resolve(FICHAS_SELLO.get(n));
-}
+const urlSello = nombre => `data/sello/${trozoSello(claveSello(nombre))}.json`, fichaSello = nombre => tengo(urlSello(nombre))?.[claveSello(nombre)];
+const cargarFichaSello = nombre => pedirDatos(urlSello(nombre)).catch(() => {});
 const enlaceSello = n => `<button class="enlace-filtro" data-ir-sello="${esc(n)}">${esc(n)}</button>`;
 // si el logotipo no llega, en su sitio salen las portadas del sello
 const logoSello = (l, de, respaldo) => `<span class="logo-sello${/^img\//.test(l) ? " calado" : ""}"><img src="${esc(l)}" alt="" decoding="async"${de} onerror="const c = this.parentNode; c.replaceWith(c.nextElementSibling.content)"></span><template>${respaldo}</template>`;
@@ -360,16 +356,17 @@ function sobreSello(f, ds) {
     + (f.id ? `<p class="aviso">${t("sello.fuente")} <a href="https://musicbrainz.org/label/${enc(f.id)}" target="_blank" rel="noopener">MusicBrainz</a>${f.u ? ` · <a href="${esc(f.u)}" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0)` : ""}${f.c ? ` · ${t("sello.logo_de")} <a href="https://commons.wikimedia.org/wiki/File:${enc(f.c)}" target="_blank" rel="noopener">Wikimedia Commons</a>` : ""}</p>` : ""));
 }
 const saltosSello = main => ponerSaltos(main, [["[data-seccion=lo-mejor-de]", t("sello.salto_mejor")], ["[data-seccion=sello-proximos]", t("salto.proximos")], ["[data-seccion=sello-artistas]", t("dato.artistas")], ["[data-seccion=sello-sobre]", t("artista.en_datos")], ["[data-seccion=resultados]", t("dato.discos")]]);
+const caraDeSello = (nombre, conFoto) => { const { l } = fichaSello(nombre) || {}, caras = mosaico(conFoto, TAMANOS_MOSAICO); return l ? logoSello(l, ' width="240" height="240" fetchpriority="high"', caras) : caras; };
 function cabeceraSello(nombre, limpia) {
   const ds = DATOS.discos.filter(d => d.sello && claveSello(d.sello) === claveSello(nombre)); if (!ds.length) return "";
-  const esta = FICHAS_SELLO.get(trozoSello(claveSello(nombre))), f = esta && !esta.then && esta[claveSello(nombre)] || {};
-  if (!esta || esta.then) cargarFichaSello(nombre).then(() => { if (estado.sello && FICHAS_SELLO.get(trozoSello(claveSello(nombre)))?.[claveSello(nombre)]) conFoco(pintar); });      // llega con sus discos (cargarBusqueda); aquí, si ya estaban todos
-  nombre = ds[0].sello; $("#tituloPagina").textContent = nombre;      // un enlace antiguo puede traerlo escrito de otra forma
+  const f = fichaSello(nombre) || {};
+  if (!tengo(urlSello(nombre))) cargarFichaSello(nombre).then(() => { if (estado.sello && fichaSello(estado.sello)) conFoco(pintar); });      // llega con sus discos (cargarBusqueda); aquí, si ya estaban todos
+  nombre = ds[0].sello;      // un enlace antiguo puede traerlo escrito de otra forma
   const suyos = new Map(), subs = new Map(), conFoto = ordenFama(ds.filter(d => d.portada)), proximos = ds.filter(d => d.fecha > HOY && pasa(d)).sort((a, b) => a.fecha.localeCompare(b.fecha));
   for (const d of ordenFama([...ds])) { if (!suyos.has(d.artista)) suyos.set(d.artista, []); suyos.get(d.artista).push(d); for (const s of d.subgeneros) subs.set(s, (subs.get(s) || 0) + 1); }
   const arts = [...suyos].sort((a, b) => b[1].length - a[1].length), generos = [...subs].sort((a, b) => b[1] - a[1]).slice(0, 3);
-  const caras = mosaico(conFoto, "(min-width: 900px) 120px, 60px"), origen = [f.p && nombrePais(f.p), f.a && (f.z ? `${f.a}–${f.z}` : t("sello.desde", { a: f.a }))].filter(Boolean).join(" · ");
-  return cabeceraPagina({ seccion: "sello", tipo: t("ficha.dato.sello"), nombre, origen, foto: f.l ? logoSello(f.l, ' width="240" height="240" fetchpriority="high"', caras) : caras, de: conFoto[0], texto: generos.map(([s]) => `<button class="enlace-filtro" data-sub-pagina="${esc(s)}">${esc(nombreSub(s))}</button>`).join(" · "),
+  const origen = [f.p && nombrePais(f.p), f.a && (f.z ? `${f.a}–${f.z}` : t("sello.desde", { a: f.a }))].filter(Boolean).join(" · ");
+  return cabeceraPagina({ seccion: "sello", tipo: t("ficha.dato.sello"), nombre, origen, foto: caraDeSello(nombre, conFoto), de: conFoto[0], texto: generos.map(([s]) => `<button class="enlace-filtro" data-sub-pagina="${esc(s)}">${esc(nombreSub(s))}</button>`).join(" · "),
     datos: [dato("discos", FMT.num.format(ds.length)), dato("artistas", FMT.num.format(arts.length)), dato("nota", mediaDe(ds))],
     acciones: `${botonSello(nombre)}${/^https?:/.test(f.w || "") ? `<a class="b-compartir" href="${esc(f.w)}" target="_blank" rel="noopener">${t("sello.web")}</a>` : ""}<button class="b-compartir" data-compartir-sello>${t("ficha.compartir")}</button>` })
     + (!limpia ? "" : `<nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav>` + filaMejores(t("sello.lo_mejor"), ds)
@@ -417,12 +414,25 @@ function primeroLoExacto(ds, q) {
     return a + " " + x === b || x + " " + a === b ? 0 : a === b || x === b ? 1 : palabras.every(p => todo.includes(` ${p} `)) ? 2 : 3; };
   const n = new Map(ds.map(d => [d, nivel(d)])); return ds.sort((x, y) => n.get(x) - n.get(y));
 }
+// En qué orden sale una lista (un género, un sello, una búsqueda, por nota…): lo usan la pantalla y la preparación de sus fotos
+const porMesODeSello = () => { const deSello = paginaActual()?.[0] === "sello";      // N9.617: un sello saca uno o dos discos al mes: van por años y por fecha
+  return { porMeses: !estado.q && estado.orden === "fecha", deSello, mesDe: d => (d.fecha > HOY ? "p" : "") + d.fecha.slice(0, deSello ? 4 : 7) }; };
+function ordenDeLista(porMes = new Map()) {      // `porMes`: ahí quedan los discos de cada mes
+  const { orden } = estado, { porMeses, deSello, mesDe } = porMesODeSello();
+  if (orden === "artista") { const { compare } = new Intl.Collator(); return ds => porClave([...ds], d => norm(d.artista), (x, y, a, b) => compare(x, y) || b.fecha.localeCompare(a.fecha)); }
+  if (orden !== "fecha") { const clave = orden === "nota" ? (d => d.nota == null ? -1 : ponderada(d) * 1000 + d.n_notas / 1000) : orden === "fama" ? (d => d.fama || 0) : (d => d.n_resenas * 100 + (d.nota ?? 0));
+    return ds => porClave([...ds], clave, (x, y, a, b) => y - x || b.fecha.localeCompare(a.fecha)); }
+  if (!porMeses) return ds => primeroLoExacto(ordenFama([...ds]), estado.q);
+  return ds => {      // N9.494: dentro de cada mes el orden se decide con TODOS sus discos, no con los pintados: si no, cada tanda recolocaba las tarjetas que ya se estaban viendo
+    porMes.clear(); for (const d of [...ds].sort((a, b) => ((a.fecha > HOY) - (b.fecha > HOY)) || (a.fecha > HOY ? a.fecha.localeCompare(b.fecha) : b.fecha.localeCompare(a.fecha)))) { const m = mesDe(d); if (!porMes.has(m)) porMes.set(m, []); porMes.get(m).push(d); }
+    return [...porMes.values()].flatMap(ds => deSello ? ds : ordenFama(ds)); };
+}
 function pintarVista() {
   TURNO_PINTADO++;
   PRIORITARIAS = 4; ALTAS = 0; ESCRITOS = 0; FILA = null; olvidarHuecos();
   if (estado.generos) return estado.generos === "sellos" ? pintarSellos() : pintarGeneros();
   const lista = DATOS.discos.filter(d => pasa(d)); VISTAS.seq = VISTAS.nuevos.length;
-  const main = $("#contenido"); CABECERA = cabeceraActual();
+  const main = $("#contenido"); CABECERA = cabeceraActual(); if (estado.sello && lista.length && paginaActual()?.[0] === "sello") $("#tituloPagina").textContent = lista[0].sello;
   main.classList.toggle("lista", VISTA === "lista"); main.classList.toggle("grande", VISTA === "grande");
   main.classList.toggle("tabla", VISTA === "tabla");
   main.classList.toggle("pagina-artista", !!estado.artista); document.documentElement.classList.remove("carga-artista", "carga-pagina");   // N9.88: desde aquí lo mantiene la clase de main
@@ -430,7 +440,7 @@ function pintarVista() {
   const cuantos = totalPerezoso() ?? lista.length;      // N9.488: con la lista a medias se dice el total de verdad, no lo cargado
   if ($("#sugerencias").hidden) anunciar(t("discos.n", { n: cuantos }));      // N9.471 (D5): con las sugerencias abiertas se anuncian ellas, no el recuento de la lista de detrás
   const claveA = estado.artista && claveArtista(estado.artista);
-  if (!lista.length && claveA && ((!COMPLETO && !ARTISTA_PROBADO.has(claveA)) || ARTISTAS.get(claveA) === null)) {      // N9.494: aún no hay ningún disco suyo: su nombre y el sitio de lo demás; si su fichero falló, el aviso con «Reintentar»
+  if (!lista.length && claveA && ((!COMPLETO && !ARTISTA_PROBADO.has(claveA)) || artistaDe(estado.artista) === null)) {      // N9.494: aún no hay ningún disco suyo: su nombre y el sitio de lo demás; si su fichero falló, el aviso con «Reintentar»
     pintarArtista(lista, main); return;
   }
   if (!lista.length && estado.artista) {        // N9.88 (A3): un artista que no existe no es «filtros sin resultados»
@@ -485,9 +495,7 @@ function pintarVista() {
     main.innerHTML = html + cola; pintarMeses(); return;
   }
   if (estado.orden !== "fecha") {
-    const clave = estado.orden === "nota" ? (d => d.nota == null ? -1 : ponderada(d) * 1000 + d.n_notas / 1000) : estado.orden === "fama" ? (d => d.fama || 0) : (d => d.n_resenas * 100 + (d.nota ?? 0));
-    const { compare } = new Intl.Collator(), ordenar = ds => estado.orden === "artista" ? porClave(ds, d => norm(d.artista), (x, y, a, b) => compare(x, y) || b.fecha.localeCompare(a.fecha))
-      : porClave(ds, clave, (x, y, a, b) => y - x || b.fecha.localeCompare(a.fecha)), orden = ordenar([...lista]);
+    const orden = ordenDeLista()(lista);
     const titulo = t("orden." + (["nota", "fama", "artista"].includes(estado.orden) ? estado.orden : "resenas"));
     html += `<section class="semana" data-seccion="orden" aria-label="${titulo}"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: orden.length })}</span>${selectorOrdenVista()}${botonesVista()}</h2>
       ${enTrozos(orden)}</section>`;
@@ -499,14 +507,7 @@ function pintarVista() {
     // más reciente a más antiguo (lo que aún no ha salido, al final), cada uno con su cabecera, y dentro de cada mes los más conocidos primero. Con texto
     // de búsqueda manda lo que más se parece (los más conocidos primero), como antes.
     // (ya salidos: del más reciente al más antiguo; los próximos, al final y por orden de salida)
-    const porMeses = !estado.q && estado.orden === "fecha", deSello = paginaActual()?.[0] === "sello";      // N9.617: un sello saca uno o dos discos al mes: van por años y por fecha
-    // N9.494: dentro de cada mes el orden se decide con TODOS sus discos, no con los pintados: si no, cada tanda recolocaba las tarjetas que ya se estaban viendo
-    const mesDe = d => (d.fecha > HOY ? "p" : "") + d.fecha.slice(0, deSello ? 4 : 7); let porMes;
-    const ordenar = lista => {
-      if (!porMeses) return primeroLoExacto(ordenFama([...lista]), estado.q);
-      porMes = new Map(); for (const d of [...lista].sort((a, b) => ((a.fecha > HOY) - (b.fecha > HOY)) || (a.fecha > HOY ? a.fecha.localeCompare(b.fecha) : b.fecha.localeCompare(a.fecha)))) { const m = mesDe(d); if (!porMes.has(m)) porMes.set(m, []); porMes.get(m).push(d); }
-      return [...porMes.values()].flatMap(ds => deSello ? ds : ordenFama(ds));
-    }, orden = ordenar(lista);
+    const { porMeses, deSello, mesDe } = porMesODeSello(), porMes = new Map(), ordenar = ordenDeLista(porMes), orden = ordenar(lista);
     const vis = aSalvo(orden);
     let cuerpo;
     const porGrupos = vis => {

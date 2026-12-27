@@ -95,12 +95,7 @@ function alternarEstado(d, st) {
 
 // N9.102-4.5: lo que pide una ficha es UN fichero (data/d/<id>.json, ~2 KB): el registro del disco, su detalle y sus «Parecidos» y «Más de este artista»
 // ya elegidos y con portada. null = sin red o sin fichero: la ficha lo dice y deja reintentar.
-const DISCOS_D = new Map();
-function datosDisco(id) {
-  if (!DISCOS_D.has(id)) DISCOS_D.set(id, fetch(`data/d/${enc(id)}.json`).then(r => r.ok ? r.json() : null).catch(() => null)
-    .then(x => { if (!x) DISCOS_D.delete(id); return x; }));      // sin red: la próxima vez se vuelve a pedir, también desde un enlace o al fallar una foto
-  return DISCOS_D.get(id);
-}
+const datosDisco = id => pedirDatos(`data/d/${enc(id)}.json`).catch(() => null);      // sin red: la próxima vez se vuelve a pedir, también desde un enlace o al fallar una foto
 const relacionado = r => POR_ID[r.id] || (normalizar([r]), r);
 function cargarDetalle(d) {
   return datosDisco(d.id).then(x => {
@@ -294,7 +289,7 @@ function ponerMarcas() {
   if (VISTAS.actual) VISTAS.actual.ver = VISTAS.ver;      // sigue al día: «ver más» y volver no la rehacen
 }
 // el detalle de un disco y su portada grande, antes de abrirlo (la dirección de la grande viene en el detalle: hay que esperarlo)
-const adelantarFicha = d => Promise.resolve(d._detalle || cargarDetalle(d)).then(() => { const u = urlGrande(d.portada_grande); if (u) prepararFoto({ src: u }); }).catch(() => {});
+const adelantarFicha = async id => { const d = POR_ID[id], x = d ? d._detalle ? d : await cargarDetalle(d) : (await datosDisco(id))?.f, u = urlGrande(x?.portada_grande); if (u) prepararFoto({ src: u }); };
 // «←», Esc o tocar fuera: un nivel hacia atrás (la lista, o el disco desde el que se abrió este)
 function cerrarFicha() { const d = $("#ficha"); if (d.open) { if (FICHA_EN_HISTORIAL && location.hash.includes("disco=")) atras(); else d.close(); } }
 // Cada disco abierto es un nivel. Con las flechas de anterior y siguiente se sigue en el mismo
@@ -472,8 +467,7 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
   const filtrarPor = (campo, valor) => {
     if (campo === "artista" && estado.artista && claveArtista(estado.artista) === claveArtista(valor)) { cerrarFicha(); return; }      // ya se está en su página
     nuevoPaso();      // N9.605: el disco conserva su paso: «atrás» vuelve a él y no directamente a la lista
-    Object.assign(estado, sinFiltros(), { milista: false, orden: "fecha" });
-    if (campo === "sub") estado.subs = new Set([valor]); else estado[campo] = valor;
+    Object.assign(estado, IR[campo](valor));
     $("#q").value = estado.q;
     FICHA_EN_HISTORIAL = false;
     dlg.close(); mostrar();
@@ -524,7 +518,7 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
   const ir = (paso, boton) => { const otro = NAV_FICHA[pos + paso];
     if (otro) abrirFicha(otro).then(() => { const b = $(boton, dlg); (b && !b.disabled ? b : $(".f-nav button:not(:disabled)", dlg))?.focus(); }); };
   // N3.8: los vecinos (anterior y siguiente) se preparan ya: su detalle y su portada grande, para que pasar de uno a otro sea inmediato
-  if (pos >= 0) setTimeout(() => { for (const i of [pos + 1, pos - 1, pos + 2]) { const v = POR_ID[NAV_FICHA[i]]; if (v) adelantarFicha(v); } }, 250);
+  if (pos >= 0) setTimeout(() => { for (const i of [pos + 1, pos - 1, pos + 2]) if (NAV_FICHA[i]) adelantarFicha(NAV_FICHA[i]); }, 250);
   if (pos >= 0) { $("#fAnterior", dlg).onclick = () => ir(-1, "#fAnterior"); $("#fSiguiente", dlg).onclick = () => ir(1, "#fSiguiente"); }
   // U1: la ficha deja un paso en el historial: "atrás" (el botón del móvil) la cierra sin salir de la web
   dlg.onclose = alCerrarFicha;

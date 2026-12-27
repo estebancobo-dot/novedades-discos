@@ -12,7 +12,7 @@ const ctx = {
   fetch: () => Promise.reject(1), requestAnimationFrame() {}, setTimeout() { return 0; }, console, Intl, URL, devicePixelRatio: 1,
 };
 ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['01-base.js', '03-listado.js', '05-artista.js', '06-busqueda-datos.js', '07-ficha.js'])
+for (const f of ['00-tanstack-query.js', '01-base.js', '03-listado.js', '05-artista.js', '06-busqueda-datos.js', '07-ficha.js'])
   vm.runInContext(fs.readFileSync(path.join(RAIZ, 'site/js', f), 'utf8'), ctx, { filename: f });
 vm.runInContext('FMT = { nota: new Intl.NumberFormat("en", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }', ctx);
 const js = (expr, ...args) => { ctx.__a = args; return vm.runInContext(`(${expr})(...__a)`, ctx); };

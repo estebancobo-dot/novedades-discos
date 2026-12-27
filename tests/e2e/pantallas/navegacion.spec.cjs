@@ -106,7 +106,7 @@ test('un disco que no llegó por la red se vuelve a pedir al tocarlo otra vez', 
   const id = await page.evaluate(() => DATOS.discos.find(d => d.n_resenas > 3).id);
   await page.route(`**/data/d/${id}.json`, r => { pedidos++; return corte ? r.abort() : r.continue(); });
   const pide = () => page.evaluate(i => datosDisco(i).then(x => !!x), id);
-  expect(await pide()).toBe(false); corte = false; expect(await pide()).toBe(true); expect(await pide()).toBe(true); expect(pedidos).toBe(2);
+  expect(await pide()).toBe(false); expect(pedidos).toBe(2); corte = false; expect(await pide()).toBe(true); expect(await pide()).toBe(true); expect(pedidos).toBe(3);      // cada vez que falla la conexión, un segundo intento solo
 });
 
 test('«Lo mejor»: cambiar de género, de año o a las listas cambia la pantalla una sola vez, sin cuadros grises por medio', async ({ page }) => {      // mensaje 597

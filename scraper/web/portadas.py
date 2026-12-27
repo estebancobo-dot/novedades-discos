@@ -18,13 +18,13 @@ def base_anio() -> str:
     return (cargar_yaml("data/config.yaml").get("portadas_anio") or {}).get("base") or ""
 
 
-def _anio_de(rg: str) -> tuple[str, str, str] | None:
-    """(repositorio, color medio, edición digital de la que se copió o «») de la portada si ya está copiada; None si no. La lista la baja la fase `portadas` (scraper/portadas_anio.py)."""
+def _anio_de(rg: str) -> tuple[str, str, str, str] | None:
+    """(repositorio, color medio, edición digital de la que se copió o «», lado si es pequeña o «») de la portada si ya está copiada; None si no. La lista la baja la fase `portadas` (scraper/portadas_anio.py)."""
     p = comun.ruta(LISTAS)
     clave = (p, os.path.getmtime(p) if os.path.exists(p) else 0)
     if _LISTAS.get("clave") != clave:
         datos = json.load(open(p, encoding="utf-8")) if clave[1] else {}
-        _LISTAS.update(clave=clave, base=base_anio(), ids={rg: (repo, *c.partition("|")[::2]) for repo, x in datos.items() for rg, c in x.items()})
+        _LISTAS.update(clave=clave, base=base_anio(), ids={rg: (repo, *(c.split("|") + ["", ""])[:3]) for repo, x in datos.items() for rg, c in x.items()})
     return _LISTAS["ids"].get(rg)
 
 
@@ -65,25 +65,30 @@ def portada_permitida(url: str | None, hosts: list[str] | None = None) -> str | 
 
 def _portadas(url: str | None, deezer: dict | None) -> tuple[str | None, str | None]:
     """(pequeña, grande): nuestra copia, si ya está hecha (scraper/portadas_anio.py); si no, la de su sitio."""
-    i = origen({"portada": url, "deezer": deezer}, _no_copiar())
-    if i and (x := _anio_de(i[0])):
-        return url_anio(x[0], i[0]), url_anio(x[0], i[0], 800)
+    if c := _copia(url, deezer):
+        return url_anio(c[1][0], c[0]), url_anio(c[1][0], c[0], 800)
     return _portadas_remotas(url, deezer)
+
+
+def _copia(url: str | None, deezer: dict | None) -> tuple[str, tuple, list[str]] | None:
+    """(identificador, _anio_de(), direcciones) de nuestra copia, si se enseña: siempre que exista, salvo la pequeña de una revista cuando Deezer la tiene nítida."""
+    i = origen({"portada": url, "deezer": deezer}, _no_copiar())
+    x = i and _anio_de(i[0])
+    return (i[0], x, i[1]) if x and not (x[3] and (deezer or {}).get("portada")) else None
 
 
 def portada_nitida(url: str | None, deezer: dict | None) -> str | None:
     """De dónde pide la ficha la de 1.200 px de una portada nuestra (N9.681), solo si no es la «del disco» de Cover Art Archive (esa dirección la sabe la web):
     la de la edición digital de la que se copió o la original de Bandcamp. Nunca otra foto que la copiada: al entrar se vería cambiar."""
-    i = origen({"portada": url, "deezer": deezer}, _no_copiar())
-    x = i and _anio_de(i[0])
-    if not x:
+    c = _copia(url, deezer)
+    if not c:
         return None
-    return CAA_EDICION.format(x[2], 1200) if x[2] else i[1][0] if "bcbits.com" in i[1][0] else None
+    return CAA_EDICION.format(c[1][2], 1200) if c[1][2] else c[2][0] if "bcbits.com" in c[2][0] else None
 
 
 def _portadas_remotas(url: str | None, deezer: dict | None) -> tuple[str | None, str | None]:
-    # Deezer primero si la tiene: su CDN la sirve en un paso; Cover Art Archive encadena redirecciones
-    # (coverartarchive → archive.org → servidor), lo que retrasa la primera imagen (medido con Lighthouse).
+    # Mientras no esté hecha nuestra copia (cada noche; un 0,1 % de los discos), Deezer si la tiene: la sirve en un paso; Cover Art Archive encadena redirecciones
+    # (coverartarchive → archive.org → servidor), lo que retrasa la primera imagen (medido con Lighthouse), y las de revista no se piden fuera.
     if deezer and deezer.get("portada"):
         return deezer["portada"], deezer.get("portada_grande") or deezer["portada"]
     if not url:

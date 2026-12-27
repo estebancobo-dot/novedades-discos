@@ -74,6 +74,14 @@ def test_las_canciones_en_orden_y_un_indice_de_antes_sin_ellas_sigue_valiendo(co
     assert viejo.canciones(G1) == viejo.grabaciones(G1) == [] and viejo.de(G1) == UNO
 
 
+def test_la_portada_de_cover_art_archive_va_primero_aunque_ya_hubiera_otra(copia):
+    """Mensaje 686: 67 discos seguían con la de Deezer teniendo la suya."""
+    suya = copia.de(G1)["portada"]
+    d = {"mbid": G1, "portada": "https://r.example/a.jpg", "portada_origen": "resena"}
+    assert suya and completar_con_la_copia([d], copia, {"eng"})["portadas de Cover Art Archive"] == 1 and d["portada"] == suya and "portada_origen" not in d
+    assert completar_con_la_copia([d], copia, {"eng"})["portadas de Cover Art Archive"] == 0
+
+
 def test_las_canciones_salen_de_la_copia_y_las_de_deezer_se_van(copia):
     from scraper.clasificar import quitar_adelanto
     from scraper.idioma import motivo_idioma
@@ -136,7 +144,7 @@ def test_rellena_lo_que_falta_sin_pisar_lo_que_hay(copia):
     otro = {"mbid": G3, "sello": None}
     n = completar_con_la_copia([uno, otro, {"mbid": None}], copia, {"eng"})
     assert (uno["sello"], uno["pistas"], uno["idioma"], uno["enlaces"], len(uno["creditos"])) == ("El que había", 12, "eng", {"bandcamp": "el mío"}, 2) and otro["sello"] is None
-    assert n == {"sellos": 0, "números de canciones": 1, "idiomas": 1, "créditos": 1, "en otro idioma": 0, "listas de canciones": 1, "listas de Deezer quitadas": 0}
+    assert n == {"sellos": 0, "números de canciones": 1, "idiomas": 1, "créditos": 1, "en otro idioma": 0, "listas de canciones": 1, "listas de Deezer quitadas": 0, "portadas de Cover Art Archive": 1}
     frances = {"mbid": G1}
     assert completar_con_la_copia([frances], copia, {"deu"})["en otro idioma"] == 1 and not frances.get("idioma")
 

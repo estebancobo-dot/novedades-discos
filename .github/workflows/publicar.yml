@@ -138,6 +138,9 @@ jobs:
       - name: Con el dedo, y el final de cada lista es el final, en la publicada (mensajes 667 y 678)
         if: matrix.parte == 'medidas' && !cancelled()
         run: node tests/e2e/gestos.cjs "$PAGINA"
+      - name: Los 32 enlaces de todas las pantallas, tocados como una persona (mensaje 693)
+        if: matrix.parte == 'medidas' && !cancelled()
+        run: node tests/e2e/enlaces.cjs "$PAGINA" --veces 1 --tope 1500
       - name: Primera visita con un móvil lento y artista directo (N9.625)
         if: matrix.parte == 'medidas' && !cancelled()
         env:

@@ -41,7 +41,7 @@ function claveVista() {
   const neutro = { familia: "todas", discoOrden: "nuevo", periodo: "anio", orden: "fecha", artistaOrden: "fecha" };
   return JSON.stringify([LANG, VISTA, camp.map(c => { const v = ["anio", "periodo", "mesRanking", "lista", "listaClase"].includes(c) && estado.orden !== "mejor" ? "" : estado[c]; return v instanceof Set ? [...v].sort().join(",") : (v === neutro[c] ? "" : v) || ""; })]);
 }
-const depVista = () => estado.artista ? ARTISTAS.get(claveArtista(estado.artista)) : null;
+const depVista = () => estado.artista ? artistaDe(estado.artista) : null;
 function guardarVista(main) {
   const a = VISTAS.actual;
   if (!a || !a.ok || !a.k || a.k === VISTAS.pendiente || a.f === VISTAS.familia || !main.childNodes.length) return false;
@@ -235,30 +235,35 @@ function anadirHTML(main, html) { main.append(plantilla(html)); }
   }).observe(main, { attributes: true, attributeFilter: ["aria-busy"] });
 }
 // N9.635 (mensajes 534 y 542): UNA reserva de fotos para toda la web. La foto se baja antes de llegar a ella: primero las que se ven, luego las que vienen al bajar (las que ya están
-// escritas y las del trozo siguiente de la lista), después las que se han dejado atrás y, con el móvil parado, las primeras de las otras pestañas. Siempre la misma foto que se
+// escritas y las del trozo siguiente de la lista), y después las que se han dejado atrás. Las de las pantallas a las que se puede ir, en 07b-destinos.js. Siempre la misma foto que se
 // va a enseñar (mismo `srcset` y `sizes`, no otra más pequeña). Sustituye al vigilante de «3.000 px antes», que al bajar deprisa se quedaba corto, y a los `new Image()` sueltos.
+// FOTOS_A_LA_VEZ: de cada web. Con un solo cupo para todas, una web lenta (Deezer) lo llenaba con las suyas y también faltaban las nuestras: 46-68 % sin pintar el 27-dic (mensaje 678)
 const FOTOS_A_LA_VEZ = 24, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto antes del final se añade el trozo siguiente.
 // Cuántas fotos por delante: al abrir, desde que se empieza a bajar y con mala conexión (solo al bajar). Con el dedo sin parar pasan de 50 a 75 por segundo: con 120 por delante y 20
 // a la vez, a los 8 segundos faltaba la mitad (N9.637, mensaje 546: Country, todos los años)
-const RESERVA = { quieto: 90, bajando: 360, lenta: 12 };
-let ABIERTA = false;
-const FOTOS = { espera: "", ritmo: 0, listas: new Map(), enCurso: new Set(), cola: [], de: "", tanda: 0, tic: 0, movida: false, otras: false };
+const RESERVA = { primero: 12, quieto: 90, bajando: 360, lenta: 12 };
+let ABIERTA = false, LISTO_LO_VISTO = false;      // LISTO_LO_VISTO: hasta que se ha preparado lo que se ve (07b-destinos.js), de la lista solo las fotos que vienen justo detrás
+const FOTOS = { espera: "", ritmo: 0, previas: [], listas: new Map(), enCurso: new Set(), porWeb: {}, cola: [], de: "", tanda: 0, tic: 0, movida: false };
 const alVagar = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
 const revisarFotos = () => { FOTOS.tic ||= alVagar(() => { FOTOS.tic = 0; pedirFotos(); }); };
+const webDe = src => /^https?:\/\/([^/]+)/.exec(src || "")?.[1] || location.host;
+const hayTurno = src => (FOTOS.porWeb[webDe(src)] || 0) < FOTOS_A_LA_VEZ;
 function enCurso(img) {
-  if (img.complete) return;
-  const fin = () => { clearTimeout(plazo); FOTOS.enCurso.delete(img); revisarFotos(); }, plazo = setTimeout(fin, 8000);      // una que no contesta no ocupa el sitio para siempre
+  if (img.complete || FOTOS.enCurso.has(img)) return;
+  const web = webDe(img.src); FOTOS.porWeb[web] = (FOTOS.porWeb[web] || 0) + 1;
+  const fin = () => { clearTimeout(plazo); if (FOTOS.enCurso.delete(img)) FOTOS.porWeb[web]--; revisarFotos(); }, plazo = setTimeout(fin, 8000);      // una que no contesta no ocupa el sitio para siempre
   FOTOS.enCurso.add(img); img.addEventListener("load", fin, { once: true }); img.addEventListener("error", fin, { once: true });
 }
+const claveFoto = ({ src, srcset, sizes }) => srcset ? `${srcset}|${sizes}` : src;      // con su medida: la misma portada en el calendario y en su tarjeta son dos ficheros
 function prepararFoto({ src, srcset = "", sizes = "" }) {
-  const k = srcset || src; if (!src || FOTOS.listas.has(k)) return;
+  const k = claveFoto({ src, srcset, sizes }); if (!src || FOTOS.listas.has(k)) return;
   const im = new Image(); if (srcset) { im.sizes = sizes; im.srcset = srcset; } im.src = src;
   FOTOS.listas.set(k, im); if (FOTOS.listas.size > 800) FOTOS.listas.delete(FOTOS.listas.keys().next().value);
   enCurso(im);
 }
 // Las fotos que se verán primero en la pantalla que viene, bajadas antes de cambiar: así no se ve un hueco entre la foto de antes y la nueva (mensaje 597). Como mucho 0,3 s
 function fotosAntes(pares) {
-  const l = pares.filter(([d]) => d?.portada).map(([d, tamanos]) => { const [f] = fotosDe(portadaHTML(d, false, tamanos)); prepararFoto(f); return FOTOS.listas.get(f.srcset || f.src)?.decode().catch(() => {}); });
+  const l = pares.filter(([d]) => d?.portada).map(([d, tamanos]) => { const [f] = fotosDe(portadaHTML(d, false, tamanos)); prepararFoto(f); return FOTOS.listas.get(claveFoto(f))?.decode().catch(() => {}); });
   return l.length ? Promise.race([Promise.all(l), new Promise(r => setTimeout(r, 300))]) : null;
 }
 const fotosDe = html => { const x = document.createElement("template"); x.innerHTML = html; return [...x.content.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset") || "", sizes: i.sizes })); };
@@ -268,14 +273,17 @@ function pedirFotos() {
   let a = 0, b = imgs.length;      // la primera que se ve (van en orden de arriba abajo)
   while (a < b) { const m = (a + b) >> 1; if (imgs[m].getBoundingClientRect().bottom > 0) b = m; else a = m + 1; }
   if (!FOTOS.movida) for (let i = a; i < imgs.length; i++) { const r = imgs[i].getBoundingClientRect(); if (r.top > innerHeight) break; if (!imgs[i].complete && r.left < innerWidth && r.right > 0) return; }      // al abrir no se compite con lo que se ve
-  const tope = lenta ? (FOTOS.movida ? RESERVA.lenta : 0) : FOTOS.movida ? RESERVA.bajando : RESERVA.quieto, libre = () => FOTOS.enCurso.size < FOTOS_A_LA_VEZ;
+  const tope = lenta ? (FOTOS.movida ? RESERVA.lenta : 0) : FOTOS.movida ? RESERVA.bajando : FOTOS.previas.length || !LISTO_LO_VISTO ? RESERVA.primero : RESERVA.quieto, lleno = () => FOTOS.enCurso.size >= 2 * FOTOS_A_LA_VEZ;
+  let esperan = false;      // alguna de las que vienen no tiene turno en su web: las de atrás, después
   const hueco = im => im.hueco ||= im.clientWidth ? (im.clientWidth < 120 ? .25 : 1) : 0;      // se mide una sola vez: esta función corre con cada foto que llega. Las pequeñas (cuatro por sello) pesan la cuarta parte
-  const pedir = im => { if (im.loading === "lazy") { im.loading = "eager"; enCurso(im); } };
+  const pedir = im => { if (im.loading !== "lazy") return; if (!hayTurno(im.src)) { esperan = true; return; } im.loading = "eager"; enCurso(im); };
+  const lasQueEsperan = l => l.filter(f => { if (lleno() || !hayTurno(f.src)) return esperan = true; prepararFoto(f); return false; });
   let faltan = tope;
-  for (let i = a; i < imgs.length && faltan > 0; i++) { if (!libre()) return; pedir(imgs[i]); faltan -= hueco(imgs[i]) || .25; }
+  for (let i = a; i < imgs.length && faltan > 0; i++) { if (lleno()) return; pedir(imgs[i]); faltan -= hueco(imgs[i]) || .25; }
+  if (FOTOS.previas.length) FOTOS.previas = lasQueEsperan(FOTOS.previas);      // después de las que vienen justo detrás, las primeras de donde se puede ir (07b-destinos.js)
   if (!ficha?.open) for (let i = primerHueco(0); i < SIN_ESCRIBIR.length && faltan > 0; i++) {      // los trozos que aún no están escritos
     const h = deHueco(SIN_ESCRIBIR[i]); if (!h) continue; h.fotos ||= fotosDe(h.html());
-    while (h.fotos.length) { if (!libre()) return; prepararFoto(h.fotos.shift()); } faltan -= h.ds.length * (VISTA === "tabla" ? .25 : 1);
+    if (h.fotos.length) h.fotos = lasQueEsperan(h.fotos); if (lleno()) return; faltan -= h.ds.length * (VISTA === "tabla" ? .25 : 1);
   }
   const mas = $("#mas:not([data-resto])"); if (!ficha?.open && faltan > 0 && mas?.onclick && (FOTOS.movida || listaParcialValida(estado.tandas + 1))) mas.onclick();      // se acaba lo bajado: el año siguiente, antes de llegar
   const v = VISTAS.actual;
@@ -284,16 +292,14 @@ function pedirFotos() {
     const de = [v.k, DATOS.discos.length].join("|"); if (FOTOS.de !== de) Object.assign(FOTOS, { de, cola: [], tanda: 0 });
     FOTOS.tanda = Math.max(FOTOS.tanda, estado.tandas + 1);
     for (;;) {
-      while (FOTOS.cola.length) { if (!libre()) return; prepararFoto(FOTOS.cola.shift()); }
+      FOTOS.cola = lasQueEsperan(FOTOS.cola); if (lleno()) return;
       const l = (FOTOS.tanda - estado.tandas - 1) * discosPorTanda() < faltan ? v.lista.fotos(FOTOS.tanda) : null; if (!l) break;
-      FOTOS.tanda++; FOTOS.cola = l;
+      FOTOS.tanda++; FOTOS.cola.push(...l);
     }
     const m = $("#mas[data-resto]"); if (m && FOTOS.movida && !lenta && faltaPortada() && (FOTOS.tanda - estado.tandas) * innerHeight / 2 < Math.max(MARGEN_LISTA, FOTOS.ritmo * 1500)) traerAntes(m);      // lo preparado se acaba en segundo y medio a este paso (una semana ocupa media pantalla)
   }
-  if (lenta) return;
-  for (let i = a - 1; i >= 0; i--) { if (!libre()) return; pedir(imgs[i]); }
-  if (!FOTOS.otras) { FOTOS.otras = true; fotosDeOtrasPestanas().then(l => { FOTOS.otras = l; revisarFotos(); }); }
-  else while (FOTOS.otras.length) { if (!libre()) return; prepararFoto(FOTOS.otras.shift()); }
+  if (lenta || esperan) return;
+  for (let i = a - 1; i >= 0; i--) { if (lleno()) return; pedir(imgs[i]); }
 }
 let PASO = [0, 0];      // para saber a qué paso se baja (px por ms)
 addEventListener("scroll", () => { FOTOS.movida = true; const t = performance.now(), dt = t - PASO[0]; if (dt > 30) { FOTOS.ritmo = dt < 500 ? Math.abs(scrollY - PASO[1]) / dt : 0; PASO = [t, scrollY]; } rellenar(); revisarFotos(); }, { passive: true, capture: true });

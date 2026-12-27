@@ -20,6 +20,7 @@ async function portadaPropia(e) {
   }).catch(() => {}));
   return r;
 }
+const RECIENTE = 600000;
 const CARCASA = ["manifest.webmanifest", "icono-192.png", "icono-512.png"];
 // index.html pide «js/<tema>.js?v=<hash>» (N9.110: el código son varios scripts clásicos, antes un solo app.js) y «styles.css?v=<hash>»: se precachean con el hash REAL (el de la página que se acaba de bajar). Sin eso, la primera visita sin red
 // no encontraba «app.js?v=…» y la web quedaba rota. Al guardar una versión nueva se borra la anterior del mismo archivo (la caché no crece con cada despliegue).
@@ -27,7 +28,7 @@ async function instalar() {
   const c = await caches.open(VERSION), pagina = await fetch("./", { cache: "reload" }), html = pagina.ok ? await pagina.clone().text() : "";
   const lista = [...CARCASA];
   const scripts = [...html.matchAll(/js\/[\w-]+\.js\?v=[0-9a-f]+/g)].map(m => m[0]);
-  lista.push(...(scripts.length ? scripts : ["js/01-base.js", "js/02-portadas.js", "js/03-listado.js", "js/04-vistas.js", "js/05-artista.js", "js/06-busqueda-datos.js", "js/07-ficha.js", "js/08-arranque.js", "js/09-novedades-artistas.js"]));
+  lista.push(...(scripts.length ? scripts : ["js/00-tanstack-query.js", "js/01-base.js", "js/02-portadas.js", "js/03-listado.js", "js/04-vistas.js", "js/05-artista.js", "js/06-busqueda-datos.js", "js/07-ficha.js", "js/07b-destinos.js", "js/08-arranque.js", "js/09-novedades-artistas.js"]));
   const textos = (html.match(/data-textos="([^"]*)"/) || [])[1] || ""; lista.push("i18n/es.json" + textos, "i18n/en.json" + textos);
   const css = html.match(/styles\.css\?v=[0-9a-f]+/); lista.push(css ? css[0] : "styles.css");
   if (pagina.ok && !pagina.redirected) await c.put(new Request(new URL("./", self.registration.scope).href), pagina);
@@ -85,6 +86,7 @@ self.addEventListener("fetch", e => {
   // (ETag → 304, casi sin bytes); la lectura siguiente ya ve lo nuevo. Sin nada guardado (primera visita) se espera a la red como siempre. Solo se guarda un 200 completo (nunca 206 ni 404).
   if (ES_DATO.test(url.pathname)) {
     e.respondWith(caches.open(VERSION).then(c => c.match(e.request).then(guardado => {
+      if (guardado && Date.now() - Date.parse(guardado.headers.get("date")) < RECIENTE) return guardado;      // mensaje 693: recién bajado, ni se pregunta (es lo que GitHub Pages dice que vale una copia)
       const red = fetch(e.request, { cache: "no-cache" }).then(r => { if (r.status === 200) { const copia = r.clone(); e.waitUntil(c.put(e.request, copia).then(() => olvidarViejas(c, url)).catch(() => {})); } return r; });
       if (guardado) { e.waitUntil(red.catch(() => {})); return guardado; }
       return red;

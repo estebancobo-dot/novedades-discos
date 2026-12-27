@@ -113,7 +113,7 @@ def color_medio(fichero: str) -> str:
 
 
 def bajar_listas(cfg: dict, nav) -> int:
-    """data/portadas_anio.json = {repositorio: {id: color}} (o «color|edición» si la copia es de una edición digital): qué portadas puede pedir la web a cada repositorio. Si uno no contesta, se queda su lista anterior."""
+    """data/portadas_anio.json = {repositorio: {id: color}} (o «color|edición» si la copia es de una edición digital, y «color||lado» si es de Bandcamp o de una reseña y mide menos de `lado_min`): qué portadas puede pedir la web a cada repositorio. Si uno no contesta, se queda su lista anterior."""
     pc, p = cfg.get("portadas_anio") or {}, ruta(LISTAS)
     listas = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
     for repo in pc.get("repositorios") or []:
@@ -131,7 +131,7 @@ def bajar_listas(cfg: dict, nav) -> int:
             ediciones = leer("ediciones")
         except (Bloqueado, Prohibido, OSError, ValueError):
             ediciones = {}
-        listas[repo] = {rg: tonos.get(rg, "") + (f"|{e}" if (e := ediciones.get(rg)) else "") for rg in indice}
+        listas[repo] = {rg: tonos.get(rg, "") + (f"|{e}" if (e := ediciones.get(rg)) else f"||{lado}" if not es_caa(rg) and lado < int(pc.get("lado_min") or 0) else "") for rg, lado in indice.items()}
     guardar_atomico(p, json.dumps(listas, sort_keys=True, separators=(",", ":")).encode())
     return sum(map(len, listas.values()))
 
