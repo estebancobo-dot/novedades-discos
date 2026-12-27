@@ -955,10 +955,13 @@
    "desviacion_pct": -51.0
   },
   "auditoria": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-27T05:31:19+00:00",
-   "segundos": 0,
-   "estimado_seg": 1
+   "segundos": 1,
+   "estimado_seg": 1,
+   "fin": "2026-12-27T05:31:23+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 0.0
   }
  },
  "ejecucion": {
@@ -1542,5 +1545,5 @@
    "bytes": 1669589
   }
  },
- "renovada": "2026-12-27T05:31:16+00:00"
+ "renovada": "2026-12-27T05:31:23+00:00"
 }
