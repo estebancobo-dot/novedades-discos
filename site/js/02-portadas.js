@@ -287,7 +287,7 @@ function pedirFotos() {
       const l = (FOTOS.tanda - estado.tandas - 1) * discosPorTanda() < faltan ? v.lista.fotos(FOTOS.tanda) : null; if (!l) break;
       FOTOS.tanda++; FOTOS.cola = l;
     }
-    const m = $("#mas[data-resto]"); if (m && FOTOS.movida && !lenta && faltaPortada() && (FOTOS.tanda - estado.tandas) * innerHeight / 2 < Math.max(MARGEN_LISTA, FOTOS.ritmo * 1500)) traerAntes(m);      // lo preparado se acaba en segundo y medio a este paso (una semana ocupa media pantalla)
+    const m = $("#mas[data-resto]"); if (m && FOTOS.movida && !lenta && faltaPortada() && (FOTOS.tanda - estado.tandas) * innerHeight / 2 < Math.max(MARGEN_LISTA, FOTOS.ritmo * 700)) traerAntes(m);      // lo preparado se acaba en 0,7 s a este paso, lo que tarda un mes en venir (una semana ocupa media pantalla)
   }
   if (lenta) return;
   for (let i = a - 1; i >= 0; i--) { if (!libre()) return; pedir(imgs[i]); }

@@ -9,8 +9,8 @@ function centrar(nav, b) {
   const n = nav.getBoundingClientRect(), r = b.getBoundingClientRect(); if (!n.width) return;
   const x = Math.round(Math.max(0, Math.min(nav.scrollWidth - nav.clientWidth, nav.scrollLeft + r.left + r.width / 2 - n.left - n.width / 2)));
   if (nav.irA === x && nav.elegido === b) return;      // ya está ahí, o de camino: la pantalla se repinta al llegar sus datos
-  const primera = nav.elegido === undefined; nav.elegido = b; nav.irA = x;
-  nav.scrollTo({ left: x, behavior: primera || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  nav.elegido = b; nav.irA = x;
+  nav.scrollTo({ left: x, behavior: !nav.tocada || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });      // se desliza solo si se ha tocado: al abrir ya sale en su sitio
 }
 function pintarFamilias() {
   const nav = $("#familias");
@@ -21,7 +21,7 @@ function pintarFamilias() {
   for (const b of nav.children) b.setAttribute("aria-selected", estado.familia === b.dataset.f);
   nav.onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
-    pasoFiltro(); estado.generos = false;
+    nav.tocada = true; pasoFiltro(); estado.generos = false;
     estado.familia = b.dataset.f;
     if (estado.familia !== "todas") estado.subs = new Set([...estado.subs].filter(s => s === SIN_SUB || SUB[s]?.familias?.includes(estado.familia)));
     mostrar();
@@ -33,6 +33,7 @@ function pintarFamilias() {
   };
   centrar(nav, nav.querySelector('[aria-selected="true"]'));
   nav.onscroll = avisar; avisar();
+  document.fonts?.ready.then(() => centrar(nav, nav.querySelector('[aria-selected="true"]')));      // con la letra propia los nombres miden otra cosa
 }
 
 // Nota en cuadro de color, como Metacritic: verde ≥ 8, amarillo 6–7,9, rojo < 6.
