@@ -142,7 +142,7 @@ function ponerVista(v) {
   VISTA = v; local.set("vista", v); if (v === "tabla") estado.tandas = 1;
   actualizar();
   if (!esperaba && espera()) {      // la tabla pide más discos de los que hay: la vista cambia ya con ellos y se completa al llegar el resto (antes se quedaba la de antes)
-    pintar(); main.setAttribute("aria-busy", "true");
+    pintar(); main.dataset.amedias = ""; main.setAttribute("aria-busy", "true");
     if (VISTAS.actual) VISTAS.actual.ok = false;
   }
   if (dentro) $(dentro.matches("select") ? `${EN_MOVIL.matches && !$("#familias").hidden ? "#mandos" : "#contenido"} [data-vista-sel]` : `#contenido [data-vista="${v}"]`)?.focus({ preventScroll: true });
@@ -398,7 +398,7 @@ function seccionSiguiendo() {
       <div class="chips">${sellos.map(s => `<button class="chip" data-ir-sello="${esc(s)}">${esc(s)}</button>`).join("")}</div></section>`) + seccionDeSellos();
 }
 function pintar() {
-  $("#contenido").removeAttribute("aria-busy");
+  $("#contenido").removeAttribute("aria-busy"); delete $("#contenido").dataset.amedias;
   const k = claveVista(), f = familiaVista();
   if (restaurarVista(k)) { TURNO_PINTADO++; avisarFallo(); ponerSitio(); if (FOCO_SECCION) focoEncabezado(); return; }
   VISTAS.pendiente = k; VISTAS.familia = f; VISTAS.espera = false; VISTAS.parcial = false; VISTAS.lista = null;

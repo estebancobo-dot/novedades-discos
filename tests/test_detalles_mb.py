@@ -183,6 +183,7 @@ def test_los_generos_de_la_copia_se_suman_a_los_del_fichero(copia, tmp_path):
 def test_la_portada_se_coge_de_la_edicion_digital_si_tambien_hay_foto_del_cd(copia, tmp_path):
     """N9.681: Cover Art Archive daba la foto del CD o del vinilo (oscura, torcida o con la pegatina) teniendo la digital limpia. `Dos` no tiene portada: no sale."""
     assert copia.portadas_digitales() == {G1: "r-tarde"} and "portada_digital" not in copia.de(G1)
+    assert set(copia.portadas_varias()) == {G1} and "r-tarde" in copia.portadas_varias()[G1].split() and "portada_varias" not in copia.de(G1)      # N9.596
     import sqlite3
     with sqlite3.connect(str(tmp_path / "detalles.db")) as db:
         db.execute("DROP TABLE portada_digital")

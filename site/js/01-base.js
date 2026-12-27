@@ -210,12 +210,9 @@ const IR = {
   fechas: (desde, hasta) => ({ desde, hasta, tandas: 1, orden: estado.orden === "mejor" ? "fecha" : estado.orden }),      // en «Lo mejor» manda el año, no las fechas
   rapido: r => { const [, desde, hasta] = rangosRapidos().find(x => x[0] === r); return { ...IR.fechas(desde, hasta), destacados: false }; },      // también si ya era ese: «Todas» es todo
 };
-// Mientras llegan sus datos y su foto se queda la pantalla de antes (artistaListo, 05-artista.js): la página sale entera y no con un hueco. Si entre tanto se va a otro sitio, no se abre
-let TOQUE_ARTISTA = 0;      // si se tocan dos seguidos, vale el último
-async function irArtista(nombre) {
-  const dlg = $("#ficha"), toque = ++TOQUE_ARTISTA, donde = () => [toque === TOQUE_ARTISTA, NAV.idas, dlg.open, dlg.open || ABRIENDO].join(), antes = donde();
-  await artistaListo(nombre);
-  if (donde() !== antes) return;
+// La página sale en el acto, con lo que se sepa: sus datos y su foto se piden a la vez y entran al llegar (mensaje 711: hasta el 27-dic se esperaba a que llegaran, hasta 0,45 s sin que pasara nada)
+function irArtista(nombre) {
+  const dlg = $("#ficha"); pedirArtista(nombre);
   nuevoPaso();
   if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }      // el disco conserva su paso: «atrás» vuelve a él (N9.605)
   Object.assign(estado, IR.artista(nombre));

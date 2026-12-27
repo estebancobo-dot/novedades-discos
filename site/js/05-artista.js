@@ -200,7 +200,7 @@ const fotosDz = (id, foto, lados) => `src="${urlFotoDz(id, foto, lados[0])}" src
 const SIN_FOTO = `onerror="const q=this.parentElement;q.removeAttribute('href');q.removeAttribute('title');q.className='a-mono';q.setAttribute('aria-hidden','true');q.textContent=this.dataset.ini"`;
 // N9.684: la de Deezer; si no tiene, la libre de Wikimedia Commons (`commons`: el nombre de su fichero; autor y licencia, en la página a la que lleva); si tampoco, la portada de su último disco
 function fotoArtista({ dz, commons } = {}, nombre, discos = []) {
-  const img = (atr, alt) => `<img ${atr} alt="${esc(alt)}" width="500" height="500" fetchpriority="high" data-ini="${esc(inicialArtista(nombre))}" ${SIN_FOTO}>`, ancho = `sizes="(min-width: 900px) 420px, 100vw"`, alt = t("artista.foto_alt", { nombre });
+  const img = (atr, alt) => `<img ${atr} alt="${esc(alt)}" width="500" height="500" fetchpriority="high" decoding="sync" data-ini="${esc(inicialArtista(nombre))}" ${SIN_FOTO}>`, ancho = `sizes="(min-width: 900px) 420px, 100vw"`, alt = t("artista.foto_alt", { nombre });
   const enlace = (href, tip, dentro) => `<a class="a-foto" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(tip)}">${dentro}</a>`;
   if (dz && dz.foto !== "") return enlace(`https://www.deezer.com/artist/${enc(dz.id)}`, t("artista.foto_tip"), img(`${fotosDz(dz.id, dz.foto, [500, 1000])} ${ancho} referrerpolicy="no-referrer"`, alt));
   if (commons) { const u = px => esc(fotoCommons(commons, px)); return enlace(paginaCommons(commons), t("artista.foto_commons_tip"), img(`src="${u(500)}" srcset="${u(500)} 500w, ${u(1000)} 1000w" ${ancho}`, alt)); }
@@ -235,18 +235,10 @@ function pedirFotoArtista(nombre, discos = [], tocado = false) {
   prepararFoto(foto);
   return FOTOS.listas.get(claveFoto(foto))?.decode().catch(() => {});
 }
-// Sus datos y su foto, antes de abrir su página. Si tardan más (Deezer va lento), se abre igual y entran al llegar
-const ESPERA_ARTISTA = 450;
-function artistaListo(nombre) {
-  const suyos = () => DATOS.discos.filter(d => d.artista === nombre).sort((a, b) => b.fecha.localeCompare(a.fecha));
-  const todo = Promise.resolve(artistaDe(nombre) === undefined ? datosArtista(nombre) : null).then(() => pedirFotoArtista(nombre, suyos(), true));
-  return Promise.race([todo, new Promise(listo => setTimeout(listo, ESPERA_ARTISTA))]);
-}
-function trasLaFoto(main) {
-  const img = $(".a-foto img", main), ya = () => { delete main.dataset.esperaFoto; removeEventListener("scroll", ya); };
-  if (!img || (img.complete && img.naturalWidth)) return ya();
-  for (const e of ["load", "error"]) img.addEventListener(e, ya, { once: true });
-  addEventListener("scroll", ya, { passive: true, once: true }); setTimeout(ya, 2500);
+// Se ha tocado su nombre: su foto, delante de todo lo que se estaba bajando
+function pedirArtista(nombre) {
+  const suya = () => pedirFotoArtista(nombre, DATOS.discos.filter(d => d.artista === nombre).sort((a, b) => b.fecha.localeCompare(a.fecha)), true);
+  if (artistaDe(nombre) === undefined) datosArtista(nombre).then(suya); else suya();
 }
 // quién es: los que se llaman así, él si es uno solo, y su ficha de Deezer (N9.35) o su foto de Commons
 function quienEs(nombre, info) { const homonimos = info?.artistas || [], unico = homonimos.length === 1 ? homonimos[0] : null; return { homonimos, unico, dz: unico ? unico.dz : homonimos.length ? null : info?.dz, commons: unico?.commons }; }
@@ -273,7 +265,7 @@ function pintarArtista(lista, main) {
       `<button class="a-par" data-inicial="${esc(inicialArtista(x.n))}" data-ir-artista="${esc(x.n)}">${x.dz && x.foto !== "" ? `<img ${fotosDz(x.dz, x.foto, [120, 264])} sizes="88px" alt="" width="88" height="88" loading="lazy" decoding="async" onerror="this.remove()">` : ""}<span class="a-par-nombre"${LE()}>${esc(x.n)}</span></button>`).join("")}</div>`);
   const entera = !estado.discoTipo ? "" : homonimos.length ? homonimos.map(a => (unico ? "" : lineaOrigen(a, true)) + htmlDiscografia(a, a.mbid)).join("") : cargada ? "" : esperaDiscos();      // mientras llega, el hueco es ya el de esta pantalla y no el de la página del artista
   if (entera) { pintarEntera(entera, nombre, main); return; }
-  let html = `<section class="artista-cab con-ambiente" data-seccion="artista"${tonoDe({ portada: dzA?.foto ? urlFotoDz(dzA.id, dzA.foto, 56) : ordenFama(lista.filter(d => d.portada))[0]?.portada }, true)}><div class="a-izq">${!cargada ? esperaFoto() : homonimos.length > 1 ? "" : fotoArtista({ dz: dzA, commons: unico?.commons }, nombre, ds)}
+  let html = `<section class="artista-cab con-ambiente" data-seccion="artista"${tonoDe({ tono: ordenFama(lista.filter(d => d.portada))[0]?.tono, portada: dzA?.foto ? urlFotoDz(dzA.id, dzA.foto, 56) : ordenFama(lista.filter(d => d.portada))[0]?.portada }, true)}><div class="a-izq">${!cargada ? esperaFoto() : homonimos.length > 1 ? "" : fotoArtista({ dz: dzA, commons: unico?.commons }, nombre, ds)}
     <div class="a-titulo"><h1 class="a-nombre" tabindex="-1"${LE()}>${esc(nombre)}</h1>
     ${!cargada ? `<p class="a-origen a-cargando" aria-busy="true"><span class="sr">${t("artista.cargando_ficha")}</span></p>`
       : unico ? lineaOrigen(unico, true) : homonimos.length > 1 ? `<p class="a-origen">${t("artista.homonimos", { n: homonimos.length })}</p>` : ""}</div>
@@ -308,9 +300,7 @@ function pintarArtista(lista, main) {
   html += parecidos() + (cargada ? parte("a-datos", t("artista.en_datos"), resumenArtista(ds, unico)) : "")
     + (redArtista(unico) ? parte("a-red", t("artista.en_la_red"), redArtista(unico)) : "")
     + parte("a-fuentes", t("ficha.fuentes"), otrasWebs(nombre, dzA) + (homonimos.length || info?.parecidos?.length ? `<p class="aviso">${t("artista.fuentes_txt")}${unico?.commons ? ` ${t("artista.foto_commons")} <a href="${esc(paginaCommons(unico.commons))}" target="_blank" rel="noopener">Wikimedia Commons</a>.` : ""}</p>` : "") + enlacesArtista(unico, avisar));      // al final, como el «Submit corrections» de AllMusic (N9.567)
-  // N9.641: la foto del artista llena la primera pantalla; las portadas de más abajo se piden cuando ya está (o al mover la página). Juntas, con mala conexión, la retrasaban casi un segundo
-  if (suFoto) main.dataset.esperaFoto = "";
-  main.innerHTML = html; pintarMeses(); if (suFoto) trasLaFoto(main);
+  main.innerHTML = html; pintarMeses();
   ponerSaltos(main, homonimos.length > 1 ? [] : [["[data-seccion=artista-discos]", t("artista.en_cara_a")], ["[data-seccion=a-canciones]", t("ficha.canciones")], ["[data-seccion=a-bio]", t(unico?.bio ? "salto.bio" : "artista.sobre")],
     ["[data-seccion=a-miembros]", t("artista.miembros")], ["[data-seccion=a-parecidos]", t("salto.parecidos")]]);
   if (cargada) anunciar(main.querySelector(".vacio-disco") ? main.querySelector(".vacio-disco").textContent.trim() : t("artista.n_cara_a", { n: ds.length }) + (estado.discoQ || estado.discoTipo ? " · " + [...main.querySelectorAll("[data-disco-n]")].map(e => e.textContent).join(" + ") : ""));

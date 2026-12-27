@@ -57,6 +57,35 @@ test('el título de la pestaña dice qué pantalla es, también al entrar por un
   expect(await page.title()).toContain(quien.trim());
 });
 
+// Mensaje 711: hasta el 27-dic se esperaba a los datos y a la foto antes de abrir (0,25 s el disco y 0,45 s el artista) y el toque parecía no hacer nada
+test('al tocar un disco y su artista, su ficha está en el dibujo siguiente aunque la red no conteste', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, addEventListener() {} } }));      // con ahorro de datos no se prepara nada antes de tocar
+  await preparar(page); await page.goto('./?familia=country'); await lista(page); await quieto(page);
+  let soltar; const espera = new Promise(r => { soltar = r; }); await page.route(/\/data\/|deezer|\/portadas-/, async r => { await espera; await r.continue().catch(() => {}); });
+  const tocar = (donde, que) => page.evaluate(async ([s, q]) => { const e = [...document.querySelectorAll(s)].find(x => { const r = x.getBoundingClientRect(); return r.width && r.top > 90 && r.bottom < innerHeight; }) || document.querySelector(s), t0 = performance.now(); e.click();
+    const enseguida = !!document.querySelector(q)?.getClientRects().length; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const f = document.querySelector('#ficha'), foto = f.open && [...f.querySelectorAll('.f-portada img')].some(i => i.complete && i.naturalWidth); return { enseguida, foto, titulo: document.querySelector(q)?.textContent.trim(), artista: f.open && document.querySelector('#fichaArtista')?.textContent.trim() }; }, [donde, que]);
+  const d = await tocar('#contenido .tarjeta[data-portada]', '#ficha[open] .f-titulo'); expect(d.enseguida, JSON.stringify(d)).toBe(true); expect(d.foto, 'la portada de la lista ya está en la ficha').toBe(true); expect(d.titulo && d.artista).toBeTruthy();
+  const antes = await page.evaluate(() => { const h = document.querySelector('.f-titulo').getBoundingClientRect(); window.TITULO = [h.top, h.left]; return TITULO; });
+  const a = await tocar('#fichaArtista', '#contenido .a-nombre'); expect(a.enseguida, JSON.stringify(a)).toBe(true); expect(a.titulo).toBe(d.artista);
+  await volver(page); await expect(page.locator('#ficha')).toBeVisible(); soltar();
+  await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); await expect(page.locator('#ficha .f-cuerpo .parte').first()).toBeAttached();
+  const despues = await page.evaluate(() => { const h = document.querySelector('.f-titulo').getBoundingClientRect(); return [h.top, h.left]; }); expect(Math.abs(despues[0] - antes[0]), 'el título no se mueve al llegar los datos').toBeLessThanOrEqual(1);
+});
+
+// 27-dic: a los 1,2 s el dibujo de carga se ponía encima de los discos que ya se veían, y no se podían tocar hasta que llegaba el resto
+test('al pasar a la tabla con los datos lentos, los discos que ya salen se pueden tocar', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, addEventListener() {} } }));      // con ahorro de datos no llega nada por adelantado
+  await preparar(page); await page.goto('./?familia=metal'); await lista(page); await quieto(page);
+  let soltar; const espera = new Promise(r => { soltar = r; }); await page.route(/\/data\/(?!d\/).*\.json/, async r => { await espera; await r.continue().catch(() => {}); });
+  await page.evaluate(() => ponerVista('tabla'));
+  await page.waitForTimeout(1800);
+  const r = await page.evaluate(() => { const e = document.querySelector('#contenido .abre-ficha'), q = e?.getBoundingClientRect(), a = q && document.elementFromPoint(q.x + 20, q.y + q.height / 2);
+    return { esperando: document.querySelector('#contenido').getAttribute('aria-busy') === 'true', tabla: !!document.querySelector('#contenido table'), tapa: a && (e.contains(a) || a.contains(e)) ? '' : a?.outerHTML.slice(0, 120) || 'nada' }; });
+  soltar();
+  expect(r).toEqual({ esperando: true, tabla: true, tapa: '' });
+});
+
 test('la tabla se ordena por cualquier columna sin parar la web', async ({ page }) => {
   await preparar(page, { vista: 'tabla' }); await page.goto('./?desde='); await lista(page);
   const ms = await page.evaluate(async () => { await cargarCompleto(); const r = {}; for (const [c, clave] of COLUMNAS) { const t0 = performance.now(); porClave([...DATOS.discos], clave, (x, y) => x < y ? -1 : x > y ? 1 : 0); r[c] = Math.round(performance.now() - t0); } return r; });

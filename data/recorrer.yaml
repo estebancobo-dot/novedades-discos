@@ -26,8 +26,14 @@ ritmos:                           # cuánto mira la persona antes de tocar (ms)
   rapido: 250
   pausado: 1500
 
+codigo_usado_min_pct: 0          # de las funciones de la web, cuántas usan entre todas las máquinas; si baja, no se publica (tests/e2e/recorrer/juntar.cjs)
+
 espera_foto_ms: 40                # antes de publicar, lo que tarda en contestar el servidor de fotos de la prueba (tests/e2e/fotos_locales.cjs)
 procesador_lento: 2               # veces más lento que la máquina de las pruebas
+
+inventario:                       # tests/e2e/inventario.cjs: toca todo lo que se puede tocar en cada pantalla
+  hondo: 2                        # cuántas cosas abiertas una dentro de otra (filtros → una línea → un país)
+  reposo_ms: 350                  # lo que se espera a que se asiente antes de tocar
 
 topes:
   cambios: 1                      # al abrir algo: sale entero, o un aviso de carga y después todo de una vez

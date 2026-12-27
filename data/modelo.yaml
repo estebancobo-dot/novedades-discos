@@ -249,7 +249,7 @@ entidades:
     guardado: data/discos_portada_digital.json
     clave: identificador del disco en MusicBrainz
     en: ['data/discos_portada_digital.json#*']
-    esquema: {<<: *mb, que: edición de MusicBrainz, de: [musicbrainz]}
+    esquema: {type: string, pattern: '^[0-9a-f-]{36}( [0-9a-f-]{36})*$', que: 'edición de MusicBrainz; varias si la copia salió pequeña: se queda la foto mayor', de: [musicbrainz]}
   artista:
     que: Persona o grupo con ficha propia.
     guardado: data/artistas.json

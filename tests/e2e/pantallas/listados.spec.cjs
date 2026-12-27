@@ -213,3 +213,17 @@ test('con los datos llegando despacio, la vista cambia al tocarla y la lista se 
   suelta(); await expect.poll(() => page.locator('#contenido .tabla-discos tbody tr').count()).toBeGreaterThanOrEqual(100);
   await expect(page.locator('#contenido')).not.toHaveAttribute('aria-busy', 'true');
 });
+
+// Mensaje 710: cada trozo que se añadía hacía que el navegador volviera a mirar los estilos de TODOS los discos ya escritos (1.743 elementos en el trozo 40, creciendo), por unas reglas «título + lo que venga».
+// Se cuentan elementos y no milésimas: da lo mismo en cualquier máquina
+for (const estilo of ['revista', 'vinilo', 'escenario', 'fanzine']) test(`${estilo}: escribir más lista no obliga a repasar lo que ya está escrito`, async ({ page, browser, browserName }, info) => {
+  test.skip(browserName !== 'chromium' || info.project.name !== 'movil-es', 'la cuenta la da Chromium');
+  await page.addInitScript(e => localStorage.setItem('nd:estilo', JSON.stringify(e)), estilo);
+  await preparar(page); await page.goto('./?familia=country'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 40);
+  expect(await page.evaluate(() => document.documentElement.dataset.estilo || 'revista')).toBe(estilo);
+  const discos = await page.evaluate(() => { for (let i = 0; i < 25; i++) escribirHueco(0, false); return document.body.offsetHeight && document.querySelectorAll('#contenido .tarjeta').length; }); expect(discos).toBeGreaterThan(200);
+  await page.waitForLoadState('networkidle'); await browser.startTracing(page, { categories: ['devtools.timeline'] });
+  await page.evaluate(() => { document.body.offsetHeight; const h = document.querySelector('.hueco'), n = h.cloneNode(); h.replaceWith(n); document.body.offsetHeight; });
+  const n = Math.max(...JSON.parse((await browser.stopTracing()).toString()).traceEvents.filter(e => e.name === 'UpdateLayoutTree').map(e => e.args.elementCount || 0));
+  expect(n, `con ${discos} discos escritos`).toBeLessThan(400);
+});

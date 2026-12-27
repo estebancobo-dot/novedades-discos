@@ -59,6 +59,11 @@ def apuntar_digitales(cfg: dict) -> int:
     d = Detalles.abrir(ruta((cfg.get("rutas") or {}).get("indice_detalles_mb") or "") or None)
     x = d.portadas_digitales() if d else {}
     if x:
+        # N9.596: si la copia ha salido pequeña, todas sus ediciones con foto: se queda la mayor. Lo ya elegido así no vuelve atrás
+        antes = json.load(open(ruta(DIGITALES), encoding="utf-8")) if os.path.exists(ruta(DIGITALES)) else {}
+        lista = json.load(open(ruta(LISTAS), encoding="utf-8")) if os.path.exists(ruta(LISTAS)) else {}
+        pequenas = {i for indice in lista.values() for i, c in indice.items() if es_caa(i) and c.count("|") == 2}
+        x |= {i: v for i, v in d.portadas_varias().items() if i in pequenas} | {i: v for i, v in antes.items() if " " in v}
         guardar_atomico(ruta(DIGITALES), json.dumps(x, sort_keys=True, separators=(",", ":")).encode())
     return len(x)
 
@@ -126,7 +131,7 @@ def color_medio(fichero: str) -> str:
 
 
 def bajar_listas(cfg: dict, nav) -> int:
-    """data/portadas_anio.json = {repositorio: {id: color}} (o «color|edición» si la copia es de una edición digital, y «color||lado» si es de Bandcamp o de una reseña y mide menos de `lado_min`): qué portadas puede pedir la web a cada repositorio. Si uno no contesta, se queda su lista anterior."""
+    """data/portadas_anio.json = {repositorio: {id: color}} (o «color|edición» si la copia es de una edición digital, y «color||lado» si es de Bandcamp o de una reseña y mide menos de `lado_min`, o de Cover Art Archive y menos de `lado_borroso`): qué portadas puede pedir la web a cada repositorio. Si uno no contesta, se queda su lista anterior."""
     pc, p = cfg.get("portadas_anio") or {}, ruta(LISTAS)
     listas = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
     for repo in pc.get("repositorios") or []:
@@ -144,7 +149,8 @@ def bajar_listas(cfg: dict, nav) -> int:
             ediciones = leer("ediciones")
         except (Bloqueado, Prohibido, OSError, ValueError):
             ediciones = {}
-        listas[repo] = {rg: tonos.get(rg, "") + (f"|{e}" if (e := ediciones.get(rg)) else f"||{lado}" if not es_caa(rg) and lado < int(pc.get("lado_min") or 0) else "") for rg, lado in indice.items()}
+        pequena = lambda rg, lado: lado < int(pc.get("lado_borroso" if es_caa(rg) else "lado_min") or 0)
+        listas[repo] = {rg: "|".join((tonos.get(rg, ""), ediciones.get(rg) or "", str(lado) if pequena(rg, lado) else "")).rstrip("|") for rg, lado in indice.items()}
     guardar_atomico(p, json.dumps(listas, sort_keys=True, separators=(",", ":")).encode())
     return sum(map(len, listas.values()))
 
@@ -155,6 +161,7 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
     El ritmo y robots.txt los cumple `nav` (scraper/http.py): entre dos peticiones a la misma web pasa siempre su intervalo, con cualquier número de hilos."""
     leer = lambda n, vacio=dict: json.load(open(p, encoding="utf-8")) if os.path.exists(p := os.path.join(carpeta, n)) else vacio()
     indice, sin, enteras, ediciones, digitales = leer("indice.json"), leer("sin.json"), set(leer("enteras.json", list)), leer("ediciones.json"), digitales or {}
+    comparadas = set(leer("comparadas.json", list))      # N9.596: de las que ya se han mirado todas sus ediciones
     lados, calidad = tuple(pc["lados"]), int(pc["calidad"])
     # las que no son de Cover Art Archive se copiaron apuntando el lado largo: se mide la copia (abrirla no descodifica la foto)
     indice |= {i: lado_corto(f) for i in indice if not es_caa(i) and os.path.exists(f := os.path.join(carpeta, "p", i[:2], f"{i}-{lados[1]}.avif"))}
@@ -162,15 +169,15 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
     cola = cola_del_anio(discos, anios, {k: v for k, v in indice.items() if k not in rehacer}, sin, hoy, int(pc.get("reintento_dias", 60)))
     cola |= {i: [original(i)] for i in sorted(rehacer - set(cola) - set(sin)) if es_caa(i)}      # las de discos que ya no están en la lista: la ficha del artista las sigue enseñando
     # la edición digital, primero; si no contesta con una foto, la del disco. `ediciones` apunta de cuál es cada copia («» = la digital no estaba: no se repite)
-    otra = {i for i in digitales if i in indice and i not in ediciones or ediciones.get(i) and ediciones[i] != digitales[i]}
-    cola = {i: [original_edicion(digitales[i]), *u] if i in digitales else u for i, u in {**cola, **{i: [original(i)] for i in sorted(otra - set(cola))}}.items()}
+    otra = {i for i, e in digitales.items() if (i in indice and i not in comparadas if " " in e else i in indice and i not in ediciones or ediciones.get(i) and ediciones[i] != e)}
+    cola = {i: [original_edicion(digitales[i].split()[0]), *u] if i in digitales else u for i, u in {**cola, **{i: [original(i)] for i in sorted(otra - set(cola))}}.items()}
     r = {"hechas": 0, "sin": 0, "fallos": 0, "parado": None, "miradas": 0}
     tonos = leer("tonos.json")
     motivos: collections.Counter = collections.Counter()      # mensaje 513: el registro decía «88 fallos» sin decir de qué
     inicio, seguidos, dejadas = reloj(), 0, set(apagadas)
 
     def guardar():
-        for nombre, x in (("indice.json", indice), ("sin.json", sin), ("enteras.json", sorted(enteras)), ("ediciones.json", ediciones)):
+        for nombre, x in (("indice.json", indice), ("sin.json", sin), ("enteras.json", sorted(enteras)), ("ediciones.json", ediciones), ("comparadas.json", sorted(comparadas))):
             guardar_atomico(os.path.join(carpeta, nombre), json.dumps(x, sort_keys=True, separators=(",", ":")).encode())
 
     def pedir(url: str) -> bytes:
@@ -179,6 +186,19 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
             return resp.content
         finally:
             resp.close()
+
+    def mayor(ids: list[str]) -> tuple[bytes, str]:
+        """La foto con el lado corto más largo de todas las ediciones, y de cuál es; a igualdad, la primera."""
+        fotos = []
+        for x in ids:
+            try:
+                fotos.append((pedir(original_edicion(x)), x))
+            except EstadoHTTP as e:
+                if e.estado not in (400, 404, 410):
+                    raise
+        if not fotos:
+            raise EstadoHTTP("coverartarchive.org", 404)
+        return max(fotos, key=lambda f: min(abrir_srgb(f[0]).size))
 
     def bajar(i: str, urls: list[str]) -> dict | None:
         """Los ficheros de una portada ({final del nombre: contenido} y su lado); None si la copia antigua ya estaba entera."""
@@ -190,7 +210,7 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
             if web in dejadas:
                 raise Bloqueado(f"{web}: no se le pide")
             try:
-                datos = pedir(urls[0])
+                datos, edicion = mayor(edicion.split()) if " " in (edicion or "") else (pedir(urls[0]), edicion)
             except EstadoHTTP as e:
                 if len(urls) == 1 or e.estado not in (400, 404, 410):
                     raise
@@ -234,6 +254,8 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
             else:
                 r["miradas"] += 1
             enteras.add(i)
+            if " " in digitales.get(i, ""):
+                comparadas.add(i)
             seguidos = 0
         except (Bloqueado, Prohibido) as e:
             if es_caa(i):
@@ -280,7 +302,7 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
         if i not in tonos and os.path.exists(f := os.path.join(carpeta, "p", i[:2], f"{i}-{lados[0]}.avif")):
             tonos[i] = color_medio(f)
     guardar_atomico(os.path.join(carpeta, "tonos.json"), json.dumps(tonos, sort_keys=True, separators=(",", ":")).encode())
-    r["quedan"] = sum(1 for i in cola if i not in enteras and i not in sin or i in digitales and i not in ediciones)
+    r["quedan"] = sum(1 for i in cola if i not in enteras and i not in sin or i in digitales and i not in (comparadas if " " in digitales[i] else ediciones))
     r["por_mirar"] = sum(1 for i in por_mirar if i not in enteras)
     r["motivos"] = dict(motivos.most_common(8))
     return r
