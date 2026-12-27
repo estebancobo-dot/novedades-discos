@@ -7,18 +7,18 @@
   "peticiones": 12
  },
  "fama_deezer": {
-  "hecho": "2026-12-26",
-  "huella": "f73f600ba6ad12dab0796549d909c457f35fb26b",
-  "minutos": 0.02,
+  "hecho": "2026-12-27",
+  "huella": "ac6aa6946c79fc9e2c3e12f7f41fefade1bd412c",
+  "minutos": 2.41,
   "pendientes": 0,
-  "peticiones": 1
+  "peticiones": 995
  },
  "fama_listenbrainz": {
-  "hecho": "2026-12-26",
-  "huella": "8a9c89b65d704739b3b340603885f4bd01611c7d",
-  "minutos": 0.02,
+  "hecho": "2026-12-27",
+  "huella": "ab7c77eff45d4bb5dab456f9aa8de8613e238df2",
+  "minutos": 0.07,
   "pendientes": 0,
-  "peticiones": 2
+  "peticiones": 9
  },
  "fichas_y_discografias": {
   "cortado_por_plazo": true,
@@ -29,25 +29,24 @@
   "peticiones": 1128
  },
  "parecidos": {
-  "hecho": "2026-12-26",
-  "huella": "8ebefb2851754fa9d2f2179418d850e39d4d018b",
-  "minutos": 0.69,
+  "hecho": "2026-12-27",
+  "huella": "365bf9453274c5ee95578b3622033e67bf564c9b",
+  "minutos": 7.51,
   "pendientes": 0,
-  "peticiones": 39
+  "peticiones": 448
  },
  "popularidad": {
-  "hecho": "2026-12-26",
-  "huella": "e6eba3d90aad7da976e189d129cb3d9264dd5cdf",
-  "minutos": 0.11,
+  "hecho": "2026-12-27",
+  "huella": "4c6a5f70b1f1448ac84e8e4f9c90e7101b886024",
+  "minutos": 2.42,
   "pendientes": 0,
-  "peticiones": 6
+  "peticiones": 289
  },
  "resolver_nombres": {
-  "cortado_por_plazo": true,
-  "hecho": "2026-12-26",
-  "huella": "4377f64baec2033a3562b3261cde330e11b85616",
-  "minutos": 30.29,
-  "pendientes": 6,
-  "peticiones": 248
+  "hecho": "2026-12-27",
+  "huella": "96881e050bda9bab819dc408eabb533d42743d30",
+  "minutos": 19.29,
+  "pendientes": 0,
+  "peticiones": 183
  }
 }
