@@ -687,6 +687,318 @@
    "esperado": 6.32
   }
  ],
+ "foto_corta": [
+  {
+   "entrada": "pa:2026/0a1b2c3d-1111-2222-3333-444455556666",
+   "esperado": "https://estebancobo-dot.github.io/portadas-2026/p/0a/0a1b2c3d-1111-2222-3333-444455556666-400.avif"
+  },
+  {
+   "entrada": "caa:0a1b2c3d-1111-2222-3333-444455556666",
+   "esperado": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-250"
+  },
+  {
+   "entrada": "dz:0123456789abcdef0123456789abcdef",
+   "esperado": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "entrada": "https://estebancobo-dot.github.io/portadas-2026/p/0a/0a1b2c3d-1111-2222-3333-444455556666-400.avif",
+   "esperado": "https://estebancobo-dot.github.io/portadas-2026/p/0a/0a1b2c3d-1111-2222-3333-444455556666-400.avif"
+  },
+  {
+   "entrada": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-250",
+   "esperado": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-250"
+  },
+  {
+   "entrada": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-500",
+   "esperado": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-500"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/1000x1000-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/1000x1000-000000-80-0-0.jpg"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.jpg"
+  },
+  {
+   "entrada": "https://f4.bcbits.com/img/a123_2.jpg",
+   "esperado": "https://f4.bcbits.com/img/a123_2.jpg"
+  },
+  {
+   "entrada": "https://f4.bcbits.com/img/a123_10.png",
+   "esperado": "https://f4.bcbits.com/img/a123_10.png"
+  },
+  {
+   "entrada": "https://americana-uk.com/a-800x800.png",
+   "esperado": "https://americana-uk.com/a-800x800.png"
+  },
+  {
+   "entrada": "img/sellos/x.webp",
+   "esperado": "img/sellos/x.webp"
+  },
+  {
+   "entrada": "https://f4.bcbits.com.malo.net/img/a1_2.jpg",
+   "esperado": "https://f4.bcbits.com.malo.net/img/a1_2.jpg"
+  },
+  {
+   "entrada": null,
+   "esperado": null
+  }
+ ],
+ "foto_tamanos": [
+  {
+   "entrada": "https://estebancobo-dot.github.io/portadas-2026/p/0a/0a1b2c3d-1111-2222-3333-444455556666-400.avif",
+   "esperado": "https://estebancobo-dot.github.io/portadas-2026/p/0a/0a1b2c3d-1111-2222-3333-444455556666-400.avif 400w, https://estebancobo-dot.github.io/portadas-2026/p/0a/0a1b2c3d-1111-2222-3333-444455556666-800.avif 800w"
+  },
+  {
+   "entrada": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-250",
+   "esperado": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-250 250w, https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-500 500w"
+  },
+  {
+   "entrada": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-500",
+   "esperado": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-250 250w, https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-500 500w"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.webp 250w, https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/350x350-000000-80-0-0.webp 350w, https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.webp 500w"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/1000x1000-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.webp 250w, https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/350x350-000000-80-0-0.webp 350w, https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.webp 500w"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.webp 250w, https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/350x350-000000-80-0-0.webp 350w, https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.webp 500w"
+  },
+  {
+   "entrada": "https://f4.bcbits.com/img/a123_2.jpg",
+   "esperado": "https://f4.bcbits.com/img/a123_2.jpg 350w, https://f4.bcbits.com/img/a123_16.jpg 700w"
+  },
+  {
+   "entrada": "https://f4.bcbits.com/img/a123_10.png",
+   "esperado": "https://f4.bcbits.com/img/a123_2.png 350w, https://f4.bcbits.com/img/a123_16.png 700w"
+  },
+  {
+   "entrada": "https://americana-uk.com/a-800x800.png",
+   "esperado": null
+  },
+  {
+   "entrada": "img/sellos/x.webp",
+   "esperado": null
+  },
+  {
+   "entrada": "https://f4.bcbits.com.malo.net/img/a1_2.jpg",
+   "esperado": null
+  },
+  {
+   "entrada": null,
+   "esperado": null
+  }
+ ],
+ "foto_a_todo_el_ancho": [
+  {
+   "entrada": "https://estebancobo-dot.github.io/portadas-2026/p/0a/0a1b2c3d-1111-2222-3333-444455556666-400.avif",
+   "esperado": "https://estebancobo-dot.github.io/portadas-2026/p/0a/0a1b2c3d-1111-2222-3333-444455556666-400.avif 400w, https://estebancobo-dot.github.io/portadas-2026/p/0a/0a1b2c3d-1111-2222-3333-444455556666-800.avif 800w"
+  },
+  {
+   "entrada": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-250",
+   "esperado": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-250 250w, https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-500 500w"
+  },
+  {
+   "entrada": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-500",
+   "esperado": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-250 250w, https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-500 500w"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.webp 250w, https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/350x350-000000-80-0-0.webp 350w, https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.webp 500w, https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/800x800-000000-80-0-0.webp 800w"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/1000x1000-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.webp 250w, https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/350x350-000000-80-0-0.webp 350w, https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.webp 500w, https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/800x800-000000-80-0-0.webp 800w"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.webp 250w, https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/350x350-000000-80-0-0.webp 350w, https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.webp 500w, https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/800x800-000000-80-0-0.webp 800w"
+  },
+  {
+   "entrada": "https://f4.bcbits.com/img/a123_2.jpg",
+   "esperado": "https://f4.bcbits.com/img/a123_2.jpg 350w, https://f4.bcbits.com/img/a123_16.jpg 700w"
+  },
+  {
+   "entrada": "https://f4.bcbits.com/img/a123_10.png",
+   "esperado": "https://f4.bcbits.com/img/a123_2.png 350w, https://f4.bcbits.com/img/a123_16.png 700w"
+  },
+  {
+   "entrada": "https://americana-uk.com/a-800x800.png",
+   "esperado": null
+  },
+  {
+   "entrada": "img/sellos/x.webp",
+   "esperado": null
+  },
+  {
+   "entrada": "https://f4.bcbits.com.malo.net/img/a1_2.jpg",
+   "esperado": null
+  },
+  {
+   "entrada": null,
+   "esperado": null
+  }
+ ],
+ "foto_grande": [
+  {
+   "entrada": "https://estebancobo-dot.github.io/portadas-2026/p/0a/0a1b2c3d-1111-2222-3333-444455556666-400.avif",
+   "esperado": "https://estebancobo-dot.github.io/portadas-2026/p/0a/0a1b2c3d-1111-2222-3333-444455556666-800.avif"
+  },
+  {
+   "entrada": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-250",
+   "esperado": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-500"
+  },
+  {
+   "entrada": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-500",
+   "esperado": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-500"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/1000x1000-000000-80-0-0.jpg"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/1000x1000-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/1000x1000-000000-80-0-0.jpg"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/1000x1000-000000-80-0-0.jpg"
+  },
+  {
+   "entrada": "https://f4.bcbits.com/img/a123_2.jpg",
+   "esperado": "https://f4.bcbits.com/img/a123_16.jpg"
+  },
+  {
+   "entrada": "https://f4.bcbits.com/img/a123_10.png",
+   "esperado": "https://f4.bcbits.com/img/a123_16.png"
+  },
+  {
+   "entrada": "https://americana-uk.com/a-800x800.png",
+   "esperado": "https://americana-uk.com/a-800x800.png"
+  },
+  {
+   "entrada": "img/sellos/x.webp",
+   "esperado": "img/sellos/x.webp"
+  },
+  {
+   "entrada": "https://f4.bcbits.com.malo.net/img/a1_2.jpg",
+   "esperado": "https://f4.bcbits.com.malo.net/img/a1_2.jpg"
+  },
+  {
+   "entrada": null,
+   "esperado": null
+  }
+ ],
+ "foto_permitida": [
+  {
+   "entrada": "https://estebancobo-dot.github.io/portadas-2026/p/0a/0a1b2c3d-1111-2222-3333-444455556666-400.avif",
+   "esperado": "https://estebancobo-dot.github.io/portadas-2026/p/0a/0a1b2c3d-1111-2222-3333-444455556666-400.avif"
+  },
+  {
+   "entrada": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-250",
+   "esperado": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-250"
+  },
+  {
+   "entrada": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-500",
+   "esperado": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-500"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.jpg"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/1000x1000-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/1000x1000-000000-80-0-0.jpg"
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.jpg",
+   "esperado": "https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.jpg"
+  },
+  {
+   "entrada": "https://f4.bcbits.com/img/a123_2.jpg",
+   "esperado": "https://f4.bcbits.com/img/a123_2.jpg"
+  },
+  {
+   "entrada": "https://f4.bcbits.com/img/a123_10.png",
+   "esperado": "https://f4.bcbits.com/img/a123_10.png"
+  },
+  {
+   "entrada": "https://americana-uk.com/a-800x800.png",
+   "esperado": null
+  },
+  {
+   "entrada": "img/sellos/x.webp",
+   "esperado": "img/sellos/x.webp"
+  },
+  {
+   "entrada": "https://f4.bcbits.com.malo.net/img/a1_2.jpg",
+   "esperado": null
+  },
+  {
+   "entrada": null,
+   "esperado": null
+  }
+ ],
+ "foto_ligera": [
+  {
+   "entrada": "https://estebancobo-dot.github.io/portadas-2026/p/0a/0a1b2c3d-1111-2222-3333-444455556666-400.avif",
+   "esperado": true
+  },
+  {
+   "entrada": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-250",
+   "esperado": true
+  },
+  {
+   "entrada": "https://coverartarchive.org/release-group/0a1b2c3d-1111-2222-3333-444455556666/front-500",
+   "esperado": true
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/250x250-000000-80-0-0.jpg",
+   "esperado": true
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/1000x1000-000000-80-0-0.jpg",
+   "esperado": true
+  },
+  {
+   "entrada": "https://cdn-images.dzcdn.net/images/artist/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.jpg",
+   "esperado": true
+  },
+  {
+   "entrada": "https://f4.bcbits.com/img/a123_2.jpg",
+   "esperado": true
+  },
+  {
+   "entrada": "https://f4.bcbits.com/img/a123_10.png",
+   "esperado": true
+  },
+  {
+   "entrada": "https://americana-uk.com/a-800x800.png",
+   "esperado": false
+  },
+  {
+   "entrada": "img/sellos/x.webp",
+   "esperado": true
+  },
+  {
+   "entrada": "https://f4.bcbits.com.malo.net/img/a1_2.jpg",
+   "esperado": false
+  },
+  {
+   "entrada": null,
+   "esperado": false
+  }
+ ],
  "nota_en_pantalla": [
   {
    "entrada": 0.0,

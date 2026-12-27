@@ -195,16 +195,15 @@ function conFoco(fn) {
 const inicialArtista = n => (String(n).trim().replace(/^the\s+/i, "").match(/[\p{L}\p{N}]/u)?.[0] || "?").toUpperCase();
 const monogramaArtista = nombre => `<span class="a-mono" aria-hidden="true">${esc(inicialArtista(nombre))}</span>`;       // N9.99: sin foto (11 % de los artistas) o si no carga, la inicial en un círculo, nunca un hueco
 // N9.531: la foto se pide directamente al servidor de imágenes de Deezer (`foto`: su identificador; "" = no tiene). Sin ese dato, por su API, que tarda 1 s más
-const urlFotoDz = (id, foto, px) => foto ? `https://cdn-images.dzcdn.net/images/artist/${enc(foto)}/${px}x${px}-000000-80-0-0.jpg` : `https://api.deezer.com/artist/${enc(id)}/image?size=${px > 500 ? "xl" : px > 120 ? "big" : "medium"}`;
+const urlFotoDz = (id, foto, px) => foto ? fotoDeezer(foto, px) : `https://api.deezer.com/artist/${enc(id)}/image?size=${px > 500 ? "xl" : px > 120 ? "big" : "medium"}`;
 const fotosDz = (id, foto, lados) => `src="${urlFotoDz(id, foto, lados[0])}" srcset="${lados.map(px => `${urlFotoDz(id, foto, px)} ${px}w`).join(", ")}"`;
 const SIN_FOTO = `onerror="const q=this.parentElement;q.removeAttribute('href');q.removeAttribute('title');q.className='a-mono';q.setAttribute('aria-hidden','true');q.textContent=this.dataset.ini"`;
 // N9.684: la de Deezer; si no tiene, la libre de Wikimedia Commons (`commons`: el nombre de su fichero; autor y licencia, en la página a la que lleva); si tampoco, la portada de su último disco
-const paginaCommons = f => `https://commons.wikimedia.org/wiki/File:${enc(f)}`;
 function fotoArtista({ dz, commons } = {}, nombre, discos = []) {
   const img = (atr, alt) => `<img ${atr} alt="${esc(alt)}" width="500" height="500" fetchpriority="high" data-ini="${esc(inicialArtista(nombre))}" ${SIN_FOTO}>`, ancho = `sizes="(min-width: 900px) 420px, 100vw"`, alt = t("artista.foto_alt", { nombre });
   const enlace = (href, tip, dentro) => `<a class="a-foto" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(tip)}">${dentro}</a>`;
   if (dz && dz.foto !== "") return enlace(`https://www.deezer.com/artist/${enc(dz.id)}`, t("artista.foto_tip"), img(`${fotosDz(dz.id, dz.foto, [500, 1000])} ${ancho} referrerpolicy="no-referrer"`, alt));
-  if (commons) { const u = px => esc(`https://commons.wikimedia.org/wiki/Special:FilePath/${enc(commons)}?width=${px}`); return enlace(paginaCommons(commons), t("artista.foto_commons_tip"), img(`src="${u(500)}" srcset="${u(500)} 500w, ${u(1000)} 1000w" ${ancho}`, alt)); }
+  if (commons) { const u = px => esc(fotoCommons(commons, px)); return enlace(paginaCommons(commons), t("artista.foto_commons_tip"), img(`src="${u(500)}" srcset="${u(500)} 500w, ${u(1000)} 1000w" ${ancho}`, alt)); }
   const d = discos.find(x => x.portada), juego = d && juegoPortada(d.portada, TAMANOS_GRANDE);
   return d ? `<span class="a-foto a-foto-disco">${img(`src="${esc(d.portada)}"${juego ? ` srcset="${esc(juego)}" ${ancho}` : ""}`, t("artista.portada_alt", { titulo: d.titulo }))}</span>` : monogramaArtista(nombre);
 }

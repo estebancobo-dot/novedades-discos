@@ -199,7 +199,7 @@ Cada disco trae una dirección de foto. Un repositorio por año guarda nuestra c
 ### En el navegador (`site/js/01-base.js`, `02-portadas.js`, `site/sw.js`)
 - La ficha pinta la foto que ya se veía, encima la de 800 y, cuando no queda otra foto en camino, la de 1.200 (`masNitida`). No la pide con mala conexión o ahorro de datos, ni la pone si no es la misma foto.
 - Una sola reserva de fotos (`pedirFotos`): primero lo que se ve, luego lo que viene al bajar. Las portadas guardadas en el móvil: hasta 3.000.
-- Hosts cerrados (`imagen_hosts` en `data/presupuesto_rendimiento.yaml`): nuestras copias, Deezer, Cover Art Archive, Bandcamp y Apple.
+- Toda dirección de un servicio de fotos sale de `data/imagenes.yaml` (Python y navegador): nuestras copias, Deezer, Cover Art Archive y Bandcamp.
 
 ### Los ficheros de la web (`scraper/web/`, unos 35 s)
 `python -m scraper.web` lee `data/*.json` y escribe: `inicio.json` (lo que se ve al abrir) e `inicio_resto.json`; `anio/`; `genero/`; `artistas/`;

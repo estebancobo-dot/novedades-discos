@@ -13,7 +13,7 @@ from ..config import cargar_config
 from . import comun
 from .comun import marcar_modo
 from .fama import interes
-from .portadas import TAMANOS_HEROE, TAMANOS_TARJETA, expandir_portada, srcset_portada
+from .portadas import TAMANOS_HEROE, TAMANOS_TARJETA, es_ligera, expandir_portada, srcset_portada
 
 
 def regenerar_previa():
@@ -76,16 +76,13 @@ def _versionar_shell(base: str) -> None:
             f.write(nuevo)
 
 
-_RX_LIGERA = re.compile(r"^img/|/portadas-\d+/|dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com")
-
-
 def _orden_semana(d: dict) -> tuple:
     """Orden de cada semana (igual que ordenFama en site/app.js, R42): más puntos de fama primero; dentro de cada
     nivel, con portada antes, por fama, las portadas de tamaño de tarjeta antes que las grandes (la primera imagen
     llega antes), más reseñas y, para desempatar, el id (igual en Python y en JavaScript: antes era el nombre del
     artista, que Python y localeCompare ordenan distinto y hacía que la previa de la página no coincidiera con la web)."""
     return (-(d.get("interes") or 0), not d.get("portada"), -(d.get("fama") or 0),
-            not _RX_LIGERA.search(d.get("portada") or ""), -len(d.get("resenas", [])), d["id"])
+            not es_ligera(d.get("portada")), -len(d.get("resenas", [])), d["id"])
 
 
 MIN_ESTA_SEMANA, MAX_POR_ARTISTA = 4, 2        # deben coincidir con los de site/js/04-vistas.js (rejillaFama)

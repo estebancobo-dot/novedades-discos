@@ -29,8 +29,11 @@ const MIRAR = () => {
 };
 (async () => {
   await new Promise(ok => servidor.listen(0, ok)); const URL_BASE = PUBLICADA || `http://localhost:${servidor.address().port}/`, b = await chromium.launch();
-  const nueva = async (ls = {}, idioma = 'es-ES') => {
-    const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true, locale: idioma, ignoreHTTPSErrors: true });
+  const PUNTO = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+  const nueva = async (ls = {}, idioma = 'es-ES', sinFotos = false) => {
+    const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true, locale: idioma, ignoreHTTPSErrors: true, ...(sinFotos ? { serviceWorkers: 'block' } : {}) });
+    // el final de las listas no mira las fotos: 16 veces 2.500 discos eran miles de peticiones, y GitHub Pages dejaba de contestar (27-dic)
+    if (sinFotos) await ctx.route('**/*', r => r.request().resourceType() === 'image' ? r.fulfill({ body: PUNTO, contentType: 'image/png' }) : r.fallback());
     await ctx.addInitScript(MIRAR); await ctx.addInitScript(o => { for (const [k, v] of Object.entries(o)) localStorage.setItem(k, JSON.stringify(v)); }, ls);
     const p = await ctx.newPage(); return { ctx, p, c: await ctx.newCDPSession(p) };
   };
@@ -81,7 +84,7 @@ const MIRAR = () => {
       comprobar(r.arrastra < 30, `${vista}: al cargar más, la página no se mueve sola (${r.arrastra} px)`); comprobar(r.aire >= 14, `${vista}: las filas no van pegadas (${Math.round(r.aire)} px de aire)`); await ctx.close(); }));
     // mensaje 678: el final de una lista es el final. En los 4 estilos y las 4 vistas: mide lo suyo desde que se abre, el pie solo sale debajo del último disco, están todos y de un salto nunca se ve en blanco
     { console.log('el final es el final (4 estilos × 4 vistas)'); const casos = ['revista', 'vinilo', 'escenario', 'fanzine'].flatMap(e => ['rejilla', 'lista', 'tabla', 'grande'].map(v => [e, v]));
-      const uno = async () => { for (let x; (x = casos.shift());) { const [estilo, vista] = x, { ctx, p } = await nueva({ 'nd:estilo': estilo, 'nd:vista': vista }); await p.goto(URL_BASE + '?familia=country'); await lista(p); await p.waitForTimeout(600);
+      const uno = async () => { for (let x; (x = casos.shift());) { const [estilo, vista] = x, { ctx, p } = await nueva({ 'nd:estilo': estilo, 'nd:vista': vista }, 'es-ES', true); await p.goto(URL_BASE + '?familia=country'); await lista(p); await p.waitForTimeout(600);
         const r = await p.evaluate(async () => { const h = document.documentElement, pie = document.querySelector('footer'), cuadro = () => new Promise(requestAnimationFrame), t0 = performance.now(), o = { abre: h.scrollHeight, falso: 0, blanco: 0 };
           const seVe = () => { const r = pie.getBoundingClientRect(); return getComputedStyle(pie).visibility === 'visible' && r.top < innerHeight && r.bottom > 0; };
           for (;;) { scrollTo(0, 1e9); await cuadro(); if (seVe() && document.querySelector('#mas')) o.falso++; if (!document.querySelector('#mas') && scrollY + innerHeight >= h.scrollHeight - 2) break; if (performance.now() - t0 > 20000) { o.sinFin = true; break; } }

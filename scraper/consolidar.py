@@ -18,6 +18,7 @@ from collections import Counter, defaultdict
 
 from rapidfuzz.distance import Levenshtein
 
+from . import imagenes
 from .config import cargar_yaml, ruta
 from .fusion import de_relleno, fusionar_etiquetas_extra, sin_repetir
 from .resenas import completar_resenas
@@ -416,7 +417,7 @@ def quitar_bandcamp_ajeno(discos: list[dict]) -> int:
             for d, suyo in ds:
                 if not suyo:
                     del d["enlaces"]["bandcamp"]
-                    if "bcbits.com" in (d.get("portada") or ""):
+                    if imagenes.es_de(d.get("portada"), "bandcamp"):
                         d["portada"] = d["portada_origen"] = None
                     quitados += 1
     return quitados

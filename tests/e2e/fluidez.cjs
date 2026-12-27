@@ -15,8 +15,8 @@ const RAIZ = path.resolve(args[0] && !args[0].startsWith('--') ? args[0] : path.
 // N9.328: --motor webkit mide con el motor de Safari (el del iPhone). Sin CDP: no hay CPU ×4 ni red 4G emulada; si WebKit no está instalado se salta con aviso (salida 0).
 const MOTOR = opt('--motor', 'chromium'), CDP = MOTOR === 'chromium';
 const URL_EXTERNA = opt('--url', null), REAL = !!opt('--real', false), VECES = +opt('--veces', 3), SALIDA = opt('--json', null);
-// N9.102-4.2 (W2): hosts de imagen permitidos (data/presupuesto_rendimiento.yaml → imagen_hosts; «.» delante = todo el dominio)
-const HOSTS_OK = (() => { const m = fs.readFileSync(path.join(__dirname, '../../data/presupuesto_rendimiento.yaml'), 'utf8').match(/^imagen_hosts:\s*\[([^\]]*)\]/m); return m ? m[1].split(',').map(x => x.trim().toLowerCase()).filter(Boolean) : []; })();
+// N9.102-4.2 (W2): servidores de fotos permitidos («.» delante = todo el dominio), los mismos que usa la web
+const HOSTS_OK = JSON.parse(fs.readFileSync(path.join(__dirname, '../../site/js/00b-imagenes.js'), 'utf8').match(/HOSTS_IMAGEN\s*=\s*(\[[^\]]*\])/)[1]);
 const hostOk = u => { try { const h = new URL(u).hostname.toLowerCase(); return HOSTS_OK.some(x => x.startsWith('.') ? h.endsWith(x) : h === x); } catch (e) { return false; } };
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml' };
 // perfil de red de las portadas (4G de Lighthouse): 9 Mbit/s y 100 ms de ida y vuelta
@@ -280,7 +280,7 @@ function analizar(frames) {
     ['fluidez_primera_pantalla_fotos_max', E.primera_pantalla.fotos, 'max', 'portadas pedidas hasta la primera pantalla'],
     ['fluidez_nodos_3_scrolls_max', E.dom.nodos_documento_tras_3_scrolls, 'max', 'elementos del documento tras 3 desplazamientos'],
     ['fluidez_imagen_kb_max', E.imagenes.mayor_kb, 'max', 'la imagen más pesada del recorrido (KB)'],
-    ['fluidez_hosts_imagen_max', E.imagenes.hosts_no_permitidos.length, 'max', 'hosts de imagen fuera de la lista cerrada (imagen_hosts)'],
+    ['fluidez_hosts_imagen_max', E.imagenes.hosts_no_permitidos.length, 'max', 'hosts de imagen fuera de data/imagenes.yaml'],
     ['fluidez_buscador_ms_max', Math.max(E.buscador.sugerencias_caliente_ms, E.buscador.resultado_caliente_ms), 'max', 'buscador con resultados: de escribir a ver sugerencias y de Intro a ver el resultado (índice ya cargado, ms)'],
     ['fluidez_buscador_resultados_min', E.buscador.tarjetas, 'min', 'tarjetas que devuelve la búsqueda de un artista que existe'],
   ];

@@ -12,7 +12,7 @@ const ctx = {
   fetch: () => Promise.reject(1), requestAnimationFrame() {}, setTimeout() { return 0; }, console, Intl, URL, devicePixelRatio: 1,
 };
 ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['00-tanstack-query.js', '01-base.js', '03-listado.js', '05-artista.js', '06-busqueda-datos.js', '07-ficha.js'])
+for (const f of ['00-tanstack-query.js', '00b-imagenes.js', '01-base.js', '03-listado.js', '05-artista.js', '06-busqueda-datos.js', '07-ficha.js'])
   vm.runInContext(fs.readFileSync(path.join(RAIZ, 'site/js', f), 'utf8'), ctx, { filename: f });
 vm.runInContext('FMT = { nota: new Intl.NumberFormat("en", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }', ctx);
 const js = (expr, ...args) => { ctx.__a = args; return vm.runInContext(`(${expr})(...__a)`, ctx); };
@@ -36,6 +36,8 @@ for (const v of V.trozo_sello) caso('trozo_sello', v.entrada, js('trozoSello', v
 for (const v of V.clave_sello) caso('clave_sello', v.entrada, js('claveSello', v.entrada, v.finales), v);
 for (const v of V.semana_lunes) caso('semana_lunes', v.entrada, js('lunes', v.entrada), v);
 for (const v of V.nota_en_pantalla) caso('nota_en_pantalla', v.entrada, Number(js('nota1', v.entrada)), v);
+for (const [grupo, f] of Object.entries({ foto_corta: 'expandirPortada', foto_tamanos: 'u => srcsetPortada(u, false)', foto_a_todo_el_ancho: 'u => juegoPortada(u, TAMANOS_HEROE, false)',
+  foto_grande: 'u => conLado(u, "grande")', foto_permitida: 'imagenPermitida', foto_ligera: 'esLigera' })) for (const v of V[grupo]) caso(grupo, v.entrada, js(f, v.entrada), v);
 for (const v of V.ponderada) {
   // principal.py escribe d.nota = media redondeada a 1 decimal; el JS pondera ESA nota, no las notas sueltas
   const d = { nota: v.nota_redondeada, n_notas: v.n };
@@ -49,11 +51,11 @@ if (mostrar) process.exit(0);
 // Con mala conexión, index.html quita el tamaño grande a las tarjetas ya escritas y juegoPortada a las que pinta: si no quitan lo mismo, la foto se baja dos veces
 // (25-dic: pasaba con las de Cover Art Archive en la web publicada; las pruebas fijas solo tenían de las demás en la primera pantalla)
 const html = fs.readFileSync(path.join(RAIZ, 'site/index.html'), 'utf8'), REGLA = String.raw`if(/-800\.avif/.test(j))i.removeAttribute(k);else i.setAttribute(k,j.replace(/, \S+ (800w|500w)$/,""))`;
-if (!html.includes(REGLA)) fallos.push('red lenta: la regla de index.html ha cambiado: ponerla también aquí y en juegoPortada (01-base.js)');
+if (!html.includes(REGLA)) fallos.push('red lenta: la regla de index.html ha cambiado: ponerla también aquí y en juegoPortada (00b-imagenes.js)');
 const enPagina = j => !j ? null : /-800\.avif/.test(j) ? null : j.replace(/, \S+ (800w|500w)$/, '');
 const pa = vm.runInContext('expandirPortada', ctx)('pa:2026/00000000-0000-0000-0000-000000000000');
 for (const u of [pa, vm.runInContext('expandirPortada', ctx)('pa:2026/0123456789abcdef'), 'https://coverartarchive.org/release-group/x/front-250', 'https://cdn-images.dzcdn.net/images/cover/x/250x250-000000-80-0-0.jpg',
-  'https://is1-ssl.mzstatic.com/image/thumb/x/250x250bb.jpg', 'https://f4.bcbits.com/img/a1_2.jpg'])
+  'https://f4.bcbits.com/img/a1_2.jpg'])
   for (const tam of ['TAMANOS', 'TAMANOS_GRANDE', 'TAMANOS_HEROE']) {
     const j = lenta => js(`u => juegoPortada(u, ${tam}, ${lenta})`, u);
     if (!j(false)) fallos.push(`red lenta: ${u} sin tamaños`);

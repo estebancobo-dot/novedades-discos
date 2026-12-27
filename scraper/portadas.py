@@ -5,8 +5,8 @@ from __future__ import annotations
 import hashlib
 import io
 import re
-import urllib.parse
 
+from . import imagenes
 from .config import cargar_config
 from .ficheros import escribir
 
@@ -16,7 +16,7 @@ def guardar_atomico(destino: str, datos: bytes) -> None:
 
 
 def es_de_deezer(url: str | None) -> bool:
-    return "dzcdn.net/" in (url or "")
+    return imagenes.es_de(url, "deezer")
 
 
 def fuente_pequena(portada: str | None, deezer: dict | None) -> str | None:
@@ -24,8 +24,7 @@ def fuente_pequena(portada: str | None, deezer: dict | None) -> str | None:
     693: la nuestra siempre que exista, Deezer la última). Las de Cover Art Archive van antes que todas y se llaman como el disco (portadas_anio.origen)."""
     if not portada or not portada.startswith("http") or es_de_deezer(portada):
         return (deezer or {}).get("portada") or (portada if es_de_deezer(portada) else None)
-    m = re.match(r"(https://f\d\.bcbits\.com/img/[a-z]?\d+)_\d+\.(jpg|png)", portada)
-    return f"{m.group(1)}_2.{m.group(2)}" if m else portada
+    return imagenes.con_lado(portada, "base")
 
 
 def nombre_propia(fuente: str) -> str:
@@ -33,16 +32,10 @@ def nombre_propia(fuente: str) -> str:
     return hashlib.sha1((fuente + "|v2").encode()).hexdigest()[:16]
 
 
-def se_puede_copiar(fuente: str | None, no_copiar) -> bool:
-    """N9.503: hay servicios cuyas condiciones prohíben guardar copia (Deezer): sus fotos se enseñan desde su sitio."""
-    host = urllib.parse.urlparse(fuente or "").netloc
-    return bool(fuente) and not any(host == h or host.endswith("." + h) for h in no_copiar or [])
-
-
 def url_de_descarga(fuente: str) -> str:
     """De dónde bajar la imagen: Bandcamp tiene una mayor (_10 = 1.200 px y entera; _16 = 700 y recortada a un cuadrado) y WordPress guarda la original sin el «-250x250» (N9.596) ni el «cropped-» (N9.681: la tira de 1.200 × 630 que recorta KLOF) del nombre; reducir desde ahí sale más nítido."""
-    if "bcbits.com" in fuente:
-        return re.sub(r"^(https://f\d\.bcbits\.com/img/[a-z]?\d+)_\d+\.", r"\1_10.", fuente)
+    if imagenes.es_de(fuente, "bandcamp"):
+        return imagenes.con_lado(fuente, "nitida")
     return re.sub(r"-\d{2,4}x\d{2,4}(\.\w{3,4})$", r"\1", fuente).replace("/cropped-", "/")
 
 

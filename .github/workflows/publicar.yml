@@ -111,7 +111,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [medidas, movil-es, movil-en]
+        parte: [medidas, huecos, gestos, enlaces, movil-es, movil-en]      # cada una en su máquina: todas seguidas desde la misma, GitHub Pages dejaba de contestarle (27-dic)
     concurrency: {group: "comprobar-publicada-${{ matrix.parte }}", cancel-in-progress: true}      # si se publica otra versión, se comprueba esa
     env:
       PAGINA: ${{ needs.publicar.outputs.url }}
@@ -133,21 +133,21 @@ jobs:
         if: matrix.parte == 'medidas' && !cancelled()
         run: node tests/e2e/publicada.cjs "$PAGINA"
       - name: Ningún hueco al bajar, en las 18 pantallas publicadas (N9.635)
-        if: matrix.parte == 'medidas' && !cancelled()
+        if: matrix.parte == 'huecos'
         run: node tests/e2e/huecos.cjs "$PAGINA"
       - name: Con el dedo, y el final de cada lista es el final, en la publicada (mensajes 667 y 678)
-        if: matrix.parte == 'medidas' && !cancelled()
+        if: matrix.parte == 'gestos'
         run: node tests/e2e/gestos.cjs "$PAGINA"
       - name: Los 32 enlaces de todas las pantallas, tocados como una persona (mensaje 693)
-        if: matrix.parte == 'medidas' && !cancelled()
-        run: node tests/e2e/enlaces.cjs "$PAGINA" --veces 1 --tope 1500
+        if: matrix.parte == 'enlaces'
+        run: node tests/e2e/enlaces.cjs "$PAGINA" --veces 1 --a_la_vez 1 --tope 1500
       - name: Primera visita con un móvil lento y artista directo (N9.625)
         if: matrix.parte == 'medidas' && !cancelled()
         env:
           PERFILES: movil_medio,movil_lento
         run: node tests/e2e/rendimiento.cjs "$PAGINA"
       - name: Todas las pantallas de la web publicada, en español e inglés (N9.565)
-        if: matrix.parte != 'medidas'
+        if: startsWith(matrix.parte, 'movil-')
         run: npx playwright test -c tests/e2e/pantallas --project=${{ matrix.parte }}
       - name: Informe con capturas de lo que falla
         if: failure()
