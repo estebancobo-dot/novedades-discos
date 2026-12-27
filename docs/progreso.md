@@ -1,4 +1,4 @@
-# Dónde estamos (26-dic-2026)
+# Dónde estamos (27-dic-2026)
 
 **Qué sigue:** `python -m scraper.tareas --siguiente`. Enseña la tarea, qué documento leer antes y cómo se comprueba. La lista entera, en orden, está en `docs/tareas.md`.
 
@@ -11,7 +11,7 @@
 Trampa de las pruebas de género: `data/revision_clasificacion.csv` se revisó viendo lo que proponía el sistema y favorece a las fuentes de hoy; antes de elegir hace falta una muestra revisada a ciegas.
 Notas de 14 revistas que la publican y no leíamos: N9.682. V13 pidió verificación: no insistir.
 
-**Mensajes 610 a 622 (26-dic): acabar enteros seis bloques antes de abrir otra cosa**, sin esperar al usuario: recogida (N9.679), registros de los workflows (N9.680), CI y esperas (N9.663), enriquecer (N9.671, N9.672), pipeline (N9.675) y géneros (N9.676). Lo hecho y lo que falta, en el texto de cada tarea. **Por dónde seguir (cortado por cuota el 26-dic): campo «reanudar» de N9.675;** informes y guiones de prueba en `estudio/auditoria-2026-12-26/`.
+**Mensajes 610 a 664: acabar seis bloques antes de abrir otra cosa**, sin esperar al usuario (N9.651 a N9.681; lo hecho y lo que falta, en cada tarea). El 27-dic: carga grande hecha en 3 h 50 min, publicada y comprobada; cerradas N9.663, N9.671, N9.673, N9.674, N9.678 y N9.680.
 Necesita su sí: la lista de géneros, borrar discos o datos, gastar dinero. **No lanzar cargas cortas en seguidilla**: seis en un día hicieron que cuatro revistas pidieran verificación (descansan hasta el 23-ene, `sin_pedir_hasta`).
 **No subir los topes de tamaño: quitar lo que se repite** (N9.668). Las Pruebas usan los datos que haya en `datos` en ese momento: un rojo puede venir de lo recién entrado, no del código.
 
@@ -37,8 +37,8 @@ falta que el usuario genere otra. No reescribir el historial sin permiso.
 **Solo los años del catálogo** (22-dic, mensaje 479): no trabajar en 2019 a 2024.
 Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida principal.
 
-**Mensajes 655 a 661 (26-dic, noche):** seguir solo hasta acabar los seis bloques; la lista de géneros **no se toca ni se vuelve a preguntar**. Géneros publicados. Artistas y buena parte de la recogida salen de la copia semanal de
-MusicBrainz (`scraper/volcado_artistas.py`): falta medir la próxima carga. Trampa: un enlace guardado por nuestra propia búsqueda no es «exacto» (N9.672).
+**Mensaje 658:** la lista de géneros **no se toca ni se vuelve a preguntar**. Artistas y buena parte de la recogida salen de la copia semanal de MusicBrainz (`scraper/volcado_artistas.py`).
+Trampas: un enlace guardado por nuestra propia búsqueda no es «exacto» (N9.672); y lo elegido con una regla vieja se queda en los datos si nada lo vuelve a mirar (99 carteles de DPRP como portada, `revisar_la_de_resena`).
 
 **Al acabar un paso:** actualizar este fichero (corregir, no añadir debajo), cerrar la tarea con su prueba y subir.
 

@@ -208,6 +208,10 @@ def test_ediciones_ampliadas_de_un_disco_anterior():
          disco("g", "Other", "Sun", "2026-05-01"), disco("h", "Other", "Sun Rising", "2026-05-10")]  # 9 días: no
     r = ampliaciones(l)
     assert list(r) == [1] and "Magnolia Sage" in r[1]
+    # 27-dic: «Eusexua Afterglow», en las listas de 2025, se apartaba como «Eusexua» ampliado
+    e = lambda rol, mbid="mb-2": list(ampliaciones([disco("a", "FKA twigs", "Eusexua", "2025-01-24"),
+                                                    {**disco("b", "FKA twigs", "EUSEXUA Afterglow", "2025-11-13"), "mbid": mbid, "fuentes": [{"id": "x", "rol": rol}]}]))
+    assert e("resena") == e("lista_anual") == [] and e("listado") == e("resena", None) == e("lista_anual", None) == [1]      # Jade, «…The Encore»: en una lista, sin ficha propia
 
 
 def test_dos_fichas_de_musicbrainz_del_mismo_disco():

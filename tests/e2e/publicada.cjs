@@ -39,6 +39,10 @@ const PARTES = {
     const cls = await p.evaluate(() => +window.__cls.toFixed(4));
     di('N9.73', cls <= MAX.cls, `la carga no da saltos (CLS ${cls})`);
     di('N9.103-6.6', !p.datos.some(r => r.u.endsWith('/data/discos.json')), 'no se pide el índice entero (discos.json)');
+    // 27-dic: la web pide sola el resto de los discos al acabar las fotos de la pantalla; si tardaban más de 2,5 s, esos 383 KB se contaban como del scroll (rojo una vez sí y otra no)
+    const resto = () => p.datos.some(r => r.u.endsWith('/data/inicio_resto.json'));
+    for (let k = 0; k < 80 && !resto(); k++) await p.waitForTimeout(250);
+    di('N9.75', resto(), 'el resto de los discos llega solo, sin tocar nada');
     p.datos.length = 0;
     for (let k = 0; k < 3; k++) { await p.evaluate(() => scrollBy(0, innerHeight * 2)); await p.waitForTimeout(400); }
     await p.waitForTimeout(4500);       // N9.482: lo que se pedía de más llegaba 1,5 s o más después del scroll; una medida corta no lo veía

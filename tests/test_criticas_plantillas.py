@@ -42,6 +42,8 @@ def test_dos_notas_en_dos_lineas_no_se_pegan():
     from scraper.resenas import nota_10
     r = criticas("{{Album ratings|rev1=Pitchfork|rev1Score=9.1/10<br />8.0/10<ref>[https://x.test/1 Uno]</ref>}}", N)[0]
     assert r[0]["nota"] == "9.1/10 8.0/10" and 8 < nota_10(r[0]["nota"]) < 9.1
+    r = criticas("{{Album ratings|rev1=Clash|rev1Score=8/10 (Pt.1), 6/10 (Pt.2)|rev2=Ox-Fanzine|rev2Score=Mildly Positive}}", N)[0]
+    assert [x["nota"] for x in r] == ["8/10 6/10", "Mildly Positive"]                       # se cortaba en 20 letras: «8/10 (Pt.1), 6/10 (P»
 
 
 def test_un_medio_con_enlace_a_otra_wikipedia_conserva_su_nombre():

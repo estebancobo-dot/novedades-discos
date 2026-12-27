@@ -482,12 +482,17 @@ def ids_unicos(discos: list[dict]) -> list[dict]:
     return discos
 
 
+def _lo_trae_una_revista(d: dict) -> bool:
+    return any(f.get("rol") in ("resena", "lista_anual") for f in d.get("fuentes") or [] if isinstance(f, dict))
+
+
 def ampliaciones(discos: list[dict], dias_minimos: int = 30, equivalentes: dict | None = None, serie: int = 4) -> dict[int, str]:
     """Ediciones ampliadas de un disco anterior del mismo artista: el título empieza por el del
     disco anterior y añade algo ("Magnolia Sage (In Full Bloom)", "Musick: Encore"), y sale al menos
     'dias_minimos' después. No cuenta si cambia un número o parte ("Imaginos" / "Imaginos IV")
     ni si es un directo o una maqueta (eso ya es otro disco), ni si es una serie: `serie` o más títulos en fechas distintas con el mismo comienzo y otro
-    nombre detrás de «:» (Vince Gill, «50 Years From Home: Brown's Diner Bar», «…: Marty and Me»). → {posición en la lista: motivo}."""
+    nombre detrás de «:» (Vince Gill, «50 Years From Home: Brown's Diner Bar», «…: Marty and Me»). Tampoco si lo trae una revista o una lista del año y
+    MusicBrainz lo tiene como disco propio: «Eusexua Afterglow», en las listas de 2025, no es «Eusexua» ampliado (27-dic). → {posición en la lista: motivo}."""
     def entregas(idx, tj):
         return {str(discos[k].get("fecha")) for k in idx if ":" in (discos[k].get("titulo") or "") and canon(discos[k]["titulo"].split(":")[0], equivalentes) == tj}
 
@@ -498,6 +503,8 @@ def ampliaciones(discos: list[dict], dias_minimos: int = 30, equivalentes: dict 
     for idx in por_artista.values():
         for i in idx:
             ti, fi = canon(discos[i].get("titulo"), equivalentes), _fecha(discos[i].get("fecha"))
+            if discos[i].get("mbid") and _lo_trae_una_revista(discos[i]):
+                continue
             for j in idx:
                 tj, fj = canon(discos[j].get("titulo"), equivalentes), _fecha(discos[j].get("fecha"))
                 if i == j or not fi or not fj or len(tj) < 4 or not ti.startswith(tj + " "):
@@ -530,7 +537,7 @@ def versiones(discos: list[dict], reglas: dict, artistas: dict) -> dict[int, str
     out = {}
     for i, d in enumerate(discos):
         titulo = d.get("titulo") or ""
-        if any(f.get("rol") in ("resena", "lista_anual") for f in d.get("fuentes") or [] if isinstance(f, dict)):
+        if _lo_trae_una_revista(d):
             continue
         if sesion and (m := sesion.search(titulo)):
             out[i] = f"sesión de radio («{m.group(0)}»)"
