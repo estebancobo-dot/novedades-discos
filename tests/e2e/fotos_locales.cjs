@@ -13,7 +13,7 @@ function certificado() {
   fs.rmSync(d, { recursive: true }); return r;
 }
 // El ancho que dice la dirección; si no lo dice, 1.000
-const DE_BANDCAMP = { 2: 350, 10: 1200, 16: 700, 23: 300, 25: 700 };      // su dirección lleva un número de tamaño, no el ancho
+const DE_BANDCAMP = { 2: 350, 10: 1200, 16: 700, 23: 300, 25: 480 };      // su dirección lleva un número de tamaño, no el ancho
 const lado = u => DE_BANDCAMP[(u.match(/bcbits\.com\/.*_(\d+)\.\w+$/) || [])[1]] || +(u.match(/-(\d+)\.avif$/) || u.match(/\/(\d+)x\d+/) || u.match(/front-(\d+)/) || [])[1] || 1000;
 const peso = u => 1024 * (/\.avif$/.test(u) && AVIF[lado(u)] || KB[Object.keys(KB).map(Number).find(k => k >= lado(u)) || 1200]);
 // Un PNG gris de ese ancho, con relleno detrás del final: el navegador lo pinta y por la red pesa lo que una portada de verdad
