@@ -25,6 +25,8 @@ function expandirPortada(c) {
 // Nuestra copia de una portada de Cover Art Archive se llama como el disco en MusicBrainz (36 letras): con eso se sabe dónde está la original. Las demás se llaman con otra clave
 const originalDe = (id, lado) => id.length === 36 ? urlImagen("cover_art_archive", id, IMAGENES.cover_art_archive[lado]) : null;
 const deCasa = u => deImagen(u)?.origen === "propia", deCAA = u => u.startsWith(new URL(IMAGENES.cover_art_archive.direccion).origin), esDeezer = u => deImagen(u)?.origen === "deezer", esLigera = u => /^img\//.test(u || "") || !!deImagen(u);
+// Nuestras portadas se conocen por su carpeta, igual que en sw.js: vale también cuando la web se prueba en otra dirección
+const esCopiaPropia = u => /\/portadas-\d+\//.test(u);
 // Solo se piden fotos de estos servidores o de esta web (N9.102-4.2): una de una revista sin copia llegó a pesar 836 KB; el disco sale con su hueco
 function imagenPermitida(u) {
   if (!u || !/^https?:\/\//i.test(u)) return u || null;

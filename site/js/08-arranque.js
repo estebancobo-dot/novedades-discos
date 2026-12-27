@@ -383,7 +383,7 @@ if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) navigat
   navigator.serviceWorker.controller?.postMessage({ guardar: performance.getEntriesByType("resource").map(r => r.name).filter(u => u.startsWith(location.origin) || deCAA(u)) }), { once: true });
 // Las fotos ya no pasan por sw.js (mensaje 668): con la pantalla quieta se le dice cuáles han llegado y las guarda sacándolas de la memoria del navegador
 if ("serviceWorker" in navigator && window.PerformanceObserver) { let l = [], tic = 0; const mandar = () => { tic = 0; if (l.length) navigator.serviceWorker.controller?.postMessage({ guardar: l.splice(0) }); };
-  new PerformanceObserver(es => { if (!navigator.serviceWorker.controller) return; for (const e of es.getEntries()) if (e.initiatorType === "img" && /\/portadas-\d+\//.test(e.name) && e.transferSize) l.push(e.name);
+  new PerformanceObserver(es => { if (!navigator.serviceWorker.controller) return; for (const e of es.getEntries()) if (e.initiatorType === "img" && esCopiaPropia(e.name) && e.transferSize) l.push(e.name);
     if (l.length) tic ||= setTimeout(() => alVagar(mandar), 1200); }).observe({ type: "resource", buffered: true });
   addEventListener("pagehide", mandar); }
 if ("serviceWorker" in navigator) { let ya = false; const poner = () => { if (!ya) { ya = true; navigator.serviceWorker.register("sw.js").catch(() => {}); } }; addEventListener("load", poner); setTimeout(poner, 5000); }
