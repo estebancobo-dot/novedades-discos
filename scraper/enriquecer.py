@@ -22,7 +22,7 @@ from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .fusion import fusionar_etiquetas_extra
 from .http import Navegador, guardar_json
 from .musicbrainz import artistas_conocidos
-from .portada_buscada import portada_de_bandcamp, portada_de_resena
+from .portada_buscada import portada_de_bandcamp, portada_de_resena, revisar_la_de_resena
 from .punto_control import registrar, volcar_unidades
 from .resenas import fusionar_resenas, leer_agregador
 from .servicios import Extras, aplicar_intervalo_con_clave, completar_con_deezer, poner_deezer, quitar_deezer
@@ -117,6 +117,8 @@ class Enriquecedor:
 
     def buscar_portada(self, d: dict) -> None:
         """J1: la carátula de la página de su reseña; a todos, también a los que ya tienen género (N9.576). Si no, la de Bandcamp (N9.596)."""
+        if self.cfg.get("portada_de_resena", True):
+            revisar_la_de_resena(d, self.nav, self.roles, self.ex.cache, int(self.cfg.get("portada_resena_dias", 180)))
         if not d.get("portada") and not (d.get("deezer") or {}).get("portada") and self.cfg.get("portada_de_resena", True):
             pr = portada_de_resena(d, self.nav, self.roles, self.ex.cache, int(self.cfg.get("portada_resena_dias", 180)))
             if pr:
