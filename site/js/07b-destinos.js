@@ -1,0 +1,102 @@
+"use strict";
+// Adónde lleva cada cosa que se toca, en cualquier pantalla, y cómo se deja preparada antes de tocarla (mensaje 693).
+// Script clásico (no módulo): comparte el ámbito global con los demás de site/js/ (se cargan en este orden desde index.html); N9.110.
+
+// UNA tabla: qué se toca → { disco } o { cambia }, lo que cambia en `estado` al ir allí. Las mismas funciones (IR) las usa quien navega (irArtista, irSello…), así que lo que se prepara es lo que se abre.
+// Un enlace nuevo que no esté aquí lo descubre tests/e2e/pantallas/precarga.spec.cjs
+const DESTINOS = [
+  ["#fAnterior, #fSiguiente", e => ({ disco: NAV_FICHA[NAV_FICHA.indexOf(FICHA_ABIERTA) + (e.id === "fSiguiente" ? 1 : -1)] })],
+  ["[data-ir-artista]", e => IR.artista(e.dataset.irArtista)], ["#sugerencias [data-artista]", e => IR.artista(e.dataset.artista)],
+  ["#fichaArtista, [data-migas-artista]", () => IR.artista(POR_ID[FICHA_ABIERTA]?.artista)],
+  ["[data-ir-sello]", e => IR.sello(e.dataset.irSello)], ["#sugerencias [data-sello]", e => IR.sello(e.dataset.sello)], ["#fichaSello", () => IR.sello(POR_ID[FICHA_ABIERTA]?.sello)],
+  ["[data-sub-pagina]", e => IR.sub(e.dataset.subPagina)], ["[data-filtro-sub]", e => IR.sub(e.dataset.filtroSub)], [".genero[data-sub]", e => IR.sub(e.dataset.sub)],
+  ["[data-ir-lista]", e => IR.lista(e.dataset.irLista, e.dataset.anio)],
+  [".ver-todo[data-ver]", e => JSON.parse(e.dataset.ver)], ["button[data-semana]", e => ({ desde: e.dataset.semana, hasta: e.dataset.hasta })],
+  ["#familias [data-f]", e => IR.familia(e.dataset.f)], ["[data-rapido]", e => IR.rapido(e.dataset.rapido)], ["button[data-desde]", e => IR.fechas(e.dataset.desde, e.dataset.hasta)],
+  ["[data-lista-clase]", e => ({ listaClase: e.dataset.listaClase })], [".periodos [data-periodo]", e => IR.periodo(e.dataset.periodo)], ["[data-puesto-anio]", e => () => ponerSeccion("mejor", { anio: e.dataset.puestoAnio })],
+  ["[data-indice]", e => ({ generos: e.dataset.indice })], [".cal-dia[data-dia]", e => ({ diaCal: e.dataset.dia })], ["[data-vista-prox]", e => ({ vistaProx: e.dataset.vistaProx === "esperados" ? "esperados" : "" })],
+  ["#calAnt, #calSig", e => ({ mesCal: e.dataset.mes })], ["[data-buscar]", e => ({ ...sinFiltros(), q: e.dataset.buscar, orden: "fecha" })],
+  ["[data-destino]", e => () => ponerSeccion(e.dataset.destino)],
+  [".tarjeta[data-id], .abre-ficha[data-id], #sugerencias [data-id]", e => ({ disco: e.dataset.id })], ["[data-abrir]", e => ({ disco: e.dataset.abrir })],
+];
+const QUE_SE_TOCA = DESTINOS.map(([s]) => s).join(",");
+function destinoDe(donde) {
+  const e = donde?.closest?.(QUE_SE_TOCA); if (!e || e.disabled) return null;
+  const x = DESTINOS.find(([s]) => e.matches(s))[1](e); if ("disco" in x) return x.disco ? x : null;
+  return { cambia: typeof x === "function" ? x : () => Object.assign(estado, x) };
+}
+// `f` como si ya se estuviera allí. Todo en el acto: al volver, `estado` es el de la pantalla que se ve
+function comoSi({ cambia }, f) {
+  const antes = { ...estado, subs: new Set(estado.subs) };
+  try { estado.tandas = 1; cambia(); return f(); } finally { for (const k in estado) if (!(k in antes)) delete estado[k]; Object.assign(estado, antes); }
+}
+// Lo siguiente que hay que bajar para pintar la pantalla (una promesa), o null si ya está todo
+function loQueFalta() {
+  if (estado.artista) return artistaDe(estado.artista) === undefined ? datosArtista(estado.artista) : null;
+  if (enListas()) return faltanListas();
+  if (estado.generos === "sellos") return NOMBRES && SELLOS.fotos ? null : Promise.all([cargarNombres(), cargarFotosSellos()]);
+  if (!necesitaCompleto()) return null;
+  if (!perezosaPosible()) return Promise.all([sobraInicio() ? null : cargarInicio(), cargarNecesario()]);
+  return pasoPerezosa(0);
+}
+// ¿se puede preparar sin que nadie lo haya tocado? Lo que ya está bajado (solo faltan sus fotos) y lo que pesa unos pocos KB. Un género grande o un mes entero, solo al acercar el dedo
+function esLigero() {
+  if (estado.artista || estado.generos || enListas() || !necesitaCompleto()) return true;
+  if (INICIO_PENDIENTE && !sobraInicio()) return false;
+  if (bastaTop() || (estado.sello && bastaBuscar()) || (perezosaPosible() && listaParcialValida())) return true;
+  const k = clavesGenero(); return k.length === 1 && soloGeneros() && (DATOS.cuentas[k[0]]?.[HOY.slice(0, 4)] || 0) <= DISCOS_LIGEROS;
+}
+const DISCOS_LIGEROS = 300;      // unos 15 KB
+// El HTML de lo primero que se verá, hecho con las mismas piezas que la pantalla: de ahí salen sus fotos, con el mismo tamaño que se va a enseñar
+function loPrimero(n) {
+  if (estado.generos === "sellos") return NOMBRES ? NOMBRES.s.slice(0, n).map(x => caraSello(x.nombre)).join("") : "";
+  if (estado.generos) return Object.values(DATOS.familias)[0].grupos.flatMap(g => g.subs).slice(0, n).map(x => caraGenero(x.id)).join("");
+  if (enListas() && !estado.lista) return (listaDe(estado.anio)?.l || []).slice(0, n / 2).map(caraLista).join("") + primerasDeMejor().map(([d, x]) => portadaHTML(d, false, x)).join("");
+  if (enListas()) { const l = listaDe(`${estado.anio}-${estado.lista}`); if (!l) return ""; const { ds, caras } = discosDeLista(l, /^suma(-|$)/.test(estado.lista)); return mosaico(caras, TAMANOS_MOSAICO) + ds.slice(0, n).map(d => tarjeta(d)).join(""); }
+  if (estado.orden === "mejor") return primerasDeMejor().map(([d, x]) => portadaHTML(d, false, x)).join("");
+  const lista = DATOS.discos.filter(d => pasa(d));
+  if (estado.artista) { const x = quienEs(estado.artista, artistaDe(estado.artista)); return x.homonimos.length > 1 ? "" : fotoArtista(x, estado.artista, [...lista, ...artistaDe(estado.artista)?.d || []].map(d => { if (POR_ID[d.id]) return POR_ID[d.id]; const c = { ...d }; normalizar([c]); return c; }).sort((a, b) => b.fecha.localeCompare(a.fecha))); }
+  if (estado.orden === "calendario") {
+    if (estado.vistaProx === "esperados") return ordenFama(lista.filter(d => d.fecha > HOY)).slice(0, n).map((d, i) => i ? tarjeta(d) : heroe(d)).join("");
+    if (estado.diaCal) return lista.filter(d => d.fecha === estado.diaCal && d.fecha_exacta !== false).slice(0, n).map(d => tarjeta(d)).join("");
+    const mes = estado.mesCal || HOY.slice(0, 7), dias = new Map(); for (const d of lista) if (d.fecha.startsWith(mes) && d.fecha_exacta !== false) { if (!dias.has(d.fecha)) dias.set(d.fecha, []); dias.get(d.fecha).push(d); }
+    return masEsperados(lista).slice(0, n).map(d => tarjeta(d)).join("") + [...dias.values()].map(caraDia).join("");
+  }
+  if (VISTA === "tabla") return tablaDiscos(lista, estado.tabla || { campo: "fecha", dir: "desc" }).orden.slice(0, 3 * n).map(d => portadaHTML(d, false, "48px")).join("");
+  if (enPortada()) { const s = lista.filter(d => d.fecha <= HOY), k = s.reduce((x, d) => d.fecha > x ? d.fecha : x, ""); return k ? rejillaFama(ordenFama(s.filter(d => d.fecha >= lunes(k))), MIN_ESTA_SEMANA, true) : ""; }
+  return cabeceraActual() + ordenDeLista()(lista).slice(0, n).map(d => tarjeta(d)).join("");
+}
+const PREPARADOS = new Set();      // lo que ya se ha preparado no se vuelve a mirar
+async function preparar(donde, visto = false) {
+  const a = destinoDe(donde); if (!a || !DATOS || !navigator.onLine) return;
+  const k = a.disco ? "disco " + a.disco : VISTA + comoSi(a, urlEstado); if (PREPARADOS.has(k) || (visto && !a.disco && !comoSi(a, esLigero))) return;
+  PREPARADOS.add(k); if (a.disco) return adelantarFicha(a.disco);
+  for (let i = 0, p; i < 6 && (p = comoSi(a, loQueFalta)); i++) await p;
+  await new Promise(alVagar);
+  const n = EN_MOVIL.matches ? 6 : 12, l = fotosDe(comoSi(a, () => loPrimero(n))).slice(0, 8 * n);
+  if (visto) { FOTOS.previas.push(...l.map(f => ({ ...f, k }))); revisarFotos(); } else l.forEach(prepararFoto);
+}
+// Al apoyar el dedo, al pasar el ratón o al llegar con el teclado. Lo que pesa espera un momento: quien apoya el dedo para bajar no lo pide (el navegador avisa con `pointercancel`)
+let esperaToque = 0;
+const alAcercarse = e => { const a = DATOS && destinoDe(e.target); clearTimeout(esperaToque); if (!a) return;
+  if (e.type === "pointerdown" && e.pointerType !== "mouse" && (a.disco || comoSi(a, esLigero))) preparar(e.target); else esperaToque = setTimeout(() => preparar(e.target), 60); };
+for (const ev of ["pointerdown", "mouseover", "focusin"]) document.addEventListener(ev, alAcercarse, { passive: true });
+document.addEventListener("pointercancel", () => clearTimeout(esperaToque), { passive: true });
+// Con la pantalla quieta, lo que se ve: el detalle de los discos, los datos y la foto de los artistas, las primeras fotos de cada pestaña… sin quitar sitio a las fotos de la pantalla.
+// Con mala conexión o ahorro de datos, nada: solo al tocar
+const A_LA_VISTA = 24;      // como mucho en cada parada
+let QUIETA = 0, VUELTA = 0;
+const alQuedarQuieta = () => { VUELTA++; for (const f of FOTOS.previas) PREPARADOS.delete(f.k); FOTOS.previas = [];      // se ha movido o ha cambiado de pantalla: lo que no dio tiempo ya no va delante
+  LISTO_LO_VISTO = false; clearTimeout(QUIETA); QUIETA = setTimeout(prepararLoVisto, 200); };
+async function prepararLoVisto() {
+  if (!DATOS || document.hidden || !conexionRapida() || redLenta()) return;
+  const v = VUELTA; await fotosVistas(false); await new Promise(alVagar); if (v !== VUELTA) return;
+  // primero lo que se ve y luego lo que asoma en la media pantalla siguiente, de cuatro en cuatro
+  const l = []; for (const e of ($("#ficha").open ? $("#ficha") : document.body).querySelectorAll(QUE_SE_TOCA)) { const r = e.getBoundingClientRect();
+    if (r.width && r.bottom > 0 && r.top < innerHeight * 1.5 && r.right > 0 && r.left < innerWidth) l.push([r.top > innerHeight ? 1 : 0, e]); }
+  l.sort((a, b) => a[0] - b[0]); const tope = PREPARADOS.size + A_LA_VISTA;
+  while (l.length && PREPARADOS.size < tope) { await Promise.all(l.splice(0, 4).map(([, e]) => preparar(e, true).catch(() => {}))); if (v !== VUELTA) return; }
+  LISTO_LO_VISTO = true; revisarFotos();
+}
+addEventListener("scroll", alQuedarQuieta, { passive: true, capture: true });
+for (const caja of ["#contenido", "#ficha", "#sugerencias"]) new MutationObserver(alQuedarQuieta).observe($(caja), { childList: true });

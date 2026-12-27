@@ -199,10 +199,20 @@ function dejarCapa() {
 let VOLVIENDO_CAPA = false;
 const pasoFiltro = () => { if (!CAPA) nuevoPaso(); };      // cada filtro u orden elegido fuera de una hoja es una pantalla: «atrás» lo deshace
 
+// Lo que cambia en `estado` al ir a cada sitio. Lo usan quien navega (irArtista, irSello…) y quien lo prepara antes de tocarlo (07b-destinos.js)
+const IR = {
+  artista: artista => ({ ...sinFiltros(), milista: false, orden: "fecha", artista, discoTipo: "", discoOrden: "nuevo", discoQ: "", discografiaEntera: "" }),
+  sello: sello => ({ ...sinFiltros(), milista: false, orden: "fecha", sello }),
+  sub: s => ({ ...sinFiltros(), milista: false, orden: "fecha", subs: new Set([s]) }),
+  lista: (lista, anio = estado.anio) => ({ ...sinFiltros(), milista: false, orden: "mejor", periodo: "listas", anio: String(anio), lista }),
+  familia: familia => ({ familia, generos: false, subs: familia === "todas" ? estado.subs : new Set([...estado.subs].filter(s => s === SIN_SUB || SUB[s]?.familias?.includes(familia))) }),
+  periodo: periodo => ({ ...(periodo === "listas" ? { ...sinFiltros(), familia: estado.familia } : {}), periodo }),      // los demás filtros son de discos, no de listas
+  fechas: (desde, hasta) => ({ desde, hasta, tandas: 1, orden: estado.orden === "mejor" ? "fecha" : estado.orden }),      // en «Lo mejor» manda el año, no las fechas
+  rapido: r => { const [, desde, hasta] = rangosRapidos().find(x => x[0] === r); return { ...IR.fechas(desde, hasta), destacados: false }; },      // también si ya era ese: «Todas» es todo
+};
 function irArtista(nombre) {
   nuevoPaso();
-  Object.assign(estado, sinFiltros(), { milista: false, orden: "fecha", artista: nombre,
-    discoTipo: "", discoOrden: "nuevo", discoQ: "", discografiaEntera: "" });
+  Object.assign(estado, IR.artista(nombre));
   FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
   mostrar();
 }
@@ -215,11 +225,13 @@ function irSeccion(s, cambios) {
   if (enSuLista) { NAV.sitio = null; scrollTo(0, 0); return; }
   nuevoPaso(); FOCO_SECCION = true;
   if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }
-  const lista = !cambios && NAV.listas[s], lang = estado.lang;
-  leerURL(lista ? lista.url : ""); estado.lang = lang; RANGO_PREVIO = null;
+  const lista = ponerSeccion(s, cambios); RANGO_PREVIO = null; mostrar(lista?.sitio);
+}
+function ponerSeccion(s, cambios) {
+  const lista = !cambios && NAV.listas[s], lang = estado.lang; leerURL(lista ? lista.url : ""); estado.lang = lang;
   if (!lista) Object.assign(estado, PROPIO[s], cambios);
   if (s === "mejor" && !DATOS.mejores?.[estado.anio]) estado.anio = anioPorDefecto();
-  mostrar(lista?.sitio);
+  return lista;
 }
 // N9.643: las listas de fin de año, dentro de «Lo mejor»: la elegida, o las de un año del que solo hay listas
 const enListas = () => seccionActual() === "mejor" && !estado.artista && (estado.periodo === "listas" || DATOS.mejores?.[estado.anio]?.tipo === "listas");
@@ -418,7 +430,7 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
     // ficha (N9.94, F5): la portada «base» es EXACTAMENTE la que ya se ve en el listado (misma dirección, ya en la caché: sale pintada en el primer
     // fotograma); la grande (600 px) se pide detrás y entra con un fundido cuando está descodificada, no por franjas
     const lista = document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"] .portada img`);
-    const vista = lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc;
+    const ya = FOTOS.listas.get(urlGrande(url)), vista = ya?.complete && ya.naturalWidth > 0 ? urlGrande(url) : lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc;      // si la grande ya está bajada (07b-destinos.js), sale ella y no se pide otra
     const base = `<img class="base" src="${esc(vista || portadaMediana(d.portada || url))}" alt="" decoding="${vista ? "sync" : "async"}"`;
     if (d.portada && url !== d.portada) return `${vacia}${base}><img class="grande" src="${esc(urlGrande(url))}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
     if (vista) return `${vacia}${base}${alt} onerror="portadaFallida(this)">`;          // N9.526: el esqueleto aún no sabe la grande: la misma foto del listado, no otra versión

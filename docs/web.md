@@ -15,12 +15,14 @@ servidor: lo personal se guarda en el propio navegador (`localStorage`, prefijo 
 | `03-listado.js` | Novedades, tarjetas, Géneros, Mi música |
 | `04-vistas.js` | Tabla, Próximos, Lo mejor, listas de fin de año |
 | `05-artista.js` · `07-ficha.js` | Página de artista · ficha de disco |
-| `06-busqueda-datos.js` | Dirección ↔ filtros, buscador, panel de filtros, descarga de datos por trozos |
+| `00-tanstack-query.js` | TanStack Query 5.108.11 (MIT, sin tocar): pide cada fichero de datos una sola vez y lo guarda |
+| `06-busqueda-datos.js` | Dirección ↔ filtros, buscador, panel de filtros, descarga de datos por trozos (`pedirDatos`, `tengo`) |
+| `07b-destinos.js` | Adónde lleva cada cosa que se toca y cómo se prepara antes |
 | `08-arranque.js` | Todos los botones, arranque, «atrás», foto de la pantalla para recargar |
 | `09-novedades-artistas.js` | Avisos (datos antiguos, discos nuevos de tus artistas), pegar una lista de artistas |
 | `site/sw.js` | Caché en el móvil (versión 21) |
 
-Los 9 ficheros son scripts normales con `defer` y comparten variables globales: el orden importa (no son módulos). Al publicar, `scripts/comprimir_codigo.sh` (esbuild) les quita comentarios: 146 → 93 KB.
+Los 11 ficheros son scripts normales con `defer` y comparten variables globales: el orden importa (no son módulos). Al publicar, `scripts/comprimir_codigo.sh` (esbuild) les quita comentarios: 146 → 93 KB.
 
 ### Datos que pide (22-dic: 18.362 discos)
 - `data/inicio.json`: 1.497 discos, 133 KB comprimido (tope 150, X160). `inicio_resto.json`: el resto de los primeros meses.
@@ -59,11 +61,17 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 ### Cómo se cargan las portadas
 1. `portadaHTML` (01-base.js:267) pone la dirección y los tamaños: copia de Cover Art Archive 400/800, copia de revistas 200/600, Deezer 250/350/500 en WebP. Solo 4 servidores permitidos (`imagen_hosts` en
    `data/presupuesto_rendimiento.yaml`); una portada de revista sin copia propia no se pide.
-2. Una sola reserva para todas las pantallas (`pedirFotos`, `02-portadas.js`, N9.635): 24 a la vez (N9.637; con 48 la bajada iba a tirones); primero las que se ven, luego las que vienen al bajar (90 al abrir, 360 desde que se baja), después lo que se dejó atrás y, con el móvil parado, el principio de las otras pestañas. Siempre la foto que se va a enseñar, nunca otra más pequeña (mensaje 535). Con mala conexión o ahorro de datos, solo al bajar.
+2. Una sola reserva para todas las pantallas (`pedirFotos`, `02-portadas.js`, N9.635): 24 a la vez de cada web, para que Deezer no frene a las nuestras (N9.637); primero las que se ven, luego las que vienen al bajar (12 hasta preparar lo que se puede tocar, 90 después, 360 desde que se baja) y lo que se dejó atrás. Siempre la foto que se va a enseñar, nunca otra más pequeña (mensaje 535). Con mala conexión o ahorro de datos, solo al bajar.
    Lo vigila `tests/e2e/huecos.cjs`: 18 pantallas a 1.000, 3.000 y 9.000 px/s, en cada subida y en la web publicada. Sin la reserva, 75 % de huecos en un mes a 9.000 px/s; con ella, 0. También 20 s seguidos por Country entero, con las de Deezer: 41–69 % en el peor tramo antes, 0–8 ahora.
 3. Las tarjetas no se quitan al bajar. Hasta 400 imágenes se reutilizan entre pantallas.
 4. Mientras llega se ve el color medio (`tono`), solo si hay copia propia. En la segunda visita, las propias salen de la caché del móvil (`sw.js`, tope 3.000).
 5. Al recargar o volver desde otra web sigue en pantalla lo de antes hasta que la página nueva está en su sitio y con sus fotos (0,9 s como mucho): hoja `espera.css` con `blocking="render"`, que `sw.js` tarda en dar y el guion de `index.html` quita. `sw.js` guarda también las fotos de Cover Art Archive: sin eso, un solo disco sin copiar hacía esperar a toda la pantalla (136 ms en lugar de 900). Ocultar la página no sirve: deja un fotograma en blanco. Sin trabajador de la web sale la última pantalla guardada (`nd:foto`).
+
+### Preparar antes de tocar (mensaje 693, 27-dic)
+Todo `data/*.json` pasa por TanStack Query: un fichero bajado no se pide otra vez mientras la web está abierta (antes, nueve cachés a mano). `DESTINOS` (07b) es la única tabla de qué se toca y adónde lleva;
+la usan el toque y la preparación. Con la pantalla quieta 0,2 s se preparan hasta 24 destinos a la vista (disco, artista, sello, género pequeño, lista, pestañas): sus datos y sus primeras fotos, hechas con las
+mismas piezas que la pantalla. Lo que pesa (un género grande, un mes), al acercar el dedo. Con mala red o ahorro de datos, solo al tocar. Un enlace nuevo sin destino pone en rojo `precarga.spec.cjs`;
+`enlaces.cjs` mide los 32 enlaces como una persona. Descartados: ForesightJS (en táctil da lo que ya da el navegador), quicklink e instant.page (solo páginas enteras).
 
 ### Reglas de diseño que se siguen
 - Letra de 13 px o más; controles de 44 px con pantalla táctil, nunca menos de 24; contraste 4,5:1 en texto y 3:1 en bordes de campos (`--borde-campo`); foco visible de 2 px.
@@ -364,13 +372,9 @@ Por orden de importancia:
 
 1. **La parte que parpadeaba estaba apagada en las pruebas.** Hasta el 22-dic la web miraba si la abría un robot (`navigator.webdriver`) y, si era así, no vaciaba ni rellenaba las tarjetas
    lejanas. Lo quitó el commit `34a065857` (línea borrada: `const VENTANA = … && (!navigator.webdriver || !!window.__VENTANA)`). web.mjs y publicada.cjs probaban otra web.
-   **Quedan dos restos**: el esqueleto de la ficha (`site/js/07-ficha.js:292`) y el fundido entre pantallas (`site/js/01-base.js:89`). publicada.cjs, vitales.cjs y revision_pantallas.cjs
-   no encienden ninguno, así que siguen sin ver la ficha como la ve una persona.
 2. **Las fotos de fuera llegan al instante.** Toda imagen externa se cambia por un punto de 1×1 sin espera (:69-81; otra vez en :88, :960, :1011, :1091 y :3158). En web.mjs ninguna
    prueba retrasa una foto: solo retrasa datos (:2466, :2753, :2770, :3135, :3159).
-3. **Las fotos propias salen del disco local, sin red.** El servidor de prueba (:21-28) no tiene retraso. `fluidez.cjs` sí simula la red, pero solo frena las propias en la carga fría y la
-   recarga (`abrir(true)`, `fluidez.cjs:152`). En ficha, artista, volver, scroll y buscador usa `abrir(false)` (`:164, :183, :193, :202, :211`). Desde que se copian las portadas a la
-   web, la medida de scroll es **más fácil que antes**: hoy las 60 primeras de la portada son todas propias o sin foto.
+3. **Las fotos propias salen del disco local, sin red.** `fluidez.cjs` solo las frena en la carga fría y la recarga.
 4. **Se mira cuando ya ha terminado todo.** 54 veces se espera a que no haya red (`networkidle`) y 237 veces un tiempo fijo. fluidez espera entre 1,2 y 2,5 s antes de hacer scroll
    (`:164, :183, :193`); publicada, 2,5 s (`publicada.cjs:30`). La espera es justo lo que ve el usuario.
 5. **Las pruebas de rapidez empiezan tarde.** X55 pone el 4G después de cargar y esperar 1,5 s (:1672-1676); X54 espera 2,5 s con los datos ya bajados (:1655).
@@ -380,10 +384,8 @@ Por orden de importancia:
 8. **Se mide y no se exige.** fluidez calcula el tiempo hasta tener la lista y el LCP de la recarga, pero no tienen tope: solo cuenta el LCP de la carga fría (`fluidez.cjs:262`).
 9. **Topes y casos cambiados para que pasara.** El 21-dic X53, X55 y X29 pasaron a mirar solo portadas propias o a esperar a la imagen (:1642, :1677-1678, :1807). El motivo era razonable
    (no depender de la red), pero se quedó sin probar el caso malo: la foto de fuera.
-10. **La caché de la web está bloqueada** en casi todos los bloques (`serviceWorkers: 'block'`; excepciones :1720, :1739, :1752, :1803): la segunda visita real no se prueba.
-11. **La que mira la web real llega tarde y no mira fotos**: corre después de publicar, deja las imágenes fuera de la cuenta (`publicada.cjs:23`) y va con la red rápida de GitHub.
-12. **La que sí lo veía no la lanza nadie.** `revision_pantallas.cjs` ya encontró el 20-dic fotos en blanco hasta 3 s después de parar (así está escrito en N9.114), en unas 45
-    pantallas, con 4G y procesador lento. No tiene topes, sale siempre bien y guarda en una carpeta fija (`:14`).
+10. **La caché de la web está bloqueada** en casi todos los bloques (`serviceWorkers: 'block'`): la segunda visita la prueba `sw.cjs`.
+11. **La que mira la web real llega tarde**: corre después de publicar y va con la red rápida de GitHub.
 
 Sin comprobar: es probable que el LCP no cuente las fotos de prueba, por ser de 1×1 u 8×8 píxeles, y que por eso salga tan bajo (284-624 ms en el yaml, `:67`).
 

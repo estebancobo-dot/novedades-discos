@@ -2,6 +2,19 @@
 // Estado <-> URL, filtrado, buscador y panel de filtros, y carga de datos por años / inicio / artista.
 // Script clásico (no módulo): comparte el ámbito global con los demás de site/js/ (se cargan en este orden desde index.html); N9.110.
 
+// ------------------------------------------------------------ la caché de datos
+// Mensaje 693: todo `data/*.json` pasa por aquí. TanStack Query (00-tanstack-query.js) lo pide una vez, aunque lo quieran varios a la vez, y ya no vuelve a pedirlo mientras la web esté
+// abierta; si falla la conexión, un segundo intento. Sustituye a nueve cachés hechas a mano, cada una con sus reglas. De una visita a otra lo guarda sw.js
+const CLIENTE = new TanStackQuery.QueryClient({ defaultOptions: { queries: { staleTime: "static", gcTime: Infinity, networkMode: "always", structuralSharing: false,
+  retry: (n, e) => !n && !e.estado && navigator.onLine, retryDelay: 400 } } });
+async function bajar(u, vacio, priority = "auto") {      // `vacio`: lo que vale un fichero que no existe (404), si eso no es un fallo
+  const r = await fetch(u, { priority }); if (r.status === 404 && vacio !== undefined) return vacio;
+  if (!r.ok) throw Object.assign(new Error(r.status), { estado: r.status }); return r.json();
+}
+// `alLlegar`: qué se hace con ello una sola vez (lo que devuelva es lo que queda guardado); `leer`: otra manera de bajarlo
+const pedirDatos = (u, { vacio, alLlegar = x => x, leer = () => bajar(u, vacio) } = {}) => CLIENTE.query({ queryKey: [u], queryFn: async () => alLlegar(await leer()) ?? true });
+const tengo = u => CLIENTE.getQueryData([u]);
+
 // ------------------------------------------------------------ estado <-> URL
 function leerURL(de = location.search) {      // `de`: la dirección de una lista guardada (irSeccion)
   const p = new URLSearchParams(de.startsWith("?") ? de : "");
@@ -127,25 +140,23 @@ function filtrarSubs() {
 
 // N9.491: los nombres de artistas (del más al menos conocido) y sellos están en data/nombres.json, que se pide al tocar el buscador; los títulos, en
 // data/titulos.json, solo cuando lo escrito no aparece en ningún sitio (una errata). Ninguna búsqueda baja ya los años enteros por eso (eran 1,7 MB).
-let NOMBRES = null, NOMBRES_PROMESA = null, TITULOS = null, TITULOS_PROMESA = null;
+let NOMBRES = null, TITULOS = null;
 const PARECIDOS = new Map();                    // búsqueda normalizada → [{ a } | { s } | { d }]: lo más parecido, ya calculado
 const filaNombre = x => { const [nombre, n] = typeof x === "string" ? [x, 1] : x; return { nombre, n, t: norm(nombre) }; };      // con un solo disco, el fichero trae solo el nombre
-const cargarNombres = () => NOMBRES_PROMESA ??= pedirJSON("data/nombres.json").then(x => { NOMBRES = { a: x.a.map(filaNombre), s: x.s.map(filaNombre) }; }).catch(() => { NOMBRES_PROMESA = null; });      // sin él, los de los discos ya cargados
+const cargarNombres = () => pedirDatos("data/nombres.json", { alLlegar: x => { NOMBRES = { a: x.a.map(filaNombre), s: x.s.map(filaNombre) }; } }).catch(() => {});      // sin él, los de los discos ya cargados
 // N9.563: canciones con una palabra que empieza así: [título, id del disco, artista], la más oída primero (data/canciones/<clave>.json, unos 15 KB)
-const CANCIONES = new Map();
+const urlCanciones = q => `data/canciones/${claveBuscar(q)}.json`;
 function cargarCanciones(q) {
-  const k = claveBuscar(q); if (!k || !DATOS.buscar.canciones || Array.isArray(CANCIONES.get(k))) return Promise.resolve();
-  if (!CANCIONES.has(k)) CANCIONES.set(k, fetch(`data/canciones/${k}.json`).then(r => { if (r.status === 404) return []; if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(x => { CANCIONES.set(k, x.map(([c, id, a]) => ({ c, id, a, t: norm(c), ta: norm(a) }))); }).catch(() => { CANCIONES.delete(k); }));      // sin él, se busca sin canciones
-  return CANCIONES.get(k);
+  if (!claveBuscar(q) || !DATOS.buscar.canciones) return Promise.resolve();
+  return pedirDatos(urlCanciones(q), { vacio: [], alLlegar: x => x.map(([c, id, a]) => ({ c, id, a, t: norm(c), ta: norm(a) })) }).catch(() => {});      // sin él, se busca sin canciones
 }
 function cancionesDe(q, maximo) {
-  const l = CANCIONES.get(claveBuscar(q)), palabras = q.split(" "); if (!Array.isArray(l) || q.length < 3) return [];
+  const l = tengo(urlCanciones(q)), palabras = q.split(" "); if (!Array.isArray(l) || q.length < 3) return [];
   const res = [];
   for (const x of l) { let r = rango(x.t, q, palabras); if (r === 9 && palabras.length > 1 && palabras.some(p => empiezaPalabra(x.t, p)) && palabras.every(p => empiezaPalabra(x.t, p) || empiezaPalabra(x.ta, p))) r = 3; if (r < 9) res.push({ x, r }); }
   return res.sort((a, b) => a.r - b.r).slice(0, maximo);      // (a igualdad, el orden del fichero: la más oída)
 }
-const cargarTitulos = () => TITULOS_PROMESA ??= pedirJSON("data/titulos.json").then(x => { TITULOS = x.map(t => ({ t })); }).catch(() => { TITULOS_PROMESA = null; });
+const cargarTitulos = () => pedirDatos("data/titulos.json", { alLlegar: x => { TITULOS = x.map(t => ({ t })); } }).catch(() => {});
 function nombresDe() {
   if (NOMBRES) return NOMBRES;
   const cuenta = campo => { const m = new Map(); for (const d of DATOS.discos) if (d[campo]) m.set(d[campo], (m.get(d[campo]) || 0) + 1); return [...m].sort((x, y) => y[1] - x[1]).map(filaNombre); };
@@ -275,7 +286,7 @@ function elegirSugerencia(li) {
 
 function irSello(nombre) {
   nuevoPaso(); $("#q").value = "";
-  Object.assign(estado, sinFiltros(), { milista: false, orden: "fecha", sello: nombre });
+  Object.assign(estado, IR.sello(nombre));
   mostrar();
 }
 
@@ -401,12 +412,11 @@ function avisarFallo() {      // solo se repinta si cambia: la capa es un aviso 
   if (f !== AVISO_FALLO.hay) { AVISO_FALLO.hay = f; if (typeof pintarAvisos === "function") pintarAvisos(); }
 }
 function reintentarCarga() {
-  if (FALLOS.has("resto") && !COMPLETO) { RESTO_PENDIENTE = true; RESTO_PROMESA = null; }
-  if (FALLOS.has("inicio") && !COMPLETO) { INICIO_PENDIENTE = true; INICIO_PROMESA = null; }
+  if (FALLOS.has("resto") && !COMPLETO) RESTO_PENDIENTE = true;
+  if (FALLOS.has("inicio") && !COMPLETO) INICIO_PENDIENTE = true;
   FALLOS.clear(); TOP_FALLA.clear(); GENERO_FALLA = MES_FALLA = MIAS_FALLA = false;
   avisarFallo(); actualizar();
 }
-const ANIOS = new Map();                 // año → promesa de su archivo (o true si ya está)
 function normalizar(ds) {          // índice ligero (U6): portadas abreviadas y valores por defecto omitidos
   for (const d of ds) {
     d.portada = imagenPermitida(expandirPortada(d.portada)); d.portada_alt = imagenPermitida(expandirPortada(d.portada_alt));
@@ -417,14 +427,13 @@ function normalizar(ds) {          // índice ligero (U6): portadas abreviadas y
   }
 }
 const todosLosAnios = () => Object.keys(DATOS.anios || {}).sort();
-const anioCargado = a => ANIOS.get(a) === true;
+const urlAnio = a => `data/anio/${a}.json`, anioCargado = a => tengo(urlAnio(a)) === true;
 // N9.96 (f): el JSON de un año (2,3–2,6 MB) se leía con r.json() en el hilo principal: 54–90 ms de una sola tarea. Ahora lo lee y analiza un Worker (otro hilo)
 // y devuelve los discos en trozos de 250; cada trozo es una tarea corta del hilo principal. Sin Worker (o si falla) se lee como antes.
 const TRABAJO_ANIO = "onmessage=async e=>{try{const r=await fetch(e.data,{priority:'low'});if(!r.ok)throw new Error(r.status);const ds=(await r.json()).discos;for(let i=0;i<ds.length;i+=250)postMessage({d:ds.slice(i,i+250)});postMessage({fin:1})}catch(x){postMessage({err:String(x&&x.message||x)})}}";
 let URL_TRABAJO = null;
 function leerAnio(a, alLlegar) {
-  const u = `data/anio/${a}.json`;
-  const directo = () => fetch(u, { priority: "low" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(x => alLlegar(x.discos));
+  const u = urlAnio(a), directo = () => bajar(u, undefined, "low").then(x => alLlegar(x.discos));
   if (typeof Worker === "undefined" || typeof Blob === "undefined") return directo();
   return new Promise((ok, mal) => {
     let w, hecho = false;
@@ -437,29 +446,26 @@ function leerAnio(a, alLlegar) {
 }
 function cargarAnios(anios) {
   const faltan = anios.filter(a => !anioCargado(a) && !FALLOS.has(a));
-  for (const a of faltan) if (!ANIOS.has(a)) ANIOS.set(a, leerAnio(a, ds => {
+  return Promise.all(faltan.map(a => pedirDatos(urlAnio(a), { leer: () => leerAnio(a, ds => {
       normalizar(ds.filter(d => !POR_ID[d.id]));
       for (const d of ds) sumarDisco(d);   // se conservan los ya cargados
-    }).then(() => {
-      ANIOS.set(a, true);
+    }) }).then(() => {
       COMPLETO = todosLosAnios().every(anioCargado);
       if (COMPLETO) INICIO_PENDIENTE = RESTO_PENDIENTE = false;          // los años ya traen todos los discos del índice de inicio
-    }).catch(() => { ANIOS.delete(a); anotarFallo(a); }));         // sin él, se sigue con lo que hay
-  return Promise.all(faltan.map(a => ANIOS.get(a)));
+    }, () => anotarFallo(a))));         // sin él, se sigue con lo que hay
 }
 // N9.482: «Lo mejor» de un año sin más filtros que la familia son 100 discos ya elegidos (data/top/<año>-<familia>.json, ~10 KB): no hace falta el año entero.
 // Por mes, por semana, uno por artista, con otros filtros o con el panel abierto (cuenta todo el año) se pide el año, como siempre.
-const TOP_LISTO = new Set(); const TOP_FALLA = new Set();
+const TOP_FALLA = new Set(), urlTop = k => `data/top/${k}.json`;
 const claveTop = () => estado.anio + "-" + estado.familia;
 const bastaTop = () => estado.orden === "mejor" && !!DATOS.top_por_anio && !TOP_FALLA.has(claveTop()) && DATOS.mejores?.[estado.anio]?.tipo === "discos" && estado.periodo === "anio" && !estado.unoPorArtista
   && !estado.artista && !estado.q && !estado.sello && !estado.milista && !estado.notaMin && !estado.conResenas && !estado.misArtistas && !estado.pais && !estado.medio && !estado.subs.size
   && !estado.destacados && $("#panel").hidden;
 function cargarTop(k) {
-  return fetch(`data/top/${k}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(ds => { mezclarDiscos(ds, true); TOP_LISTO.add(k); }).catch(() => { TOP_FALLA.add(k); });      // sin él, el camino de siempre
+  return pedirDatos(urlTop(k), { alLlegar: ds => mezclarDiscos(ds, true) }).catch(() => { TOP_FALLA.add(k); });      // sin él, el camino de siempre
 }
 // N9.102-4.9: buscar pide data/buscar/<clave>.json (los discos con una palabra que empieza así; scraper/web/buscar.py) en vez de los años enteros (1,5 MB).
-const BUSCAR = new Map();                    // clave → promesa de su fichero (o true si ya está)
+const urlBuscar = k => `data/buscar/${k}.json`;
 function claveBuscar(q, corrientes = true) {      // la de la palabra más larga; las muy corrientes («the», «live»), solo si no hay otra; "" si todo está en otro alfabeto
   const c = DATOS.buscar; if (!c) return "";
   let mejor = "", largo = 0, comun = "", largoComun = 0;
@@ -473,22 +479,20 @@ function claveBuscar(q, corrientes = true) {      // la de la palabra más larga
 }
 function cargarBuscar(q) {
   const k = claveBuscar(q);
-  if (COMPLETO || BUSCAR.get(k) === true) return Promise.resolve();
+  if (COMPLETO || tengo(urlBuscar(k))) return Promise.resolve();
   if (!k) return cargarCompleto();
-  if (!BUSCAR.has(k)) BUSCAR.set(k, fetch(`data/buscar/${k}.json`).then(r => { if (r.status === 404) return []; if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(ds => { mezclarDiscos(ds, true); BUSCAR.set(k, true); }).catch(() => { BUSCAR.delete(k); anotarFallo("buscar"); return cargarCompleto(); }));      // sin él, el camino de siempre
-  return BUSCAR.get(k);
+  return pedirDatos(urlBuscar(k), { vacio: [], alLlegar: ds => mezclarDiscos(ds, true) }).catch(() => { anotarFallo("buscar"); return cargarCompleto(); });      // sin él, el camino de siempre
 }
 const largoBuscado = q => Math.max(0, ...norm(q).split(/\s+/).map(p => p.length));
 const hayCoincidencia = q => { const ps = norm(q).split(/\s+/).filter(Boolean); return DATOS.discos.some(d => casaPalabras(d, ps)); };
 // N9.491: buscar y filtrar por un sello salen de su trozo; si nada casa, de lo más parecido (cargarParecidos). Los años enteros, solo si el trozo falla o no lo hay
 const textoPedido = () => estado.q || estado.sello;
 const bastaBuscar = () => !!textoPedido() && !COMPLETO && !FALLOS.has("buscar") && !estado.artista && !estado.generos && !estado.milista && !!claveBuscar(textoPedido());
-const busquedaLista = () => BUSCAR.get(claveBuscar(textoPedido())) === true
+const busquedaLista = () => !!tengo(urlBuscar(claveBuscar(textoPedido())))
   && (!estado.q || largoBuscado(estado.q) < DATOS.buscar.letras || hayCoincidencia(estado.q) || PARECIDOS.has(limpiaBusqueda(estado.q)));
 const cargarBusqueda = () => { const q = estado.q; return Promise.all([cargarBuscar(textoPedido()), !q && estado.sello && cargarFichaSello(estado.sello)]).then(() => q && !COMPLETO && !hayCoincidencia(q) ? cargarParecidos(q) : undefined); };
 // N9.488: un género (subgéneros elegidos o familia) pide sus propios ficheros por año (data/genero/<clave>-<año>.json; scraper/web/generos.py), no los años enteros
-const GENERO = new Map(); let GENERO_FALLA = false;                    // «clave-año» → promesa de su fichero (o true si ya está)
+const urlGenero = (k, a) => `data/genero/${k}-${a}.json`; let GENERO_FALLA = false;
 const cuentasGenero = () => DATOS.cuentas ? Object.fromEntries(Object.entries(DATOS.cuentas).filter(([k]) => k.startsWith("s-")).map(([k, x]) => [k.slice(2), Object.values(x).reduce((s, n) => s + n, 0)])) : null;
 const sinMasFiltros = () => !estado.q && !estado.artista && !estado.generos && !estado.sello && !estado.milista && !estado.notaMin && !estado.conResenas && !estado.misArtistas && !estado.pais && !estado.medio && !estado.destacados;
 const soloSubs = () => !!DATOS.cuentas && estado.subs.size > 0 && estado.familia === "todas" && !estado.desde && !estado.hasta && estado.orden !== "mejor" && sinMasFiltros();
@@ -497,16 +501,12 @@ function clavesGenero() {          // de qué ficheros salen los discos de lo qu
   if (estado.subs.size && ($("#panel").hidden || soloSubs())) return [...estado.subs].map(s => "s-" + s);      // (el panel cuenta los demás subgéneros: necesita toda la familia)
   return estado.familia !== "todas" ? ["f-" + estado.familia] : [];
 }
-const generoListo = (k, a) => !DATOS.cuentas[k]?.[a] || GENERO.get(`${k}-${a}`) === true;
+const generoListo = (k, a) => !DATOS.cuentas[k]?.[a] || !!tengo(urlGenero(k, a));
 const anioListo = a => FALLOS.has(a) || anioTraido(a);
 function anioTraido(a) { if (anioCargado(a)) return true; if (porMeses() && (mesesTramo() || Object.keys(DATOS.meses)).every(m => m.slice(0, 4) !== a || mesListo(m))) return true; const ks = clavesGenero(); return ks.length > 0 && ks.every(k => generoListo(k, a)); }
 function cargarGenero(anios) {
-  return Promise.all(clavesGenero().flatMap(k => anios.filter(a => !generoListo(k, a)).map(a => {
-    const c = `${k}-${a}`;
-    if (!GENERO.has(c)) GENERO.set(c, fetch(`data/genero/${c}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(ds => { mezclarDiscos(ds, true); GENERO.set(c, true); }).catch(() => { GENERO.delete(c); GENERO_FALLA = true; }));
-    return GENERO.get(c);
-  }))).then(() => GENERO_FALLA ? cargarAnios(anios) : undefined);      // sin ellos, el camino de siempre
+  return Promise.all(clavesGenero().flatMap(k => anios.filter(a => !generoListo(k, a)).map(a =>
+    pedirDatos(urlGenero(k, a), { alLlegar: ds => mezclarDiscos(ds, true) }).catch(() => { GENERO_FALLA = true; })))).then(() => GENERO_FALLA ? cargarAnios(anios) : undefined);      // sin ellos, el camino de siempre
 }
 // N9.488: Mi música pide el fichero de cada artista guardado (data/artistas/<clave>.json lleva todos sus discos); si algo guardado no aparece ahí, los años enteros
 let MIAS_FALLA = false;
@@ -517,8 +517,8 @@ const cargarMias = () => Promise.all(artistasMios().filter(a => !ARTISTA_LISTO.h
   .then(() => { if (!miasListas() || Object.keys(MI_LISTA).some(faltaDisco)) MIAS_FALLA = true; });
 const cargarNecesario = (anios = aniosNecesarios()) => bastaMias() ? cargarMias() : bastaBuscar() ? cargarBusqueda() : bastaTop() ? cargarTop(claveTop()) : clavesGenero().length ? cargarGenero(anios) : mesesTramo() ? cargarTramo(mesesTramo(), anios) : cargarAnios(anios);
 // N9.115: un rango antiguo (un año, un mes) por fechas se baja mes a mes, del más reciente al más antiguo (data/mes/AAAA-MM.json): se ve al llegar el primero
-const MESES = new Map(); let MES_FALLA = false;
-const mesListo = m => !DATOS.meses?.[m] || anioCargado(m.slice(0, 4)) || MESES.get(m) === true;
+const urlMes = m => `data/mes/${m}.json`; let MES_FALLA = false;
+const mesListo = m => !DATOS.meses?.[m] || anioCargado(m.slice(0, 4)) || !!tengo(urlMes(m));
 const porMeses = () => !!DATOS.por_meses && !MES_FALLA && !clavesGenero().length;
 // un tramo corto (una semana, un mes, un día) sale solo de sus meses, unos 65 KB cada uno: antes esperaba al año entero (710 KB). null = no se puede o no compensa
 function mesesTramo() {
@@ -527,11 +527,7 @@ function mesesTramo() {
   return ms.length <= 4 ? ms : null;
 }
 const cargarTramo = (ms, anios) => Promise.all(ms.map(m => mesListo(m) || cargarMes(m))).then(() => MES_FALLA ? cargarAnios(anios) : undefined);
-function cargarMes(m) {
-  if (!MESES.has(m)) MESES.set(m, fetch(`data/mes/${m}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(x => { mezclarDiscos(x.discos, true); MESES.set(m, true); }).catch(() => { MESES.delete(m); MES_FALLA = true; }));      // sin él, el año entero, como siempre
-  return MESES.get(m);
-}
+const cargarMes = m => pedirDatos(urlMes(m), { alLlegar: x => mezclarDiscos(x.discos, true) }).catch(() => { MES_FALLA = true; });      // sin él, el año entero, como siempre
 // ¿lo que se abre sale entero de su propio fichero, sin el índice de inicio? «Lo mejor», Mi música, un género, o fechas anteriores a la ventana de inicio
 const soloGeneros = () => { const ks = clavesGenero(); return ks.length > 0 && ks.every(k => k.startsWith("s-")); };
 const soloAntiguo = () => !!estado.hasta && estado.hasta < DATOS.desde_inicio && estado.orden === "fecha" && !estado.q && !estado.sello && !estado.milista && !estado.artista && !estado.generos;
@@ -554,9 +550,9 @@ function aniosNecesarios() {
 // N9.95 (B2): un artista se abre con su propio fichero (data/artistas/<clave>.json lleva `d`, sus discos en el formato del índice): ni el índice de
 // inicio ni los años enteros de discos. `inicio.json` se pide después (INICIO_PENDIENTE), solo cuando se sale de la página del artista.
 const ARTISTA_PROBADO = new Set(), ARTISTA_LISTO = new Set();
-let INICIO_PENDIENTE = false, INICIO_PROMESA = null;
+let INICIO_PENDIENTE = false;
 // N9.102-4.9: `inicio.json` lleva solo las últimas semanas y lo próximo (primera pantalla ≤ 150 KB); el resto de la ventana de inicio está en `inicio_resto.json`
-let RESTO_PENDIENTE = false, RESTO_PROMESA = null;
+let RESTO_PENDIENTE = false;
 const enVentana = d => !DATOS.desde_primera || d.fecha >= DATOS.desde_primera;      // lo que la portada calcula (destacados, under the radar) no cambia cuando llega el resto
 // N9.633: el resto de la ventana (300 KB) se pedía a la vez que las fotos y con mala conexión les quitaba el sitio: en un género, la primera pantalla tardaba 4,2 s. Primero las fotos que se ven (como mucho 2,5 s)
 let SIN_ESPERAR = null;      // quien llega abajo del todo ya quiere el resto: no espera a las fotos
@@ -567,10 +563,8 @@ const fotosVistas = (cortar = true) => {      // `cortar`: quien espera al resto
 function cargarResto(ya) {
   if (!RESTO_PENDIENTE) return Promise.resolve();
   if (ya === true) SIN_ESPERAR?.();
-  RESTO_PROMESA ??= (ya === true ? Promise.resolve() : fotosVistas()).then(() => fetch("data/inicio_resto.json")).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(x => { mezclarDiscos(x.discos, true); RESTO_PENDIENTE = false; totalTabla(); })
+  return pedirDatos("data/inicio_resto.json", { leer: async () => { if (ya !== true) await fotosVistas(); return bajar("data/inicio_resto.json"); }, alLlegar: x => { mezclarDiscos(x.discos, true); RESTO_PENDIENTE = false; totalTabla(); alQuedarQuieta(); } })
     .catch(() => { RESTO_PENDIENTE = false; anotarFallo("resto"); });         // sin él, se sigue con lo que hay
-  return RESTO_PROMESA;
 }
 // ¿lo que se abre necesita el resto de la ventana de inicio? La portada y las listas que ya caen dentro de la primera parte, no (el resto llega después y en silencio)
 function pideResto() {
@@ -611,21 +605,20 @@ function mezclarDiscos(ds, resto = false) {
 }
 function cargarInicio() {
   if (!INICIO_PENDIENTE) return cargarResto();
-  INICIO_PROMESA ??= fetch("data/inicio.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(x => { mezclarDiscos(x.discos); INICIO_PENDIENTE = false; })
+  return pedirDatos("data/inicio.json", { alLlegar: x => { mezclarDiscos(x.discos); INICIO_PENDIENTE = false; } })
     .catch(() => { INICIO_PENDIENTE = false; anotarFallo("inicio"); })         // sin él, se sigue con lo que hay
-    .then(cargarResto);
-  return INICIO_PROMESA;
+    .then(() => cargarResto());
 }
-function cargarDiscosArtista(nombre) {
-  const k = claveArtista(nombre);
-  return datosArtista(nombre).then(info => { ARTISTA_PROBADO.add(k); if (info && info.d) { mezclarDiscos(info.d); ARTISTA_LISTO.add(k); } });
+function ponerDiscosArtista(nombre) {
+  const k = claveArtista(nombre), info = artistaDe(nombre); ARTISTA_PROBADO.add(k);
+  if (info && info.d) { mezclarDiscos(info.d); ARTISTA_LISTO.add(k); }
 }
+const cargarDiscosArtista = nombre => datosArtista(nombre).then(() => ponerDiscosArtista(nombre));
 function necesitaCompleto() {
   if (artistaLocal() || enListas() || (estado.generos && DATOS.cuentas)) return false;      // N9.488: la pantalla de géneros solo necesita el recuento
   if (INICIO_PENDIENTE && !sobraInicio()) return true;
   if (bastaBuscar()) return !busquedaLista();
-  if (bastaTop()) return !anioCargado(String(estado.anio)) && !TOP_LISTO.has(claveTop());
+  if (bastaTop()) return !anioCargado(String(estado.anio)) && !tengo(urlTop(claveTop()));
   if (bastaMias()) return !miasListas() || Object.keys(MI_LISTA).some(faltaDisco);
   if (RESTO_PENDIENTE && !sobraInicio() && pideResto()) return true;
   return !COMPLETO && aniosNecesarios().some(a => !anioListo(a));
@@ -706,16 +699,15 @@ const mesQueFalta = (cov = coberturaDesde()) => porMeses() && Object.keys(DATOS.
 // N9.685: la portada sigue hacia atrás, semana a semana, hasta el primer disco: un mes cada vez (unos 70 KB)
 const faltaPortada = () => !COMPLETO && (RESTO_PENDIENTE || (porMeses() ? !!mesQueFalta() : todosLosAnios().some(a => !anioListo(a))));
 const traerSemanas = () => { if (RESTO_PENDIENTE) return cargarResto(true); const m = mesQueFalta(); return m ? cargarMes(m) : cargarAnios(todosLosAnios()); };
-async function avanzarPerezosa(mas = 1) {          // lo justo para una tanda más: primero el resto del inicio y luego un año cada vez, del más reciente al más antiguo
-  while (necesitaCompleto() && !listaParcialValida(estado.tandas + mas)) {
-    if ((INICIO_PENDIENTE || RESTO_PENDIENTE) && !sobraInicio()) { await cargarInicio(); continue; }
-    const m = mesQueFalta();
-    if (m) { await cargarMes(m); continue; }
-    const faltan = aniosNecesarios().filter(a => !anioListo(a)).reverse(), hoy = HOY.slice(0, 4);
-    const reciente = faltan.find(a => a <= hoy) || faltan[0];
-    await cargarNecesario(sobraInicio() ? faltan.filter(a => a >= reciente) : [reciente]);      // sin el índice de inicio, con lo anunciado (~10 KB): si no, la lista no se podía pintar hasta tener también los años viejos
-  }
+function pasoPerezosa(mas = 1) {          // lo siguiente que hace falta para una tanda más (null: nada): primero el resto del inicio y luego un año cada vez, del más reciente al más antiguo
+  if (!necesitaCompleto() || listaParcialValida(estado.tandas + mas)) return null;
+  if ((INICIO_PENDIENTE || RESTO_PENDIENTE) && !sobraInicio()) return cargarInicio();
+  const m = mesQueFalta(); if (m) return cargarMes(m);
+  const faltan = aniosNecesarios().filter(a => !anioListo(a)).reverse(), hoy = HOY.slice(0, 4);
+  const reciente = faltan.find(a => a <= hoy) || faltan[0];
+  return cargarNecesario(sobraInicio() ? faltan.filter(a => a >= reciente) : [reciente]);      // sin el índice de inicio, con lo anunciado (~10 KB): si no, la lista no se podía pintar hasta tener también los años viejos
 }
+async function avanzarPerezosa(mas = 1) { for (let p; (p = pasoPerezosa(mas));) await p; }
 function seguirPerezosa() {
   const mas = $("#mas"); if (!mas || totalPerezoso() == null) return false;
   const orig = mas.onclick; let espera = false;
@@ -741,6 +733,7 @@ function actualizar() {
     escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos();
     // N9.494: la página del artista se abre AL TOCAR, con su nombre y los discos que ya se conocen; antes la pantalla vieja se quedaba quieta hasta que llegaba el fichero
     const nombre = estado.artista, paso = NAV.paso;
+    if (artistaDe(nombre)) { ponerDiscosArtista(nombre); return actualizar(); }      // ya estaba bajado: sale entero, sin pasar por la pantalla de espera
     datosArtista(nombre).then(() => { if (estado.artista === nombre) TURNO_PINTADO++; });      // (se repinta una vez, abajo, ya con sus discos)
     const carga = cargarDiscosArtista(nombre);
     pintar(); contarFiltros();
