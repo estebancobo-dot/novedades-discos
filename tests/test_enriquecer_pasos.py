@@ -22,6 +22,7 @@ class ExtrasFalso:
     def deezer_exacto(self, *a): return self._di("deezer_exacto", *a)
     def deezer(self, *a): return self._di("deezer", *a)
     def deezer_fuera(self, *a): return self.dice.get("deezer_fuera")
+    def con_su_foto(self, ficha): return {**ficha, **self.dice.get("foto", {})}
     def deezer_disco(self, *a): return self._di("deezer_disco", *a, defecto={})
     def wikidata(self, *a): return self._di("wikidata", *a, defecto=[])
     def discogs(self, *a): return self._di("discogs", *a, defecto=[])
@@ -183,6 +184,9 @@ def test_deezer_completa_lo_que_falta_y_no_pisa_lo_que_hay(crear, monkeypatch):
     en = crear(deezer=cfg, dice={"deezer": {**DZ, "portada": None, "pistas": None}})
     en.poner_de_deezer(d := disco())
     assert "canciones" not in d and "portada" not in d and "pistas" not in d
+    en.ex.dice["foto"] = {"portada": "nueva.jpg"}                                        # ya tiene la foto que le faltaba al disco anunciado
+    en.poner_de_deezer(d)
+    assert d["portada"] == "nueva.jpg"
     n = len(completados)
     crear(deezer=cfg).poner_de_deezer(d := disco())
     assert d == disco() and len(completados) == n                                        # Deezer no lo tiene: el disco se queda igual

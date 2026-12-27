@@ -283,7 +283,8 @@ def fuentes_sin_frescura(discos: list, fuentes: dict, hoy: dt.date, minimo_dias:
         fs = sorted(dt.date.fromisoformat(f) for f in fechas.get(i, ()))
         if len(fs) < 4:
             continue
-        vacios = meses_perdidos(meses[i], hoy)
+        desde = ((fe.get("paginacion") or {}).get("anios") or {}).get("desde")      # un calendario que se lee desde 2026: los tres discos de 2025 que se le cruzan no son «meses de alrededor»
+        vacios = meses_perdidos({m: n for m, n in meses[i].items() if not isinstance(desde, int) or m >= str(desde)}, hoy)
         if vacios:
             avisos.append(f"{i}: casi nada en {', '.join(vacios)}, y sí en los meses de alrededor")
         mediana = _mediana([(b - a).days for a, b in zip(fs, fs[1:])]) or 1
@@ -338,6 +339,17 @@ def caida_de_items(c):
     u = c.umb.get("caida_de_items") or {}
     mal = caidas_de_items(est, c.fuentes, float(u.get("fraccion", 0.5)), float(u.get("minimo_media", 10)))
     return R("aviso" if mal else "ok", len(mal), "fuentes que dan menos de la mitad de su media de items", mal)
+
+
+@comprobacion
+def lo_leido_deja_rastro(c):
+    """N9.679: todo lo que lee la recogida acaba en la web, entre los candidatos o descartado con su motivo (lo cuenta `recoger` en `estado_fuentes.json`, `rastro`)."""
+    r = c.estado_fuentes.get("rastro")
+    if not r:
+        return R("sin_datos", None, "estado_fuentes.json todavía no trae `rastro` (la próxima carga lo guarda)")
+    perdidos, faltaban = int(r.get("total") or 0), int(r.get("faltaban_al_empezar") or 0)
+    ejemplos = ([f"{faltaban} candidatos de la carga anterior no estaban al empezar esta"] if faltaban else []) + list(r.get("ejemplos") or [])
+    return R("fallo" if ejemplos or perdidos else "ok", perdidos + faltaban, "lanzamientos leídos que no están ni en la web, ni entre los candidatos, ni descartados", ejemplos)
 
 
 def fuentes_sin_aportacion(estado_fuentes: dict, fuentes: dict) -> list[str]:

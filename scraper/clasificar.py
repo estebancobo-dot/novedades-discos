@@ -391,21 +391,24 @@ def decidir(d: dict, tax: Taxonomia, lectura: dict) -> dict:
     el motivo si se queda sin ninguno. Solo aplica la política (data/clasificacion.yaml); no toca el disco ni el mapeo."""
     puntos, evid = lectura["puntos"], lectura["evid"]
     familias_gen, familias_gen_fuertes = lectura["familias_gen"], lectura["familias_gen_fuertes"]
+    voz = dict(lectura["voz"])
+    de_fuera, mayor = voz.pop("", 0), max(voz.values(), default=0)
+    cabe = lambda f: voz.get(f, 0) >= float(tax.regla("familia_minimo_ajeno")) * de_fuera
+    # Dos fuentes o más dicen que es de otra música: tampoco vale el género de la revista que lo reseña (`aplicar`). Con una sola no basta: Deezer llama «Electro» al synth-pop.
+    niega = {f for f in tax.datos["familias"] if not cabe(f)} if de_fuera >= int(tax.regla("ajenos_min")) and len({o for _, o in lectura["ajenas"]}) > 1 else set()
     # N0.26: un disco cuyas etiquetas son sobre todo de géneros ajenos (Stray Kids: k-pop, trap, pop rap… y un «electropop» que cae en
     # synth-pop) no es nuestro por esa sola etiqueta. Se compara el peso de lo ajeno con el del mejor subgénero propio.
     ajenos_et = [(e, o) for e, o in etiquetas_de(d, tax) if normalizar(e) in tax.ajenos]
     ajeno = sum(tax.pesos.get(o, 1) for e, o in ajenos_et)
     if puntos and ajeno >= max(int(tax.regla("ajenos_min")), float(tax.regla("ajenos_ratio")) * max(puntos.values())):
         evid += [{"fuente": o, "etiqueta": e, "peso": tax.pesos.get(o, 1), "subgenero": None, "via": "ajeno"} for e, o in ajenos_et]
-        return {"subgeneros": [], "familias_genericas": sorted(familias_gen), "familias_suman": [], "puntos": dict(puntos),
-                "ajenos": ajeno, "evidencia": _evidencia_final(evid, set(), tax), "motivo_sin_subgenero": "ajenos"}
+        return {"subgeneros": [], "familias_genericas": sorted(filter(cabe, familias_gen)), "familias_suman": [], "puntos": dict(puntos), "niega": niega,
+                "ajenos": ajeno, "evidencia": _evidencia_final(evid, set(), tax), "motivo_sin_subgenero": "ajenos" if d.get("requiere_subgenero") else "de_otro_genero"}
     orden = [s for s, _ in sorted(puntos.items(), key=lambda kv: (-kv[1], kv[0]))]
     # N9.676: de los géneros grandes se queda el del subgénero principal y los que tienen al menos `familia_minimo_relativo` de lo que se dice del más citado; y todos,
     # también ese, `familia_minimo_ajeno` de lo que se dice de los géneros de fuera de la lista. Si no queda ninguno, el disco entra pero no se le inventa un género.
-    voz = dict(lectura["voz"])
-    de_fuera, mayor = voz.pop("", 0), max(voz.values(), default=0)
     fijo = tax.sub[orden[0]]["familia"] if orden else None
-    quedan = {f for f, v in voz.items() if (f == fijo or v >= float(tax.regla("familia_minimo_relativo")) * mayor) and v >= float(tax.regla("familia_minimo_ajeno")) * de_fuera}
+    quedan = {f for f, v in voz.items() if (f == fijo or v >= float(tax.regla("familia_minimo_relativo")) * mayor) and cabe(f)}
     maxs = int(tax.regla("max_subgeneros"))
     # Un subgénero secundario necesita al menos esta parte del apoyo del principal: una etiqueta suelta
     # de MusicBrainz ("classic rock" en un disco de black metal) no basta (reglas.apoyo_minimo_relativo).
@@ -416,7 +419,7 @@ def decidir(d: dict, tax: Taxonomia, lectura: dict) -> dict:
     familias_gen, familias_gen_fuertes = familias_gen & quedan, familias_gen_fuertes & quedan
     if entraba and not subs and (puntos or not familias_gen):
         evid += [{"fuente": o, "etiqueta": n, "peso": tax.pesos.get(o, 1), "subgenero": None, "via": "ajeno"} for n, o in lectura["ajenas"]]
-        return {"subgeneros": [], "familias_genericas": [], "familias_suman": [], "puntos": dict(puntos),
+        return {"subgeneros": [], "familias_genericas": [], "familias_suman": [], "puntos": dict(puntos), "niega": niega,
                 "ajenos": de_fuera, "evidencia": _evidencia_final(evid, set(), tax), "motivo_sin_subgenero": "de_otro_genero"}
     motivo = None
     if not subs:
@@ -424,10 +427,13 @@ def decidir(d: dict, tax: Taxonomia, lectura: dict) -> dict:
             motivo = "solo_genericas"
         elif not etiquetas_de(d, tax) and not d.get("descripciones"):
             motivo = "sin_etiquetas"
+        elif niega and not d.get("requiere_subgenero"):
+            motivo = "de_otro_genero"
+            evid += [{"fuente": o, "etiqueta": n, "peso": tax.pesos.get(o, 1), "subgenero": None, "via": "ajeno"} for n, o in lectura["ajenas"]]
         else:
             motivo = "sin_reconocer"
     return {"subgeneros": subs, "familias_genericas": sorted(familias_gen),
-            "familias_suman": sorted(familias_gen_fuertes & suman), "puntos": dict(puntos),
+            "familias_suman": sorted(familias_gen_fuertes & suman), "puntos": dict(puntos), "niega": niega,
             "evidencia": _evidencia_final(evid, set(subs), tax), "motivo_sin_subgenero": motivo}
 
 
@@ -464,6 +470,8 @@ def aplicar(d: dict, r: dict, fuentes: dict, tax: Taxonomia, familia_fuente: str
                    if x["id"] in fuentes and not fuentes[x["id"]].get("mixta")} - {None, "todas", "ninguna"}
     if r.get("motivo_sin_subgenero") == "de_otro_genero":      # N9.676: entra igual que antes; ni la revista ni nadie le pone un género que no tiene
         fam_fuentes = set()
+    # Vince Staples y Jill Scott salían en Country porque los reseña Glide: siguen en la web, sin ese género
+    fam_fuentes -= r.get("niega", set())
     familias = familias_de(subs, fam_fuentes, tax, familia_fuente)
     if familias:
         familias |= set(r["familias_suman"])

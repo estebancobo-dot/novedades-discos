@@ -60,3 +60,27 @@ def test_un_disco_de_otra_cosa_entra_igual_pero_sin_genero():
     r = _clas(["R&B"])
     d = {"fuentes": [{"id": "revista"}], "requiere_subgenero": True, "resenas": []}
     assert aplicar(d, r, {"revista": {"familia": "metal"}}, TAX, "si_no_hay_subgeneros_claros", 2) == (set(), None)
+
+
+def _en_la_web(requiere=False, extra=(), **k):
+    from scraper.clasificar import aplicar
+    d = {"artista": "A", "titulo": "T", "fuentes": [{"id": "revista"}], "requiere_subgenero": requiere, "resenas": [], "etiquetas_originales": [],
+         "etiquetas_extra": [{"etiqueta": e, "origen": o} for e, o in extra], **k}
+    r = clasificar_disco(d, TAX, MAPEO)
+    return *aplicar(d, r, {"revista": {"familia": "country"}}, TAX, "si_no_hay_subgeneros_claros", 2), r["motivo_sin_subgenero"], {e["via"] for e in r["evidencia"]}
+
+
+def test_la_revista_no_pone_su_genero_a_un_disco_que_dos_fuentes_dicen_que_es_de_otra_musica():
+    """N9.676: 46 discos; Vince Staples, Jill Scott, Thundercat y Don Cherry salían en Country porque los reseñan Glide o KLOF."""
+    hip_hop = [("Hip Hop", "discogs"), ("Rap", "deezer")]
+    assert _en_la_web(extra=hip_hop) == (set(), None, "de_otro_genero", {"ajeno"})                       # sigue en la web, sin género y con su porqué
+    assert _en_la_web(extra=[*hip_hop, ("R&B", "wikidata")])[:3] == (set(), None, "de_otro_genero")      # también por el camino de los géneros ajenos
+    assert _en_la_web(extra=[("Electro", "deezer"), ("Dance", "deezer")])[0] == {"country"}              # una sola fuente no basta: Deezer llama «Electro» al synth-pop
+    assert _en_la_web()[0] == {"country"} and _en_la_web(extra=[("Pop", "deezer"), ("Pop", "theaudiodb")])[0] == {"country"}
+    assert _en_la_web(requiere=True, extra=hip_hop)[1]                                                   # de una fuente mixta sigue sin entrar
+
+
+def test_un_disco_de_otra_musica_no_guarda_un_genero_general_suelto():
+    """N9.676: la medida contra Wikipedia contaba como inventados 8 discos que la web enseña sin género (Celeste, soul, con un «Metal» suelto)."""
+    r = _clas(["soul", "r&b", "neo soul", "contemporary r&b"], etiquetas_extra=[{"etiqueta": e, "origen": "theaudiodb"} for e in ("Metal", "Black Metal")])
+    assert r["subgeneros"] == [] and r["familias_genericas"] == []

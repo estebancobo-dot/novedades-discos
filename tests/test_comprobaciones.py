@@ -162,6 +162,8 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
     "fuente_con_aporte_unico": ({"discos": [D(fecha="2026-11-01")]}, {"discos": [D(fecha="2026-11-01", fuentes=[{"id": "f1"}, {"id": "f2"}])]}, "aviso"),
     "lectura_llega_al_inicio_de_ventana": ({**fte(wp_rest=True), "estado_fuentes": {"ventana": ["2026-01-25", ""]}},
                                            {**fte(wp_rest=True), "estado_fuentes": {"ventana": ["2026-01-23", ""]}}, "aviso"),
+    "lo_leido_deja_rastro": ({"estado_fuentes": {"rastro": {"candidatos": 9, "faltaban_al_empezar": 0, "total": 0, "ejemplos": []}}},
+                             {"estado_fuentes": {"rastro": {"candidatos": 9, "faltaban_al_empezar": 0, "total": 1, "ejemplos": ["A – T (leído en f1)"]}}}, "fallo"),
     "fuente_sin_aportacion": ({"estado_fuentes": {"fuentes": {"f1": {"estado": "ok", "aporta": {}}}}},
                               {"estado_fuentes": {"fuentes": {"f1": {"estado": "ok", "aporta": {}, "aviso_aportacion": "3 cargas sin aportar"}}}}, "aviso"),
     "reglas_y_cache_al_dia": ({"data/estado_pipeline.json": {"contadores": {"a": {"red": 25, "cache": 25}}}}, {"data/estado_pipeline.json": {"contadores": {"a": {"red": 26, "cache": 25}}}}, "aviso"),
@@ -178,7 +180,7 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
 }
 SIN_DATOS = ["discos_de_las_listas", "cobertura_campos", "cobertura_portadas", "enlace_directo", "pruebas_por_fuente", "resenas_discos_conocidos", "resenas_por_mes", "modelo_de_datos", "sellos_revisados",
              "taxonomia_util", "coherencia_fuentes", "generos_apoyados", "famosos_presentes", "reseñas_con_frase", "resumen_corto", "nombres_de_medios", "fuentes_estado", "acierto_por_fuente",
-             "datos_al_dia", "origen_artistas", "discografia_artistas", "fama_cobertura", "fichas_sellos", "popularidad_discos", "acuerdo_wikipedia", "rendimiento_movil", "metricas_por_fuente_guardadas"]
+             "datos_al_dia", "origen_artistas", "discografia_artistas", "fama_cobertura", "fichas_sellos", "popularidad_discos", "acuerdo_wikipedia", "rendimiento_movil", "metricas_por_fuente_guardadas", "lo_leido_deja_rastro"]
 
 
 @pytest.fixture

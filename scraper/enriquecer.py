@@ -105,6 +105,8 @@ class Enriquecedor:
             if (fuera := ex.deezer_fuera(d["artista"], d["titulo"])) and (d.get("deezer") or {}).get("id") == fuera:
                 quitar_deezer(d)
             return
+        if not d.get("portada") and not dz.get("portada"):
+            dz = ex.con_su_foto(dz)
         poner_deezer(d, dz)
         d.setdefault("enlaces", {}).setdefault("deezer", dz.get("url"))
         if not d.get("portada") and dz.get("portada"):

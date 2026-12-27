@@ -49,7 +49,8 @@ def _indice_volcado(cfg: dict, R: dict, hoy: dt.date):
     from .config import cargar_yaml
     from .volcado_artistas import IndiceArtistas
     p = ruta(R["indice_volcado_artistas"])
-    if not os.path.exists(p):
+    if not os.path.exists(p):              # como el de discos (`recoger._indice_local`): sin él la carga pasa de minutos a horas, y no lo decía nadie
+        print(f"::warning title=Falta el índice de artistas de MusicBrainz::No está {p}: cada artista se preguntará por la API y la carga tardará horas más. Lo construye el proceso «Volcados».", flush=True)
         return None
     ind = IndiceArtistas.cargar(p)
     try:

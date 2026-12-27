@@ -50,9 +50,9 @@ def leer_desde(previa: dict | None, normal: dt.date, completa: dt.date, margen_d
 
 def leida_bien(previa: dict | None, res: ResultadoFuente, desde: dt.date, hoy: dt.date) -> str | None:
     """Hasta qué día está leída una fuente sin huecos. Una lectura caída, bloqueada, vacía o cortada por un error no cuenta; tampoco la que empieza después
-    de donde se quedó la última buena (`--fechas`)."""
+    de donde se quedó la última buena (`--fechas`). `fin`: «cortada» = la web bloqueó o dejó de contestar a media paginación (estado «aviso»)."""
     antes = (previa or {}).get("leida_bien")
-    cortada = res.fin == "error_http" and not (res.fecha_min and res.fecha_min <= desde)
+    cortada = res.fin in ("error_http", "cortada") and not (res.fecha_min and res.fecha_min <= desde)
     if res.estado not in ("ok", "aviso", "sin_novedades") or cortada or (antes and desde.isoformat() > antes):
         return antes
     return max(antes or "", (res.leida or hoy.isoformat())[:10])
@@ -64,22 +64,23 @@ def _huella(cfg: dict, ventana) -> str:
     return hashlib.sha1(json.dumps([cfg, ventana.isoformat() if hasattr(ventana, 'isoformat') else ventana, VERSION_LECTURA], sort_keys=True, default=str).encode()).hexdigest()
 
 
-def guardar_lectura(carpeta: str, res: ResultadoFuente, huella: str) -> None:
+def guardar_lectura(carpeta: str, res: ResultadoFuente, huella: str, desde: dt.date | None = None) -> None:
     os.makedirs(carpeta, exist_ok=True)
     res.leida = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     items = [{k: _iso(v) for k, v in dataclasses.asdict(it).items()} for it in res.items]
     guardar_json(os.path.join(carpeta, f"{res.id}.json"),
-                 {"leida": res.leida, "huella": huella,
+                 {"leida": res.leida, "huella": huella, "desde": _iso(desde),
                   "estado": res.estado, "detalle": res.detalle, "paginas": res.paginas, "items": items,
                   "fin": res.fin, "fecha_min": _iso(res.fecha_min), "leidas": res.leidas, "duplicados": res.duplicados,
                   "anteriores": res.anteriores, "aviso": res.aviso, "muestra": res.muestra},
                  ensure_ascii=False)
 
 
-def cargar_lectura(carpeta: str, id_: str, huella: str, horas: float, horas_aviso: float = 0) -> ResultadoFuente | None:
+def cargar_lectura(carpeta: str, id_: str, huella: str, horas: float, horas_aviso: float = 0, desde: dt.date | None = None) -> ResultadoFuente | None:
     """La lectura guardada, si es de la misma definición, reciente y correcta ("ok"); si no, None. La que leyó pero con un aviso vale `horas_aviso`
     (N9.655: al reanudar se volvía a leer entera; en Deezer son miles de peticiones).
-    Una lectura vacía, bloqueada o con error se vuelve a hacer (puede ser algo pasajero)."""
+    Una lectura vacía, bloqueada o con error se vuelve a hacer (puede ser algo pasajero). Con `desde`, tiene que haber empezado ese día o antes: va aquí y no
+    en la huella, porque ese día cambia al pasar la medianoche y una carga reanudada releía todas las fuentes."""
     p = os.path.join(carpeta, f"{id_}.json")
     if horas <= 0 or not os.path.exists(p):
         return None
@@ -88,7 +89,7 @@ def cargar_lectura(carpeta: str, id_: str, huella: str, horas: float, horas_avis
             d = json.load(f)
         edad = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(d["leida"])
         validez = {"ok": horas, "aviso": min(horas, horas_aviso)}.get(d["estado"], 0)
-        if d.get("huella") != huella or edad > dt.timedelta(hours=validez) or validez <= 0:
+        if d.get("huella") != huella or edad > dt.timedelta(hours=validez) or validez <= 0 or (desde and (d.get("desde") or "9999") > desde.isoformat()):
             return None
         items = []
         for x in d["items"]:
