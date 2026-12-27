@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-27T06:32:31+00:00",
+ "fecha": "2026-12-27T06:54:03+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -312,7 +312,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 52
+   "rojo_seguidas": 53
   },
   "R27": {
    "estado": "ok",
@@ -3688,7 +3688,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "consolidar",
-   "rojo_seguidas": 4
+   "rojo_seguidas": 5
   },
   "X314": {
    "estado": "ok",
@@ -3706,11 +3706,11 @@
    "estado": "ok",
    "valor": {
     "synthdark": 3024,
-    "metal": 4178,
+    "metal": 4179,
     "rock": 3286,
     "indiepop": 4508,
     "country": 2530,
-    "hardrock": 1926,
+    "hardrock": 1927,
     "folk": 2891,
     "punkgarage": 2279,
     "blues": 920
@@ -3790,17 +3790,17 @@
     "2025-08": 963,
     "2025-09": 1053,
     "2025-10": 1294,
-    "2025-11": 947,
+    "2025-11": 948,
     "2025-12": 531,
     "2026-01": 828,
-    "2026-02": 857,
+    "2026-02": 858,
     "2026-03": 951,
     "2026-04": 961,
     "2026-05": 1062,
     "2026-06": 908,
     "2026-07": 763,
     "2026-08": 853,
-    "2026-09": 962,
+    "2026-09": 963,
     "2026-10": 1241,
     "2026-11": 815,
     "2026-12": 412,
@@ -3821,7 +3821,7 @@
   },
   "varios_subgeneros": {
    "estado": "ok",
-   "valor": 8372,
+   "valor": 8373,
    "detalle": "discos con dos o más subgéneros: 37.5 % (mínimo 10.0 %)",
    "ejemplos": []
   },
@@ -3838,7 +3838,7 @@
   "coherencia_fuentes": {
    "estado": "ok",
    "valor": 94.7,
-   "detalle": "4240 de 4478; mínimo 90.0 %",
+   "detalle": "4242 de 4480; mínimo 90.0 %",
    "ejemplos": [
     "Sunny Bleau and The Moons – Passion & Regrets: fuente de blues, subgéneros ['indie-pop']",
     "moe. – Circle of Giants: fuente de country, subgéneros ['prog-rock']",
@@ -3920,9 +3920,9 @@
   "generos_apoyados": {
    "estado": "aviso",
    "valor": 0,
-   "detalle": "etiquetas que sostienen solas demasiados discos; 8.4 % sin subgénero",
+   "detalle": "etiquetas que sostienen solas demasiados discos; 8.3 % sin subgénero",
    "ejemplos": [
-    "8.4 % de los discos sin subgénero (tope 8 %)"
+    "8.3 % de los discos sin subgénero (tope 8 %)"
    ]
   },
   "taxonomia_traducida": {
@@ -4388,19 +4388,19 @@
   },
   "discos_de_las_listas": {
    "estado": "ok",
-   "valor": 43,
-   "detalle": "de 3674 discos de las listas, 3357 están en la web, 274 apartados por una regla (no es nuevo: 98, ep: 96, fuera de la ventana: 39, no es un disco: 18, tipo excluido: 15, single: 6) y 43 faltan (1.2 %, tope 5 %)",
+   "valor": 42,
+   "detalle": "de 3674 discos de las listas, 3358 están en la web, 274 apartados por una regla (no es nuevo: 98, ep: 96, fuera de la ventana: 39, no es un disco: 18, tipo excluido: 15, single: 6) y 42 faltan (1.1 %, tope 5 %)",
    "ejemplos": [
     "2025 · Jesse Lovelock and the Velvet Voices – Self-Titled: sin rastro",
     "2025 · Classic Rock – Best Of 2025 Edition: sin fecha conocida",
-    "2025 · FKA twigs – Eusexua Afterglow: clasificación: edición ampliada de «Eusexua» (2025-01-24)",
     "2025 · Bryson Tiller – Solace & The Vices: sin rastro",
     "2025 · The Fall – Singles Live Vol.1: '78-'81: sin rastro",
     "2025 · Aki Onda – In the Depth of Illusion: A Soundtrack for Nervous Magic Lantern: sin rastro",
     "2025 · Chime Oblivion – Chime Oblivion: sin rastro",
     "2025 · Silkmoney – Who Waters the Wilting Giving Tree Once the Leaves Dry Up and Fruits No Longer Bear?: sin rastro",
     "2025 · Makaya McCraven – Off the Record: otro género (según la descripción de la fuente)",
-    "2025 · Julia Reidy – Ghost / Spirit: sin rastro"
+    "2025 · Julia Reidy – Ghost / Spirit: sin rastro",
+    "2025 · Goldstar – Imperial Triumphant: sin rastro"
    ]
   },
   "anios_por_plantilla": {
@@ -4432,7 +4432,7 @@
   "modelo_de_datos": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "datos que no cumplen data/modelo.yaml, de 22310 discos y 16821 artistas; sin unir a su artista 1280; unidos a un artista sin ficha todavía 20",
+   "detalle": "datos que no cumplen data/modelo.yaml, de 22313 discos y 16821 artistas; sin unir a su artista 1280; unidos a un artista sin ficha todavía 20",
    "ejemplos": [
     "pale-jay-low-end-love-songs-instrumentals",
     "if-i-were-you-wither-without-instrumental",
@@ -4479,7 +4479,7 @@
     "subgenero": 82.5,
     "enlace_escucha": 93.0
    },
-   "detalle": "21974 discos ya publicados",
+   "detalle": "21977 discos ya publicados",
    "ejemplos": []
   },
   "cobertura_portadas": {
@@ -4514,11 +4514,11 @@
   "pruebas_por_fuente": {
    "estado": "ok",
    "valor": {
-    "media": 12256,
+    "media": 12259,
     "alta": 7936,
     "baja": 2118
    },
-   "detalle": "22310 de 22310 discos con fuente; confianza en la fecha: 7936 alta, 12256 media, 2118 baja; 17 fuentes medidas",
+   "detalle": "22313 de 22313 discos con fuente; confianza en la fecha: 7936 alta, 12259 media, 2118 baja; 17 fuentes medidas",
    "ejemplos": []
   },
   "duplicados": {
@@ -4530,7 +4530,7 @@
   "resenas_discos_conocidos": {
    "estado": "ok",
    "valor": 99.0,
-   "detalle": "518 de 523 discos con nota de Metacritic tienen ≥ 3 reseñas (mínimo 90.0 %)",
+   "detalle": "519 de 524 discos con nota de Metacritic tienen ≥ 3 reseñas (mínimo 90.0 %)",
    "ejemplos": [
     "James Brandon Lewis Trio – Apple Cores: 2 reseñas",
     "Andy Fairweather Low – The Invisible Bluesman: 0 reseñas",
@@ -4542,7 +4542,7 @@
   "resenas_enlazan_a_su_disco": {
    "estado": "ok",
    "valor": 99.92,
-   "detalle": "21877 de 21895 direcciones de reseña nombran a su disco (147 webs)",
+   "detalle": "21889 de 21907 direcciones de reseña nombran a su disco (147 webs)",
    "ejemplos": [
     "Tate McRae – So Close to What: https://www.telegraph.co.uk/music/news/sam-fender-people-watching-album-of-the-week/",
     "Dream Theater – Parasomnia: https://www.allmusic.com/album/view-from-the-top-of-the-world-mw0004399106",
@@ -4558,14 +4558,14 @@
   },
   "resenas_cobertura": {
    "estado": "fallo",
-   "valor": 44.8,
-   "detalle": "9854 de 21974 discos publicados tienen reseña = 44.8 % (mínimo 30.0 %); tres o más: 11.8 %; por familia: blues 75.7 %; country 54.8 %; folk 52.6 %; hardrock 55.9 %; indiepop 37.9 %; metal 58.3 %; punkgarage 44.4 %; rock 44.1 %; synthdark 17.9 %; 9374 discos solo de radar = 42.7 % (máximo 40.0 %)",
+   "valor": 44.9,
+   "detalle": "9857 de 21977 discos publicados tienen reseña = 44.9 % (mínimo 30.0 %); tres o más: 11.8 %; por familia: blues 75.7 %; country 54.8 %; folk 52.6 %; hardrock 55.9 %; indiepop 37.9 %; metal 58.3 %; punkgarage 44.4 %; rock 44.1 %; synthdark 17.9 %; 9374 discos solo de radar = 42.7 % (máximo 40.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
    "estado": "ok",
    "valor": 70.6,
-   "detalle": "17245 de 24432 reseñas con frase; 107 empiezan a medias",
+   "detalle": "17252 de 24446 reseñas con frase; 107 empiezan a medias",
    "ejemplos": [
     "None: primarily known for his involvement with à;Grumh…-has been q",
     "None: the band and the man – are one of the legendary names for my",
@@ -4582,7 +4582,7 @@
   "canciones": {
    "estado": "ok",
    "valor": 81.6,
-   "detalle": "18207 de 22310 fichas con lista de canciones",
+   "detalle": "18210 de 22313 fichas con lista de canciones",
    "ejemplos": []
   },
   "popularidad_discos": {
@@ -4679,7 +4679,7 @@
      "2025-11": 60.9,
      "2025-12": 50.0,
      "2026-01": 58.3,
-     "2026-02": 50.7,
+     "2026-02": 51.4,
      "2026-03": 72.3,
      "2026-04": 51.7,
      "2026-05": 74.7,
@@ -4734,7 +4734,7 @@
      "2026-06": 57.9,
      "2026-07": 58.7,
      "2026-08": 61.4,
-     "2026-09": 60.5,
+     "2026-09": 60.7,
      "2026-10": 59.2
     },
     "punkgarage": {
@@ -4843,7 +4843,7 @@
   "cobertura_universo": {
    "estado": "ok",
    "valor": 69.6,
-   "detalle": "4444 álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: 2605 en la web (58.6 %), 490 descartados con motivo; mínimo 40.0 % (web + descartados)",
+   "detalle": "4444 álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: 2606 en la web (58.6 %), 489 descartados con motivo; mínimo 40.0 % (web + descartados)",
    "ejemplos": []
   },
   "duplicados_parecidos": {
@@ -4895,7 +4895,7 @@
   "fama_cobertura": {
    "estado": "ok",
    "valor": 96.4,
-   "detalle": "21186 de 21974 discos con alguna medida de fama (mínimo 95.0 %)",
+   "detalle": "21189 de 21977 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Adam Majdecki‐Janicki – Synthworks",
@@ -4999,24 +4999,24 @@
   },
   "presupuesto_web": {
    "estado": "aviso",
-   "valor": 87.6,
-   "detalle": "el que más se acerca a su tope es «anio», al 88 % (aviso 70 %, fallo 90 %)",
+   "valor": 83.4,
+   "detalle": "el que más se acerca a su tope es «artistas», al 83 % (aviso 70 %, fallo 90 %)",
    "ejemplos": [
-    "anio: 3.50 MB de 4.00 (88 %)",
     "artistas: 0.83 MB de 1.00 (83 %)",
+    "anio: 3.27 MB de 4.00 (82 %)",
     "buscar: 2.42 MB de 3.00 (81 %)"
    ]
   },
   "tamano_sitio": {
    "estado": "ok",
-   "valor": 36.9,
-   "detalle": "site/ ocupa 396 MB, el 37 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "valor": 36.8,
+   "detalle": "site/ ocupa 395 MB, el 37 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
    "estado": "ok",
    "valor": 99.9,
-   "detalle": "99.9 % de 21475 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 4431, Cover Art Archive 24, otras webs 2; 835 discos sin portada",
+   "detalle": "99.9 % de 21478 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 4432, Cover Art Archive 25, otras webs 2; 835 discos sin portada",
    "ejemplos": [
     "Spesimin – Spesimin",
     "Paranoia Inducta – Middle of Nowhere",
@@ -5059,8 +5059,8 @@
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 22310,
-   "detalle": "la web tiene 22310 discos y los datos 22310",
+   "valor": 22313,
+   "detalle": "la web tiene 22313 discos y los datos 22313",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -5092,14 +5092,14 @@
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 22310,
-   "detalle": "páginas de disco de 22310 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 22313,
+   "detalle": "páginas de disco de 22313 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
    "valor": 14.5,
-   "detalle": "% de fichas con resumen (3228 de 22310); todas con 1–2 frases",
+   "detalle": "% de fichas con resumen (3228 de 22313); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -8934,6 +8934,6 @@
  "avisos_historial": [
   "fuente «pauseandplay»: 43 → 3267",
   "motivo «fuera de la ventana»: 44 → 129",
-  "motivo «no es un disco»: 437 → 66"
+  "motivo «no es un disco»: 437 → 119"
  ]
 }
