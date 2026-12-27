@@ -19,10 +19,1877 @@
    "fin": "2026-12-27T12:08:29+00:00"
   },
   "recoger": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-27T12:08:29+00:00",
-   "segundos": 0,
-   "estimado_seg": 1211
+   "segundos": 1969,
+   "estimado_seg": 1211,
+   "fin": "2026-12-27T12:41:22+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 62.6,
+   "unidades": {
+    "hechas": 4334,
+    "total": 4334,
+    "muestras": [
+     [
+      12.4,
+      1
+     ],
+     [
+      42.4,
+      2
+     ],
+     [
+      55.1,
+      5
+     ],
+     [
+      73.6,
+      48
+     ],
+     [
+      124.9,
+      72
+     ],
+     [
+      148.1,
+      126
+     ],
+     [
+      188.0,
+      157
+     ],
+     [
+      239.5,
+      206
+     ],
+     [
+      295.2,
+      322
+     ],
+     [
+      301.1,
+      465
+     ],
+     [
+      326.5,
+      556
+     ],
+     [
+      372.4,
+      751
+     ],
+     [
+      437.3,
+      810
+     ],
+     [
+      443.8,
+      937
+     ],
+     [
+      521.7,
+      938
+     ],
+     [
+      558.1,
+      1013
+     ],
+     [
+      633.9,
+      1109
+     ],
+     [
+      639.0,
+      1294
+     ],
+     [
+      655.1,
+      1315
+     ],
+     [
+      695.9,
+      1335
+     ],
+     [
+      721.7,
+      1351
+     ],
+     [
+      727.5,
+      1439
+     ],
+     [
+      732.8,
+      1451
+     ],
+     [
+      794.2,
+      1459
+     ],
+     [
+      835.4,
+      1523
+     ],
+     [
+      863.5,
+      1550
+     ],
+     [
+      873.6,
+      1568
+     ],
+     [
+      921.8,
+      1673
+     ],
+     [
+      949.4,
+      1707
+     ],
+     [
+      990.0,
+      1791
+     ],
+     [
+      1054.8,
+      1797
+     ],
+     [
+      1118.8,
+      1874
+     ],
+     [
+      1149.3,
+      2205
+     ],
+     [
+      1155.9,
+      2232
+     ],
+     [
+      1253.9,
+      2324
+     ],
+     [
+      1295.1,
+      3001
+     ],
+     [
+      1350.1,
+      3211
+     ],
+     [
+      1428.1,
+      3444
+     ],
+     [
+      1446.0,
+      3769
+     ],
+     [
+      1464.3,
+      3912
+     ],
+     [
+      1564.6,
+      3965
+     ],
+     [
+      1565.3,
+      4334
+     ]
+    ]
+   },
+   "servicios": {
+    "musicbrainz.org": {
+     "red": 713,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 29,
+     "ms": 382859,
+     "5xx": 442,
+     "intentos_503_search": 165,
+     "intentos_503_global": 277,
+     "hallados": 270,
+     "bytes": 93608,
+     "intentos_sin_respuesta": 1
+    },
+    "teddyswims.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 758,
+     "hallados": 1,
+     "no_hallados": 1,
+     "bytes": 49340
+    },
+    "boris.bandcamp.com": {
+     "red": 5,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2628,
+     "hallados": 4,
+     "no_hallados": 1,
+     "bytes": 1033546
+    },
+    "polyphia.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 384,
+     "hallados": 2,
+     "bytes": 162918
+    },
+    "behindthemountain.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 373,
+     "hallados": 1,
+     "no_hallados": 1,
+     "bytes": 49567
+    },
+    "ucheyara.bandcamp.com": {
+     "red": 3,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 789,
+     "hallados": 2,
+     "otros": 1,
+     "bytes": 316236
+    },
+    "lefttosuffer.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 393,
+     "hallados": 2,
+     "bytes": 185489
+    },
+    "thedamntruth.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 347,
+     "hallados": 2,
+     "bytes": 163311
+    },
+    "priests.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 390,
+     "hallados": 2,
+     "bytes": 162265
+    },
+    "blacktruffle.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 351,
+     "hallados": 1,
+     "otros": 1,
+     "bytes": 296642
+    },
+    "judithhamann.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 523,
+     "hallados": 1
+    },
+    "shrinemaiden.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1104,
+     "hallados": 2,
+     "bytes": 277885
+    },
+    "silverstein.bandcamp.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "labrecords.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 766,
+     "hallados": 2,
+     "bytes": 319838
+    },
+    "theagilmore.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 646,
+     "hallados": 2,
+     "bytes": 160500
+    },
+    "phantogram.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 302,
+     "hallados": 2,
+     "bytes": 162707
+    },
+    "mannequinrecords.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1003,
+     "hallados": 2,
+     "otros": 1,
+     "bytes": 368778
+    },
+    "hydroplaneband.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 603,
+     "hallados": 2,
+     "bytes": 318175
+    },
+    "psychedelicporncrumpets.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 816,
+     "hallados": 3,
+     "bytes": 489219
+    },
+    "grahamreynoldsmusic.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 403,
+     "hallados": 2,
+     "bytes": 173884
+    },
+    "marecords.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 441,
+     "hallados": 2,
+     "bytes": 217401
+    },
+    "scorchingtomb.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 663,
+     "hallados": 2,
+     "bytes": 380106
+    },
+    "spiritualcramp.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 706,
+     "hallados": 3,
+     "bytes": 528747
+    },
+    "planetgizaofficialmusic.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 870,
+     "hallados": 2,
+     "otros": 1,
+     "bytes": 252988
+    },
+    "gruppasoyuz.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 581,
+     "hallados": 2,
+     "bytes": 345493
+    },
+    "incantation.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 530,
+     "hallados": 2,
+     "bytes": 321227
+    },
+    "snappedankles.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 611,
+     "hallados": 2,
+     "bytes": 331105
+    },
+    "alixfernz.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 537,
+     "hallados": 2,
+     "bytes": 290101
+    },
+    "afournier.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 552,
+     "hallados": 2,
+     "bytes": 311872
+    },
+    "luxpbm.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 833,
+     "hallados": 2,
+     "bytes": 304789
+    },
+    "estelleallen.bandcamp.com": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1653,
+     "hallados": 4,
+     "bytes": 794931
+    },
+    "radgirlfriendrecords.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 853,
+     "hallados": 2,
+     "bytes": 362123
+    },
+    "saintmotel.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 505,
+     "hallados": 2,
+     "bytes": 160861
+    },
+    "soulblind.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 486,
+     "hallados": 2,
+     "bytes": 352714
+    },
+    "terzijdehorde.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 798,
+     "hallados": 2,
+     "bytes": 380425
+    },
+    "nightbusuk.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 941,
+     "hallados": 2,
+     "bytes": 387997
+    },
+    "packaging.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 512,
+     "hallados": 2,
+     "bytes": 344446
+    },
+    "therealzebos.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 663,
+     "hallados": 3,
+     "bytes": 441776
+    },
+    "arstidir.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 499,
+     "hallados": 2,
+     "bytes": 319622
+    },
+    "noveltyisland.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1055,
+     "hallados": 2,
+     "bytes": 317607
+    },
+    "oldsorcery.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 799,
+     "hallados": 2,
+     "bytes": 350418
+    },
+    "ohsees.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 423,
+     "hallados": 2,
+     "bytes": 356339
+    },
+    "pwei.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 480,
+     "hallados": 2,
+     "bytes": 349135
+    },
+    "scage.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 511,
+     "hallados": 2,
+     "bytes": 317413
+    },
+    "aftergeography.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 531,
+     "hallados": 2,
+     "bytes": 288830
+    },
+    "superpoze.bandcamp.com": {
+     "red": 2,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 585,
+     "hallados": 2,
+     "bytes": 316359
+    },
+    "nalasinephro.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 749,
+     "hallados": 3,
+     "bytes": 479299
+    },
+    "smallfools.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 847,
+     "hallados": 3,
+     "bytes": 476076
+    },
+    "adamholmes1.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 465,
+     "hallados": 2,
+     "bytes": 244891
+    },
+    "moneykills.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 613,
+     "hallados": 3,
+     "bytes": 500506
+    },
+    "oscillotron.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 717,
+     "hallados": 2,
+     "bytes": 271326
+    },
+    "pennyandsparrow.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 297,
+     "hallados": 2,
+     "bytes": 165274
+    },
+    "tilllindemann.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1126,
+     "hallados": 3,
+     "bytes": 640290
+    },
+    "putsmarie.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 729,
+     "hallados": 2,
+     "bytes": 363913
+    },
+    "olihazard.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 752,
+     "hallados": 3,
+     "bytes": 425567
+    },
+    "toroymoi.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 499,
+     "hallados": 2,
+     "bytes": 333356
+    },
+    "lutalo.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 868,
+     "hallados": 3,
+     "bytes": 623588
+    },
+    "kimcarnie.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 487,
+     "hallados": 2,
+     "bytes": 322620
+    },
+    "zerolyon.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1039,
+     "hallados": 3,
+     "bytes": 604421
+    },
+    "bumpinuglies.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 356,
+     "hallados": 2,
+     "bytes": 199981
+    },
+    "helisir.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 567,
+     "hallados": 2,
+     "bytes": 223965
+    },
+    "acidtongue.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 731,
+     "hallados": 3,
+     "bytes": 420121
+    },
+    "cults.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 291,
+     "hallados": 2,
+     "bytes": 162941
+    },
+    "yellowostrich.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 496,
+     "hallados": 2,
+     "bytes": 352839
+    },
+    "georgeriley.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 296,
+     "hallados": 2,
+     "bytes": 160101
+    },
+    "alekleemusic.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 748,
+     "hallados": 2,
+     "bytes": 310360
+    },
+    "o-o-music.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 826,
+     "hallados": 3,
+     "bytes": 420411
+    },
+    "pickledarling.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 464,
+     "hallados": 2,
+     "bytes": 365492
+    },
+    "raphaelweinroth-browne.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 456,
+     "hallados": 2,
+     "bytes": 170842
+    },
+    "remissionentertainment.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1305,
+     "hallados": 2,
+     "bytes": 322307
+    },
+    "stephanthelen.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 539,
+     "hallados": 2,
+     "bytes": 315172
+    },
+    "teramaze.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1119,
+     "hallados": 2,
+     "bytes": 263169
+    },
+    "weval.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 625,
+     "hallados": 2,
+     "bytes": 358854
+    },
+    "marianasemkina.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 381,
+     "hallados": 1,
+     "no_hallados": 1,
+     "bytes": 49340
+    },
+    "baileyrp.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 980,
+     "hallados": 3,
+     "bytes": 543314
+    },
+    "connorkaminski.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 516,
+     "hallados": 2,
+     "bytes": 289599
+    },
+    "transylvanianrecordings.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1346,
+     "hallados": 2,
+     "bytes": 361676
+    },
+    "twrp.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 498,
+     "hallados": 2,
+     "bytes": 308436
+    },
+    "naturalchild.bandcamp.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "jamesandthecoldgun.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 907,
+     "hallados": 3,
+     "bytes": 417447
+    },
+    "pantheist.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 341,
+     "hallados": 2,
+     "bytes": 158853
+    },
+    "plini.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 407,
+     "hallados": 2,
+     "bytes": 313440
+    },
+    "strayfossa.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 689,
+     "hallados": 2,
+     "bytes": 301497
+    },
+    "sunbeamsoundmachine.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 407,
+     "hallados": 2,
+     "bytes": 316439
+    },
+    "theheavyheavy.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 525,
+     "hallados": 2,
+     "bytes": 305462
+    },
+    "pwelverumandsun.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 956,
+     "hallados": 3,
+     "bytes": 478179
+    },
+    "siichaq.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 838,
+     "hallados": 3,
+     "bytes": 409956
+    },
+    "manran.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 540,
+     "hallados": 2,
+     "bytes": 348430
+    },
+    "drunkensailorrecords.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 481,
+     "hallados": 2,
+     "bytes": 368636
+    },
+    "robotgodband.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 579,
+     "hallados": 2,
+     "bytes": 349588
+    },
+    "vyletpony.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 964,
+     "hallados": 2,
+     "bytes": 519690
+    },
+    "componentrecordings.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 508,
+     "hallados": 2,
+     "bytes": 348262
+    },
+    "melbryantmercymakers.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1061,
+     "hallados": 3,
+     "bytes": 477616
+    },
+    "sadnessmusic.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 587,
+     "hallados": 2,
+     "bytes": 297351
+    },
+    "stillhousejunkies1.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 565,
+     "hallados": 2,
+     "bytes": 279750
+    },
+    "billycobb.bandcamp.com": {
+     "red": 2,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 582,
+     "hallados": 2,
+     "bytes": 296412
+    },
+    "bronskibeat.bandcamp.com": {
+     "red": 3,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 909,
+     "hallados": 3,
+     "bytes": 468484
+    },
+    "i-voidhangerrecords.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1149,
+     "hallados": 2,
+     "bytes": 358727
+    },
+    "timbarnes.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 607,
+     "hallados": 2,
+     "bytes": 309193
+    },
+    "buzzoven.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 229,
+     "hallados": 1,
+     "no_hallados": 1,
+     "bytes": 49540
+    },
+    "ripplemusic.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 585,
+     "hallados": 2,
+     "bytes": 336182
+    },
+    "tardigradeinferno.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 682,
+     "hallados": 2,
+     "bytes": 441030
+    },
+    "fleesh.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 347,
+     "hallados": 2,
+     "bytes": 168371
+    },
+    "sargassus.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 562,
+     "hallados": 2,
+     "bytes": 234449
+    },
+    "paleskin.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 470,
+     "hallados": 2,
+     "bytes": 256079
+    },
+    "turnstilehc.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 250,
+     "hallados": 2,
+     "bytes": 170246
+    },
+    "rehashok.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 273,
+     "hallados": 2,
+     "bytes": 158349
+    },
+    "leftatlondon.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 487,
+     "hallados": 2,
+     "bytes": 463789
+    },
+    "samblasucci.bandcamp.com": {
+     "red": 2,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 698,
+     "hallados": 2,
+     "bytes": 294431
+    },
+    "sixofswordslabel.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 599,
+     "hallados": 2,
+     "bytes": 334071
+    },
+    "pondband.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 201,
+     "hallados": 1,
+     "no_hallados": 1,
+     "bytes": 49340
+    },
+    "chapelierfou.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 655,
+     "hallados": 3,
+     "bytes": 451526
+    },
+    "pentesilearoad.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 556,
+     "hallados": 2,
+     "bytes": 315971
+    },
+    "squirrelflower.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 522,
+     "hallados": 2,
+     "bytes": 339016
+    },
+    "animalizeband.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 735,
+     "hallados": 3,
+     "bytes": 530733
+    },
+    "timesforgotten.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 821,
+     "hallados": 3,
+     "bytes": 373054
+    },
+    "coolsounds1.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 637,
+     "hallados": 2,
+     "bytes": 317684
+    },
+    "youwinagaingravity.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 546,
+     "hallados": 2,
+     "bytes": 285328
+    },
+    "sunbrutalpop.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 930,
+     "hallados": 3,
+     "bytes": 479151
+    },
+    "trustfundozu.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 757,
+     "hallados": 2,
+     "bytes": 291826
+    },
+    "rolandbuehlmann.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 555,
+     "hallados": 2,
+     "bytes": 231056
+    },
+    "statiqbloom.bandcamp.com": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 936,
+     "hallados": 4,
+     "bytes": 724339
+    },
+    "toddrundgren.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 617,
+     "hallados": 2,
+     "bytes": 369578
+    },
+    "belugalagoon.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 518,
+     "hallados": 2,
+     "bytes": 297355
+    },
+    "lavidaesunmus.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 645,
+     "hallados": 2,
+     "bytes": 310643
+    },
+    "crystalcasinoband.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 357,
+     "hallados": 2,
+     "bytes": 244038
+    },
+    "suburbanspell.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 485,
+     "hallados": 2,
+     "bytes": 240506
+    },
+    "rickmiller.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 500,
+     "hallados": 2,
+     "bytes": 335957
+    },
+    "prisonfl.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 848,
+     "hallados": 2,
+     "bytes": 247445
+    },
+    "ruthradelet.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 479,
+     "hallados": 2,
+     "bytes": 165446
+    },
+    "sublunar-pl.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 386,
+     "hallados": 2,
+     "bytes": 311956
+    },
+    "lazarustv.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 323,
+     "hallados": 1,
+     "no_hallados": 1,
+     "bytes": 49340
+    },
+    "treaks.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 418,
+     "hallados": 2,
+     "bytes": 289671
+    },
+    "camillekeller.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 647,
+     "hallados": 3,
+     "bytes": 425422
+    },
+    "roomer.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 480,
+     "hallados": 2,
+     "bytes": 331993
+    },
+    "lesoirmusic.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 762,
+     "hallados": 3,
+     "bytes": 450417
+    },
+    "sergeantthunderhoof.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 465,
+     "hallados": 2,
+     "bytes": 346776
+    },
+    "heavypsychsoundsrecords.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1534,
+     "hallados": 3,
+     "bytes": 856064
+    },
+    "pyrenj.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 760,
+     "hallados": 2,
+     "bytes": 334732
+    },
+    "theuglyoakland.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 699,
+     "hallados": 2,
+     "bytes": 256728
+    },
+    "alcopop.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 622,
+     "hallados": 2,
+     "bytes": 241446
+    },
+    "dasbeatofficial.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 854,
+     "hallados": 3,
+     "bytes": 447955
+    },
+    "kryptograf.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 672,
+     "hallados": 2,
+     "bytes": 332164
+    },
+    "chasepetramusic.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 461,
+     "hallados": 2,
+     "bytes": 330331
+    },
+    "holynamewxrship.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 331,
+     "hallados": 2,
+     "bytes": 136850
+    },
+    "terryblade.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 860,
+     "hallados": 3,
+     "bytes": 416599
+    },
+    "rollerderbyband.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 518,
+     "hallados": 2,
+     "bytes": 321223
+    },
+    "dirtpoorrobins.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 612,
+     "hallados": 2,
+     "otros": 1,
+     "bytes": 324240
+    },
+    "peterwhiteat.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 635,
+     "hallados": 2,
+     "bytes": 249760
+    },
+    "soundsofnewsoma.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 812,
+     "hallados": 3,
+     "bytes": 503301
+    },
+    "darkdescentrecords.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 557,
+     "hallados": 2,
+     "bytes": 328257
+    },
+    "silvertears1.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 491,
+     "hallados": 2,
+     "bytes": 263060
+    },
+    "usquam.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 766,
+     "hallados": 3,
+     "bytes": 410149
+    },
+    "lowlandhum.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 728,
+     "hallados": 3,
+     "bytes": 456853
+    },
+    "pigpen1.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 676,
+     "hallados": 2,
+     "bytes": 289070
+    },
+    "samba-toure.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1174,
+     "hallados": 2,
+     "bytes": 316357
+    },
+    "chrisjamesmusic.bandcamp.com": {
+     "red": 2,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 839,
+     "hallados": 2,
+     "bytes": 275384
+    },
+    "primrosepathofficial.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 955,
+     "hallados": 2,
+     "bytes": 368874
+    },
+    "rennyconti.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 778,
+     "hallados": 2,
+     "bytes": 296970
+    },
+    "tylerkamen.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 486,
+     "hallados": 2,
+     "bytes": 286972
+    },
+    "pacingmusic.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 595,
+     "hallados": 2,
+     "bytes": 322836
+    },
+    "ultima2.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1041,
+     "hallados": 3,
+     "bytes": 466985
+    },
+    "femnm.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 469,
+     "hallados": 2,
+     "bytes": 335511
+    },
+    "playpaul.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 740,
+     "hallados": 2,
+     "otros": 1,
+     "bytes": 272800
+    },
+    "pauldraper.bandcamp.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 803,
+     "hallados": 3,
+     "bytes": 445391
+    },
+    "jonathanyoung.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 361,
+     "hallados": 2,
+     "bytes": 164825
+    },
+    "beyondobsession.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 278,
+     "hallados": 2,
+     "bytes": 137114
+    },
+    "ryujin.bandcamp.com": {
+     "red": 0,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    }
+   },
+   "peticiones": 1084
   }
  },
  "ejecucion": {
@@ -45,5 +1912,1695 @@
    "codigo": "d449e102ca",
    "fecha": "2026-12-27T12:08:29+00:00"
   }
- ]
+ ],
+ "contadores": {
+  "musicbrainz.org": {
+   "red": 713,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 29,
+   "ms": 382859,
+   "5xx": 442,
+   "intentos_503_search": 165,
+   "intentos_503_global": 277,
+   "hallados": 270,
+   "bytes": 93608,
+   "intentos_sin_respuesta": 1
+  },
+  "teddyswims.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 758,
+   "hallados": 1,
+   "no_hallados": 1,
+   "bytes": 49340
+  },
+  "boris.bandcamp.com": {
+   "red": 5,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 2628,
+   "hallados": 4,
+   "no_hallados": 1,
+   "bytes": 1033546
+  },
+  "polyphia.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 384,
+   "hallados": 2,
+   "bytes": 162918
+  },
+  "behindthemountain.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 373,
+   "hallados": 1,
+   "no_hallados": 1,
+   "bytes": 49567
+  },
+  "ucheyara.bandcamp.com": {
+   "red": 3,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 789,
+   "hallados": 2,
+   "otros": 1,
+   "bytes": 316236
+  },
+  "lefttosuffer.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 393,
+   "hallados": 2,
+   "bytes": 185489
+  },
+  "thedamntruth.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 347,
+   "hallados": 2,
+   "bytes": 163311
+  },
+  "priests.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 390,
+   "hallados": 2,
+   "bytes": 162265
+  },
+  "blacktruffle.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 351,
+   "hallados": 1,
+   "otros": 1,
+   "bytes": 296642
+  },
+  "judithhamann.bandcamp.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 523,
+   "hallados": 1
+  },
+  "shrinemaiden.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1104,
+   "hallados": 2,
+   "bytes": 277885
+  },
+  "silverstein.bandcamp.com": {
+   "red": 0,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "labrecords.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 766,
+   "hallados": 2,
+   "bytes": 319838
+  },
+  "theagilmore.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 646,
+   "hallados": 2,
+   "bytes": 160500
+  },
+  "phantogram.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 302,
+   "hallados": 2,
+   "bytes": 162707
+  },
+  "mannequinrecords.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1003,
+   "hallados": 2,
+   "otros": 1,
+   "bytes": 368778
+  },
+  "hydroplaneband.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 603,
+   "hallados": 2,
+   "bytes": 318175
+  },
+  "psychedelicporncrumpets.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 816,
+   "hallados": 3,
+   "bytes": 489219
+  },
+  "grahamreynoldsmusic.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 403,
+   "hallados": 2,
+   "bytes": 173884
+  },
+  "marecords.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 441,
+   "hallados": 2,
+   "bytes": 217401
+  },
+  "scorchingtomb.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 663,
+   "hallados": 2,
+   "bytes": 380106
+  },
+  "spiritualcramp.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 706,
+   "hallados": 3,
+   "bytes": 528747
+  },
+  "planetgizaofficialmusic.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 870,
+   "hallados": 2,
+   "otros": 1,
+   "bytes": 252988
+  },
+  "gruppasoyuz.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 581,
+   "hallados": 2,
+   "bytes": 345493
+  },
+  "incantation.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 530,
+   "hallados": 2,
+   "bytes": 321227
+  },
+  "snappedankles.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 611,
+   "hallados": 2,
+   "bytes": 331105
+  },
+  "alixfernz.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 537,
+   "hallados": 2,
+   "bytes": 290101
+  },
+  "afournier.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 552,
+   "hallados": 2,
+   "bytes": 311872
+  },
+  "luxpbm.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 833,
+   "hallados": 2,
+   "bytes": 304789
+  },
+  "estelleallen.bandcamp.com": {
+   "red": 4,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1653,
+   "hallados": 4,
+   "bytes": 794931
+  },
+  "radgirlfriendrecords.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 853,
+   "hallados": 2,
+   "bytes": 362123
+  },
+  "saintmotel.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 505,
+   "hallados": 2,
+   "bytes": 160861
+  },
+  "soulblind.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 486,
+   "hallados": 2,
+   "bytes": 352714
+  },
+  "terzijdehorde.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 798,
+   "hallados": 2,
+   "bytes": 380425
+  },
+  "nightbusuk.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 941,
+   "hallados": 2,
+   "bytes": 387997
+  },
+  "packaging.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 512,
+   "hallados": 2,
+   "bytes": 344446
+  },
+  "therealzebos.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 663,
+   "hallados": 3,
+   "bytes": 441776
+  },
+  "arstidir.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 499,
+   "hallados": 2,
+   "bytes": 319622
+  },
+  "noveltyisland.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1055,
+   "hallados": 2,
+   "bytes": 317607
+  },
+  "oldsorcery.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 799,
+   "hallados": 2,
+   "bytes": 350418
+  },
+  "ohsees.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 423,
+   "hallados": 2,
+   "bytes": 356339
+  },
+  "pwei.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 480,
+   "hallados": 2,
+   "bytes": 349135
+  },
+  "scage.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 511,
+   "hallados": 2,
+   "bytes": 317413
+  },
+  "aftergeography.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 531,
+   "hallados": 2,
+   "bytes": 288830
+  },
+  "superpoze.bandcamp.com": {
+   "red": 2,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 585,
+   "hallados": 2,
+   "bytes": 316359
+  },
+  "nalasinephro.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 749,
+   "hallados": 3,
+   "bytes": 479299
+  },
+  "smallfools.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 847,
+   "hallados": 3,
+   "bytes": 476076
+  },
+  "adamholmes1.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 465,
+   "hallados": 2,
+   "bytes": 244891
+  },
+  "moneykills.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 613,
+   "hallados": 3,
+   "bytes": 500506
+  },
+  "oscillotron.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 717,
+   "hallados": 2,
+   "bytes": 271326
+  },
+  "pennyandsparrow.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 297,
+   "hallados": 2,
+   "bytes": 165274
+  },
+  "tilllindemann.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1126,
+   "hallados": 3,
+   "bytes": 640290
+  },
+  "putsmarie.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 729,
+   "hallados": 2,
+   "bytes": 363913
+  },
+  "olihazard.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 752,
+   "hallados": 3,
+   "bytes": 425567
+  },
+  "toroymoi.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 499,
+   "hallados": 2,
+   "bytes": 333356
+  },
+  "lutalo.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 868,
+   "hallados": 3,
+   "bytes": 623588
+  },
+  "kimcarnie.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 487,
+   "hallados": 2,
+   "bytes": 322620
+  },
+  "zerolyon.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1039,
+   "hallados": 3,
+   "bytes": 604421
+  },
+  "bumpinuglies.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 356,
+   "hallados": 2,
+   "bytes": 199981
+  },
+  "helisir.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 567,
+   "hallados": 2,
+   "bytes": 223965
+  },
+  "acidtongue.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 731,
+   "hallados": 3,
+   "bytes": 420121
+  },
+  "cults.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 291,
+   "hallados": 2,
+   "bytes": 162941
+  },
+  "yellowostrich.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 496,
+   "hallados": 2,
+   "bytes": 352839
+  },
+  "georgeriley.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 296,
+   "hallados": 2,
+   "bytes": 160101
+  },
+  "alekleemusic.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 748,
+   "hallados": 2,
+   "bytes": 310360
+  },
+  "o-o-music.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 826,
+   "hallados": 3,
+   "bytes": 420411
+  },
+  "pickledarling.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 464,
+   "hallados": 2,
+   "bytes": 365492
+  },
+  "raphaelweinroth-browne.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 456,
+   "hallados": 2,
+   "bytes": 170842
+  },
+  "remissionentertainment.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1305,
+   "hallados": 2,
+   "bytes": 322307
+  },
+  "stephanthelen.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 539,
+   "hallados": 2,
+   "bytes": 315172
+  },
+  "teramaze.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1119,
+   "hallados": 2,
+   "bytes": 263169
+  },
+  "weval.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 625,
+   "hallados": 2,
+   "bytes": 358854
+  },
+  "marianasemkina.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 381,
+   "hallados": 1,
+   "no_hallados": 1,
+   "bytes": 49340
+  },
+  "baileyrp.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 980,
+   "hallados": 3,
+   "bytes": 543314
+  },
+  "connorkaminski.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 516,
+   "hallados": 2,
+   "bytes": 289599
+  },
+  "transylvanianrecordings.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1346,
+   "hallados": 2,
+   "bytes": 361676
+  },
+  "twrp.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 498,
+   "hallados": 2,
+   "bytes": 308436
+  },
+  "naturalchild.bandcamp.com": {
+   "red": 0,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "jamesandthecoldgun.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 907,
+   "hallados": 3,
+   "bytes": 417447
+  },
+  "pantheist.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 341,
+   "hallados": 2,
+   "bytes": 158853
+  },
+  "plini.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 407,
+   "hallados": 2,
+   "bytes": 313440
+  },
+  "strayfossa.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 689,
+   "hallados": 2,
+   "bytes": 301497
+  },
+  "sunbeamsoundmachine.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 407,
+   "hallados": 2,
+   "bytes": 316439
+  },
+  "theheavyheavy.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 525,
+   "hallados": 2,
+   "bytes": 305462
+  },
+  "pwelverumandsun.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 956,
+   "hallados": 3,
+   "bytes": 478179
+  },
+  "siichaq.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 838,
+   "hallados": 3,
+   "bytes": 409956
+  },
+  "manran.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 540,
+   "hallados": 2,
+   "bytes": 348430
+  },
+  "drunkensailorrecords.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 481,
+   "hallados": 2,
+   "bytes": 368636
+  },
+  "robotgodband.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 579,
+   "hallados": 2,
+   "bytes": 349588
+  },
+  "vyletpony.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 964,
+   "hallados": 2,
+   "bytes": 519690
+  },
+  "componentrecordings.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 508,
+   "hallados": 2,
+   "bytes": 348262
+  },
+  "melbryantmercymakers.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1061,
+   "hallados": 3,
+   "bytes": 477616
+  },
+  "sadnessmusic.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 587,
+   "hallados": 2,
+   "bytes": 297351
+  },
+  "stillhousejunkies1.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 565,
+   "hallados": 2,
+   "bytes": 279750
+  },
+  "billycobb.bandcamp.com": {
+   "red": 2,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 582,
+   "hallados": 2,
+   "bytes": 296412
+  },
+  "bronskibeat.bandcamp.com": {
+   "red": 3,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 909,
+   "hallados": 3,
+   "bytes": 468484
+  },
+  "i-voidhangerrecords.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1149,
+   "hallados": 2,
+   "bytes": 358727
+  },
+  "timbarnes.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 607,
+   "hallados": 2,
+   "bytes": 309193
+  },
+  "buzzoven.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 229,
+   "hallados": 1,
+   "no_hallados": 1,
+   "bytes": 49540
+  },
+  "ripplemusic.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 585,
+   "hallados": 2,
+   "bytes": 336182
+  },
+  "tardigradeinferno.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 682,
+   "hallados": 2,
+   "bytes": 441030
+  },
+  "fleesh.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 347,
+   "hallados": 2,
+   "bytes": 168371
+  },
+  "sargassus.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 562,
+   "hallados": 2,
+   "bytes": 234449
+  },
+  "paleskin.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 470,
+   "hallados": 2,
+   "bytes": 256079
+  },
+  "turnstilehc.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 250,
+   "hallados": 2,
+   "bytes": 170246
+  },
+  "rehashok.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 273,
+   "hallados": 2,
+   "bytes": 158349
+  },
+  "leftatlondon.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 487,
+   "hallados": 2,
+   "bytes": 463789
+  },
+  "samblasucci.bandcamp.com": {
+   "red": 2,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 698,
+   "hallados": 2,
+   "bytes": 294431
+  },
+  "sixofswordslabel.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 599,
+   "hallados": 2,
+   "bytes": 334071
+  },
+  "pondband.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 201,
+   "hallados": 1,
+   "no_hallados": 1,
+   "bytes": 49340
+  },
+  "chapelierfou.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 655,
+   "hallados": 3,
+   "bytes": 451526
+  },
+  "pentesilearoad.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 556,
+   "hallados": 2,
+   "bytes": 315971
+  },
+  "squirrelflower.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 522,
+   "hallados": 2,
+   "bytes": 339016
+  },
+  "animalizeband.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 735,
+   "hallados": 3,
+   "bytes": 530733
+  },
+  "timesforgotten.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 821,
+   "hallados": 3,
+   "bytes": 373054
+  },
+  "coolsounds1.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 637,
+   "hallados": 2,
+   "bytes": 317684
+  },
+  "youwinagaingravity.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 546,
+   "hallados": 2,
+   "bytes": 285328
+  },
+  "sunbrutalpop.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 930,
+   "hallados": 3,
+   "bytes": 479151
+  },
+  "trustfundozu.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 757,
+   "hallados": 2,
+   "bytes": 291826
+  },
+  "rolandbuehlmann.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 555,
+   "hallados": 2,
+   "bytes": 231056
+  },
+  "statiqbloom.bandcamp.com": {
+   "red": 4,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 936,
+   "hallados": 4,
+   "bytes": 724339
+  },
+  "toddrundgren.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 617,
+   "hallados": 2,
+   "bytes": 369578
+  },
+  "belugalagoon.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 518,
+   "hallados": 2,
+   "bytes": 297355
+  },
+  "lavidaesunmus.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 645,
+   "hallados": 2,
+   "bytes": 310643
+  },
+  "crystalcasinoband.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 357,
+   "hallados": 2,
+   "bytes": 244038
+  },
+  "suburbanspell.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 485,
+   "hallados": 2,
+   "bytes": 240506
+  },
+  "rickmiller.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 500,
+   "hallados": 2,
+   "bytes": 335957
+  },
+  "prisonfl.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 848,
+   "hallados": 2,
+   "bytes": 247445
+  },
+  "ruthradelet.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 479,
+   "hallados": 2,
+   "bytes": 165446
+  },
+  "sublunar-pl.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 386,
+   "hallados": 2,
+   "bytes": 311956
+  },
+  "lazarustv.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 323,
+   "hallados": 1,
+   "no_hallados": 1,
+   "bytes": 49340
+  },
+  "treaks.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 418,
+   "hallados": 2,
+   "bytes": 289671
+  },
+  "camillekeller.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 647,
+   "hallados": 3,
+   "bytes": 425422
+  },
+  "roomer.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 480,
+   "hallados": 2,
+   "bytes": 331993
+  },
+  "lesoirmusic.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 762,
+   "hallados": 3,
+   "bytes": 450417
+  },
+  "sergeantthunderhoof.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 465,
+   "hallados": 2,
+   "bytes": 346776
+  },
+  "heavypsychsoundsrecords.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1534,
+   "hallados": 3,
+   "bytes": 856064
+  },
+  "pyrenj.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 760,
+   "hallados": 2,
+   "bytes": 334732
+  },
+  "theuglyoakland.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 699,
+   "hallados": 2,
+   "bytes": 256728
+  },
+  "alcopop.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 622,
+   "hallados": 2,
+   "bytes": 241446
+  },
+  "dasbeatofficial.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 854,
+   "hallados": 3,
+   "bytes": 447955
+  },
+  "kryptograf.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 672,
+   "hallados": 2,
+   "bytes": 332164
+  },
+  "chasepetramusic.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 461,
+   "hallados": 2,
+   "bytes": 330331
+  },
+  "holynamewxrship.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 331,
+   "hallados": 2,
+   "bytes": 136850
+  },
+  "terryblade.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 860,
+   "hallados": 3,
+   "bytes": 416599
+  },
+  "rollerderbyband.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 518,
+   "hallados": 2,
+   "bytes": 321223
+  },
+  "dirtpoorrobins.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 612,
+   "hallados": 2,
+   "otros": 1,
+   "bytes": 324240
+  },
+  "peterwhiteat.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 635,
+   "hallados": 2,
+   "bytes": 249760
+  },
+  "soundsofnewsoma.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 812,
+   "hallados": 3,
+   "bytes": 503301
+  },
+  "darkdescentrecords.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 557,
+   "hallados": 2,
+   "bytes": 328257
+  },
+  "silvertears1.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 491,
+   "hallados": 2,
+   "bytes": 263060
+  },
+  "usquam.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 766,
+   "hallados": 3,
+   "bytes": 410149
+  },
+  "lowlandhum.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 728,
+   "hallados": 3,
+   "bytes": 456853
+  },
+  "pigpen1.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 676,
+   "hallados": 2,
+   "bytes": 289070
+  },
+  "samba-toure.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1174,
+   "hallados": 2,
+   "bytes": 316357
+  },
+  "chrisjamesmusic.bandcamp.com": {
+   "red": 2,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 839,
+   "hallados": 2,
+   "bytes": 275384
+  },
+  "primrosepathofficial.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 955,
+   "hallados": 2,
+   "bytes": 368874
+  },
+  "rennyconti.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 778,
+   "hallados": 2,
+   "bytes": 296970
+  },
+  "tylerkamen.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 486,
+   "hallados": 2,
+   "bytes": 286972
+  },
+  "pacingmusic.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 595,
+   "hallados": 2,
+   "bytes": 322836
+  },
+  "ultima2.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1041,
+   "hallados": 3,
+   "bytes": 466985
+  },
+  "femnm.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 469,
+   "hallados": 2,
+   "bytes": 335511
+  },
+  "playpaul.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 740,
+   "hallados": 2,
+   "otros": 1,
+   "bytes": 272800
+  },
+  "pauldraper.bandcamp.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 803,
+   "hallados": 3,
+   "bytes": 445391
+  },
+  "jonathanyoung.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 361,
+   "hallados": 2,
+   "bytes": 164825
+  },
+  "beyondobsession.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 278,
+   "hallados": 2,
+   "bytes": 137114
+  },
+  "ryujin.bandcamp.com": {
+   "red": 0,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 1,
+   "errores": 0
+  }
+ },
+ "renovada": "2026-12-27T12:41:22+00:00"
 }
