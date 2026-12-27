@@ -653,7 +653,7 @@ validacion:
   discos_de_las_listas:
     desde: 2025
     max_pct: 5
-    motivos_validos: '(?i)\bEP\b|SINGLE|reedición|reissue|Compilation|recopilatorio|idioma|alfabeto|Live\b|directo|Mixtape|Remix|Soundtrack|banda sonora|Demo\b|no es nuevo|no es un disco|fuera de la ventana|demasiado lejos|tipo excluido|descartado a mano'
+    motivos_validos: '(?i)\bEP\b|SINGLE|reedición|reissue|Compilation|recopilatorio|Live\b|directo|Remix|Soundtrack|banda sonora|Demo\b|no es nuevo|no es un disco|fuera de la ventana|demasiado lejos|tipo excluido|descartado a mano'
   famosos_min_pct: 95               # R43: discos conocidos de nuestros géneros (listas de Wikipedia) presentes
   # R43: un disco conocido apartado por una regla del usuario no cuenta como perdido (sí se lista aparte)
   famosos_motivos_validos: '(?i)\bEP\b|SINGLE|reedición|Compilation|recopilatorio|idioma [a-z]{3}|Live\b|directo|fuera de la ventana'
