@@ -863,6 +863,11 @@
 "dg:master:3780743": [
 "Jazz"
 ],
+"dg:master:3781322": [
+"Post-Punk",
+"Alternative Rock",
+"Rock"
+],
 "dg:master:3782087": [
 "Dream Pop",
 "Pop"
@@ -1057,6 +1062,13 @@
 "dg:master:3801015": [
 "Folk Rock",
 "Indie Rock",
+"Rock"
+],
+"dg:master:3801636": [
+"Classic Rock",
+"Hard Rock",
+"Indie Rock",
+"Alternative Rock",
 "Rock"
 ],
 "dg:master:3801792": [
@@ -2345,6 +2357,9 @@
 "Gothic Metal",
 "Rock"
 ],
+"dg:master:3934841": [
+"Rock"
+],
 "dg:master:3935219": [
 "Funk / Soul"
 ],
@@ -2814,6 +2829,11 @@
 "Experimental",
 "Electronic",
 "Jazz"
+],
+"dg:master:3973568": [
+"Alternative Rock",
+"Alternative Metal",
+"Rock"
 ],
 "dg:master:3973991": [
 "Indie Rock",
@@ -6304,6 +6324,11 @@
 "Electronic",
 "Classical"
 ],
+"dg:master:424966": [
+"Heavy Metal",
+"Power Metal",
+"Rock"
+],
 "dg:master:4249743": [
 "Country",
 "Folk, World, & Country"
@@ -8846,6 +8871,12 @@
 "Punk",
 "Rock"
 ],
+"dg:master:4411211": [
+"Ambient",
+"New Age",
+"Holiday",
+"Pop"
+],
 "dg:master:4411295": [
 "Abstract",
 "Experimental",
@@ -9792,6 +9823,10 @@
 "Ambient",
 "Techno",
 "Electronic"
+],
+"dg:release:32171277": [
+"Black Metal",
+"Rock"
 ],
 "dg:release:32332671": [
 "Rock",
@@ -13336,6 +13371,10 @@
 "dg:release:34787705": [
 "Avant-garde Jazz",
 "Jazz"
+],
+"dg:release:34789505": [
+"Dubstep",
+"Electronic"
 ],
 "dg:release:34792373": [
 "Electro House",
@@ -19737,6 +19776,13 @@
 "Experimental",
 "Electronic"
 ],
+"dg:release:37515396": [
+"Experimental",
+"Free Improvisation",
+"Contemporary",
+"Electronic",
+"Classical"
+],
 "dg:release:37518327": [
 "Experimental",
 "Contemporary",
@@ -23515,6 +23561,10 @@
 "dg:release:39049649": [
 "Hip Hop"
 ],
+"dg:release:39050153": [
+"Alternative Rock",
+"Rock"
+],
 "dg:release:39051179": [
 "Techno",
 "Tech Trance",
@@ -23729,6 +23779,14 @@
 ],
 "dg:release:39131457": [
 "Folk, World, & Country"
+],
+"dg:release:39131850": [
+"Country Rock",
+"Classic Rock",
+"Punk",
+"Power Pop",
+"New Wave",
+"Rock"
 ],
 "dg:release:39135909": [
 "Boom Bap",
@@ -24284,6 +24342,10 @@
 "dg:release:5228390": [
 "Ambient",
 "Electronic"
+],
+"dg:release:5989874": [
+"Progressive Metal",
+"Rock"
 ],
 "dg:release:6138087": [
 "Black Metal",
@@ -25426,6 +25488,9 @@
 "Folk, World, & Country"
 ],
 "dga:10892272|wish i could say i was drinking": [],
+"dga:10893865|cooler out of space": [],
+"dga:10893865|country": [],
+"dga:10893865|open end": [],
 "dga:10893865|rifle": [
 "Punk",
 "Post-Punk",
@@ -27212,6 +27277,7 @@
 "Electronic",
 "Jazz"
 ],
+"dga:130833|tinsel and trifle": [],
 "dga:13087617|esquemas brasileiros": [],
 "dga:13087617|octa": [],
 "dga:1309186|pareidolia": [
@@ -27250,6 +27316,10 @@
 "Acoustic",
 "Rock",
 "Folk, World, & Country"
+],
+"dga:131270|outcasts of the universe": [
+"Alternative Rock",
+"Rock"
 ],
 "dga:13144170|crawlskin": [],
 "dga:13144170|sissy fxxxcking misfit": [],
@@ -27498,6 +27568,13 @@
 "dga:1352085|aunes": [
 "Ambient",
 "Experimental",
+"Electronic",
+"Classical"
+],
+"dga:1352085|midmeste": [
+"Experimental",
+"Free Improvisation",
+"Contemporary",
 "Electronic",
 "Classical"
 ],
@@ -28530,6 +28607,7 @@
 "Electronic",
 "Rock"
 ],
+"dga:1464933|twelve part suite of the song of life": [],
 "dga:14655132|given nature": [],
 "dga:146585|with hope": [
 "Jazz"
@@ -31694,6 +31772,14 @@
 "Pop"
 ],
 "dga:1976672|this aint it": [],
+"dga:1977239|yesterdays numbers": [
+"Country Rock",
+"Classic Rock",
+"Punk",
+"Power Pop",
+"New Wave",
+"Rock"
+],
 "dga:19822|ghost note": [
 "Experimental",
 "Electronic",
@@ -32901,6 +32987,7 @@
 "Classical"
 ],
 "dga:2393|underground sessions": [],
+"dga:2395023|your fool remixes": [],
 "dga:239539|miniatures": [
 "Ambient",
 "Electronic"
@@ -33675,6 +33762,7 @@
 "Heavy Metal",
 "Rock"
 ],
+"dga:260804|prog vox": [],
 "dga:2608889|bedlam": [
 "Punk",
 "Rock"
@@ -33934,6 +34022,12 @@
 "dga:2675845|fig tree": [
 "Rhythm & Blues",
 "Funk / Soul",
+"Pop"
+],
+"dga:2675845|songs for christmas": [
+"Ambient",
+"New Age",
+"Holiday",
 "Pop"
 ],
 "dga:267625|bells of midnight": [],
@@ -35536,6 +35630,10 @@
 "Pop"
 ],
 "dga:3234961|thomas rhett live from fenway park": [],
+"dga:3236941|noc besov cas mytov a legiend live": [
+"Black Metal",
+"Rock"
+],
 "dga:323940|running from the devil": [],
 "dga:323940|running from the devil and 3": [],
 "dga:323940|tone of voice orchestra": [
@@ -35558,6 +35656,13 @@
 "dga:3243777|uy scuti": [
 "Trap",
 "Hip Hop"
+],
+"dga:3243894|damn truth": [
+"Classic Rock",
+"Hard Rock",
+"Indie Rock",
+"Alternative Rock",
+"Rock"
 ],
 "dga:3244227|futuristic summa": [
 "Trap",
@@ -37105,6 +37210,13 @@
 "Prog Rock",
 "Rock"
 ],
+"dga:3960508|hoffnig and liecht": [],
+"dga:3960508|hood cash": [],
+"dga:3960508|pyramid": [
+"Progressive Metal",
+"Rock"
+],
+"dga:3960508|pyramid 6": [],
 "dga:3961000|dirt road gold": [
 "Chillwave",
 "Electroacoustic",
@@ -37912,6 +38024,11 @@
 "Rock",
 "Funk / Soul",
 "Blues"
+],
+"dga:428442|year of the witch": [
+"Heavy Metal",
+"Power Metal",
+"Rock"
 ],
 "dga:4292388|autumn": [],
 "dga:4292405|pillars": [
@@ -40560,6 +40677,11 @@
 ],
 "dga:5521242|filthy lucres": [],
 "dga:5521242|focus": [],
+"dga:5522886|darkness before dawn": [
+"Alternative Rock",
+"Alternative Metal",
+"Rock"
+],
 "dga:5524151|caress me baby": [
 "Blues"
 ],
@@ -42291,6 +42413,10 @@
 "Funk / Soul",
 "Folk, World, & Country"
 ],
+"dga:6402051|love and ponystep": [
+"Dubstep",
+"Electronic"
+],
 "dga:6402888|with no due respect": [],
 "dga:641065|seven levels": [
 "Southern Rock",
@@ -43364,6 +43490,7 @@
 ],
 "dga:6968934|seven tears": [],
 "dga:6972386|ferric afterglow": [],
+"dga:697528|dope world compilation vol 1": [],
 "dga:697528|life": [
 "Hardcore",
 "Rock"
@@ -43395,6 +43522,8 @@
 "dga:6985946|makin a livin not a killin": [],
 "dga:6985946|making a livin not a killin": [],
 "dga:6985946|patterson house demos b sides and rarities": [],
+"dga:69896|21 candles": [],
+"dga:69896|new era": [],
 "dga:6989757|prisoner": [
 "Hard Rock",
 "Blues Rock",
@@ -45272,6 +45401,9 @@
 "dga:8010124|no good dirty rotten update": [],
 "dga:8010124|righteousness and peace have kissed each other": [],
 "dga:8010166|sphaira": [],
+"dga:80112|promise of a better world": [
+"Rock"
+],
 "dga:80112|rothko spaces vol 4": [
 "Ambient",
 "Dark Ambient",
@@ -45969,6 +46101,7 @@
 "Reggae"
 ],
 "dga:8564550|cancerbloom": [],
+"dga:8564550|land of death": [],
 "dga:8569641|ghsting": [
 "Experimental",
 "Spoken Word",
@@ -46070,6 +46203,11 @@
 "Pop"
 ],
 "dga:8724412|lemonade the 2nd album": [],
+"dga:8730760|funs over": [
+"Post-Punk",
+"Alternative Rock",
+"Rock"
+],
 "dga:8734882|kaizen path": [],
 "dga:8734882|to build a home": [],
 "dga:873585|live at bjs lounge": [
@@ -113183,7 +113321,8 @@
 "_no": "2026-12-13"
 },
 "dz:erdesz robert|welcome to my brain": {
-"_no": "2026-12-14"
+"_no": "2026-12-27",
+"v": 3
 },
 "dz:erdling|mana": {
 "id": 766722691,
@@ -305111,6 +305250,14 @@
 "sello": "INFINITE.WAV",
 "tipo": "album"
 },
+"dza:702362991": {
+"fecha": "2025-03-14",
+"generos": [
+"Rock"
+],
+"sello": "Spectra Musique",
+"tipo": "album"
+},
 "dza:702363351": {
 "fecha": "2025-04-18",
 "generos": [
@@ -308956,6 +309103,14 @@
 "Metal"
 ],
 "sello": "Black Lion Records",
+"tipo": "album"
+},
+"dza:714871441": {
+"fecha": "2025-03-14",
+"generos": [
+"Alternative"
+],
+"sello": "Alcopop!",
 "tipo": "album"
 },
 "dza:714872501": {
@@ -330553,6 +330708,15 @@
 "fecha": "2025-07-06",
 "generos": [],
 "sello": "Dunkelheit Produktionen",
+"tipo": "album"
+},
+"dza:781126901": {
+"fecha": "2025-07-11",
+"generos": [
+"Electro",
+"Dance"
+],
+"sello": "Horse Friends Music / 32.7 The Creek",
 "tipo": "album"
 },
 "dza:781138101": {
@@ -392005,6 +392169,16 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1070168902"
 },
+"dzi:1070196422": {
+"id": 1070196422,
+"pedido": "1070196422",
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/66badd9e720724fff95116e1bebd1da5/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/66badd9e720724fff95116e1bebd1da5/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"titulo": "Live at FEVER 20181229",
+"url": "https://www.deezer.com/album/1070196422"
+},
 "dzi:1070211232": {
 "id": 1070211232,
 "pistas": 8,
@@ -398179,6 +398353,16 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/698115751"
 },
+"dzi:698126561": {
+"id": 698126561,
+"pedido": "698126561",
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/9abccdd767b2a993adb776e7f4e5788c/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/9abccdd767b2a993adb776e7f4e5788c/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"titulo": "Your Fool Remixes",
+"url": "https://www.deezer.com/album/698126561"
+},
 "dzi:698134271": {
 "id": 698134271,
 "pistas": 8,
@@ -398657,6 +398841,16 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/3a7a4cb2826a6a3d2b0d5ebb056e33b0/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/702298561"
+},
+"dzi:702362991": {
+"id": 702362991,
+"pedido": "702362991",
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/f81ebb5c6273f18800f4341540fbfd24/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/f81ebb5c6273f18800f4341540fbfd24/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"titulo": "The Damn Truth",
+"url": "https://www.deezer.com/album/702362991"
 },
 "dzi:702363351": {
 "id": 702363351,
@@ -400002,6 +400196,16 @@
 "titulo": "Runner Two",
 "url": "https://www.deezer.com/album/713325961"
 },
+"dzi:713339961": {
+"id": 713339961,
+"pedido": "713339961",
+"pistas": 2,
+"portada": "https://cdn-images.dzcdn.net/images/cover/ae46fc3ffc904641d8d1876007dec69e/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/ae46fc3ffc904641d8d1876007dec69e/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"titulo": "The Great God Pan",
+"url": "https://www.deezer.com/album/713339961"
+},
 "dzi:713399251": {
 "id": 1100239222,
 "pistas": 21,
@@ -400085,6 +400289,16 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/a8c2ec4a0eee10fbe1a43c950951c8a7/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/714834021"
+},
+"dzi:714871441": {
+"id": 714871441,
+"pedido": "714871441",
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/aec4f2f870ad873791bbb87e81ad8b3c/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/aec4f2f870ad873791bbb87e81ad8b3c/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"titulo": "Fun's Over",
+"url": "https://www.deezer.com/album/714871441"
 },
 "dzi:714872501": {
 "id": 714872501,
@@ -407594,6 +407808,16 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/781106771"
 },
+"dzi:781126901": {
+"id": 781126901,
+"pedido": "781126901",
+"pistas": 21,
+"portada": "https://cdn-images.dzcdn.net/images/cover/46d68b362cef100b266f1a88371328bc/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/46d68b362cef100b266f1a88371328bc/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"titulo": "Love & Ponystep",
+"url": "https://www.deezer.com/album/781126901"
+},
 "dzi:781138101": {
 "id": 781138101,
 "pistas": 6,
@@ -409981,6 +410205,16 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/a1f0fa2c039a4db7feec3a14461d2c8b/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/804397951"
+},
+"dzi:804464021": {
+"id": 804464021,
+"pedido": "804464021",
+"pistas": 6,
+"portada": "https://cdn-images.dzcdn.net/images/cover/b660978b1c62a5299ab1a35f1a243e8a/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/b660978b1c62a5299ab1a35f1a243e8a/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"titulo": "Folding In",
+"url": "https://www.deezer.com/album/804464021"
 },
 "dzi:804490741": {
 "id": 804490741,
@@ -419351,6 +419585,16 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/916358581"
 },
+"dzi:916361091": {
+"id": 916361091,
+"pedido": "916361091",
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/fc31cd35f879e8085b85d76a566b331b/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/fc31cd35f879e8085b85d76a566b331b/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"titulo": "Pinkerton",
+"url": "https://www.deezer.com/album/916361091"
+},
 "dzi:916411331": {
 "_no": "2026-12-25"
 },
@@ -421292,6 +421536,16 @@
 "titulo": "10 Til' Midnight",
 "url": "https://www.deezer.com/album/944824131"
 },
+"dzi:945414671": {
+"id": 945414671,
+"pedido": "945414671",
+"pistas": 2,
+"portada": "https://cdn-images.dzcdn.net/images/cover/42803e5b6c65b6322ea617898a5b40d0/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/42803e5b6c65b6322ea617898a5b40d0/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"titulo": "Midmeste",
+"url": "https://www.deezer.com/album/945414671"
+},
 "dzi:945439221": {
 "id": 945439221,
 "pistas": 21,
@@ -422059,6 +422313,16 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/8edb551fbce2286065fa4618c1910009/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/954019881"
+},
+"dzi:954169551": {
+"id": 954169551,
+"pedido": "954169551",
+"pistas": 9,
+"portada": "https://cdn-images.dzcdn.net/images/cover/b7107e67c1953aa68845ebfbac3b397e/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/b7107e67c1953aa68845ebfbac3b397e/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"titulo": "The Greatest Showman Meets Metal",
+"url": "https://www.deezer.com/album/954169551"
 },
 "dzi:954295291": {
 "id": 954295291,
@@ -428588,10 +428852,23 @@
 "rev4:https://bluesrockreview.com/wp-content/uploads/2025/06/thebluesmasters.jpg|bluesmasters featuring cassie taylor": "2026-12-27",
 "rev4:https://bluesrockreview.com/wp-content/uploads/2025/07/sunshine.jpg|sunshine": "2026-12-27",
 "rev4:https://bluesrockreview.com/wp-content/uploads/2025/09/tequilaandbullets.jpg|tequila and bullets": "2026-12-27",
+"rev4:https://bluesrockreview.com/wp-content/uploads/2025/10/cantgetenough.jpg|tribute to bad company": "2026-12-27",
+"rev4:https://bluesrockreview.com/wp-content/uploads/2025/10/onemomentintime.jpg|live in the usa": "2026-12-27",
+"rev4:https://bluesrockreview.com/wp-content/uploads/2025/10/onemomentintime.jpg|one moment in time live in the usa": "2026-12-27",
+"rev4:https://bluesrockreview.com/wp-content/uploads/2025/11/withalittlehelpfrommyfriends-e1774385515855.jpg|tribute to matt long": "2026-12-27",
+"rev4:https://bluesrockreview.com/wp-content/uploads/2025/12/thesouthernpart2.jpg|southern part ii": "2026-12-27",
+"rev4:https://bluesrockreview.com/wp-content/uploads/2025/12/thesouthernpart2.jpg|southern pt 2": "2026-12-27",
+"rev4:https://bluesrockreview.com/wp-content/uploads/2026/02/bbkingbluessummit100.jpg|b b kings blues summit 100": "2026-12-27",
+"rev4:https://bluesrockreview.com/wp-content/uploads/2026/03/scorchedearth2.jpg|scorched earth vol 2 live from la and london": "2026-12-27",
+"rev4:https://bluesrockreview.com/wp-content/uploads/2026/03/scorchedearth2.jpg|scorched earth volume 2 live in la london": "2026-12-27",
+"rev4:https://bluesrockreview.com/wp-content/uploads/2026/03/templeofblues2.jpg|temple of blues ii": "2026-12-27",
+"rev4:https://bluesrockreview.com/wp-content/uploads/2026/03/templeofblues2.jpg|temple of blues ii all stars": "2026-12-27",
+"rev4:https://bluesrockreview.com/wp-content/uploads/2026/06/waronwomen.jpg|war on women calling all good men": "2026-12-27",
 "rev4:https://bluesrockreview.com/wp-content/uploads/2026/12/koshercowboy.jpg|kosher cowboy": "2026-12-27",
 "rev4:https://bluesrockreview.com/wp-content/uploads/2026/12/koshercowboy.jpg|kosher cowboy songs for older me": "2026-12-27",
 "rev4:https://cdn.craft.cloud/3747bbfe-07db-499d-aa3d-b239ba21c062/assets/albums/Alan-Sparhawk-With-Trampled-by-Turtles-album-artwork-cover.jpg|alan sparhawk with trampled by turtles": "2026-12-27",
 "rev4:https://cdn.craft.cloud/3747bbfe-07db-499d-aa3d-b239ba21c062/assets/albums/Alan-Sparhawk-With-Trampled-by-Turtles-album-artwork-cover.jpg|with trampled by turtles": "2026-12-27",
+"rev4:https://cdn.craft.cloud/3747bbfe-07db-499d-aa3d-b239ba21c062/assets/albums/Angine-de-Poitrin-Vol-2-cover.png|vol ii": "2026-12-27",
 "rev4:https://cdn.craft.cloud/3747bbfe-07db-499d-aa3d-b239ba21c062/assets/albums/HoldenandZimpel-TheUniverseWillTakeCareOfYou-cover.png|universe will take care of you": "2026-12-27",
 "rev4:https://cdn.craft.cloud/3747bbfe-07db-499d-aa3d-b239ba21c062/assets/albums/JID-GDLIU-cover.png|god does like ugly": "2026-12-27",
 "rev4:https://cdn.craft.cloud/3747bbfe-07db-499d-aa3d-b239ba21c062/assets/albums/Kesha-Period-cover.jpg|": "2026-12-27",
@@ -428719,48 +428996,85 @@
 "rev4:https://klofmag.com/wp-content/uploads/2026/12/Lion-Spring-Bird-1200.jpg|lion spring bird": "2026-12-27",
 "rev4:https://klofmag.com/wp-content/uploads/2026/12/cropped-Walking-in-the-Spirit.jpg|walking in the spirit": "2026-12-27",
 "rev4:https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/08/unnamed-2026-08-25T173205.318.jpg|lightspheres": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2025/01/420638.jpg|spring board the early and unreleased songs": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/02/MC16-Machine-Code-packshot-small.jpg|machine code": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2025/02/Whinge-1.jpg|somethings quite not right": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2025/02/a3582992476_16.jpg|4": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/03/Carnyx_front_cover_only-scaled.jpg|carnyx": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2025/03/KQMK-W.jpeg|witness": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/03/chords-cover.jpg|but then again": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/03/cover-scaled.jpg|cosmic": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/04/Melvins-Thunderball-Front.jpg|thunderball": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/04/NGT-12inch-cover-3mm-spine-right-opening-front-AW3-scaled.jpg|new town ghosts": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/04/full-layout-cover-1.png|liminal veil": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/05/apex-predators-by-mama-ft-antonella.png|apex predators": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2025/05/pete-holidai-EJV1.jpg|electric jukebox volume 1": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/06/Cromlech-Dark-Is-A-Way-And-Light-Is-A-Place-COVER.jpg|dark is a way and light is a place": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2025/07/Chris-Bridgett.jpg|seven songs for summer": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/07/Headless-Kross-and-Pound-Land-COVER.jpg|split": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2025/07/Image.jpeg|bootleg vol 1": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2025/07/Live-sleeeve-001.jpg|before the robots take over": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/07/Sickness-Red-Flag-Files.jpg|red flag files": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2025/07/TAURUS.jpg|enemies screams and rejections": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/07/The-Breadcrumbs-scaled.jpg|breadcrumbs": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/07/dead_star-_boys.jpg|dead star boys": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/08/11-Olivia-Cuttill-…And-Writing-And-Singing-And-Tunes-To-Be-Swingin.png|and writing and singing and tunes to be swingin": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/08/Cover-Art-scaled.jpg|1st": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2025/08/Delicious-Pa-scaled.jpg|mordros the sound of the surf": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2025/09/Bite-Back-pack-shot.jpg|dance of death": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/09/The-Members-At-The-Coach-House.jpg|at the coach house": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/09/The-Members-At-The-Coach-House.jpg|members at the coach house": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/09/morib-cover.jpg|moribundiing": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2025/10/Release-Packshot.jpeg|im nice now": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/11/Eastfield.jpg|eastfield": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2025/11/Rites-Of-Hadda.jpg|inevitable machete": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2025/11/SN166-Front-scaled.jpg|blithering": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/11/Zbignieuw-Chojnacki-Basic-Man-album-cover-October-2025.jpg|basic man": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/12/Album-cover-small.jpg|beauty within you": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/12/COVER-SMALL.jpg|haunted heart": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/12/Dream-a-memory-Cover-scaled.jpg|dream a memory of home": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2025/12/Emma-Tricca-Prisms-Of-Winter.jpg|prisms of winter": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/03/212965-care-love-crowns-and-crucifies-paul.jpg|love crowns and crucifies": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/03/Angine-de-Poitrin-JACKET_NUMERIQUE_VF-scaled.png|volume ii": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/03/Danya-Pilchen-Kali-Ensemble-Paper-Braids.jpg|paper braids": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/03/Dropping-Bombs.jpg|dropping bombs": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/03/Image.png|houndstooth and the hum": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/03/PiL-Cover-scaled.jpg|alive": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/03/Screenshot-2026-03-19-at-10.41.16-scaled.png|blue morpho": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/03/WFailed.jpg|we failed": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/03/a0678335154_10.jpg|circle is red": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/03/deadstarboysrats.jpg|rats": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/03/dreamwave.jpg|drifter moon dogs": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/03/mass-hallucination-demo.jpg|mass hallucination": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/04/Bomba-X.jpg|cero coma": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/04/Walter-Verdin-Minimalize.jpg|minimalize your reworks": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/04/cover-1.jpg|sideshows": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/05/Main-Press-Shot-1x1-1-scaled.jpg|heavy and release new single viper": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/05/Quogne-Doux-COVER.jpg|doux": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/05/Search-For-Autonomy.jpg|search for autonomy": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/05/SimonBromideTheBromides_ForestMountainForest_artwork_1080sqr.jpg|forest mountain forest": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/05/Spont-Ar-Stad.jpg|lp": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/05/compulsion.jpg|future is medium 30 years on": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/06/Dogshite.jpg|violation": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/06/XXQLP2-172-Dressed-I_800_800.jpg|goth divas from the dark side": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/06/placebo-re-created-album-cover.jpg|re created": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/07/0.seasidefront-scaled.jpg|seaside the b sides": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/07/Active-Slaughter-You-Bastards.jpg|you bastards": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/07/Gargoyles.jpg|gargoyles at the memoir club": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/07/motorway_city.png|golden age of car travel": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/08/Termites-square-go-cover.jpg|square go": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/08/War-is-Over.jpg|war is over": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/08/a3186616466_10.jpg|murmurate oscillate via skep wax records": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/09/Rum-Lad1-scaled.jpg|cocknocker": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/09/The-Alleged-Now-Or-Never.jpeg|now or never": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/09/atv-peel-precious-scaled.jpg|peel sessions 77 78": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/09/id-id-id-sour.jpg|sour": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/10/Other.png|other": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/11/Butthole-Surfers-Piouhgd.webp|piouhgd and humpty dumpty l s d": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/11/I-Know-Its-Only-Guac-n-Roll.jpg|i know its only guacnroll but i hate it": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/11/Poorly-Trained-Radicals.jpg|well go on to win": "2026-12-27",
 "rev4:https://louderthanwar.com/wp-content/uploads/2026/12/Margin_Walkers.jpg|margin walkers": "2026-12-27",
+"rev4:https://louderthanwar.com/wp-content/uploads/2026/12/PEIRC3-AW-scaled.jpg|bones and feathers": "2026-12-27",
 "rev4:https://metalplanetmusic.com/wp-content/uploads/2026/09/Brijitte-Monolith-Kids-cover-image-clean-TEXT-FREE.jpeg|monolith kids": "2026-12-27",
 "rev4:https://storage.ghost.io/c/18/d0/18d08e58-3b1b-4720-ae25-a31b44e69d4b/content/images/2026/07/Slow-Accordion-Album-Cover.jpg|slow accordion": "2026-12-27",
 "rev4:https://storage.ghost.io/c/18/d0/18d08e58-3b1b-4720-ae25-a31b44e69d4b/content/images/2026/11/bananago_20261106_141353.jpg|shakespeares bones": "2026-12-27",
@@ -428790,6 +429104,7 @@
 "rev4:https://www.bluesblastmagazine.com/wp-content/uploads/2025/09/jimmiprimetimesmithalbum.jpg|its my time": "2026-12-27",
 "rev4:https://www.bluesblastmagazine.com/wp-content/uploads/2025/09/nealpattmsanalbum.jpg|prisoner blues": "2026-12-27",
 "rev4:https://www.bluesblastmagazine.com/wp-content/uploads/2026/01/lil-jimmy-reedalbum.jpg|caress me baby": "2026-12-27",
+"rev4:https://www.bluesblastmagazine.com/wp-content/uploads/2026/02/joebonamassabbkingalbum.jpg|b b kings blues summit 100": "2026-12-27",
 "rev4:https://www.bluesblastmagazine.com/wp-content/uploads/2026/02/shakedowntimalbum.jpg|way up": "2026-12-27",
 "rev4:https://www.bluesblastmagazine.com/wp-content/uploads/2026/04/carlosjohnsonalbum.jpg|blues its powerful stuff": "2026-12-27",
 "rev4:https://www.bluesblastmagazine.com/wp-content/uploads/2026/04/stefenhillsheimalbum.jpg|live at the chicago blues festival": "2026-12-27",
@@ -429885,6 +430200,7 @@
 "sinp4:old pals act an audio album review podcast by paul johnson|https://folking.com/two-old-mates-on-tour-the-old-pals-act-an-audio-album-review-podcast-by-paul-johnson/": "2026-12-27",
 "sinp4:omnibus 4 the bernard and porsti sessions|https://www.dprp.net/reviews/2025/047#samuari-of-prog": "2026-12-27",
 "sinp4:one from beyond|https://www.dprp.net/reviews/2026/070#malitz": "2026-12-27",
+"sinp4:one moment in time live in the usa|https://metalplanetmusic.com/2026/01/album-review-robin-trower-one-moment-in-time-live-in-usa/": "2026-12-27",
 "sinp4:one of the spirits burning a musical memoir|https://www.dprp.net/reviews/2025/046#falcone": "2026-12-27",
 "sinp4:opening time for the battered|https://getreadytorock.me.uk/blog/2025/09/album-review-david-palfreyman-opening-time-for-the-battered/": "2026-12-27",
 "sinp4:original album to be reissued|https://folking.com/the-chartists-original-album-to-be-reissued/": "2026-12-27",
@@ -450133,6 +450449,10 @@
 "f": "2026-12-25",
 "v": []
 },
+"tadb:judith hamann james rushford": {
+"f": "2026-12-27",
+"v": []
+},
 "tadb:judith van wanroij isabelle druet cyrille dubois thomas dolie manon galy victor julien laferriere yann dubost anais gaudemard lucile dollat ch ur de radio france christophe grapperon": {
 "f": "2026-12-20",
 "v": []
@@ -464813,6 +465133,10 @@
 "f": "2026-12-27",
 "v": []
 },
+"tadb:slove play paul leo hellden and plaisir de france": {
+"f": "2026-12-27",
+"v": []
+},
 "tadb:slow accordion": {
 "f": "2026-12-23",
 "v": []
@@ -469426,6 +469750,13 @@
 "f": "2026-12-23",
 "v": []
 },
+"tadb:vylet pony": {
+"f": "2026-12-27",
+"v": [
+"Fusion",
+"Electronic"
+]
+},
 "tadb:vypera": {
 "f": "2026-12-23",
 "v": []
@@ -472148,6 +472479,10 @@
 "hasta": "2027-02-11",
 "vivo": true
 },
+"tidal:https://tidal.com/album/418752306": {
+"hasta": "2027-02-25",
+"vivo": true
+},
 "tidal:https://tidal.com/album/418818555": {
 "hasta": "2027-02-06",
 "vivo": true
@@ -474186,6 +474521,10 @@
 },
 "tidal:https://tidal.com/album/445281208": {
 "hasta": "2027-02-06",
+"vivo": true
+},
+"tidal:https://tidal.com/album/445372853": {
+"hasta": "2027-02-25",
 "vivo": true
 },
 "tidal:https://tidal.com/album/445436438": {
@@ -482478,6 +482817,7 @@
 "wd:Q117272643": [
 "alternative rock"
 ],
+"wd:Q117289325": [],
 "wd:Q117303622": [
 "alternative music",
 "folk music",
@@ -484059,6 +484399,10 @@
 "progressive rock",
 "progressive metal"
 ],
+"wd:Q162653": [
+"power metal",
+"heavy metal music"
+],
 "wd:Q16297": [],
 "wd:Q163063": [
 "rock music"
@@ -484218,6 +484562,9 @@
 "folk rock",
 "indie pop",
 "indie rock"
+],
+"wd:Q1688077": [
+"progressive rock"
 ],
 "wd:Q1689244": [
 "instrumental rock"
@@ -487554,6 +487901,9 @@
 "experimental music"
 ],
 "wd:Q4051180": [],
+"wd:Q4051212": [
+"punk rock"
+],
 "wd:Q40586": [
 "flamenco"
 ],
@@ -492443,6 +492793,7 @@
 "wdp:Q117191573": [
 "Q213665"
 ],
+"wdp:Q117289325": [],
 "wdp:Q1173226": [
 "Q3071"
 ],
@@ -493716,6 +494067,10 @@
 ],
 "wdp:Q16250425": [
 "Q842324"
+],
+"wdp:Q162653": [
+"Q57143",
+"Q38848"
 ],
 "wdp:Q1629031": [
 "Q2662148"
