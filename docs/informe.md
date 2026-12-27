@@ -6,21 +6,21 @@ Ventana: del **2025-01-01** (5 meses atrás, de data/config.yaml → ventana) al
 
 | | |
 |---|---|
-| Discos en la web | **22603** (22222 publicados · 381 próximamente) |
+| Discos en la web | **22600** (22219 publicados · 381 próximamente) |
 | Country y americana | 2580 |
 | Folk y cantautores | 2909 |
 | Blues | 937 |
 | Hard rock y AOR | 1980 |
-| Metal | 4210 |
+| Metal | 4209 |
 | Rock | 3341 |
 | Punk y garage | 2305 |
 | Indie y pop-rock | 4577 |
 | Synthwave y dark wave | 3075 |
-| Con subgénero | 18687 (83 %) |
-| En Bandcamp | 13383 (59 %) |
+| Con subgénero | 18686 (83 %) |
+| En Bandcamp | 13380 (59 %) |
 | Aparecen en una sola fuente | 4890 (22 %) |
-| Con al menos una reseña (de los publicados) | 9913 de 22222 (44.6 %) |
-| Descartados | 16102 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
+| Con al menos una reseña (de los publicados) | 9913 de 22219 (44.6 %) |
+| Descartados | 16105 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
 
 > «En Bandcamp» = MusicBrainz enlaza el disco o el artista a Bandcamp, o se ha encontrado la página del disco. La búsqueda de Bandcamp está prohibida a robots y no se usa.
 
@@ -137,12 +137,12 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 
 - **381 discos anunciados** que todavía no han salido ya están en la web; 13 de ellos tienen ya alguna reseña.
 - De los 9926 discos reseñados por la prensa, **8679 (87 %)** también estaban en listados, anuncios o sellos, es decir, se encuentran sin esperar a la reseña.
-- 12309 discos publicados (55 %) no tienen ninguna reseña en las fuentes leídas: son los que un lector de prensa no vería.
-- Antelación: 22603 de 22603 discos guardan la fecha en que el robot los vio por primera vez (`detectado`); con ella se mide cuántos días antes de salir se anunciaron.
+- 12306 discos publicados (55 %) no tienen ninguna reseña en las fuentes leídas: son los que un lector de prensa no vería.
+- Antelación: 22600 de 22600 discos guardan la fecha en que el robot los vio por primera vez (`detectado`); con ella se mide cuántos días antes de salir se anunciaron.
 
 ### ¿Asigna bien el subgénero?
 
-No hay una referencia independiente fiable (AOTY no es legible). En los 3100 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **98 %** de los casos (no mide el acierto: esas etiquetas son también las que deciden). Discos sin subgénero: **3916** (17 %).
+No hay una referencia independiente fiable (AOTY no es legible). En los 3100 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **98 %** de los casos (no mide el acierto: esas etiquetas son también las que deciden). Discos sin subgénero: **3914** (17 %).
 
 Ejemplos de desacuerdo para revisar:
 
@@ -163,14 +163,14 @@ Ejemplos de desacuerdo para revisar:
 
 | Campo | Discos | % |
 |---|---:|---:|
-| Portada | 21682 | 96 % |
-| Sello | 20320 | 90 % |
-| Número de pistas | 21428 | 95 % |
-| Fecha exacta (día) | 21689 | 96 % |
-| Idioma verificado | 20091 | 89 % |
-| Identificado en MusicBrainz | 18384 | 81 % |
-| Enlace para escuchar (Deezer, Bandcamp, Apple…) | 21033 | 93 % |
-| Subgénero | 18687 | 83 % |
+| Portada | 21685 | 96 % |
+| Sello | 20317 | 90 % |
+| Número de pistas | 21425 | 95 % |
+| Fecha exacta (día) | 21686 | 96 % |
+| Idioma verificado | 20088 | 89 % |
+| Identificado en MusicBrainz | 18381 | 81 % |
+| Enlace para escuchar (Deezer, Bandcamp, Apple…) | 21030 | 93 % |
+| Subgénero | 18686 | 83 % |
 | Al menos una reseña (todos, publicados o no) | 9926 | 44 % |
 
 ### Coherencia de la clasificación con fuentes especializadas
@@ -192,7 +192,7 @@ De los **4243** discos con subgénero que vienen de una fuente especializada en 
 
 ### Posibles duplicados para revisar
 
-Parejas del mismo artista con títulos muy parecidos que **no** se han unido: **840** (sobre 22603 discos). Pueden ser el mismo disco escrito de dos formas o discos distintos (p. ej. un directo y el de estudio):
+Parejas del mismo artista con títulos muy parecidos que **no** se han unido: **840** (sobre 22600 discos). Pueden ser el mismo disco escrito de dos formas o discos distintos (p. ej. un directo y el de estudio):
 
 - undersaken: *cope for lack of meaning - beat tape VIII* (2026-06-28) · *cope for lack of meaning - beat tape VII* (2026-06-12) — similitud 0.99
 - undersaken: *cope for lack of meaning - beat tape VII* (2026-06-12) · *cope for lack of meaning - beat tape VI* (2026-06-10) — similitud 0.99
@@ -307,7 +307,7 @@ Errores y su causa:
 | Prog | Rock progresivo | 649 |
 | — | *sin subgénero* | 313 |
 
-### Metal · 4210 discos
+### Metal · 4209 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
@@ -319,7 +319,7 @@ Errores y su causa:
 | Extremo | Doom, sludge y stoner metal | 757 |
 | Extremo | Grindcore | 188 |
 | Moderno | Metal progresivo | 400 |
-| Moderno | Metalcore y deathcore | 489 |
+| Moderno | Metalcore y deathcore | 488 |
 | Moderno | Metal alternativo y nu metal | 436 |
 | Moderno | Post-metal | 153 |
 | — | *sin subgénero* | 74 |
@@ -415,9 +415,9 @@ Errores y su causa:
 | RocknLoad Magazine | ✅ funciona | 2 | 2 | — | 1 | 0 |
 | The Headbanging Moose (metal) | ✅ funciona | 30 | 28 | — | 27 | 2 |
 | DPRP (rock progresivo) | ✅ funciona | 147 | 775 | — | 592 | 281 |
-| Radar de artistas (MusicBrainz) | ✅ funciona | 0 | 404 | — | 14066 | 63 |
+| Radar de artistas (MusicBrainz) | ✅ funciona | 0 | 404 | — | 14063 | 63 |
 | Titulares de las revistas (con MusicBrainz) | ✅ funciona | 359852 | 1542 | — | 1301 | 216 |
-| Lanzamientos del mundo por semana (ListenBrainz) | ✅ funciona | 0 | 469 | — | 15010 | 700 |
+| Lanzamientos del mundo por semana (ListenBrainz) | ✅ funciona | 0 | 469 | — | 15007 | 700 |
 | Radar de artistas (Deezer) | ✅ funciona | 0 | 4500 | — | 11718 | 1647 |
 | New West Records – Recent Releases | ⚠️ leyó entradas y ninguna encaja | 0 | 0 | — | 29 | 5 |
 | Oh Boy Records – New Releases | ⚠️ leyó entradas y ninguna encaja | 0 | 0 | — | 7 | 1 |
@@ -448,15 +448,15 @@ Errores y su causa:
 | Burning Minds / Art of Melody Music – lanzamientos (AOR, melodic rock, westcoast) | ✅ funciona | 1 | 4 | — | 4 | 3 |
 | Folking.com – reseñas (folk) | ✅ funciona | 9 | 7 | — | 233 | 22 |
 
-MusicBrainz: 299 consultas. Bandcamp: 202 páginas. Peticiones totales: 1084.
+MusicBrainz: 145 consultas. Bandcamp: 0 páginas. Peticiones totales: 480.
 
-Carga 52105906594-1 · rama main.
+Carga 52165522592-1 · rama main.
 
 ## Descartes
 
 | Motivo | Discos |
 |---|---:|
-| clasificación | 6689 |
+| clasificación | 6692 |
 | otro género | 2412 |
 | tipo excluido | 1686 |
 | no es un disco de un artista | 1269 |
