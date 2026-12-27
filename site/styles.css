@@ -1018,8 +1018,9 @@ button.f-ins { cursor: pointer; }
 /* Lo mejor en modo lista: filas con la portada a la izquierda */
 .lista .ranking-lista { grid-template-columns: minmax(0, 1fr); gap: 0; }
 @media (min-width: 900px) { .lista .ranking-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } }
-.lista .ranking-disco { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+.lista .ranking-disco { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--linea); }
 .lista .ranking-disco .t-img { margin: 0; }
+.lista .ranking-disco .r-texto { display: grid; gap: 4px; justify-items: start; align-content: start; }
 .lista .ranking-disco .portada { width: auto; }
 .lista .ranking-disco .puesto { font-size: 13px; padding: 1px 7px; }
 
@@ -1095,7 +1096,7 @@ button.f-ins { cursor: pointer; }
 @media (min-width: 900px) { .grande .discografia:not(.carril) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .lista .discografia:not(.carril), .tabla .discografia:not(.carril), .tabla .rejilla { grid-template-columns: minmax(0, 1fr); gap: 0; }
 @media (min-width: 900px) { .lista .discografia:not(.carril), .tabla .discografia:not(.carril), .tabla .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } }
-.lista .discografia:not(.carril) li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+.lista .discografia:not(.carril) li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--linea); }
 .tabla .discografia:not(.carril) li, .tabla .rejilla .tarjeta { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 46px 6px 0; border-bottom: 1px solid var(--linea); box-sizing: border-box; width: 100%; }
 .lista .discografia:not(.carril) .t-img, .tabla .discografia:not(.carril) .t-img { margin: 0; }
 .lista .discografia:not(.carril) .d-port, .lista .discografia:not(.carril) .t-img { width: 88px; }
