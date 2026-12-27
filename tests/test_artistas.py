@@ -156,3 +156,8 @@ def test_n9103_salidas_fechas_y_segunda_pasada_sin_peticiones(entorno):
     A.main([])
     seg = [u for m, u in entorno.sesiones[1].llamadas if "robots" not in u]
     assert [u for u in seg if "musicbrainz.org/ws" in u] == [] and not [u for u in seg if "popularity/release-group" in u]
+
+
+@pytest.mark.parametrize("fecha, anio", [("1967-03-01", "1967"), ("1967", "1967"), ("????-03-01", None), ("", None), (None, None)])
+def test_un_artista_sin_anio_conocido_no_lleva_interrogaciones(fecha, anio):
+    assert artistas_ficha._anio(fecha) == anio

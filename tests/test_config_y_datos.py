@@ -233,7 +233,7 @@ def test_yaml_sin_claves_repetidas():
     def mapa(loader, nodo, deep=False):
         vistas = set()
         for k, _ in nodo.value:
-            clave = loader.construct_object(k, deep=deep)
+            clave = "<<" if k.tag == "tag:yaml.org,2002:merge" else loader.construct_object(k, deep=deep)      # `<<` hereda campos (data/modelo.yaml)
             assert clave not in vistas, f"clave repetida «{clave}» en línea {k.start_mark.line + 1}"
             vistas.add(clave)
         return yaml.SafeLoader.construct_mapping(loader, nodo, deep)

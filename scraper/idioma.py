@@ -4,6 +4,8 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
+from . import origenes
+
 # lo que no es el título: paréntesis, « - Live at…» y los invitados
 _RX_SOBRA = re.compile(r"\s*[(\[].*?[)\]]|\s+-\s+.*$|\b(feat|ft)\..*$", re.I)
 
@@ -40,5 +42,5 @@ def motivo_idioma(d: dict, reglas: dict) -> str:
         return ""
     if idioma not in (reglas.get("idiomas_permitidos") or ["eng"]):
         return f"idioma {idioma} (por los títulos de sus canciones)"
-    d["idioma"] = idioma
+    origenes.poner(d, "idioma", idioma, "titulos")
     return ""

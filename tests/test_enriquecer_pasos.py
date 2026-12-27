@@ -214,7 +214,11 @@ def test_la_portada_se_busca_en_la_resena_y_luego_en_bandcamp(crear, monkeypatch
     dice["bandcamp"] = "b.jpg"
     assert f() == ("b.jpg", "bandcamp", ["resena", "bandcamp"]) and f({"portada_de_resena": False}) == ("b.jpg", "bandcamp", ["bandcamp"])
     dice["resena"] = "r.jpg"
-    assert f() == ("r.jpg", "resena", ["resena"]) and f(portada="p.jpg") == ("p.jpg", None, []) and f(deezer={"portada": "dz.jpg"}) == (None, None, []) and f(deezer={})[0] == "r.jpg"
+    assert f() == ("r.jpg", "resena", ["resena"]) and f(portada="p.jpg") == ("p.jpg", None, []) and f(deezer={})[0] == "r.jpg"
+    dz = "https://cdn-images.dzcdn.net/images/cover/a/250x250-000000-80-0-0.jpg"          # mensaje 686: Deezer, la última: aunque la tenga, se busca otra que se pueda copiar
+    assert f(portada=dz, deezer={"portada": dz}) == ("r.jpg", "resena", ["resena"])
+    dice.clear()
+    assert f(portada=dz, deezer={"portada": dz}) == (dz, None, ["resena", "bandcamp"])
 
 
 def test_wikidata_se_precarga_para_los_que_no_tienen_subgenero(crear):
@@ -277,8 +281,8 @@ def test_main_une_artistas_precarga_recorre_y_guarda_en_ese_orden(crear, monkeyp
         monkeypatch.setattr(E.datos_io, n, lambda c, fase, n=n: pasos.append((n, fase)))
     monkeypatch.setattr(E.datos_io, "leer", lambda c, t: pasos.append(("leer", t)) or ds)
     monkeypatch.setattr(E.datos_io, "escribir", lambda c, t, filas: pasos.append(("escribir", t, filas)))
-    monkeypatch.setattr(E, "nombres_resueltos", lambda c: ("n1", "n2"))
-    monkeypatch.setattr(E, "aplicar_resueltos", lambda c, a, b: pasos.append(("unir", c, a, b)) or 3)
+    monkeypatch.setattr(E, "nombres_resueltos", lambda c: ("n1", "n2", "n3"))
+    monkeypatch.setattr(E, "aplicar_resueltos", lambda c, a, b, x: pasos.append(("unir", c, a, b)) or 3)
     monkeypatch.setattr(E, "recorrer", lambda e, c, config: pasos.append(("recorrer", e is en, c)) or (5, 2, [{"disco": "X"}]))
     monkeypatch.setattr(E, "anotar_estado", lambda config, e, *a: pasos.append(("estado", e is ex, *a)))
     E.main()

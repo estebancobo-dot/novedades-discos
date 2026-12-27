@@ -15,12 +15,14 @@ servidor: lo personal se guarda en el propio navegador (`localStorage`, prefijo 
 | `03-listado.js` | Novedades, tarjetas, Géneros, Mi música |
 | `04-vistas.js` | Tabla, Próximos, Lo mejor, listas de fin de año |
 | `05-artista.js` · `07-ficha.js` | Página de artista · ficha de disco |
-| `06-busqueda-datos.js` | Dirección ↔ filtros, buscador, panel de filtros, descarga de datos por trozos |
+| `00-tanstack-query.js` | TanStack Query 5.108.11 (MIT, sin tocar): pide cada fichero de datos una sola vez y lo guarda |
+| `06-busqueda-datos.js` | Dirección ↔ filtros, buscador, panel de filtros, descarga de datos por trozos (`pedirDatos`, `tengo`) |
+| `07b-destinos.js` | Adónde lleva cada cosa que se toca y cómo se prepara antes |
 | `08-arranque.js` | Todos los botones, arranque, «atrás», foto de la pantalla para recargar |
 | `09-novedades-artistas.js` | Avisos (datos antiguos, discos nuevos de tus artistas), pegar una lista de artistas |
 | `site/sw.js` | Caché en el móvil (versión 21) |
 
-Los 9 ficheros son scripts normales con `defer` y comparten variables globales: el orden importa (no son módulos). Al publicar, `scripts/comprimir_codigo.sh` (esbuild) les quita comentarios: 146 → 93 KB.
+Los 11 ficheros son scripts normales con `defer` y comparten variables globales: el orden importa (no son módulos). Al publicar, `scripts/comprimir_codigo.sh` (esbuild) les quita comentarios: 146 → 93 KB.
 
 ### Datos que pide (22-dic: 18.362 discos)
 - `data/inicio.json`: 1.497 discos, 133 KB comprimido (tope 150, X160). `inicio_resto.json`: el resto de los primeros meses.
@@ -33,18 +35,18 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 ### Pantallas
 - Cada pantalla sirve a un caso de uso de `data/modelo.yaml` (tabla en `docs/requisitos.md`). Si no ayuda a ninguno, no se añade.
 - **Cabecera** (N9.613), en móvil una fila: nombre, lupa y Filtros. En un artista, un género, un sello o una búsqueda: «←», dónde estás, lupa y Filtros (`paginaActual()`); lo que dice el título no se repite como chip.
-  El campo de buscar se abre con la lupa y ocupa la fila. Debajo, como mucho, las familias; los filtros puestos salen como chips que se quitan. No añadir filas: el primer disco empieza antes del 23 % (`listados.spec.cjs`).
-  En el ordenador caben además el buscador y las fechas rápidas. Sin pasos detrás, «←» sube: de un género a Géneros, de un sello a Sellos.
+  El campo de buscar se abre con la lupa y ocupa la fila. Debajo, géneros, número, orden y vista (`ponerMandos`). **Al bajar se esconde entera y al subir vuelve con el dedo** (`moverCab`, N9.696): nada fijo encima de una lista. En un artista, en el móvil, y en un disco queda la barra con «←». No añadir filas (`listados.spec.cjs`).
+  En el ordenador cabe además el buscador. Sin pasos detrás, «←» sube: de un género a Géneros, de un sello a Sellos.
   Cinco destinos: Novedades, Lo mejor, Explorar (géneros y sellos), Próximos, Mi música. Barra inferior por debajo de 760 px; dentro de la cabecera desde ahí.
 - **Navegación** (N9.616, N9.636; mensajes 545 y 546; `01-base.js`, `NAV` y `mostrar()`, la única puerta para cambiar de pantalla). Dos direcciones. *Hacia dentro*: lista → disco → otro disco → artista; cada uno es un paso y «atrás» (la flecha de la web y la del móvil) deshace
   uno, con sus filtros, el mismo disco a la misma altura y lo leído de la ficha. *Hacia los lados*: el menú, visible también en un disco y en un artista, con la sección de la que cuelgan marcada. **Cada sección guarda su lista, sus filtros y su sitio y no se los pasa a las demás**; tocar la que ya está abierta cierra lo de dentro y, si no hay nada, sube arriba. Un filtro nuevo es un paso y empieza arriba.
   Filtros, leyenda y foto ampliada son capas (`abrirCapa`): atrás las cierra. Todo sobrevive a recargar (`sessionStorage`, `nd:nav`). Sin fundidos: el cambio es en un fotograma. Lo prueba `paseo.spec.cjs`: paseos largos al azar, siempre los mismos; antes fallaban 18 de 71 vueltas.
 - **Novedades**: el disco de la semana a todo el ancho y, en filas que se deslizan, tus artistas, esta semana, mejores notas del mes, imprescindibles, poco conocidos, a seguir, sellos, próximos y semanas anteriores.
-  Con filtros: por meses, o por días si el tramo es de 31 días o menos, en tandas de 30. Cuatro vistas, iguales en todas las pantallas (N9.645):
+  Con filtros: por meses, o por días si el tramo es de 31 días o menos, con su alto entero desde el principio (N9.688). Cuatro vistas, iguales en todas las pantallas (N9.645):
   **Rejilla**, para hojear: título, artista, nota, fecha y nº de reseñas si cabe. **Grande** y **Lista**, para decidir: además género, sello, país y la frase de la mejor reseña. **Tabla**, para comparar: columnas que se ordenan (con el puesto en «Lo mejor»); en móvil, dos líneas. Es el reparto habitual: [tarjetas, listas y tablas](https://smart-interface-design-patterns.com/articles/cards-vs-lists-vs-tables-vs-data-grids/), [Discogs](https://support.discogs.com/hc/en-us/articles/360003622014-How-To-Browse-Search-In-The-Database).
 - **Lo mejor**: año (100), mes (50) y semana (20), un disco por artista. Nota = (nota × n + 7 × 2) / (n + 2), para que una sola reseña no gane. La semana y el mes abren en el último periodo con reseñas. **Listas** (N9.643): la suma de todas las del año y, debajo, cada una por su clase (`data/listas_fin_de_anio.yaml`); con un género arriba, su suma y sus listas. Cada lista es una página: los discos nuestros con portada y los demás en filas. AllMusic está cerrada a programas: de ella solo llega su lista general, por la recopilación.
   Debajo, las listas de cada medio y «tal día como hoy».
-- **Próximos**: calendario o los 30 más esperados. **Géneros**: lista con recuentos; abrir uno enseña todas las fechas sin bajar los años enteros.
+- **Próximos**: calendario o los 30 más esperados. Lo que no ha salido solo está aquí y, marcado, en artista, sello, buscador y Mi música (`conFuturos`). **Géneros**: lista con recuentos; abrir uno enseña todas las fechas sin bajar los años enteros.
 - **Mi música**: primero lo guardado (para escuchar, favoritos, escuchados) y detrás los artistas seguidos y sus otros discos; copia en fichero y pegar una lista de artistas.
 - **Ficha** (ventana `<dialog>`): un botón principal, «Escuchar en Tidal» (mensaje 545) o en el servicio que se elija; si no se conoce la dirección del disco, su búsqueda, con una lupa; portada ampliable, datos etiqueta → valor, nota con palabra, Escuchar y Comprar, guardar, críticas (6 visibles, con filtro si hay 3 notas), canciones con la más
   escuchada, más del artista, parecidos con su motivo, compartir, calendario y avisar de un error (abre un aviso en GitHub).
@@ -57,13 +59,18 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - **Versión** (N9.632): `site/version.json` lo escribe `scraper.web --publicada` al publicar; la web lo mira al abrir y al volver, y si hay otra ofrece «Actualizar».
 
 ### Cómo se cargan las portadas
-1. `portadaHTML` (01-base.js:267) pone la dirección y los tamaños: copia de Cover Art Archive 400/800, copia de revistas 200/600, Deezer 250/350/500 en WebP. Solo 4 servidores permitidos (`imagen_hosts` en
-   `data/presupuesto_rendimiento.yaml`); una portada de revista sin copia propia no se pide.
-2. Una sola reserva para todas las pantallas (`pedirFotos`, `02-portadas.js`, N9.635): 24 a la vez (N9.637; con 48 la bajada iba a tirones); primero las que se ven, luego las que vienen al bajar (90 al abrir, 360 desde que se baja), después lo que se dejó atrás y, con el móvil parado, el principio de las otras pestañas. Siempre la foto que se va a enseñar, nunca otra más pequeña (mensaje 535). Con mala conexión o ahorro de datos, solo al bajar.
+1. `portadaHTML` (01-base.js, `00b-imagenes.js`) pone la dirección y los tamaños: copia de Cover Art Archive 400/800, copia de revistas 200/600, Deezer 250/350/500 en WebP. Solo 4 servidores permitidos (`data/imagenes.yaml`); una portada de revista sin copia propia no se pide.
+2. Una sola reserva para todas las pantallas (`pedirFotos`, `02-portadas.js`, N9.635): 24 a la vez de cada web, para que Deezer no frene a las nuestras (N9.637); primero las que se ven, luego las que vienen al bajar (12 hasta preparar lo que se puede tocar, 90 después, 360 desde que se baja) y lo que se dejó atrás. Siempre la foto que se va a enseñar, nunca otra más pequeña (mensaje 535). Con mala conexión o ahorro de datos, solo al bajar.
    Lo vigila `tests/e2e/huecos.cjs`: 18 pantallas a 1.000, 3.000 y 9.000 px/s, en cada subida y en la web publicada. Sin la reserva, 75 % de huecos en un mes a 9.000 px/s; con ella, 0. También 20 s seguidos por Country entero, con las de Deezer: 41–69 % en el peor tramo antes, 0–8 ahora.
 3. Las tarjetas no se quitan al bajar. Hasta 400 imágenes se reutilizan entre pantallas.
 4. Mientras llega se ve el color medio (`tono`), solo si hay copia propia. En la segunda visita, las propias salen de la caché del móvil (`sw.js`, tope 3.000).
 5. Al recargar o volver desde otra web sigue en pantalla lo de antes hasta que la página nueva está en su sitio y con sus fotos (0,9 s como mucho): hoja `espera.css` con `blocking="render"`, que `sw.js` tarda en dar y el guion de `index.html` quita. `sw.js` guarda también las fotos de Cover Art Archive: sin eso, un solo disco sin copiar hacía esperar a toda la pantalla (136 ms en lugar de 900). Ocultar la página no sirve: deja un fotograma en blanco. Sin trabajador de la web sale la última pantalla guardada (`nd:foto`).
+
+### Preparar antes de tocar (mensaje 693, 27-dic)
+Todo `data/*.json` pasa por TanStack Query: un fichero bajado no se pide otra vez mientras la web está abierta (antes, nueve cachés a mano). `DESTINOS` (07b) es la única tabla de qué se toca y adónde lleva;
+la usan el toque y la preparación. Con la pantalla quieta 0,2 s se preparan hasta 24 destinos a la vista (disco, artista, sello, género pequeño, lista, pestañas): sus datos y sus primeras fotos, hechas con las
+mismas piezas que la pantalla. Lo que pesa (un género grande, un mes), al acercar el dedo. Con mala red o ahorro de datos, solo al tocar. Un enlace nuevo sin destino pone en rojo `precarga.spec.cjs`;
+`enlaces.cjs` mide los 32 enlaces como una persona. Descartados: ForesightJS (en táctil da lo que ya da el navegador), quicklink e instant.page (solo páginas enteras).
 
 ### Reglas de diseño que se siguen
 - Letra de 13 px o más; controles de 44 px con pantalla táctil, nunca menos de 24; contraste 4,5:1 en texto y 3:1 en bordes de campos (`--borde-campo`); foco visible de 2 px.
@@ -234,10 +241,9 @@ Lo que queda es el peso de cada foto y que casi todas vienen de fuera: copias pr
 todo. Foto de artista: todo el ancho en AllMusic y RYM, círculo de 170-208 en las otras; aquí todo el ancho (antes 144). Discos del artista: AOTY 120, New Music Tracker 180; aquí 184 (antes 64). Lo mejor: aquí 184 (antes 64).
 **Formas de ver (N9.555):** solo Rate Your Music deja elegir, con cuatro botones; aquí las mismas cuatro, encima del listado: cuadros 184 px, portadas grandes 380 (un disco por fila), lista 88 y compacta 44.
 **Fotos por pantalla (N9.556):** Géneros lleva una portada por género (`caras` en `base.json`), los artistas parecidos su foto (`dz` en el fichero del artista) y el buscador la portada en las sugerencias.
-**Todas las pantallas (N9.557):** `tests/e2e/pantallas` (Playwright Test) recorre 30 pantallas y filtros por las cuatro vistas en cuatro proyectos (móvil en español, en inglés, móvil estrecho y escritorio), con la letra de Android; con `URL=…` mira la publicada, y `publicar.yml` lo hace siempre. Topes: primer disco antes del 48 % de la pantalla y cabecera pegada del 12 % como mucho. Los botones los pone `colocarBotonesVista()` en la fila del título.
+**Todas las pantallas (N9.557):** `tests/e2e/pantallas` (Playwright Test) recorre 30 pantallas y filtros por las cuatro vistas en cuatro proyectos (móvil en español, en inglés, móvil estrecho y escritorio), con la letra de Android; con `URL=…` mira la publicada, y `publicar.yml` lo hace siempre. Topes: primer disco antes del 48 % de la pantalla.
+**La web usada sola (N9.699, `tests/e2e/recorrer.cjs`):** opciones y topes en `data/recorrer.yaml`; todas las parejas en Pruebas y otras mezclas cada noche en la publicada (`recorrer.yml`). Un fallo da la línea que lo repite. **Antes de arreglar algo que se nota, tiene que fallar aquí.** Un disco y un artista salen enteros: se espera un instante a sus datos y su foto (`ESPERA_DISCO`, `ESPERA_ARTISTA`).
 **Sin foto:** «Lo mejor» y las listas de 2019 a 2024 se quedan con texto (22-dic: el usuario no quiere más años); en las de 2025 y 2026, los discos que no están en la web. Cover Art Archive tardó 4,3 s por foto (N9.503).
-**Publicado el 22-dic, antes → después** (Pixel 9a emulado, una medida; ms hasta ver todas las fotos de la pantalla): portada 2.312 → 804, género 2.738 → 1.357, familia 2.620 → 1.205, año 1.504 → 1.029, Lo mejor 1.132 → 929,
-calendario 1.774 → 1.260, buscar 1.336 → 822, artista 1.244 → 980, Mi música 774 → 587, sello 1.601 → 1.136, ficha 1.368 → 298. Géneros no tenía fotos: 1.020. Quedan lentas la portada de los discos que no son nuestros (más de 5 s) y el final de la ficha (2,2 s).
 **Móvil del usuario, medida principal:** Pixel 9a (412 × 923 px, densidad 2,625), Chrome o Brave, 5G o WiFi. La red de 1,6 Mbit/s queda como caso peor.
 **No accesibles con navegador automático (22-dic), no insistir:** Bandcamp, Discogs y Tidal; Qobuz lo prohíbe en `robots.txt`.
 
@@ -270,7 +276,7 @@ Lee los discos y escribe (`data/contratos.yaml:20-24`; rutas en `data/config.yam
 | `data/estado_artistas.json` | estado de cada subpaso: huella, pendientes, minutos | 7 subpasos |
 
 La web los convierte en un fichero por artista (`site/data/artistas/<clave>.json`) y una página fija para buscadores
-(`site/a/<clave>.html`) en `scraper/web/artistas.py`; los pinta `site/js/05-artista.js`. Los sellos usan `scraper/web/entidades.py`.
+(`site/a/<clave>.html`) en `scraper/web/artistas.py`; los pinta `site/js/05-artista.js`.
 
 ### Los siete subpasos
 
@@ -364,13 +370,9 @@ Por orden de importancia:
 
 1. **La parte que parpadeaba estaba apagada en las pruebas.** Hasta el 22-dic la web miraba si la abría un robot (`navigator.webdriver`) y, si era así, no vaciaba ni rellenaba las tarjetas
    lejanas. Lo quitó el commit `34a065857` (línea borrada: `const VENTANA = … && (!navigator.webdriver || !!window.__VENTANA)`). web.mjs y publicada.cjs probaban otra web.
-   **Quedan dos restos**: el esqueleto de la ficha (`site/js/07-ficha.js:292`) y el fundido entre pantallas (`site/js/01-base.js:89`). publicada.cjs, vitales.cjs y revision_pantallas.cjs
-   no encienden ninguno, así que siguen sin ver la ficha como la ve una persona.
 2. **Las fotos de fuera llegan al instante.** Toda imagen externa se cambia por un punto de 1×1 sin espera (:69-81; otra vez en :88, :960, :1011, :1091 y :3158). En web.mjs ninguna
    prueba retrasa una foto: solo retrasa datos (:2466, :2753, :2770, :3135, :3159).
-3. **Las fotos propias salen del disco local, sin red.** El servidor de prueba (:21-28) no tiene retraso. `fluidez.cjs` sí simula la red, pero solo frena las propias en la carga fría y la
-   recarga (`abrir(true)`, `fluidez.cjs:152`). En ficha, artista, volver, scroll y buscador usa `abrir(false)` (`:164, :183, :193, :202, :211`). Desde que se copian las portadas a la
-   web, la medida de scroll es **más fácil que antes**: hoy las 60 primeras de la portada son todas propias o sin foto.
+3. **Las fotos propias salen del disco local, sin red.** `fluidez.cjs` solo las frena en la carga fría y la recarga.
 4. **Se mira cuando ya ha terminado todo.** 54 veces se espera a que no haya red (`networkidle`) y 237 veces un tiempo fijo. fluidez espera entre 1,2 y 2,5 s antes de hacer scroll
    (`:164, :183, :193`); publicada, 2,5 s (`publicada.cjs:30`). La espera es justo lo que ve el usuario.
 5. **Las pruebas de rapidez empiezan tarde.** X55 pone el 4G después de cargar y esperar 1,5 s (:1672-1676); X54 espera 2,5 s con los datos ya bajados (:1655).
@@ -380,10 +382,8 @@ Por orden de importancia:
 8. **Se mide y no se exige.** fluidez calcula el tiempo hasta tener la lista y el LCP de la recarga, pero no tienen tope: solo cuenta el LCP de la carga fría (`fluidez.cjs:262`).
 9. **Topes y casos cambiados para que pasara.** El 21-dic X53, X55 y X29 pasaron a mirar solo portadas propias o a esperar a la imagen (:1642, :1677-1678, :1807). El motivo era razonable
    (no depender de la red), pero se quedó sin probar el caso malo: la foto de fuera.
-10. **La caché de la web está bloqueada** en casi todos los bloques (`serviceWorkers: 'block'`; excepciones :1720, :1739, :1752, :1803): la segunda visita real no se prueba.
-11. **La que mira la web real llega tarde y no mira fotos**: corre después de publicar, deja las imágenes fuera de la cuenta (`publicada.cjs:23`) y va con la red rápida de GitHub.
-12. **La que sí lo veía no la lanza nadie.** `revision_pantallas.cjs` ya encontró el 20-dic fotos en blanco hasta 3 s después de parar (así está escrito en N9.114), en unas 45
-    pantallas, con 4G y procesador lento. No tiene topes, sale siempre bien y guarda en una carpeta fija (`:14`).
+10. **La caché de la web está bloqueada** en casi todos los bloques (`serviceWorkers: 'block'`): la segunda visita la prueba `sw.cjs`.
+11. **La que mira la web real llega tarde**: corre después de publicar y va con la red rápida de GitHub.
 
 Sin comprobar: es probable que el LCP no cuente las fotos de prueba, por ser de 1×1 u 8×8 píxeles, y que por eso salga tan bajo (284-624 ms en el yaml, `:67`).
 

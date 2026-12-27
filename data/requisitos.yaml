@@ -46,6 +46,7 @@ fases:
 # aunque no sean de ninguna fase (los 4 primeros) y las que se rebajan con su motivo.
 severidad:
   R57: vigila        # métricas de acierto: informan, no cierran la puerta
+  J7: vigila         # N9.690: el fallo está en los datos y lo arregla una carga, que usa el código publicado: si bloquease, el arreglo no podría salir. Pasa a bloquear cuando se cumpla
   R2: bloquea        # solo discos en inglés
   R12: bloquea       # sin API de pago
   R40: bloquea       # sin secretos en el repositorio
@@ -784,6 +785,13 @@ requisitos:
   - calidad_artistas
   - aportacion_fuentes_artistas
   - discografia_artistas
+- id: J7
+  texto: 'Ningún artista con la discografía a cero si MusicBrainz tiene un disco suyo'
+  origen: revisión de los datos del 27-dic-2026 (N9.690)
+  capa: datos
+  tarea: N9.690
+  comprobaciones:
+  - discografias_vacias
 - id: K1
   texto: 'Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica solo si cumple todos sus requisitos (lo valora la validación, no el usuario)'
   origen: lista de requisitos del 28-nov-2026
@@ -1892,7 +1900,7 @@ requisitos:
   comprobaciones:
   - web:X270
 - id: X271
-  texto: 'N9.102-4.2 (W2): las portadas solo salen de una lista cerrada de hosts (data/presupuesto_rendimiento.yaml → imagen_hosts) o de copias propias reducidas; una portada de revista sin copia (americana-uk.com pesó 836 KB) no se pide y el disco sale con el marcador neutro; una portada alternativa permitida pasa a principal'
+  texto: 'N9.102-4.2 (W2): las portadas solo salen de una lista cerrada de hosts (data/imagenes.yaml) o de copias propias reducidas; una portada de revista sin copia (americana-uk.com pesó 836 KB) no se pide y el disco sale con el marcador neutro; una portada alternativa permitida pasa a principal'
   origen: estudio de la web de diciembre de 2026
   capa: web
   comprobaciones:

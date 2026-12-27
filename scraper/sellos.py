@@ -19,7 +19,7 @@ from collections import Counter, defaultdict
 
 from PIL import Image
 
-from . import candidatos_io
+from . import candidatos_io, imagenes
 from .artistas_ficha import _leer_json, caducado
 from .artistas_textos import textos_wikipedia
 from .ficheros import escribir
@@ -175,9 +175,10 @@ def fotos_bandcamp(nav: Navegador, info: dict[str, dict], orden: list[str], cfg:
         except Prohibido:
             r = None
         x["foto_vista"] = hoy.isoformat()
-        m = re.search(r'<img src="https://f4\.bcbits\.com/img/(\d+)_\d+\.jpg" class="band-photo"', r.texto) if r and r.estado == 200 else None
-        if m:
-            x["logo"] = {"u": f"https://f4.bcbits.com/img/{m[1]}_25.jpg", "p": f"https://f4.bcbits.com/img/{m[1]}_23.jpg"}
+        m = re.search(r'<img src="([^"]+)" class="band-photo"', r.texto) if r and r.estado == 200 else None
+        f = m and imagenes.de(m[1])
+        if f and f["origen"] == "bandcamp":
+            x["logo"] = {k: imagenes.con_lado(m[1], lado) for k, lado in zip("up", imagenes.tabla()["origenes"]["bandcamp"]["foto_sello"].values())}
 
 
 def volcado(nav: Navegador):

@@ -4,6 +4,7 @@
   "private": true,
   "devDependencies": {
     "axe-core": "4.14.1",
+    "covertable": "3.4.1",
     "playwright": "1.66.1"
   },
   "optionalDependencies": {

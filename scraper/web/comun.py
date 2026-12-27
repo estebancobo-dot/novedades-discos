@@ -8,6 +8,7 @@ import shutil
 import unicodedata
 import re
 
+from .. import imagenes
 from ..ficheros import escribir
 from ..config import ruta
 
@@ -107,8 +108,8 @@ def _absoluta(u: str | None) -> str | None:
     """N9.103-6.1: og:image y las imágenes del RSS necesitan la dirección completa: una copia propia (img/…) lleva delante la de la web; sin ella (carpeta de prueba) no se usa."""
     if not u:
         return None
-    if m := re.search(r"/([0-9a-f-]{16,36})-\d+\.avif$", u):    # N9.503: WhatsApp y los lectores de RSS no abren AVIF: el jpg del original o, si no es de Cover Art Archive, el nuestro
-        return f"https://coverartarchive.org/release-group/{m[1]}/front-500" if len(m[1]) == 36 else re.sub(r"-\d+\.avif$", "-500.jpg", u)
+    if (x := imagenes.de(u)) and x["origen"] == "propia":    # N9.503: WhatsApp y los lectores de RSS no abren AVIF: el jpg del original o, si no es de Cover Art Archive, el nuestro
+        return imagenes.url("cover_art_archive", x["id"], 500) if len(x["id"]) == 36 else re.sub(r"-\d+\.avif$", "-500.jpg", u)
     if re.match(r"https?://", u):
         return u
     return URL_WEB + u if URL_WEB else None

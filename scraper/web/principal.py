@@ -20,17 +20,16 @@ from . import comun
 from .artistas import _paginas_artista
 from .buscar import fichero_sellos, ficheros_buscar, ficheros_canciones, ficheros_nombres
 from .sellos import ficheros_sellos, finales_de, nombres_de_sello
-from .generos import ficheros_genero
+from .generos import ficheros_genero, futuros
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
 from .fama import compartir_fama_artista, con_escuchas, cortes_fama, fama, interes, quitar_homonimos_deezer, senales_fama
-from .entidades import escribir_entidades
 from .feeds import _ics, _rss
 from .fichas import _fichas_por_disco, _paginas_disco
 from .niveles import ids_con, normalizar
 from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
-from .portadas import _portadas, compactar, compactar_portada, con_tono, es_nuestra, hosts_imagen, portada_nitida, portada_permitida
+from .portadas import _portadas, compactar, compactar_portada, con_tono, es_nuestra, portada_nitida, portada_permitida
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, marcar_publicada, regenerar_previa
 from ..resenas import cargar_medios, deduplicar_medios
 from .listas import apuntar_en_discos, ficheros_listas, quitar_repetidas, titulos_propios
@@ -191,13 +190,12 @@ def main():
     senales = {}            # señales de fama de cada disco (se convierten en la fama 0–100 al final)
     principal = lambda d: (d.get("mbid_artistas") or [None])[0]
     salida = []
-    hosts_img = hosts_imagen()
     ids_fuentes: set = set()       # N4.21: cuántas fuentes distintas aparecen en los discos (cifra del pie de la web)
     for d in discos:
         ids_fuentes.update(x["id"] for x in d.get("fuentes", []))
         peq, gra = _portadas(d.get("portada"), d.get("deezer"))
-        peq, gra = portada_permitida(peq, hosts_img), portada_permitida(gra, hosts_img)       # N9.102-4.2: host cerrado (o copia propia); si no, sin portada
-        alt = [u for u in (portada_permitida(x, hosts_img) for x in (d.get("portada"), (d.get("deezer") or {}).get("portada"))) if u and u != peq]
+        peq, gra = portada_permitida(peq), portada_permitida(gra)       # N9.102-4.2: host cerrado (o copia propia); si no, sin portada
+        alt = [u for u in (portada_permitida(x) for x in (d.get("portada"), (d.get("deezer") or {}).get("portada"))) if u and u != peq]
         if es_nuestra(peq):
             alt = []                              # N9.103-6.5: la copia propia existe (está en su lista): no hace falta respaldo en el índice
         if not peq and alt:                       # la principal no es de un host permitido: la alternativa (p. ej. Deezer) pasa a principal
@@ -310,7 +308,6 @@ def main():
                    "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True, "top_por_anio": True, "buscar": buscador,
                    "cuentas": cuentas, "caras": caras_genero(indice), "mi_musica_artistas": int(cfg_web.get("mi_musica_artistas", 60)),
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
-                   **({"hosts_imagen": hosts_img} if hosts_img else {}),          # N9.102-4.2: la web también cierra los hosts de portada
                    "fama_cortes": cortes_fama(famas, niveles),
                    "discos": indice},
                   ensure_ascii=False, separators=(",", ":")))
@@ -345,7 +342,7 @@ def main():
         f.write(json.dumps(con_esquema(inicio), ensure_ascii=False, separators=(",", ":")))
     # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)
     with escribir(os.path.join(base, "data/base.json")) as f:
-        f.write(json.dumps(con_esquema({k: v for k, v in inicio.items() if k not in ("discos", "radar_discos")}), ensure_ascii=False, separators=(",", ":")))
+        f.write(json.dumps(con_esquema({**{k: v for k, v in inicio.items() if k not in ("discos", "radar_discos")}, "futuros": futuros(completo["discos"], actualizado)}), ensure_ascii=False, separators=(",", ":")))
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
     _previa_portada(base, salida, actualizado, int(cfg_web.get("previa_tarjetas", 6)), familias)
@@ -354,8 +351,6 @@ def main():
     _ics(base, salida, familias, actualizado)
     con_d = ids_con(salida, hoy_n, niv, "pagina_d")
     n_pag = _paginas_disco(base, [d for d in salida if d["id"] in con_d], idiomas[0])
-    for tipo, r in escribir_entidades(base).items():          # N9.325: entidades de data/entidades.yaml con registros en el almacén (hoy ninguna)
-        print(f"{tipo}: {r['paginas']} páginas" + (f" · FUERA DE PRESUPUESTO: {', '.join(r['excedidas'])}" if r['excedidas'] else ""))
     _intercambiar_carpetas(base)
     escribir_manifiesto(base, actualizado, cfg_web.get("presupuesto_bytes"), discos)          # N9.103-6.10: falla si un tipo de fichero se pasa de su presupuesto
     marcar_modo(base, "completa", paginas_disco=n_pag)

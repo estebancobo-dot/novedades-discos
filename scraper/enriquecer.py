@@ -14,7 +14,7 @@ import re
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
-from . import cache_almacen, datos_io
+from . import cache_almacen, datos_io, origenes
 from .artistas_nombres import aplicar_resueltos, nombres_resueltos
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo, clasificar_disco
@@ -23,6 +23,7 @@ from .fusion import fusionar_etiquetas_extra
 from .http import Navegador, guardar_json
 from .musicbrainz import artistas_conocidos
 from .portada_buscada import portada_de_bandcamp, portada_de_resena, revisar_la_de_resena
+from .portadas import es_de_deezer
 from .punto_control import registrar, volcar_unidades
 from .resenas import fusionar_resenas, leer_agregador
 from .servicios import Extras, aplicar_intervalo_con_clave, completar_con_deezer, poner_deezer, quitar_deezer
@@ -72,8 +73,9 @@ class Enriquecedor:
 
     def procesar(self, d: dict) -> tuple[int, int]:
         """→ (1 si estaba sin subgénero, 1 si las etiquetas extra se lo dieron)."""
-        if not d.get("mbid_artistas") and self.por_nombre.get(normalizar(d.get("artista"))):
-            d["mbid_artistas"] = list(self.por_nombre[normalizar(d["artista"])])      # el disco no se encontró, el artista sí
+        conocido = self.por_nombre.get(normalizar(d.get("artista"))) or []
+        if conocido and not d.get("mbid_artistas") and not set(conocido) & set(d.get("no_es_artista") or []):
+            d["mbid_artistas"] = list(conocido)      # el disco no se encontró, el artista sí
         self.poner_agregadores(d)
         if self.usar_deezer:                          # a todos: enlace, tipo, reproductor y portada
             self.poner_de_deezer(d)
@@ -112,18 +114,19 @@ class Enriquecedor:
         if not d.get("portada") and dz.get("portada"):
             d["portada"] = dz["portada"]
         if not d.get("pistas") and dz.get("pistas"):
-            d["pistas"] = dz["pistas"]
+            origenes.poner(d, "pistas", dz["pistas"], "deezer")
         completar_con_deezer(d, ex, self.cfg.get("deezer", {}))
 
     def buscar_portada(self, d: dict) -> None:
         """J1: la carátula de la página de su reseña; a todos, también a los que ya tienen género (N9.576). Si no, la de Bandcamp (N9.596)."""
         if self.cfg.get("portada_de_resena", True):
             revisar_la_de_resena(d, self.nav, self.roles, self.ex.cache, int(self.cfg.get("portada_resena_dias", 180)))
-        if not d.get("portada") and not (d.get("deezer") or {}).get("portada") and self.cfg.get("portada_de_resena", True):
+        falta = lambda: not d.get("portada") or es_de_deezer(d["portada"])       # mensaje 686: Deezer, la última; su foto no se puede copiar y depende de su web
+        if falta() and self.cfg.get("portada_de_resena", True):
             pr = portada_de_resena(d, self.nav, self.roles, self.ex.cache, int(self.cfg.get("portada_resena_dias", 180)))
             if pr:
                 d["portada"], d["portada_origen"] = pr, "resena"
-        if not d.get("portada") and not (d.get("deezer") or {}).get("portada") and self.bc:
+        if falta() and self.bc:
             pb = portada_de_bandcamp(d, self.bc, self.candado_bc)
             if pb:
                 d["portada"], d["portada_origen"] = pb, "bandcamp"

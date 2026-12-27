@@ -34,7 +34,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 
 - `titulares`, `artistas`, `sellos`, `informe`, `portadas`, `referencias` y `auditoria` no son críticas: si fallan se apunta un aviso, la carga sigue y **no se reintentan** al reanudar.
 - Añadir una fase = un módulo con `main()` + una entrada en `data/fases.yaml` + su contrato en `data/contratos.yaml`.
-- Añadir una entidad (por ejemplo, sellos) = una entrada en `data/entidades.yaml`; usa la tabla genérica `entidad` del almacén. Hoy no hay ninguna.
+- Añadir una entidad = definirla en `data/modelo.yaml` con sus campos, su origen y las pantallas que la usan.
 
 ### El orquestador (`python -m scraper.pipeline`)
 - Opciones: `--incremental`, `--nueva`, `--git`, `--solo-reanudar`, `--recalcular`, `--con-motivo`, `--desde=`, `--fases=`, `--solo=` (fuentes), `--fechas=`, `--humo`.
@@ -110,7 +110,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 - Del 21-dic 15:23 al 22-dic 04:43: **13 h 20 min**, con tres reanudaciones. 30.207 unidades en recoger; 12.065 llamadas de red y 1.040 de caché **en las últimas pasadas**; 41 respuestas 304.
 
 ### Decisiones tomadas y lo que se probó y no sirvió
-- **Orquestador propio, en revisión (N9.675).** Airflow y Kestra piden servidor. Luigi, Snakemake, DVC y Dagster no, y reanudan bien (probado el 26-dic).
+- **Orquestador propio: se queda (N9.675).** Airflow y Kestra piden servidor. Luigi falla en 10 de 21 situaciones de corte; Kedro empata con `graphlib`.
 - **asyncio, httpx, aiohttp**: mismo tiempo que con hilos (±3 %).
 - **No repartir MusicBrainz entre varias máquinas**: el límite de 1 petición por segundo es del proyecto. Lo legítimo es el volcado.
 - **SQLite sí**: 247 MB en bruto, 42 MB comprimido, consulta en menos de 0,1 ms, copia segura con `VACUUM INTO` en 0,14 s. **DuckDB no**: las comprobaciones de datos ya tardan unos 6 s.
@@ -123,7 +123,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 ## Modelo de datos (mensaje 524)
 La definición completa (tipo de cada campo, obligatorio u opcional, relaciones) está en `data/modelo.yaml`. **Una pantalla o un dato nuevo se define ahí antes de programarlo.**
 Lo comprueba solo `modelo_de_datos` en cada carga. Medido el 23-dic con la última carga (18.642 discos, 17.094 reseñas y 13.962 artistas): todos lo cumplen.
-Lo completan `data/campos.yaml` (fuente y licencia de cada campo), `data/contratos.yaml` (qué lee y deja cada fase) y `data/entidades.yaml` (molde para entidades nuevas, sin usar).
+Dice también de dónde sale cada campo y con qué licencia; el disco guarda en `origen` qué fuente dio su sello, idioma, duración y canciones (`scraper/origenes.py`). `data/contratos.yaml` dice qué lee y deja cada fase.
 
 ```mermaid
 erDiagram
@@ -199,7 +199,7 @@ Cada disco trae una dirección de foto. Un repositorio por año guarda nuestra c
 ### En el navegador (`site/js/01-base.js`, `02-portadas.js`, `site/sw.js`)
 - La ficha pinta la foto que ya se veía, encima la de 800 y, cuando no queda otra foto en camino, la de 1.200 (`masNitida`). No la pide con mala conexión o ahorro de datos, ni la pone si no es la misma foto.
 - Una sola reserva de fotos (`pedirFotos`): primero lo que se ve, luego lo que viene al bajar. Las portadas guardadas en el móvil: hasta 3.000.
-- Hosts cerrados (`imagen_hosts` en `data/presupuesto_rendimiento.yaml`): nuestras copias, Deezer, Cover Art Archive, Bandcamp y Apple.
+- Toda dirección de un servicio de fotos sale de `data/imagenes.yaml` (Python y navegador): nuestras copias, Deezer, Cover Art Archive y Bandcamp.
 
 ### Los ficheros de la web (`scraper/web/`, unos 35 s)
 `python -m scraper.web` lee `data/*.json` y escribe: `inicio.json` (lo que se ve al abrir) e `inicio_resto.json`; `anio/`; `genero/`; `artistas/`;
@@ -209,7 +209,6 @@ Cada disco trae una dirección de foto. Un repositorio por año guarda nuestra c
 - Pesos: por disco 82 MB, artistas 44, buscar 37, fichas 29, género 20, años 6. Cada disco está en 8 clases de fichero.
 - `publicar.yml` genera la web entera otra vez, borra `discos.json`, publica y comprueba la web real en un móvil simulado. Antes compara con la web puesta y no publica si faltan más del 10 % de discos o reseñas, en total o en un año (`web.caida_maxima_pct`; un año futuro solo avisa; a propósito: «aceptar_menos»).
 - `discos.json` (6 MB) solo sirve a las pruebas y a la validación.
-- Las entidades nuevas se declaran en `data/entidades.yaml` (probado con una de juguete; los sellos aún no lo usan).
 
 ### Límites
 - GitHub Pages: 1 GiB por sitio y 100 GB al mes (orientativo). El 22-dic, unos 490 MB en local (aviso al 70 %, fallo al 90 %).
@@ -242,7 +241,7 @@ Lo medido antes sigue en «Decisiones tomadas y lo que se probó» de cada parte
 | Alojamiento | GitHub Pages, 1 GB | Cloudflare, Netlify, Vercel (tabla de arriba) | Se queda. Vigilar el tamaño: 75 % |
 | Máquinas y procesos | GitHub Actions | Blacksmith, Depot, Namespace, RunsOn: de pago. BuildJet y Cirrus CI han cerrado | Se queda: gratis y sin tope en público |
 | Fusión a `main` | `publicar-rama.yml` | [cola de fusión de GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) | Se queda: la cola es solo para organizaciones, no para una cuenta personal |
-| Orquestación | `pipeline.py` | Luigi, Snakemake, DVC, Dagster, Prefect, doit, Kestra | En revisión: cuatro reanudan igual de bien sin servidor (N9.675) |
+| Orquestación | `pipeline.py` | Luigi, Snakemake, DVC, Dagster, Prefect, doit, Kestra | Se queda: ninguno lo mejora en 21 situaciones (N9.675) |
 | Datos de la máquina | rama `datos`, SQLite y Releases | [Hugging Face](https://huggingface.co/docs/hub/storage-limits): público gratis, menos de 100.000 ficheros | Se queda: pide cuenta. Es la mejor salida si GitHub se queda corto |
 | Fotos | un repositorio por año | Cloudflare R2 (10 GB gratis), ImageKit (20 GB al mes), Bunny y Cloudinary (de pago al crecer) | Se queda: piden cuenta |
 | Vigilancia | `vigilante.yml` | [Healthchecks.io](https://healthchecks.io) (20 avisos gratis, pide cuenta), Uptime Kuma (pide servidor), Upptime (usa el mismo reloj de GitHub que falla) | Se queda |

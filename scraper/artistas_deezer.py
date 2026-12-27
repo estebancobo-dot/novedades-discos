@@ -167,6 +167,41 @@ def _titulos(discos: list[dict], fichas: dict[str, dict]) -> tuple[dict[str, set
     return suyos, Counter(t for ts in suyos.values() for t in ts)
 
 
+def comparar_discografias(cfg: dict, discos: list[dict], fichas: dict[str, dict], fama: dict, pedir, candado: threading.Lock) -> None:
+    """N9.690: un disco que MusicBrainz no tiene se unía al único artista que se llama así, y a veces es otro («Isis», indie-pop, con la ficha del grupo de metal).
+    Se compara la discografía de MusicBrainz con la de quien firma el disco en Deezer: si ninguno de sus títulos coincide, no es él. Con menos de `titulos_min` en
+    alguna de las dos no se decide. Queda en `fama["dz_mismo"]` {«artista:número de Deezer»: {f, si}}.
+    Medido el 27-dic con 4.924 artistas ya seguros: 19 no comparten ninguno (0,4 %); de los unidos por el nombre con respuesta guardada, 4 (Isis, Suspiria, Mecano y Tony Rice), y los cuatro eran otro."""
+    from .radar import titulo_base, url_discos_artista
+    hoy, dias, reparto, minimo = dt.date.today(), int(cfg.get("refrescar_dias", 90)), int(cfg.get("reparto_dias", 60)), int(cfg.get("titulos_min", 3))
+    hechos, nuevos, vistos = fama.setdefault("dz_mismo", {}), 0, set()
+    for d in discos:
+        m, aid = principal(d) or next(iter(d.get("no_es_artista") or []), None), _por_su_disco(d, fama)
+        k = f"{m}:{aid}"
+        if d.get("mbid") or not m or not aid or k in vistos or not caducado((hechos.get(k) or {}).get("f"), dias, k, hoy, reparto):
+            continue
+        vistos.add(k)
+        suyos = {titulo_base(x.get("t")) for x in (fichas.get(m) or {}).get("discografia") or []} - {""}
+        if len(suyos) < minimo or (r := pedir(url_discos_artista(aid))) is None:
+            continue
+        en_deezer = {titulo_base(x.get("title")) for x in r.get("data") or []} - {""}
+        si = bool(suyos & en_deezer) or len(en_deezer) < minimo
+        with candado:
+            hechos[k] = {"f": hoy.isoformat(), "si": si}
+        nuevos += not si
+    print(f"fama: {len(vistos)} artistas unidos por su nombre, comparados con Deezer por su discografía; {nuevos} eran otro")
+
+
+def ajenos(fama: dict) -> dict[str, set[str]]:
+    """{disco de Deezer: los artistas de MusicBrainz que se llaman como quien lo firma y no son él}."""
+    por_numero: dict[str, set[str]] = {}
+    for k, v in (fama.get("dz_mismo") or {}).items():
+        if not v.get("si"):
+            m, _, aid = k.rpartition(":")
+            por_numero.setdefault(aid, set()).add(m)
+    return {alb: por_numero[str(aid)] for alb, aid in (fama.get("dz_disco") or {}).items() if str(aid) in por_numero}
+
+
 def identificar(cfg: dict, discos: list[dict], fichas: dict[str, dict], enlaces: Enlaces, pedir, candado: threading.Lock) -> None:
     """Busca en Deezer a los que siguen sin número y se queda con el que tiene sus discos; que se llame igual no basta. Queda en `fama["dz_titulos"]`
     {artista: {id?, t: título que lo prueba, f}}; el que no está no se vuelve a buscar en `refrescar_dias`. Los más escuchados, primero.

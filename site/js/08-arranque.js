@@ -5,24 +5,13 @@
 // ------------------------------------------------------------ eventos
 // tocar un disco, un artista o un enlace de la pantalla
 function eventosContenido() {
-  // N3.6: al apoyar el dedo (o pasar el ratón) sobre un disco ya se piden su detalle y su portada grande, antes de abrirlo
-  // (80 ms después: quien apoya el dedo para bajar no la pide, el navegador avisa con `pointercancel`)
-  let esperaFicha = 0;
-  const precargarFicha = e => { const b = e.target.closest?.("[data-id]"), d = b && POR_ID[b.dataset.id]; clearTimeout(esperaFicha); if (!d || d._precargado) return;
-    esperaFicha = setTimeout(() => { d._precargado = true; adelantarFicha(d); }, 80); };
-  for (const ev of ["pointerdown", "mouseover"]) $("#contenido").addEventListener(ev, precargarFicha, { passive: true });
-  $("#contenido").addEventListener("pointercancel", () => clearTimeout(esperaFicha), { passive: true });
-  // N9.77: lo mismo con el artista: al acercarse a su nombre (ficha, chips de «parecidos», sugerencias) ya se pide su fichero data/artistas/<clave>.json
-  const precargarArtista = e => { const b = e.target.closest?.("[data-ir-artista],#fichaArtista,[data-migas-artista],[data-artista]"); if (!b) return;
-    const n = b.dataset.irArtista || b.dataset.artista || (b.id === "fichaArtista" || b.hasAttribute("data-migas-artista") ? POR_ID[FICHA_ABIERTA]?.artista : ""); if (n) datosArtista(n); };
-  for (const ev of ["pointerdown", "mouseover", "touchstart"]) { $("#contenido").addEventListener(ev, precargarArtista, { passive: true }); $("#ficha")?.addEventListener(ev, precargarArtista, { passive: true }); }
   $("#contenido").addEventListener("click", e => {
     const mc = e.target.closest(".menos-conocidos");
     if (mc) { const r = mc.nextElementSibling; if (r.dataset.plegados) { r.innerHTML = r.dataset.plegados.split(" ").map(i => tarjeta(POR_ID[i])).join(""); r.removeAttribute("data-plegados"); }      // N9.635: se escriben al desplegarlos; antes, unas cien tarjetas por semana que nadie veía
       r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
     const f = e.target.closest("button[data-semana]"); if (f) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: f.dataset.hasta, }); mostrar(); return; }
     if (e.target.closest("[data-compartir-sello]")) { compartir(estado.sello, estado.sello, location.href); return; }
-    const sg = e.target.closest("[data-sub-pagina]"); if (sg) { nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([sg.dataset.subPagina]) }); mostrar(); return; }
+    const sg = e.target.closest("[data-sub-pagina]"); if (sg) { nuevoPaso(); Object.assign(estado, IR.sub(sg.dataset.subPagina)); mostrar(); return; }
     const v = e.target.closest(".ver-todo[data-ver]");
     if (v) { e.preventDefault(); nuevoPaso(); Object.assign(estado, JSON.parse(v.dataset.ver)); RANGO_PREVIO = null; mostrar(); return; }
     const vb = e.target.closest("[data-vista]"); if (vb) { ponerVista(vb.dataset.vista); return; }
@@ -157,8 +146,8 @@ function eventosFiltros() {
 }
 // cómo y en qué orden se ven los discos; salidas de una pantalla vacía
 function eventosVista() {
-  $("#contenido").addEventListener("change", e => { const v = e.target.closest?.("[data-vista-sel]"); if (v) ponerVista(v.value); });
-  $("#contenido").addEventListener("change", e => { const o = e.target.closest?.("[data-orden-vista]"); if (!o) return; pasoFiltro(); estado.orden = o.value; mostrar(); });
+  for (const caja of [$("#contenido"), $("#mandos")]) caja.addEventListener("change", e => { const v = e.target.closest?.("[data-vista-sel]"); if (v) ponerVista(v.value); });
+  for (const caja of [$("#contenido"), $("#mandos")]) caja.addEventListener("change", e => { const o = e.target.closest?.("[data-orden-vista]"); if (!o) return; pasoFiltro(); estado.orden = o.value; mostrar(); });
   $("#orden").onchange = e => { estado.orden = e.target.value; mostrar(); };
   // el año de «Lo mejor» está en su propia cabecera (W9)
   document.addEventListener("click", e => { const l = e.target.closest("[data-ir-lista]"); if (l) irLista(l.dataset.irLista, l.dataset.anio || estado.anio); });      // N9.643: también desde un disco
@@ -193,9 +182,9 @@ function eventosCabecera() {
   $("#ficha").addEventListener("click", e => { const b = e.target.closest("[data-destino]"); if (b) irSeccion(b.dataset.destino); });
   // Con el teclado, el género elegido se ve entero: el navegador no mueve la fila si ya asoma un trozo, y quedaba debajo del desplegable de fechas (N9.597)
   $("#familias").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) e.target.scrollIntoView({ block: "nearest", inline: "nearest" }); });
-  $("#abrirBuscar").onclick = $("#buscarPagina").onclick = () => { $(".cab").classList.add("buscando"); $("#q").focus(); $("#q").select(); };
-  $("#cerrarBuscar").onclick = () => { $("#q").blur(); $(".cab").classList.remove("buscando"); };
-  $("#q").addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== $("#q")) $(".cab").classList.remove("buscando"); }, 200));      // N9.598: en el móvil, la página del artista lleva la barra del disco; el buscador se abre aquí
+  $("#abrirBuscar").onclick = $("#buscarPagina").onclick = () => { $(".cab").classList.add("buscando"); medirCab(); $("#q").focus(); $("#q").select(); };
+  $("#cerrarBuscar").onclick = () => { $("#q").blur(); $(".cab").classList.remove("buscando"); medirCab(); };
+  $("#q").addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== $("#q")) { $(".cab").classList.remove("buscando"); medirCab(); } }, 200));      // N9.598: en el móvil, la página del artista lleva la barra del disco; el buscador se abre aquí
   $("#volver").onclick = () => { if (PASOS > 0) return atras();
     const de = paginaActual()?.[0] || ""; if (de === "lista") return irSeccion("mejor", { orden: "mejor", periodo: "listas", anio: estado.anio }); if (!/^(sub:|sello)/.test(de)) return irSeccion(NAV.sec || "novedades");      // quien llega por un enlace no tiene pasos: un género sube a Géneros y un sello a Sellos
     irSeccion("explorar", { generos: de === "sello" ? "sellos" : "1" }); };
@@ -227,10 +216,7 @@ function eventosAjustes() {
   $("#rapidos").onclick = $("#rapidosPanel").onclick = e => {
     if (e.target.closest("button[data-dest-barra]")) { pasoFiltro(); estado.destacados = !estado.destacados; mostrar(); return; }
     const b = e.target.closest("button[data-rapido]"); if (!b) return;
-    const [, desde, hasta] = rangosRapidos().find(r => r[0] === b.dataset.rapido); pasoFiltro();
-    Object.assign(estado, { desde, hasta, destacados: false });      // también si ya era ese: «Todas» es todo
-    if (estado.orden === "mejor") estado.orden = "fecha";
-    mostrar();
+    pasoFiltro(); Object.assign(estado, IR.rapido(b.dataset.rapido)); mostrar();
   };
   // X10: el logo vuelve al inicio (Novedades, sin filtros)
   $("#irInicio").onclick = e => {
@@ -286,16 +272,15 @@ function eventos() {
 const IDIOMA_LISTO = cargarIdioma(idiomaInicial()).then(() => aplicarTextos());   // los textos fijos ya en su idioma, sin esperar a los datos
 // N9.95 (B2): con `?artista=` (y sin ficha en la dirección) se piden solo base.json (el inicio sin discos, 7 KB) y el fichero del artista (que lleva sus discos);
 // si alguno falta (publicación antigua, artista sin fichero) se vuelve al camino de siempre: inicio.json.
-const pedirJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 const ARTISTA_DIRECTO = new URLSearchParams(location.search).get("artista") && !/disco=/.test(location.hash) ? new URLSearchParams(location.search).get("artista") : "";
-const ARRANQUE = (ARTISTA_DIRECTO ? Promise.all([pedirJSON("data/base.json"), datosArtista(ARTISTA_DIRECTO)]).then(([base, art]) => {
+const ARRANQUE = (ARTISTA_DIRECTO ? Promise.all([bajar("data/base.json"), datosArtista(ARTISTA_DIRECTO).then(x => { pedirFotoArtista(ARTISTA_DIRECTO); return x; })]).then(([base, art]) => {
   // N9.96: sin fichero de ese artista (y con base.json en la publicación) el artista no existe: se enseña vacío con solo base.json, sin bajar el inicio ni los años (1,8 MB)
   if (!art || !art.d) throw new Error("sin discos en el fichero del artista");      // N9.99: sin red (null) o publicación antigua → camino de siempre; un 404 ya es {d: []} (no existe)
   INICIO_PENDIENTE = true; const k = claveArtista(ARTISTA_DIRECTO); ARTISTA_PROBADO.add(k); ARTISTA_LISTO.add(k);
   return { ...base, discos: art ? art.d : [] };
-}).catch(() => { INICIO_PENDIENTE = false; ARTISTA_PROBADO.clear(); ARTISTA_LISTO.clear(); return pedirJSON("data/inicio.json"); })
+}).catch(() => { INICIO_PENDIENTE = false; ARTISTA_PROBADO.clear(); ARTISTA_LISTO.clear(); return bajar("data/inicio.json"); })
   // N9.115: un enlace a «Lo mejor», Mi música, un género o un año antiguo sale de su propio fichero (index.html ya lo pide): basta base.json; el inicio se pide después
-  : window.SOLO_BASE ? pedirJSON("data/base.json").then(base => { INICIO_PENDIENTE = true; return { ...base, discos: [] }; }).catch(() => pedirJSON("data/inicio.json")) : pedirJSON("data/inicio.json"));
+  : window.SOLO_BASE ? bajar("data/base.json").then(base => { INICIO_PENDIENTE = true; return { ...base, discos: [] }; }).catch(() => bajar("data/inicio.json")) : bajar("data/inicio.json"));
 Promise.all([ARRANQUE, IDIOMA_LISTO])
   .then(([datos]) => {
     DATOS = datos;
@@ -341,7 +326,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       abrirFicha(decodeURIComponent(m[1]), { sitio });
     }
     addEventListener("popstate", e => {
-      const deHoja = VOLVIENDO_CAPA, vuelta = VOLVIENDO; VOLVIENDO_CAPA = VOLVIENDO = false; NAV.volviendo = 0;
+      const deHoja = VOLVIENDO_CAPA, vuelta = VOLVIENDO; VOLVIENDO_CAPA = VOLVIENDO = false; NAV.volviendo = 0; if (!vuelta && !deHoja) NAV.idas++;
       if (!deHoja) apuntarSitio();
       const p = e.state || {}; PASOS = p.app || 0; NAV.paso = p.paso || ++NAV.ultimo; NAV.sec = p.sec || "";
       if (deHoja) { escribirURL(); return; }      // se cerró una hoja con su botón: debajo está todo igual
@@ -371,7 +356,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
 
 // N9.500: la foto de la primera pantalla para la próxima recarga (la pone un guion corto de index.html antes del primer pintado; la web la transforma después sin quitarla).
 // Solo la portada sin filtros. Se guarda al esconderse la página (recargar, cambiar de pestaña), así no cuesta nada mientras se usa.
-const FOTO_CAB = ["secciones", "familias", "rapidos"], FOTO_TARJETAS = 6;
+const FOTO_CAB = ["secciones", "familias", "mandos", "rapidos"], FOTO_TARJETAS = 6;
 function guardarFoto() {
   try {
     if (!DATOS || location.search || location.hash || estado.generos || estado.artista || seccionActual() !== "novedades" || VISTA !== "rejilla") return;
@@ -395,32 +380,42 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 
 // En la primera visita, sw.js empieza cuando la página ya está cargada: se le dice qué fotos y datos se han bajado para que los guarde (si no, la segunda vez se bajaban otra vez)
 if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () =>
-  navigator.serviceWorker.controller?.postMessage({ guardar: performance.getEntriesByType("resource").map(r => r.name).filter(u => u.startsWith(location.origin) || u.startsWith("https://coverartarchive.org/")) }), { once: true });
+  navigator.serviceWorker.controller?.postMessage({ guardar: performance.getEntriesByType("resource").map(r => r.name).filter(u => u.startsWith(location.origin) || deCAA(u)) }), { once: true });
 // Las fotos ya no pasan por sw.js (mensaje 668): con la pantalla quieta se le dice cuáles han llegado y las guarda sacándolas de la memoria del navegador
 if ("serviceWorker" in navigator && window.PerformanceObserver) { let l = [], tic = 0; const mandar = () => { tic = 0; if (l.length) navigator.serviceWorker.controller?.postMessage({ guardar: l.splice(0) }); };
-  new PerformanceObserver(es => { if (!navigator.serviceWorker.controller) return; for (const e of es.getEntries()) if (e.initiatorType === "img" && /\/portadas-\d+\//.test(e.name) && e.transferSize) l.push(e.name);
+  new PerformanceObserver(es => { if (!navigator.serviceWorker.controller) return; for (const e of es.getEntries()) if (e.initiatorType === "img" && esCopiaPropia(e.name) && e.transferSize) l.push(e.name);
     if (l.length) tic ||= setTimeout(() => alVagar(mandar), 1200); }).observe({ type: "resource", buffered: true });
   addEventListener("pagehide", mandar); }
 if ("serviceWorker" in navigator) { let ya = false; const poner = () => { if (!ya) { ya = true; navigator.serviceWorker.register("sw.js").catch(() => {}); } }; addEventListener("load", poner); setTimeout(poner, 5000); }
 
-// cabecera que se esconde al bajar y reaparece al subir (solo pantallas estrechas)
+// La cabecera (mensaje 696): al bajar se esconde ENTERA y al subir vuelve entera, pegada al dedo, píxel a píxel. En el móvil, la página de un artista conserva su barra, que lleva «←».
+// Antes se quedaba siempre fija la fila de los géneros
+const CAB = { el: $(".cab"), alto: 0, sube: 0, y: scrollY };
+function medirCab() {
+  const quieta = (estado.artista && EN_MOVIL.matches) || CAB.el.classList.contains("buscando");
+  CAB.alto = quieta ? 0 : CAB.el.offsetHeight;
+  moverCab(Math.min(CAB.sube, CAB.alto));
+}
+function moverCab(sube, sola) {
+  CAB.sube = sube;
+  CAB.el.classList.toggle("sola", !!sola);
+  CAB.el.classList.toggle("oculta", sube > 0 && sube >= CAB.alto);
+  CAB.el.style.setProperty("--sube", -sube + "px");
+}
 (() => {
-  const cab = document.querySelector(".cab");
-  if (!cab) return;
-  let giro = window.scrollY, pendiente = false;      // `giro`: donde se cambió de sentido. Se cuenta desde ahí y no de un fotograma al siguiente: subiendo despacio la cabecera no volvía nunca (mensaje 672)
-  const ventanas = document.getElementsByTagName("dialog"), panel = $("#panel");      // (colección viva: buscar en toda la página en cada fotograma, con 1.500 discos, frenaba la bajada)
-  window.addEventListener("scroll", () => {
-    if (pendiente) return;
-    pendiente = true;
-    requestAnimationFrame(() => {
-      const y = window.scrollY, estrecha = window.innerWidth < 760;
-      const abierto = [...ventanas].some(d => d.open) || !panel?.hidden;
-      if (!estrecha || y < 160 || abierto) cab.classList.remove("oculta");
-      else if (y > giro + 8) cab.classList.add("oculta");
-      else if (y < giro - 8) cab.classList.remove("oculta");
-      if (cab.classList.contains("oculta") ? y > giro : y < giro) giro = y;      // sigue en el mismo sentido
-      pendiente = false;
+  let pendiente = false, quieta, dedo = false, baja = false;
+  const parar = () => { if (!dedo && CAB.sube > 0 && CAB.sube < CAB.alto && scrollY > CAB.alto) moverCab(baja ? CAB.alto : 0, true); };      // al soltar no se queda a medias: acaba lo que iba haciendo (con el dedo puesto, quieta)
+  const espera = () => { clearTimeout(quieta); quieta = setTimeout(parar, 140); };
+  addEventListener("touchstart", () => { dedo = true; }, { passive: true });
+  for (const fin of ["touchend", "touchcancel"]) addEventListener(fin, e => { dedo = !!e.touches?.length; espera(); }, { passive: true });
+  addEventListener("scroll", () => {
+    espera(); if (pendiente) return; pendiente = true;
+    requestAnimationFrame(() => { pendiente = false;
+      const y = Math.max(0, scrollY), d = y - CAB.y; CAB.y = y;
+      if (!CAB.alto || !d) return; baja = d > 0;
+      const sube = Math.min(Math.max(0, Math.min(CAB.alto, CAB.sube + d)), y); if (sube !== CAB.sube) moverCab(sube);
     });
   }, { passive: true });
-  cab.addEventListener("focusin", () => cab.classList.remove("oculta"));
+  addEventListener("resize", medirCab);
+  CAB.el.addEventListener("focusin", () => moverCab(0));
 })();

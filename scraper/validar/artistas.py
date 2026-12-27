@@ -121,6 +121,18 @@ def calidad_artistas(c):
 
 
 @comprobacion
+def discografias_vacias(c):
+    """N9.690: si MusicBrainz tiene un disco del artista, su discografía no puede estar a cero (120 el 27-dic, Kesha entre ellos)."""
+    cache = _leer(c.rutas.get("artistas", "data/artistas.json"), {})
+    con_disco = {d["mbid_artistas"][0] for d in _publicados(c) if d.get("mbid") and d.get("mbid_artistas")}
+    if not cache or not con_disco:
+        return R("sin_datos", detalle="aún no se ha ejecutado la fase artistas")
+    vacias = sorted(str(e.get("nombre")) for m in con_disco if (e := cache.get(m) or {}).get("fecha_discografia") and not e.get("rg_total"))
+    pct, tope = round(100 * len(vacias) / len(con_disco), 2), float(c.umb.get("discografias_vacias_max_pct", 0.2))
+    return R("ok" if pct <= tope else "fallo", pct, f"{len(vacias)} de {len(con_disco)} artistas con un disco en MusicBrainz tienen la discografía a cero (máximo {tope:g} %)", vacias)
+
+
+@comprobacion
 def aportacion_fuentes_artistas(c):
     """N9.103-5.12/J6: cada fuente de artistas (MusicBrainz, ListenBrainz, Deezer, Wikidata, TheAudioDB) enseña su aportación y su tasa de
     aciertos (`scraper/artistas_metricas.py`, también en `docs/estado.md`). Avisa (`aviso_aportacion`) si una no ha consultado nada, no

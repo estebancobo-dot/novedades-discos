@@ -49,7 +49,7 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
-        with: {path: fotos}
+        with: {path: fotos, ref: main}      # lo último: sin `ref`, una copia que esperó en cola usa lo que había al pedirla, lo repite todo y choca al subir (27-dic, 5 horas)
       - uses: actions/checkout@v4
         with: {repository: "${{ github.repository_owner }}/novedades-discos", ref: "${{ inputs.rama || 'main' }}", path: codigo, persist-credentials: false}
       - uses: actions/setup-python@v5

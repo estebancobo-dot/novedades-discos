@@ -22,12 +22,13 @@ def decidir(lista: dict, indices: dict, estado: dict) -> tuple[bool, str]:
 
 
 def main() -> int:
+    from .imagenes import repositorio
     from .portadas_anio import navegador
     op = {a.split("=", 1)[0]: a.split("=", 1)[1] for a in sys.argv[1:] if "=" in a}
     lee = lambda p: json.load(open(p, encoding="utf-8"))
     cfg = cargar_config()
     nav, pc = navegador(cfg), cfg["portadas_anio"]
-    indices = {r: json.loads(nav.get(f"{pc['base']}{r}/indice.json", usar_cache=False, guardar=False).texto) for r in pc["repositorios"]}
+    indices = {r: json.loads(nav.get(f"{repositorio(r)}/indice.json", usar_cache=False, guardar=False).texto) for r in pc["repositorios"]}
     si, motivo = decidir(lee(op["--lista"]), indices, lee(op["--estado"]))
     print("si" if si else "no")
     print(motivo, file=sys.stderr)

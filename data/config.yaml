@@ -553,7 +553,8 @@ artistas:
          homonimo_fans_min: &homonimo_fans 20000,   # con estos seguidores en Deezer y ningún oyente en ListenBrainz, el artista de Deezer es otro que se llama igual
          # N9.684: a quien sigue sin número se le busca en Deezer por su nombre y se le reconoce por sus discos. Un título de `titulo_comun` artistas o más («Live», «Home»)
          # no prueba nada solo: hacen falta `comunes_min`. El que no está se vuelve a buscar a los `refrescar_dias` + 0..`reparto_dias`
-         identificar: {activo: true, titulo_comun: 3, comunes_min: 2, refrescar_dias: 90, reparto_dias: 60}}
+         identificar: {activo: true, titulo_comun: 3, comunes_min: 2, refrescar_dias: 90, reparto_dias: 60},
+         homonimos: {activo: true, titulos_min: 3, refrescar_dias: 90, reparto_dias: 60}}      # N9.690: a quien se unió solo por el nombre se le compara la discografía con la de quien firma el disco en Deezer
 
 
 # N9.84 (A1, A3, A4, A21): qué va a git, puntos de control y reanudación del orquestador (scraper/pipeline.py)
@@ -618,6 +619,7 @@ validacion:
   portadas_de_casa_pct_min: 98      # N9.527: parte de las portadas que sale de copias propias; por debajo, aviso
   tamano_sitio: {limite_mib: 1024, aviso_pct: 70, fallo_pct: 90}
   generos_apoyados: {etiqueta_sola_max_pct: 3, minimo: 100, sin_subgenero_max_pct: 8}      # N9.542
+  discografias_vacias_max_pct: 0.2       # N9.690: artistas a cero de los que MusicBrainz tiene un disco (120 el 27-dic)
   discografias_sin_total_max_pct: 5      # N9.539
   presupuesto_web: {aviso_pct: 70, fallo_pct: 90}      # N9.436: cuánto se acerca el fichero mayor de cada tipo a su tope (web.presupuesto_bytes)
   # Con la taxonomía de 9 familias (5-dic), una fuente de una familia también reseña estas otras (R13, coherencia con las fuentes)
@@ -767,11 +769,10 @@ publicacion:
 
 # N9.503: portadas de cada año en su propio repositorio (scraper/portadas_anio.py; lo lanza la Action de «portadas-AAAA»). GitHub Pages admite 1 GB por sitio
 portadas_anio:
-  base: https://estebancobo-dot.github.io/portadas-   # + año del repositorio; la misma dirección en site/js/01-base.js (PORTADAS_ANIO)
   repositorios: ["2025", "2026"]
   lados: [400, 800]        # tarjeta y vista grande (Pixel 9a: 184 y 380 px × 2,6)
   calidad: 50              # AVIF: 14,7 y 46,5 KB de media en 39 portadas (22-dic)
-  no_copiar: [dzcdn.net]   # las condiciones de Deezer prohíben guardar copia: sus fotos solo se enlazan
+  lado_min: 600            # una copia de Bandcamp o de una reseña más pequeña no se enseña si Deezer tiene la portada (27-dic: 28 de 28 al azar eran la buena; las de una revista miden 450 y se verían borrosas)
   margen_cuadrada: 1.05    # N9.681: una portada con un lado más de un 5 % mayor que el otro no es cuadrada: se copia y se enseña entera (igual que `verEntera`, 01-base.js)
   copias_antiguas: https://estebancobo-dot.github.io/novedades-discos/img/p/   # N9.681: si la revista ya no deja pedir la foto, se aprovecha la copia de 600 px de la vía anterior
   calidad_de_copia: 70     # AVIF hecho desde otra copia: con 50 perdía 6 puntos más de nitidez

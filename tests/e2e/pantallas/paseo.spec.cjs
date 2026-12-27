@@ -21,7 +21,7 @@ for (const semilla of [1, 2, 3, 4]) test(`un paseo largo: cada vuelta deja la pa
   const rueda = async y => { await page.evaluate(y => { const c = document.querySelector('#ficha[open]') || document.scrollingElement; dispatchEvent(new WheelEvent('wheel', { deltaY: y })); c.scrollBy(0, y); }, y); return true; };
   const HECHO = { menu: () => tocar('#ficha[open] [data-destino], #secciones [data-destino]', az(9)), genero: () => tocar('#familias button', az(9)), disco: () => tocar('#contenido .tarjeta[data-id]', az(9)), artista: () => page.evaluate(() => { const b = document.querySelector('#ficha[open] #fichaArtista'); b?.click(); return !!b; }),
     parecido: () => page.evaluate(n => { const l = document.querySelectorAll('#ficha[open] [data-abrir]'); l[n % (l.length || 1)]?.click(); return l.length > 0; }, az(9)), todo: () => tocar('#contenido .ver-todo', az(9)),
-    orden: () => page.evaluate(n => { const s = document.querySelector('#ficha[open]') ? null : document.querySelector('#contenido select[data-orden-vista]'); if (!s) return false; s.selectedIndex = n % s.options.length; s.dispatchEvent(new Event('change', { bubbles: true })); return true; }, az(5)) };
+    orden: () => page.evaluate(n => { const s = document.querySelector('#ficha[open]') ? null : [...document.querySelectorAll('select[data-orden-vista]')].find(x => x.checkVisibility()); if (!s) return false; s.selectedIndex = n % s.options.length; s.dispatchEvent(new Event('change', { bubbles: true })); return true; }, az(5)) };
   const QUE = ['menu', 'menu', 'menu', 'genero', 'disco', 'disco', 'disco', 'artista', 'artista', 'parecido', 'orden', 'todo', 'bajar', 'bajar', 'bajar', 'subir', 'flecha', 'atras', 'atras', 'atras', 'atras', 'adelante'];
   let pila = [await firma(page)], i = 0; const hecho = []; let vueltas = 0;
   for (let k = 0, giros = 0; k < 40 && giros < 400; giros++) {
@@ -62,7 +62,7 @@ test('cada sección recuerda sus filtros y su sitio, y no se los pasa a las dem�
 });
 
 test('tras elegir en un desplegable con el dedo no se queda el recuadro; con el teclado sí sale', async ({ page }) => {
-  await preparar(page); await page.goto('./?familia=country'); await lista(page); const s = page.locator('#contenido select[data-orden-vista]'), borde = () => s.evaluate(e => getComputedStyle(e).outlineStyle);
+  await preparar(page); await page.goto('./?familia=country'); await lista(page); const s = page.locator('select[data-orden-vista]:visible'), borde = () => s.evaluate(e => getComputedStyle(e).outlineStyle);
   await s.click(); await s.focus(); expect(await borde()).toBe('none');
   await page.reload(); await lista(page); await page.keyboard.press('Shift'); await s.focus(); expect(await borde()).not.toBe('none'); expect(await page.evaluate(() => document.documentElement.classList.contains('con-teclado'))).toBe(true);
 });
@@ -72,8 +72,43 @@ test('el botón de escuchar va a Tidal, y al servicio que se elija después', as
   await page.locator('#fServicio').selectOption('spotify'); await expect(b).toHaveText(/Spotify/);
 });
 
-test('las partes de un disco se quedan arriba al bajar y marcan en cuál se está', async ({ page, datos }) => {
+// 27-dic: al esperar un instante para que salgan enteros, volver deprisa no abría el disco (2 de cada 12 veces) y un toque en un artista se perdía si justo entraban datos
+test('ir al artista y volver, deprisa y muchas veces, siempre lleva a donde toca', async ({ page, datos }) => {
+  await preparar(page); await page.goto('./?orden=mejor&anio=2025'); await page.locator('#contenido [data-id]').first().waitFor();
+  const [a, b] = datos.top.slice(0, 2).map(d => d.id), ficha = page.locator('#ficha');
+  for (let i = 0; i < 6; i++) {
+    await page.evaluate(id => abrirFicha(id), a); await expect(ficha).toBeVisible();
+    await page.evaluate(() => { irArtista(POR_ID[FICHA_ABIERTA].artista); TURNO_CARGA++; }); await expect(page.locator('.a-nombre')).toBeVisible(); await expect(ficha).toBeHidden();
+    await page.evaluate(id => abrirFicha(id), b); await expect(ficha).toBeVisible();
+    await page.goBack(); await expect(ficha).toBeHidden(); await page.goBack(); await expect(ficha, `vuelta ${i + 1}`).toBeVisible(); await expect.poll(() => page.evaluate(() => FICHA_ABIERTA)).toBe(a);
+    await page.goBack(); await expect(ficha).toBeHidden(); await expect(page).toHaveURL(/orden=mejor/);
+  }
+});
+
+test('cerrar un disco y tocar enseguida otro, o un artista, no pierde el toque', async ({ page, datos }) => {
+  await preparar(page); await page.goto('./?orden=mejor&anio=2025'); await page.locator('#contenido [data-id]').first().waitFor();
+  const [a, b] = datos.top.slice(0, 2), ficha = page.locator('#ficha'), abierta = () => page.evaluate(() => document.querySelector('#ficha').open && FICHA_ABIERTA);
+  // se cierra como una persona (con «←» o con Escape) y se toca en cuanto la lista está a la vista
+  const cerrarYTocar = (tecla, ms, disco, artista) => page.evaluate(async ([tecla, ms, disco, artista]) => {
+    const dlg = document.querySelector('#ficha'), cerrada = new Promise(ok => { const mira = () => dlg.open ? requestAnimationFrame(mira) : ok(); requestAnimationFrame(mira); });
+    if (tecla) dlg.requestClose ? dlg.requestClose() : dlg.close(); else dlg.querySelector('.f-cerrar').click();
+    await cerrada; if (ms) await new Promise(ok => setTimeout(ok, ms));
+    if (disco) abrirFicha(disco); else irArtista(artista);
+  }, [tecla, ms, disco, artista]);
+  for (const tecla of [false, true]) for (const ms of [0, 20, 60, 120]) {
+    const caso = `${tecla ? 'Escape' : '«←»'}, ${ms} ms`;
+    await page.evaluate(id => abrirFicha(id), a.id); await expect.poll(abierta).toBe(a.id); await page.waitForTimeout(450);      // quien cierra ha mirado el disco un momento
+    await cerrarYTocar(tecla, ms, b.id); await expect.poll(abierta, `otro disco: ${caso}`).toBe(b.id); await page.waitForTimeout(450); expect(await abierta()).toBe(b.id);
+    await cerrarYTocar(tecla, ms, null, a.artista); await expect(page.locator('.a-nombre'), `el artista: ${caso}`).toBeVisible(); await expect(ficha).toBeHidden(); await page.waitForTimeout(450);
+    await page.goBack(); await expect(page).toHaveURL(/orden=mejor/); await expect(page.locator('.a-nombre')).toBeHidden(); await expect(ficha, `atrás: ${caso}`).toBeHidden();
+  }
+});
+
+// mensaje 696: las pestañas se quedaban fijas debajo de la barra «←», otra fila encima del texto. Ahora se van con la página y solo queda la barra
+test('las partes de un disco llevan a cada una, marcan en cuál se está y no tapan lo que se lee', async ({ page, datos }) => {
   await preparar(page); await page.goto('./#disco=' + datos.top[0].id); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); const nav = page.locator('#ficha .saltos');
-  for (const b of await nav.locator('button').all()) { await b.click(); await expect(nav).toBeInViewport();
-    const abajo = await page.evaluate(() => { const f = document.querySelector('#ficha'); return f.scrollTop + f.clientHeight >= f.scrollHeight - 2; }); if (!abajo) await expect(b).toHaveAttribute('aria-current', 'true'); }
+  for (const b of await nav.locator('button').all()) { await b.click();
+    await expect.poll(() => page.evaluate(() => Math.round(document.activeElement.getBoundingClientRect().top - document.querySelector('#ficha .f-barra').getBoundingClientRect().bottom)), 'el título, debajo de la barra').toBeGreaterThanOrEqual(0);
+    const abajo = await page.evaluate(() => { const f = document.querySelector('#ficha'); return f.scrollTop + f.clientHeight >= f.scrollHeight - 2; }); if (!abajo) await expect(b).toHaveAttribute('aria-current', 'true');
+    expect(await nav.evaluate(x => getComputedStyle(x).position), 'no es otra fila fija').toBe('static'); }
 });

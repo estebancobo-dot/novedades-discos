@@ -22,7 +22,8 @@ def test_la_carga_solo_baja_las_listas(tmp_path, monkeypatch):
 
 def test_nombres_y_fuentes():
     dz = "https://cdn-images.dzcdn.net/images/cover/" + "a" * 32 + "/250x250-000000-80-0-0.jpg"
-    assert portadas.fuente_pequena("https://r.example/a.jpg", {"portada": dz}) == dz                       # Deezer antes que la revista, como _portadas_remotas()
+    assert portadas.fuente_pequena("https://r.example/a.jpg", {"portada": dz}) == "https://r.example/a.jpg"       # mensaje 686: Deezer, la última
+    assert portadas.fuente_pequena(dz, {"portada": dz}) == portadas.fuente_pequena(None, {"portada": dz}) == portadas.fuente_pequena(dz, None) == dz
     assert portadas.fuente_pequena("https://f4.bcbits.com/img/a123_10.jpg", None) == "https://f4.bcbits.com/img/a123_2.jpg"
     assert portadas.fuente_pequena("img/caa/x.jpg", None) is None and portadas.fuente_pequena(None, None) is None
     assert re.fullmatch(r"[0-9a-f]{16}", portadas.nombre_propia(dz))

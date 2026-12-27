@@ -5,6 +5,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 from collections import Counter
 from .http import Navegador
 
@@ -38,11 +39,11 @@ def _cache_http(nav: Navegador, url: str) -> dict | None:
         return None
 
 
-VERSION_FICHA = 3          # 3: con `enlaces` (N9.686). N9.100: las fichas guardadas con otra versión se recargan, escalonadas (`wd_max_por_ejecucion`)
+VERSION_FICHA = 4          # 4: sin los años «????» (N9.692). 3: con `enlaces` (N9.686). N9.100: las fichas guardadas con otra versión se recargan, escalonadas (`wd_max_por_ejecucion`)
 
 
 def _anio(x) -> str | None:
-    return (x or "")[:4] or None
+    return x[:4] if re.match(r"\d{4}", x or "") else None      # MusicBrainz escribe «????-03-01» si solo sabe el día y el mes
 
 
 def generos_de(info: dict, tax, maximo: int = 3) -> list[str]:

@@ -163,15 +163,15 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador, plazo:
                 e["fallo"] = hoy.isoformat()                         # T-A3: no repetir cada día un 404 (N9.313: solo con 404; un 5xx o un corte se reintenta)
             else:
                 temporales += 1
-        gratis = vol and m in vol and "rg_total" not in e           # N9.538: leída con una sola página y ahora la copia la tiene entera
+        gratis = vol and m in vol and e.get("copia_discografia") != vol.volcado      # N9.690: leer la copia no cuesta nada: con una nueva se relee. Hasta el 27-dic esperaba 60 días, y 1.073 artistas leídos a cero el 22 y el 23-dic (Beastie Boys) seguían así
         if gratis or caducado(e.get("fecha_discografia"), refrescar, m, hoy, reparto) or necesita_repaginar(e, pagina, max_paginas):
             grupos, total, off, completo = [], None, 0, True
             if vol and m in vol:                    # N9.312: el volcado trae TODOS sus release-groups (sin páginas ni tope)
                 grupos = vol.grupos(m)
                 total = len(grupos)
-                e["fuente_discografia"] = "volcado"
+                e["fuente_discografia"], e["copia_discografia"] = "volcado", vol.volcado
             else:
-                e.pop("fuente_discografia", None)
+                e.pop("fuente_discografia", None), e.pop("copia_discografia", None)
             for _ in range(0 if e.get("fuente_discografia") == "volcado" else max_paginas):
                 sufijo = f"&offset={off}" if off else ""          # la primera página conserva su URL (caché ya hecha)
                 d = pedir(f"{API_MB}release-group?artist={m}&limit={pagina}{sufijo}&fmt=json")
@@ -295,8 +295,8 @@ def main(argv: list[str] | None = None) -> int:
     R = config["rutas"]
     discos = quitar_artistas_especiales(candidatos_io.leer(ruta(R["discos"]), []), config)
     nav = Navegador(config, RAIZ)
-    resueltos, fichas = nombres_resueltos(config)
-    aplicar_resueltos(discos, resueltos, fichas)     # N9.103-5.10: lo ya resuelto en cargas anteriores (sin peticiones)
+    resueltos, fichas, ajenos = nombres_resueltos(config)
+    aplicar_resueltos(discos, resueltos, fichas, ajenos)     # N9.103-5.10: lo ya resuelto en cargas anteriores (sin peticiones)
     if "--solo-fama" in argv:
         fama_artistas(config, discos, nav)
         parecidos_artistas(config, discos, nav)          # T-A2: N9.31, antes nunca se llamaba desde la fase
@@ -368,7 +368,7 @@ def main(argv: list[str] | None = None) -> int:
             res, b_ = resolver_nombres(config, discos, nav, pl, _indice_volcado(cfg, R, dt.date.today()))
             return b_
         b_res = subpaso("resolver_nombres", nombres, W_MB, nombres_fn)
-        aplicar_resueltos(discos, res, fichas)
+        aplicar_resueltos(discos, res, fichas, ajenos)
         b = subpaso("fichas_y_discografias", lambda: list(Counter(m for d in discos for m in todos(d, maxart))), W_MB,
                     lambda pl: _discografias(cfg, R, discos, nav, pl)) or b_res
         # N9.40: biografías (Wikidata y Wikipedia, otros servidores): después de las fichas, con los Q ya conocidos

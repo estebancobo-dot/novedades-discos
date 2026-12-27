@@ -7,7 +7,7 @@ import hashlib
 import json
 import re
 
-from .. import fusion
+from .. import fusion, imagenes, origenes
 from ..lectores import Item, primera_frase
 from ..resenas import es_anuncio_por_url, es_resena_por_url
 from ..util import clave, limpiar, normalizar, sin_la_edicion
@@ -114,10 +114,10 @@ def _bc_seguro(bc, titulo, url_disco, url_artista) -> None:
 
 
 def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str], conocidos: set[str] = frozenset()) -> dict[str, int]:
-    """N9.653: rellena lo que falta (nunca pisa lo que hay) con los detalles de la copia completa de MusicBrainz, también en los discos que hoy no se
+    """N9.653: rellena lo que falta (nunca pisa lo que hay, salvo la portada, que va primero la de Cover Art Archive) con los detalles de la copia completa de MusicBrainz, también en los discos que hoy no se
     han leído. Un idioma que no es de los nuestros solo se cuenta: quitar un disco no se decide aquí.
     N9.672: las canciones son siempre las suyas (dominio público); las que se guardaron de Deezer se quitan, que sus condiciones prohíben tener copia."""
-    n = {"sellos": 0, "números de canciones": 0, "idiomas": 0, "créditos": 0, "en otro idioma": 0, "listas de canciones": 0, "listas de Deezer quitadas": 0}
+    n = {"sellos": 0, "números de canciones": 0, "idiomas": 0, "créditos": 0, "en otro idioma": 0, "listas de canciones": 0, "listas de Deezer quitadas": 0, "portadas de Cover Art Archive": 0}
     for d in discos:
         de_deezer = bool(d.get("canciones")) and d.get("canciones_origen") != "musicbrainz"
         if de_deezer:
@@ -130,6 +130,15 @@ def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str], conocid
             if valor and not d.get(campo):
                 d[campo] = valor
                 n[nombre] += 1
+            if campo in origenes.CON_ORIGEN and valor and d[campo] == valor:      # también el que ya estaba y no decía de quién era
+                d[campo + "_origen"] = "musicbrainz"
+        dz = d.get("deezer") or {}
+        if d.get("pistas") and not d.get("pistas_origen") and d["pistas"] == dz.get("pistas"):
+            d["pistas_origen"] = "deezer"
+        if x["portada"] and not imagenes.es_de(d.get("portada"), "cover_art_archive"):      # mensaje 686: la suya va primero aunque ya hubiera otra
+            d["portada"] = x["portada"]
+            d.pop("portada_origen", None)
+            n["portadas de Cover Art Archive"] += 1
         if lista := copia.canciones(d["mbid"]):
             # sus títulos dicen el idioma si antes ya lo decían los de Deezer o si el disco es nuevo: rellenar uno que ya estaba no lo quita
             if de_deezer or (d.get("canciones_origen") != "musicbrainz" and d["mbid"] not in conocidos):
@@ -141,6 +150,8 @@ def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str], conocid
             n["idiomas" if nuestro else "en otro idioma"] += 1
             if nuestro:
                 d["idioma"] = x["idioma"]
+        if x["idioma"] and d.get("idioma") == x["idioma"]:
+            d["idioma_origen"] = "musicbrainz"
         d["enlaces"] = {**x["enlaces"], **{k: v for k, v in (d.get("enlaces") or {}).items() if v}}
     return n
 
@@ -302,6 +313,7 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
         artista, titulo = sin_mayusculas(artista), sin_mayusculas(titulo)
     sello = (m.get("sellos") or [None])[0] or next((i.sello for i in cand if i.sello), None) \
         or next((por_id[i.fuente].get("sello") for i in grupo if por_id[i.fuente].get("sello")), None)
+    pistas_origen = "musicbrainz" if m.get("pistas") else "fuente" if pistas else "bandcamp"
     enlaces = dict(m.get("enlaces") or {})
     art_enl = {}
     etiquetas = []
@@ -335,7 +347,7 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
         "artista": limpiar(artista), "titulo": limpiar(titulo),
         "fecha": fecha.isoformat(), "fecha_exacta": exacta, "fecha_origen": origen,
         "estado": "proximamente" if fecha > hoy else "publicado",
-        "sello": sello,
+        "sello": sello, "sello_origen": ("musicbrainz" if m.get("sellos") else "fuente") if sello else None,
         "familias": sorted({por_id[i.fuente].get("familia") for i in grupo
                             if por_id[i.fuente].get("familia") not in (None, "todas", "ninguna")}),
         "subgeneros": previo.get("subgeneros", []),
@@ -345,10 +357,10 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
                                 key=lambda x: (x in de_listas, x))[:max_descripciones],
         "etiquetas_musicbrainz_bandcamp": etiquetas,
         "portada": portada,
-        "pistas": pistas,
+        "pistas": pistas, "pistas_origen": pistas_origen if pistas else None,
         "tipo": "álbum (directo)" if "Live" in sec else "álbum",
         "tipo_verificado": bool(m.get("tipo")),
-        "idioma": m.get("idioma"),
+        "idioma": m.get("idioma"), "idioma_origen": "musicbrainz" if m.get("idioma") else None,
         "creditos": m.get("creditos") or [],        # N9.100: productor y músicos (relaciones de MusicBrainz)
         "fuentes": [], "resenas": [],
         "enlaces": enlaces,

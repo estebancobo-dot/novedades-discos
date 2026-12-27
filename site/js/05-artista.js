@@ -4,7 +4,6 @@
 
 // D1–D3 (W7): origen y discografía de cada artista (site/data/artistas/<clave>.json, de MusicBrainz). Si hay varios
 // artistas con el mismo nombre, cada uno va por separado con su origen y sus discos.
-const ARTISTAS = new Map();
 // Nombres sin letras latinas (japonés, cirílico…): clave de respaldo «u-» + dos sumas del nombre = clave_respaldo() de web.py
 function claveRespaldo(n) {
   const t = String(n || "").normalize("NFC").trim().toLowerCase(); if (!t) return "";
@@ -13,15 +12,10 @@ function claveRespaldo(n) {
   return "u-" + a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0");
 }
 const claveArtista = n => sinTildes(n).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || claveRespaldo(n);     // = clave_archivo() de web.py
-function datosArtista(nombre) {
-  const k = claveArtista(nombre);
-  if (!k) { ARTISTAS.set(k, null); return Promise.resolve(null); }      // sin letras latinas (p. ej. «@»): sin fichero; null (no «undefined») para que pintarArtista no repinte sin fin
-  if (!ARTISTAS.has(k)) ARTISTAS.set(k, fetch(`data/artistas/${k}.json`).then(r => r.ok ? r.json() : r.status === 404 ? { artistas: [], d: [] } : null)       // 404 = sin ficha (no es un fallo); otro error o sin red = null → aviso con «Reintentar»
-    .catch(() => null)
-    .then(x => { ARTISTAS.set(k, x); return x; }));
-  const v = ARTISTAS.get(k);
-  return v instanceof Promise ? v : Promise.resolve(v);
-}
+const urlArtista = k => `data/artistas/${k}.json`;
+// lo que hay de un artista: sus datos, `undefined` si aún no han llegado o null si no se han podido bajar (aviso con «Reintentar») o su nombre no da para un fichero («@»). Un 404 no es un fallo: no tiene ficha
+function artistaDe(nombre) { const k = claveArtista(nombre), q = k && CLIENTE.getQueryState([urlArtista(k)]); return k ? q?.data ?? (q?.status === "error" ? null : undefined) : null; }
+const datosArtista = nombre => { const k = claveArtista(nombre); return k ? pedirDatos(urlArtista(k), { vacio: { artistas: [], d: [] } }).catch(() => null) : Promise.resolve(null); };
 // N9.97: la dirección para compartir un artista es su página estática (a/<clave>.html, con og:* y canonical), no la de la web con ?artista=
 const urlArtistaEstatica = nombre => { const k = claveArtista(nombre); return location.origin + location.pathname.replace(/[^/]*$/, "") + (k ? "a/" + k + ".html" : "?artista=" + enc(nombre)); };
 const lugarArtista = a => [a.ciudad, a.pais && nombrePais(a.pais)].filter(Boolean).join(", ");
@@ -201,16 +195,15 @@ function conFoco(fn) {
 const inicialArtista = n => (String(n).trim().replace(/^the\s+/i, "").match(/[\p{L}\p{N}]/u)?.[0] || "?").toUpperCase();
 const monogramaArtista = nombre => `<span class="a-mono" aria-hidden="true">${esc(inicialArtista(nombre))}</span>`;       // N9.99: sin foto (11 % de los artistas) o si no carga, la inicial en un círculo, nunca un hueco
 // N9.531: la foto se pide directamente al servidor de imágenes de Deezer (`foto`: su identificador; "" = no tiene). Sin ese dato, por su API, que tarda 1 s más
-const urlFotoDz = (id, foto, px) => foto ? `https://cdn-images.dzcdn.net/images/artist/${enc(foto)}/${px}x${px}-000000-80-0-0.jpg` : `https://api.deezer.com/artist/${enc(id)}/image?size=${px > 500 ? "xl" : px > 120 ? "big" : "medium"}`;
+const urlFotoDz = (id, foto, px) => foto ? fotoDeezer(foto, px) : `https://api.deezer.com/artist/${enc(id)}/image?size=${px > 500 ? "xl" : px > 120 ? "big" : "medium"}`;
 const fotosDz = (id, foto, lados) => `src="${urlFotoDz(id, foto, lados[0])}" srcset="${lados.map(px => `${urlFotoDz(id, foto, px)} ${px}w`).join(", ")}"`;
 const SIN_FOTO = `onerror="const q=this.parentElement;q.removeAttribute('href');q.removeAttribute('title');q.className='a-mono';q.setAttribute('aria-hidden','true');q.textContent=this.dataset.ini"`;
 // N9.684: la de Deezer; si no tiene, la libre de Wikimedia Commons (`commons`: el nombre de su fichero; autor y licencia, en la página a la que lleva); si tampoco, la portada de su último disco
-const paginaCommons = f => `https://commons.wikimedia.org/wiki/File:${enc(f)}`;
 function fotoArtista({ dz, commons } = {}, nombre, discos = []) {
   const img = (atr, alt) => `<img ${atr} alt="${esc(alt)}" width="500" height="500" fetchpriority="high" data-ini="${esc(inicialArtista(nombre))}" ${SIN_FOTO}>`, ancho = `sizes="(min-width: 900px) 420px, 100vw"`, alt = t("artista.foto_alt", { nombre });
   const enlace = (href, tip, dentro) => `<a class="a-foto" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(tip)}">${dentro}</a>`;
   if (dz && dz.foto !== "") return enlace(`https://www.deezer.com/artist/${enc(dz.id)}`, t("artista.foto_tip"), img(`${fotosDz(dz.id, dz.foto, [500, 1000])} ${ancho} referrerpolicy="no-referrer"`, alt));
-  if (commons) { const u = px => esc(`https://commons.wikimedia.org/wiki/Special:FilePath/${enc(commons)}?width=${px}`); return enlace(paginaCommons(commons), t("artista.foto_commons_tip"), img(`src="${u(500)}" srcset="${u(500)} 500w, ${u(1000)} 1000w" ${ancho}`, alt)); }
+  if (commons) { const u = px => esc(fotoCommons(commons, px)); return enlace(paginaCommons(commons), t("artista.foto_commons_tip"), img(`src="${u(500)}" srcset="${u(500)} 500w, ${u(1000)} 1000w" ${ancho}`, alt)); }
   const d = discos.find(x => x.portada), juego = d && juegoPortada(d.portada, TAMANOS_GRANDE);
   return d ? `<span class="a-foto a-foto-disco">${img(`src="${esc(d.portada)}"${juego ? ` srcset="${esc(juego)}" ${ancho}` : ""}`, t("artista.portada_alt", { titulo: d.titulo }))}</span>` : monogramaArtista(nombre);
 }
@@ -232,26 +225,43 @@ const OTRAS_WEBS = [["AllMusic", q => `https://www.allmusic.com/search/artists/$
   ["Album of the Year", q => `https://www.albumoftheyear.org/search/artists/?q=${enc(q)}`], ["Last.fm", q => `https://www.last.fm/search/artists?q=${enc(q)}`]];
 const otrasWebs = (nombre, dz) => `<details class="a-otras" data-seccion="a-otras"><summary>${t("artista.otras_webs")}</summary><p class="aviso">${t("artista.otras_tip")}</p>
   <p class="a-enlaces">${dz && dz.id ? `<a class="a-enl" data-enlace="deezer" href="https://www.deezer.com/artist/${enc(dz.id)}" target="_blank" rel="noopener">${t("artista.en_deezer")}</a>` : ""}${OTRAS_WEBS.map(([n, f]) => `<a class="a-enl a-busca" data-enlace="${esc(n)}" href="${esc(f(nombre))}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</p></details>`;
+// La foto de un artista, con el mismo tamaño que tendrá en su página: se pide en cuanto se sabe cuál es, sin esperar a pintarla (mensaje 696)
+function pedirFotoArtista(nombre, discos = [], tocado = false) {
+  const x = quienEs(nombre, artistaDe(nombre));
+  if (x.homonimos.length > 1) return null;
+  const [foto] = fotosDe(fotoArtista(x, nombre, discos));
+  if (!foto) return null;
+  if (tocado) dejarPaso(claveFoto(foto));
+  prepararFoto(foto);
+  return FOTOS.listas.get(claveFoto(foto))?.decode().catch(() => {});
+}
+// Sus datos y su foto, antes de abrir su página. Si tardan más (Deezer va lento), se abre igual y entran al llegar
+const ESPERA_ARTISTA = 450;
+function artistaListo(nombre) {
+  const suyos = () => DATOS.discos.filter(d => d.artista === nombre).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const todo = Promise.resolve(artistaDe(nombre) === undefined ? datosArtista(nombre) : null).then(() => pedirFotoArtista(nombre, suyos(), true));
+  return Promise.race([todo, new Promise(listo => setTimeout(listo, ESPERA_ARTISTA))]);
+}
 function trasLaFoto(main) {
   const img = $(".a-foto img", main), ya = () => { delete main.dataset.esperaFoto; removeEventListener("scroll", ya); };
   if (!img || (img.complete && img.naturalWidth)) return ya();
   for (const e of ["load", "error"]) img.addEventListener(e, ya, { once: true });
   addEventListener("scroll", ya, { passive: true, once: true }); setTimeout(ya, 2500);
 }
+// quién es: los que se llaman así, él si es uno solo, y su ficha de Deezer (N9.35) o su foto de Commons
+function quienEs(nombre, info) { const homonimos = info?.artistas || [], unico = homonimos.length === 1 ? homonimos[0] : null; return { homonimos, unico, dz: unico ? unico.dz : homonimos.length ? null : info?.dz, commons: unico?.commons }; }
 function pintarArtista(lista, main) {
   const ds = [...lista].sort((a, b) => b.fecha.localeCompare(a.fecha));
   const nombre = ds[0]?.artista || estado.artista;
-  const info = ARTISTAS.get(claveArtista(nombre));
-  if (info === undefined || info instanceof Promise) {          // se pinta ya y se completa al llegar sus datos
+  const info = artistaDe(nombre);
+  if (info === undefined) {          // se pinta ya y se completa al llegar sus datos
     VISTAS.espera = true; const turno = TURNO_PINTADO;
     datosArtista(nombre).then(() => { if (turno === TURNO_PINTADO && estado.artista) conFoco(pintar); });
   }
-  const cargada = info !== undefined && !(info instanceof Promise);
-  const homonimos = cargada && info ? info.artistas || [] : [];
+  const cargada = info !== undefined;
+  const { homonimos, unico, dz: dzA } = quienEs(nombre, info);
   const notas = ds.filter(d => d.nota != null), media = notas.length ? notas.reduce((x, d) => x + d.nota, 0) / notas.length : null;
   const sellos = [...new Set(ds.map(d => d.sello).filter(Boolean))].slice(0, 3);
-  const dzA = homonimos.length === 1 ? homonimos[0].dz : homonimos.length ? null : info?.dz;       // N9.35: artista de Deezer (seguidores y reproductor)
-  const unico = homonimos.length === 1 ? homonimos[0] : null;
   const suFoto = cargada && homonimos.length < 2 && (dzA && dzA.foto !== "" || unico?.commons || ds.some(d => d.portada)) && !document.documentElement.classList.contains("recarga"); if (suFoto) PRIORITARIAS = 0;
   const falloFicha = cargada && info === null;       // N9.99: el fichero no llegó (sin red): no es «sin MusicBrainz»
   const sinDisc = cargada && !falloFicha && !homonimos.some(a => (a.discografia || []).length);      // N9.88 (A3): sin discografía que enseñar
@@ -309,10 +319,10 @@ function pintarArtista(lista, main) {
   if (aEsc) aEsc.onclick = () => { aEsc.outerHTML = `<iframe title="${esc(t("artista.reproductor"))}" src="https://widget.deezer.com/widget/auto/artist/${enc(dzA.id)}/top_tracks" allow="encrypted-media; clipboard-write"></iframe>`; };
   enlazarDiscografia(main);
   $("#aCompartir", main).onclick = () => compartir(nombre, nombre, urlArtistaEstatica(nombre));   // N9.33 / N9.97: la página estática a/<clave>.html (título y vista previa propios; ella pasa a ?artista=)
-  main.querySelectorAll("[data-reintentar-ficha]").forEach(b => { b.onclick = () => { const k = claveArtista(nombre); ARTISTAS.delete(k); ARTISTA_PROBADO.delete(k); conFoco(actualizar); }; });
+  main.querySelectorAll("[data-reintentar-ficha]").forEach(b => { b.onclick = () => { const k = claveArtista(nombre); CLIENTE.removeQueries({ queryKey: [urlArtista(k)], exact: true }); ARTISTA_PROBADO.delete(k); conFoco(actualizar); }; });
   main.querySelectorAll("[data-artista-orden]").forEach(x => { x.onchange = () => { estado.artistaOrden = x.value; conFoco(pintar); }; });
   main.querySelectorAll("[data-filtro-sub]").forEach(b => { b.onclick = () => {
-    nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([b.dataset.filtroSub]) }); mostrar(); }; });
+    nuevoPaso(); Object.assign(estado, IR.sub(b.dataset.filtroSub)); mostrar(); }; });
 }
 // los controles de la discografía entera
 function enlazarDiscografia(main) {

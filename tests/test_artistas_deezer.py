@@ -8,7 +8,8 @@ import pytest
 
 from scraper import artistas_fama as A
 from scraper import cache_almacen
-from scraper.artistas_deezer import quitar_siluetas, Enlaces, elegir, identificar, numeros_de_musicbrainz
+from scraper.artistas_deezer import ajenos, quitar_siluetas, Enlaces, elegir, identificar, numeros_de_musicbrainz
+from scraper.artistas_nombres import aplicar_resueltos, conciliar_nombres
 from scraper.http import Bloqueado
 from scraper.radar import titulo_base
 from scraper.web.artistas import _paginas_artista
@@ -218,3 +219,39 @@ def test_los_mas_escuchados_primero():
     fama, vistos = {"lb": {"c": 900, "a": 3}}, []
     identificar({}, discos, fichas, Enlaces(discos, fama, {m: e["nombre"] for m, e in fichas.items()}), lambda u: vistos.append(u[-1]) or {"data": []}, threading.Lock())
     assert vistos == ["C", "A", "B"] and titulo_base("Uno") == "uno"
+
+
+# ------------------------------------------------------------------------------------------------ N9.690: se llama igual y es otro
+HOMONIMOS = {"homonimos": {"activo": True, "titulos_min": 3}}
+
+
+def _isis(titulos_en_deezer, *mb):
+    nav = Deezer({7: ("Isis", titulos_en_deezer)})
+    return nav, [_disco("Isis", "Stardust Remains", ["metal"], 70)], {"metal": _ficha("Isis", *(mb or ("Oceanic", "Panopticon", "Celestial")))}, {"dz": {}, "dz_disco": {"70": 7}}
+
+
+def test_un_grupo_que_se_llama_igual_no_lleva_la_ficha_del_otro(tmp_path):
+    nav, discos, fichas, fama = _isis(["Stardust Remains", "Moon", "Sea"])
+    _carga(tmp_path, nav, discos, fichas, fama, **HOMONIMOS)
+    assert fama["dz_mismo"] == {"metal:7": {"f": HOY(), "si": False}} and ajenos(fama) == {"70": {"metal"}}
+    assert aplicar_resueltos(discos, {"isis": {"m": "metal"}}, {}, ajenos(fama)) == 0
+    assert discos[0]["mbid_artistas"] == [] and discos[0]["no_es_artista"] == ["metal"]
+    assert conciliar_nombres(discos, {"metal": {"nombre": "Isis"}}) == {}                      # ni entra en su página por llamarse igual
+    nav.pedidas.clear()
+    _carga(tmp_path, nav, discos, fichas, fama, **HOMONIMOS)
+    assert not [u for u in nav.pedidas if u.startswith("artist/7/albums")]                     # ya comparado: no se repite
+    assert aplicar_resueltos(discos, {"isis": {"m": "metal"}}, {}, {}) == 1 and "no_es_artista" not in discos[0]      # si resulta que sí era, vuelve
+
+
+@pytest.mark.parametrize("en_deezer, mb", [(["Oceanic (Remastered)", "Moon", "Sea"], ()), (["Moon", "Sea"], ()), (["Moon", "Sea", "Sun"], ("Oceanic", "Panopticon"))])
+def test_con_un_disco_en_comun_o_con_pocos_discos_no_se_separa(tmp_path, en_deezer, mb):
+    nav, discos, fichas, fama = _isis(en_deezer, *mb)
+    _carga(tmp_path, nav, discos, fichas, fama, **HOMONIMOS)
+    assert ajenos(fama) == {}
+
+
+def test_un_disco_que_esta_en_musicbrainz_no_se_toca(tmp_path):
+    nav, discos, fichas, fama = _isis(["Moon", "Sea", "Sun"])
+    discos[0]["mbid"] = "rg"
+    _carga(tmp_path, nav, discos, fichas, fama, **HOMONIMOS)
+    assert fama["dz_mismo"] == {} and aplicar_resueltos(discos, {}, {}, {"70": {"metal"}}) == 0 and discos[0]["mbid_artistas"] == ["metal"]

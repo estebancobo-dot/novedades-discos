@@ -132,11 +132,12 @@ def test_publicar_tiene_su_propia_cola_distinta_de_la_de_datos():
     assert "'datos'" in sem["concurrency"]["group"] and cola["group"] not in sem["concurrency"]["group"]     # humo tiene su cola, el resto «datos»
     # 26-dic: comprobar la web publicada (10 min) no hace esperar a la siguiente publicación, y si sale otra versión se comprueba esa
     assert vigila == {"group": "comprobar-publicada-${{ matrix.parte }}", "cancel-in-progress": True} and pub["jobs"]["comprobar"]["needs"] == "publicar"
-    assert "tests/e2e" not in str(pub["jobs"]["publicar"]["steps"]) and len([p for p in pub["jobs"]["comprobar"]["steps"] if "tests/e2e/" in str(p.get("run"))]) == 5
+    assert "tests/e2e" not in str(pub["jobs"]["publicar"]["steps"]) and len([p for p in pub["jobs"]["comprobar"]["steps"] if "tests/e2e/" in str(p.get("run"))]) == 7
     # N9.680: repartido en tres máquinas; cada paso corre en alguna, y las pantallas, en los dos idiomas de siempre
     partes, pasos = pub["jobs"]["comprobar"]["strategy"]["matrix"]["parte"], [p for p in pub["jobs"]["comprobar"]["steps"] if "tests/e2e/" in str(p.get("run"))]
-    assert partes == ["medidas", "movil-es", "movil-en"] and pub["jobs"]["comprobar"]["strategy"]["fail-fast"] is False
-    assert [("matrix.parte == 'medidas'" in p["if"], "--project=${{ matrix.parte }}" in p["run"]) for p in pasos] == [(True, False)] * 4 + [(False, True)] and pasos[4]["if"] == "matrix.parte != 'medidas'"
+    assert partes == ["medidas", "huecos", "gestos", "enlaces", "movil-es", "movil-en"] and pub["jobs"]["comprobar"]["strategy"]["fail-fast"] is False
+    assert [next((x for x in partes if f"matrix.parte == '{x}'" in p["if"]), "") for p in pasos] == ["medidas", "medidas", "huecos", "gestos", "enlaces", "medidas", ""]
+    assert "--project=${{ matrix.parte }}" in pasos[6]["run"] and pasos[6]["if"] == "startsWith(matrix.parte, 'movil-')"
     assert 'startswith("comprobar") | not' in open(os.path.join(RAIZ, ".github/workflows/aviso.yml"), encoding="utf-8").read(), "si se corta por otra publicación más nueva, no se avisa"
 
 
@@ -316,7 +317,9 @@ def test_pruebas_web_corre_en_jobs_paralelos_y_publicar_rama_reutiliza_su_result
     """N9.109-CI / N9.103-7.8: los trozos A, B, C de web.mjs y la fluidez son jobs paralelos (nada se quita), y publicar-rama
     reutiliza el resultado del navegador solo si lo unido tiene el mismo contenido que ya probó Pruebas."""
     web = _wf("pruebas.yml")["jobs"]["web"]
-    assert set(web["strategy"]["matrix"]["parte"]) == {"A", "B", "C", "fluidez", "fluidez-2", "pantallas", "pantallas-2", "pantallas-3", "iphone", "iphone-2"}
+    assert set(web["strategy"]["matrix"]["parte"]) == {"A", "B", "C", "fluidez", "fluidez-2", "pantallas", "pantallas-2", "pantallas-3", "iphone", "iphone-2",
+                                                        "recorrer-1", "recorrer-2", "recorrer-3"}
+    assert '--parte "${PARTE#recorrer-}/3"' in next(p["run"] for p in web["steps"] if "recorrer.cjs" in str(p.get("run"))), "N9.699: entre las tres máquinas, todos los recorridos"
     trozos = [sorted(re.findall(r"'(\d/\d)'", p["run"])) for p in web["steps"] if "--shard" in str(p.get("run"))]
     assert trozos == [["1/3", "2/3", "3/3"], ["1/2", "2/2"]], "todos los trozos, uno en cada máquina: si falta uno, sus pantallas no las prueba nadie"
     assert web["strategy"]["fail-fast"] is False

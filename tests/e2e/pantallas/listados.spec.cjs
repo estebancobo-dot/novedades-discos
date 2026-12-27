@@ -7,15 +7,15 @@ for (const caso of Object.keys(CASOS)) test(`${caso}: se ve bien en las cuatro v
   await preparar(page, { guardados }); await abrir(page, caso, datos);
   const contenido = page.locator('#contenido'), ancho = await contenido.evaluate(m => m.clientWidth - parseFloat(getComputedStyle(m).paddingLeft) * 2);
   for (const vista of VISTAS) await test.step(vista, async () => {
-    const lista = contenido.locator('[data-vista-sel]').first(), movil = await page.evaluate(() => innerWidth < 760);      // N9.597: en el móvil, un botón con la lista del teléfono
-    const boton = movil ? contenido.locator('.vista-sel').first() : contenido.locator(`[data-vista="${vista}"]`).first();
+    const lista = page.locator(':is(#contenido, #mandos) [data-vista-sel]:visible').first(), movil = await page.evaluate(() => innerWidth < 760);      // N9.597: en el móvil, un botón con la lista del teléfono
+    const boton = movil ? page.locator(':is(#contenido, #mandos) .vista-sel:not(.orden-sel):visible').first() : contenido.locator(`[data-vista="${vista}"]`).first();
     if (await contenido.locator('[data-id]').count() > 1) await expect.soft(boton, `${vista}: hay botones de vista`).toBeVisible();
     if (!await boton.isVisible()) return;
     if (movil) { await lista.selectOption(vista); await expect(lista).toHaveValue(vista); } else { await boton.click(); await expect(boton).toHaveAttribute('aria-pressed', 'true'); }
     await page.evaluate(() => scrollTo(0, 0));
     const m = await page.evaluate(() => {
       const c = document.querySelector('#contenido'), r = x => x.getBoundingClientRect(), ve = x => x.getClientRects().length;
-      const discos = [...c.querySelectorAll('.tarjeta, .ranking-disco, .tabla-discos tbody tr, .discografia li')].filter(ve), barra = c.querySelector('.barra-lista'), botones = [...c.querySelectorAll('.vista-sel, .vistas-lista')].find(ve);
+      const discos = [...c.querySelectorAll('.tarjeta, .ranking-disco, .tabla-discos tbody tr, .discografia li')].filter(ve), barra = c.querySelector('.barra-lista'), botones = [...document.querySelectorAll(':is(#contenido, #mandos) :is(.vista-sel, .vistas-lista)')].find(ve);
       const n = c.querySelector('.barra-lista > .b-n'), reales = DATOS.discos.filter(d => pasa(d)).length;
       const primero = discos.find(d => d.closest('section') === botones.closest('section')), arriba = discos[0];      // N9.629: lo primero que se ve de un género o un sello son sus mejores discos; la lista entera va debajo
       return { discos: discos.length, fotos: [...new Set(discos.filter(d => !d.closest('.carril, .protagonista') && !d.matches('.ranking-lista > li:first-child *, .con-grande + .rejilla > :first-child')).map(d => Math.round(d.querySelector('.portada')?.getBoundingClientRect().width || 0)))], ancho: scrollX + document.documentElement.scrollWidth - innerWidth,
@@ -70,15 +70,18 @@ test('N9.645 · la tabla de «Lo mejor» se ordena por cualquier columna y vuelv
 });
 
 // mensaje 672: N9.564 dejaba solo la fila del buscador; desde el fondo de una lista de años no se podía cambiar de género ni quitar un filtro
-test('al bajar se esconde la cabecera y, al subir un poco y despacio, vuelve entera', async ({ page, datos, isMobile }) => {
-  test.skip(!isMobile, 'en escritorio la cabecera se queda entera a propósito');
+// mensaje 680: volvía de golpe (97 px con subir 8). Mensaje 696: la fila que se dejaba fija también se esconde; al bajar no queda nada tapando la lista, en ningún tamaño
+test('al bajar se esconde la cabecera entera y, al subir, vuelve pegada al dedo', async ({ page, datos, isMobile }) => {
   await preparar(page);
   for (const caso of ['portada', 'familia', 'mejor']) await test.step(caso, async () => {
     await abrir(page, caso, datos); const fila = page.locator('.cab-fila');
     await page.evaluate(() => scrollTo(0, 900)); await expect(fila, `${caso}: al bajar se esconde`).not.toBeInViewport();
+    expect(await page.evaluate(() => Math.round(document.querySelector('.cab').getBoundingClientRect().bottom)), `${caso}: no queda nada fijo`).toBeLessThanOrEqual(0);
+    const pasos = await page.evaluate(async () => { const c = document.querySelector('.cab'), o = [], cuadro = () => new Promise(requestAnimationFrame); dispatchEvent(new Event('touchstart')); await cuadro(); let a = c.getBoundingClientRect().bottom; for (let i = 0; i < 6; i++) { scrollBy(0, -4); await cuadro(); await cuadro(); const b = c.getBoundingClientRect().bottom; o.push(Math.round(b - a)); a = b; } dispatchEvent(new Event('touchend')); return o; });
+    expect(Math.max(...pasos), `${caso}: baja lo que el dedo (${pasos})`).toBeLessThanOrEqual(9); expect(pasos.reduce((x, y) => x + y), `${caso}: y no se queda atrás (${pasos})`).toBeGreaterThanOrEqual(20);
     await page.evaluate(async () => { for (let i = 1; i <= 40; i++) { scrollBy(0, -3); await new Promise(r => requestAnimationFrame(r)); } }); await expect(fila, `${caso}: al subir despacio vuelve`).toBeInViewport({ ratio: 1 });
-    await expect(page.locator('#familias'), `${caso}: con los géneros`).toBeInViewport();
-    expect((await page.locator('.cab').boundingBox()).height, `${caso}: sin tapar más de la quinta parte`).toBeLessThanOrEqual(165);
+    await expect(page.locator('#familias'), `${caso}: con los géneros`).toBeInViewport(); if (isMobile) await expect(page.locator('#mandos .vista-sel:not(.orden-sel)'), `${caso}: y la vista, a mano`).toBeInViewport();
+    if (isMobile) expect((await page.locator('.cab').boundingBox()).height, `${caso}: sin tapar más de la quinta parte`).toBeLessThanOrEqual(96);
   });
 });
 
@@ -86,7 +89,7 @@ test('al bajar se esconde la cabecera y, al subir un poco y despacio, vuelve ent
 test('en el móvil, la cabecera son dos filas y el primer disco empieza arriba', async ({ page, datos, isMobile }, info) => {
   test.skip(!isMobile, 'solo el móvil');
   await preparar(page);
-  for (const [caso, tope] of [['portada', 170], ['familia', 215], ['todas', 260], ['genero', 330], ['mejor', 230]]) await test.step(caso, async () => {
+  for (const [caso, tope] of [['portada', 165], ['familia', 155], ['todas', 200], ['genero', 330], ['mejor', 215]]) await test.step(caso, async () => {
     await abrir(page, caso, datos); await page.evaluate(() => scrollTo(0, 0));
     const r = await page.evaluate(() => { const ve = x => { const q = x.getBoundingClientRect(); return q.width > 1 && q.height > 1 && q.top < innerHeight && q.bottom > 0 && q.left < innerWidth && q.right > 0; }, primero = [...document.querySelectorAll('#contenido [data-id] .portada')].find(ve).getBoundingClientRect().top;
       return { primero: Math.round(primero), mandos: [...document.querySelectorAll('.cab button, .cab a, .cab select, .cab input, #contenido button, #contenido select, #contenido input')].filter(x => ve(x) && !x.closest('[data-id]') && x.getBoundingClientRect().bottom <= primero).length }; });
@@ -177,12 +180,12 @@ for (const [nombre, ruta, vista] of [['la portada', './'], ['todas las fechas', 
   test(`al bajar por ${nombre} solo se escribe lo que se añade`, async ({ page }, info) => {
     test.skip(!/^(movil-es|escritorio)$/.test(info.project.name), 'ni el idioma ni el motor cambian lo que se escribe');
     if (vista) await page.addInitScript(v => localStorage.setItem('nd:vista', JSON.stringify(v)), vista);
-    await page.goto(ruta); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#mas')); await page.waitForLoadState('networkidle');
+    await page.goto(ruta); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#mas, .hueco')); await page.waitForLoadState('networkidle');
     const r = await page.evaluate(async () => {
       const ids = () => { const l = [], ver = n => { for (const e of n.querySelectorAll('img, .vacia')) if (e.tagName === 'IMG' || !e.parentNode.querySelector('img')) l.push(e.closest('[data-id], tr')); for (const t of n.querySelectorAll('template')) ver(t.content); }; ver(document.querySelector('#contenido')); return l; };
       observadorMas?.disconnect(); await cargarResto(true); const original = portadaHTML, pasos = [];
-      for (let i = 0; i < 5 && document.querySelector('#mas') && VISTAS.actual.lista; i++) { const antes = new Set(ids()); let escritas = 0; window.portadaHTML = (...a) => { escritas++; return original(...a); };
-        pintarMas(); observadorMas?.disconnect(); window.portadaHTML = original; const ahora = ids(), quedan = new Set(ahora); pasos.push({ escritas, nuevas: ahora.filter(e => !antes.has(e)).length, quitadas: [...antes].filter(e => !quedan.has(e)).length }); }
+      for (let i = 0; i < 5 && (SIN_ESCRIBIR.length || document.querySelector('#mas')); i++) { if (!SIN_ESCRIBIR.length && !document.querySelector('#mas[data-resto]')) { pintarMas(); observadorMas?.disconnect(); } const antes = new Set(ids()); let escritas = 0; window.portadaHTML = (...a) => { escritas++; return original(...a); };
+        if (SIN_ESCRIBIR.length) escribirHueco(0, false); else pintarMas(); observadorMas?.disconnect(); window.portadaHTML = original; const ahora = ids(), quedan = new Set(ahora); pasos.push({ escritas, nuevas: ahora.filter(e => !antes.has(e)).length, quitadas: [...antes].filter(e => !quedan.has(e)).length }); }
       const todos = [...document.querySelectorAll('#contenido [data-seccion="resultados"] .tarjeta, #contenido [data-seccion="orden"] .tarjeta, #contenido [data-seccion="dia"] .tarjeta, #contenido tbody button[data-id]')].map(e => e.dataset.id);
       return { pasos, repetidos: todos.length - new Set(todos).size }; });
     expect(r.pasos.length).toBeGreaterThan(1); expect(r.repetidos).toBe(0);
@@ -195,17 +198,16 @@ test('la reserva de fotos sigue con los discos que llegan después', async ({ pa
   await page.route(u => u.pathname.endsWith('/data/inicio_resto.json'), async r => { await espera; await r.continue().catch(() => {}); });
   await preparar(page, {}); await page.goto('?familia=country');
   await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && VISTAS.actual?.lista);
-  const mira = () => page.evaluate(() => { let n = estado.tandas + 1; while (VISTAS.actual.lista.fotos(n)) n++; return { hay: n - 1, tocan: Math.ceil(DATOS.discos.filter(d => pasa(d)).length / DISCOS_POR_TANDA), pendiente: RESTO_PENDIENTE }; });
-  const antes = await mira(); soltar(); await page.waitForFunction(() => !RESTO_PENDIENTE); const despues = await mira();
-  expect(antes.pendiente).toBe(true); expect(antes.hay).toBe(antes.tocan);
-  expect(despues.tocan).toBeGreaterThan(antes.tocan); expect(despues.hay).toBe(despues.tocan);
+  const mira = () => page.evaluate(() => ({ hay: idsLista().length, tocan: aSalvo(DATOS.discos.filter(d => pasa(d))).length, pendiente: RESTO_PENDIENTE }));
+  const antes = await mira(); expect(antes.pendiente).toBe(true); expect(antes.hay).toBe(antes.tocan); soltar(); await page.waitForFunction(() => !RESTO_PENDIENTE); await page.evaluate(() => scrollBy(0, 3000));
+  await expect.poll(async () => { const d = await mira(); return d.hay === d.tocan && d.hay > antes.hay; }).toBe(true);
 });
 
 test('con los datos llegando despacio, la vista cambia al tocarla y la lista se completa después', async ({ page }) => {
   let suelta; const llega = new Promise(f => { suelta = f; });
   await preparar(page); await page.route(/data\/(genero|anio|mes|inicio_resto)/, async r => { await llega; await r.continue(); });
   await page.goto('./?familia=country'); await expect(page.locator('#contenido .tarjeta').first()).toBeVisible();
-  const lista = page.locator('#contenido [data-vista-sel]:visible').first();
+  const lista = page.locator(':is(#contenido, #mandos) [data-vista-sel]:visible').first();
   if (await lista.count()) await lista.selectOption('tabla'); else await page.locator('#contenido [data-vista="tabla"]:visible').first().click();
   await expect(page.locator('#contenido .tabla-discos tbody tr').first()).toBeVisible({ timeout: 1000 }); await expect(page.locator('#contenido .barra-lista')).not.toContainText(/\+.*\+/);
   suelta(); await expect.poll(() => page.locator('#contenido .tabla-discos tbody tr').count()).toBeGreaterThanOrEqual(100);

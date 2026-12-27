@@ -5,36 +5,22 @@
 // Uso:  node tests/e2e/pantallas.cjs [carpeta=site] [--solo portada,ficha] [--veces 1] [--json salida.json] [--sin-tope]
 // Topes: data/presupuesto_rendimiento.yaml, claves pantalla_<nombre>_{contenido_ms,fotos_ms}_max. Sale con código 1 si se supera alguno.
 const { chromium } = require('playwright');
-const http2 = require('http2'), http = require('http'), net = require('net'), fs = require('fs'), os = require('os'), path = require('path'), zlib = require('zlib'), { execFileSync } = require('child_process');
+const http2 = require('http2'), http = require('http'), net = require('net'), fs = require('fs'), path = require('path'), zlib = require('zlib'), { certificado, peso, png } = require('./fotos_locales.cjs');
 const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(n); return i < 0 ? d : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
 const RAIZ = path.resolve(args[0] && !args[0].startsWith('--') ? args[0] : path.join(__dirname, '../../site'));
 const SOLO = String(opt('--solo', '')).split(',').filter(Boolean), VECES = +opt('--veces', 1), SALIDA = opt('--json', null), SIN_TOPE = !!opt('--sin-tope', false);
 const ESPERA_FOTO = 300, BW = 1.6e6 / 8, RTT = 150, CPU = 4, VENTANA = 6000;
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json' };
-const KB = { 120: 8, 200: 12, 250: 24, 350: 39, 400: 45, 500: 68, 600: 90, 1000: 188, 1200: 230 };      // peso de una portada según su ancho (docs/web.md)
 const dormir = ms => new Promise(r => setTimeout(r, ms));
 
-function certificado() {
-  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'pantallas-'));
-  execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=localhost', '-keyout', d + '/k.pem', '-out', d + '/c.pem'], { stdio: 'ignore' });
-  const r = { key: fs.readFileSync(d + '/k.pem'), cert: fs.readFileSync(d + '/c.pem') };
-  fs.rmSync(d, { recursive: true }); return r;
-}
-// un PNG de 128×128 (con 8, la versión de 700 en una casilla de 64 px daba un ancho de 0 y parecía que la foto no llegaba) con relleno detrás del final: el navegador lo pinta y por la red pesa lo que una portada de verdad
-const PNG = (() => {
-  const trozo = (t, d) => { const x = Buffer.concat([Buffer.from(t), d]), l = Buffer.alloc(4), c = Buffer.alloc(4); l.writeUInt32BE(d.length); c.writeUInt32BE(zlib.crc32(x) >>> 0); return Buffer.concat([l, x, c]); };
-  const h = Buffer.alloc(13); h.writeUInt32BE(128, 0); h.writeUInt32BE(128, 4); h[8] = 8;
-  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), trozo('IHDR', h), trozo('IDAT', zlib.deflateSync(Buffer.alloc(128 * 129, Buffer.concat([Buffer.alloc(1), Buffer.alloc(128, 90)])))), trozo('IEND', Buffer.alloc(0))]);
-})();
-const AVIF = { 400: 16, 800: 43 };      // las de «portadas-AAAA»: media de las 7.620 de 2025 (la misma tabla que fluidez.cjs)
-const pesoFuera = u => { const v = u.match(/-(\d+)\.avif$/); if (v) return AVIF[v[1]] * 1024; const w = +((u.match(/\/(\d+)x\d+/) || u.match(/front-(\d+)/) || [])[1]) || 500; return KB[Object.keys(KB).map(Number).find(k => k >= w) || 1200] * 1024; };
+const PNG = png(128);      // con 8, la versión de 700 en una casilla de 64 px daba un ancho de 0 y parecía que la foto no llegaba
 function servir() {
   const gz = new Map(), cuenta = { fuera: 0 };
   const s = http2.createSecureServer({ ...certificado(), allowHTTP1: true }, async (q, r) => {
     const fin = (c, h, b) => { try { r.writeHead(c, h); r.end(b); } catch (e) { /* el navegador ya se fue */ } };
     if (!/^localhost/.test(q.headers[':authority'] || q.headers.host || '')) {
       cuenta.fuera++; await dormir(ESPERA_FOTO);
-      return fin(200, { 'content-type': 'image/png', 'cache-control': 'max-age=86400', 'access-control-allow-origin': '*' }, Buffer.concat([PNG, Buffer.alloc(pesoFuera(q.url))]));
+      return fin(200, { 'content-type': 'image/png', 'cache-control': 'max-age=86400', 'access-control-allow-origin': '*' }, Buffer.concat([PNG, Buffer.alloc(peso((q.headers[':authority'] || q.headers.host) + q.url))]));
     }
     let p = decodeURIComponent(new URL(q.url, 'https://x').pathname); if (p.endsWith('/')) p += 'index.html';
     const f = path.join(RAIZ, p), foto = /\.(jpg|webp|png)$/.test(p); if (foto) await dormir(ESPERA_FOTO);

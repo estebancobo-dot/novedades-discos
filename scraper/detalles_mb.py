@@ -20,6 +20,7 @@ import time
 import zlib
 from collections import Counter, defaultdict
 
+from . import imagenes
 from .config import RAIZ, cargar_config, ruta
 from .musicbrainz import ROLES_CREDITOS, creditos_de, servicio_de
 from .util import normalizar
@@ -144,7 +145,7 @@ def leer(carpeta: str, gids: set[str]):
                       for _, lk, a in sorted(rel.get(r, [])) if lk in clase and a in artistas]
         yield gid, {"release": e["id"], "fecha_release": e["fecha"], "pais": e["pais"], "idioma": idioma[0][0] if idioma else None,
                     "sellos": [sellos[s] for _, s in sorted(suyos.get(r, [])) if s in sellos], "pistas": e["pistas"] or None, "enlaces": enl,
-                    "creditos": creditos_de(relaciones), "portada": f"https://coverartarchive.org/release-group/{gid}/front-250" if g in con_portada else None,
+                    "creditos": creditos_de(relaciones), "portada": imagenes.url("cover_art_archive", gid) if g in con_portada else None,
                     "portada_digital": digital.get(g), "canciones": [[*x[2:4], grabadas.get(x[4])] for x in sorted(canciones.pop(r, []), key=lambda x: x[:2])]}
 
 

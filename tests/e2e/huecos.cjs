@@ -2,6 +2,7 @@
 // falta por pintar. Móvil de 412 px, procesador 3 veces más lento, 20 Mbit/s. Las fotos son las de verdad (portadas-AAAA, en GitHub Pages), con la red de verdad.
 // Uso:  node tests/e2e/huecos.cjs [carpeta=site | https://…] [--solo portada,sellos,seguido]      Topes: data/presupuesto_rendimiento.yaml, claves huecos_*. La pantalla que se pasa se repite una vez.
 const { chromium } = require('playwright');
+const { fotosLocales } = require('./fotos_locales.cjs');
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const args = process.argv.slice(2), donde = args[0] && !args[0].startsWith('--') ? args[0] : path.join(__dirname, '../../site'), i = args.indexOf('--solo'), SOLO = i < 0 ? [] : args[i + 1].split(',');
 const yaml = fs.readFileSync(path.join(__dirname, '../../data/presupuesto_rendimiento.yaml'), 'utf8'), tope = k => +yaml.match(new RegExp(`^${k}:\\s*(\\d+)`, 'm'))[1];
@@ -21,7 +22,9 @@ function INSTRUMENTO() {
   const paso = () => { if (__m.on) { const v = __fotos(); __m.vistas += v.length; for (const x of v) if (!__hecha(x)) { __m.faltan++; const u = x.currentSrc || x.src; __m.tarde[u] = (__m.tarde[u] || 0) + 1; } } requestAnimationFrame(paso); }; requestAnimationFrame(paso);
 }
 (async () => {
-  const URL_BASE = /^https?:/.test(donde) ? donde.replace(/\/?$/, '/') : await servir(path.resolve(donde)), b = await chromium.launch();
+  const URL_BASE = /^https?:/.test(donde) ? donde.replace(/\/?$/, '/') : await servir(path.resolve(donde));
+  // antes de publicar, las fotos las da esta máquina, con la espera de siempre de su sitio; ya publicada, su sitio de verdad
+  const fotos = /^https?:/.test(donde) ? null : await fotosLocales({ espera: 40 }), b = await chromium.launch(fotos?.navegador);
   async function medir(nombre, d) {
     const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, locale: 'es-ES', ignoreHTTPSErrors: true });
     try {
@@ -51,11 +54,13 @@ function INSTRUMENTO() {
       await ctx.addInitScript(v => localStorage.setItem('nd:vista', JSON.stringify(v)), vista);
       const p = await ctx.newPage(), c = await ctx.newCDPSession(p), DISCO = '#contenido :is(.tarjeta, tbody tr)'; await p.goto(URL_BASE + '?desde=2025-01-01', { waitUntil: 'commit' });
       await p.waitForFunction(s => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector(s), DISCO, { timeout: 30000 }); await p.waitForTimeout(1000);
-      const n = await p.evaluate(async s => { const cuantos = () => document.querySelectorAll(s).length; for (let i = 0; i < 300 && cuantos() < 1500 && document.querySelector('#mas'); i++) { document.querySelector('#mas').click(); await new Promise(r => setTimeout(r, 30)); } return cuantos(); }, DISCO);
+      const n = await p.evaluate(async s => { const cuantos = () => document.querySelectorAll(s).length; for (let i = 0; i < 300 && cuantos() < 1500 && (SIN_ESCRIBIR.length || document.querySelector('#mas')); i++) { if (SIN_ESCRIBIR.length) escribirHueco(0, false); else { document.querySelector('#mas').click(); await new Promise(r => setTimeout(r, 30)); } } return cuantos(); }, DISCO);
       if (n < 1500) return { error: `solo salen ${n} discos` };
       await p.waitForTimeout(1500); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 }); await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight * .4)); await p.waitForTimeout(1200);
       const fps = await p.evaluate(() => new Promise(ok => { const y0 = scrollY, t0 = performance.now(); let n = 0; const f = () => { const t = performance.now() - t0; n++; scrollTo({ top: y0 + 3 * t, behavior: 'instant' }); if (t < 3000) requestAnimationFrame(f); else ok(Math.round(n / t * 1000)); }; requestAnimationFrame(f); }));
-      await p.waitForTimeout(600); const y = await p.evaluate(() => scrollY); await p.click('#secciones [data-destino="mejor"]'); await p.waitForSelector(':is(.ranking-disco, .tabla-discos.con-puesto)'); await p.waitForTimeout(800);
+      // en el ordenador el menú va en la cabecera, que al bajar se esconde: se sube un poco, como haría una persona (si no, Playwright movía la página 880 px para llegar al botón)
+      await p.waitForTimeout(600); if (ancho >= 760) { await p.mouse.move(ancho / 2, 400); await p.mouse.wheel(0, -200); await p.waitForTimeout(600); }
+      const y = await p.evaluate(() => scrollY); await p.click('#secciones [data-destino="mejor"]'); await p.waitForSelector(':is(.ranking-disco, .tabla-discos.con-puesto)'); await p.waitForTimeout(800);
       const volver = await p.evaluate(s => new Promise(ok => { const t = performance.now(); history.back(); const f = () => { if (document.querySelectorAll(s).length > 1000 || performance.now() - t > 9000) requestAnimationFrame(() => ok(Math.round(performance.now() - t))); else requestAnimationFrame(f); }; requestAnimationFrame(f); }), DISCO);
       await p.waitForTimeout(500); return { fps, volver, salto: Math.round(Math.abs(await p.evaluate(() => scrollY) - y)) };
     } finally { await ctx.close(); }
@@ -77,16 +82,28 @@ function INSTRUMENTO() {
   }
   // N9.637 (mensaje 546): bajar 20 s seguidos con el dedo por una familia entera, contando TODAS las portadas, también las que están en Deezer. Los tramos cortos de arriba no lo veían: a partir de los 8 s faltaban 4–7 de cada 10
   if (!SOLO.length || SOLO.includes('seguido')) {
-    const seguido = async () => { const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, locale: 'es-ES', ignoreHTTPSErrors: true });
-      try { await ctx.addInitScript(INSTRUMENTO); const p = await ctx.newPage(), c = await ctx.newCDPSession(p); await c.send('Network.enable'); await c.send('Network.emulateNetworkConditions', { offline: false, latency: 60, downloadThroughput: 5e6, uploadThroughput: 5e5 }); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 });
+    const seguido = async lento => { const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, locale: 'es-ES', ignoreHTTPSErrors: true });
+      try { await ctx.addInitScript(INSTRUMENTO); const p = await ctx.newPage(), c = await ctx.newCDPSession(p); await c.send('Network.enable');
+        // solo se retienen las de Deezer. Con `ctx.route` Playwright apaga la caché de todo: las nuestras, ya preparadas, se bajaban otra vez al enseñarlas (1.333 pedidas en lugar de 834; 27-dic)
+        if (lento) { c.on('Fetch.requestPaused', e => setTimeout(() => c.send('Fetch.continueRequest', { requestId: e.requestId }).catch(() => {}), lento)); await c.send('Fetch.enable', { patterns: [{ urlPattern: '*dzcdn.net/*' }, { urlPattern: '*deezer.com/*' }] }); }
+        const suyas = new Map(), dice = { pedidas: 0, llegadas: 0 }; c.on('Network.requestWillBeSent', e => { if (/\/portadas-\d{4}\//.test(e.request.url)) { suyas.set(e.requestId, 1); dice.pedidas++; } });      // qué contesta el sitio de nuestras portadas: si se calla, no es la web
+        c.on('Network.responseReceived', e => { if (suyas.has(e.requestId)) dice[e.response.status] = (dice[e.response.status] || 0) + 1; }); c.on('Network.loadingFinished', e => { if (suyas.has(e.requestId)) dice.llegadas++; }); c.on('Network.loadingFailed', e => { if (suyas.has(e.requestId)) dice[e.errorText || 'cortada'] = (dice[e.errorText || 'cortada'] || 0) + 1; });
+        await c.send('Network.emulateNetworkConditions', { offline: false, latency: 60, downloadThroughput: 5e6, uploadThroughput: 5e5 }); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 });
         await p.goto(URL_BASE + '?familia=country&desde=', { waitUntil: 'commit' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido .tarjeta'), null, { timeout: 30000 }); await p.waitForTimeout(1500);
-        return await p.evaluate(() => new Promise(ok => { const t0 = performance.now(), tramos = []; let v = 0, ult = t0, sig = 0, ts = t0, vistas = 0, faltan = 0;
+        const res = await p.evaluate(nuestras => new Promise(ok => { const t0 = performance.now(), tramos = []; const porque = { 'sin pedir': 0, 'sin llegar': 0, 'sin pintar': 0 }; let v = 0, ult = t0, sig = 0, ts = t0, vistas = 0, faltan = 0;
           const paso = now => { const dt = Math.min(100, now - ult); ult = now; if (now > sig) { v = Math.min(v + 7000, 11000); sig = now + 700; } v *= Math.exp(-dt / 900); scrollTo({ top: scrollY + v * dt / 1000, behavior: 'instant' });      // un empujón del dedo cada 0,7 s, que se va frenando
-            const f = [...document.querySelectorAll('#contenido img')].slice(-900).filter(i => { const r = i.getBoundingClientRect(); return r.width > 20 && r.top < innerHeight && r.bottom > 0; }); vistas += f.length; faltan += f.filter(i => !__hecha(i)).length;
-            if (now - ts > 4000) { tramos.push(Math.round(100 * faltan / (vistas || 1))); vistas = faltan = 0; ts = now; } if (now - t0 < 20100) requestAnimationFrame(paso); else ok({ tramos, discos: document.querySelectorAll('#contenido .tarjeta').length }); }; requestAnimationFrame(paso); }));
+            const f = [...document.querySelectorAll('#contenido img')].slice(-900).filter(i => { const r = i.getBoundingClientRect(); return r.width > 20 && r.top < innerHeight && r.bottom > 0 && !(nuestras && /dzcdn|deezer/.test(i.currentSrc || i.src)); }); vistas += f.length; const no = f.filter(i => !__hecha(i)); faltan += no.length; for (const i of no) porque[i.loading === 'lazy' ? 'sin pedir' : i.complete ? 'sin pintar' : 'sin llegar']++;
+            if (now - ts > 4000) { tramos.push(Math.round(100 * faltan / (vistas || 1))); vistas = faltan = 0; ts = now; } if (now - t0 < 20100) requestAnimationFrame(paso); else ok({ tramos, porque, discos: document.querySelectorAll('#contenido .tarjeta').length }); }; requestAnimationFrame(paso); }), !!lento); return { ...res, dice };
       } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) }; } finally { await ctx.close(); } };
-    const mal = r => r.error || r.discos < 500 || r.tramos.some(x => x > tope('huecos_seguido_pct_max')); let r = await seguido(); if (mal(r)) r = await seguido();
-    console.log('20 s seguidos    ', r.error || `Country, todas las fechas (${r.discos} discos): sin pintar cada 4 s ${r.tramos.join(' · ')} %`); if (mal(r)) fallos.push('20 s seguidos');
+    const mal = r => r.error || r.discos < 500 || r.tramos.some(x => x > tope('huecos_seguido_pct_max')); 
+    // El sitio de las portadas (GitHub Pages) deja a veces de contestar a la máquina de las pruebas tras miles de fotos: pedidas y ninguna llega (27-dic, dos ejecuciones de doce, una con la web de antes).
+    // Entonces se dice, se espera un minuto y se repite; el tope es el mismo y, si sigue faltando, falla
+    const repetir = async lento => { let r = await seguido(lento); for (let n = 0; n < 3 && mal(r); n++) { const sin = r.dice ? r.dice.pedidas - r.dice.llegadas : 0; if (n && sin <= 100) break;
+      if (sin > 100) { console.log(`    ${r.dice.pedidas} portadas pedidas y ${r.dice.llegadas} llegadas: su sitio no contesta; se repite en un minuto (${JSON.stringify(r.tramos)})`); await new Promise(ok => setTimeout(ok, 60000)); } r = await seguido(lento); } return r; };
+    let r = await repetir();
+    console.log('20 s seguidos    ', r.error || `Country, todas las fechas (${r.discos} discos): sin pintar cada 4 s ${r.tramos.join(' · ')} % (${JSON.stringify({ ...r.porque, ...r.dice })})`); if (mal(r)) fallos.push('20 s seguidos');
+    // Deezer tarda 1,5 s por foto: las suyas pueden faltar, las nuestras no. Compartían los huecos de descarga y faltaba hasta el 30 % (27-dic)
+    r = await repetir(1500); console.log('Deezer lento     ', r.error || `Country, solo las nuestras: sin pintar cada 4 s ${r.tramos.join(' · ')} % (${JSON.stringify({ ...r.porque, ...r.dice })})`); if (mal(r)) fallos.push('Deezer lento');
   }
   await b.close(); console.log(fallos.length ? `NO CUMPLE: ${fallos.join(', ')} (topes en data/presupuesto_rendimiento.yaml)` : 'Ninguna pantalla enseña huecos'); process.exit(fallos.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

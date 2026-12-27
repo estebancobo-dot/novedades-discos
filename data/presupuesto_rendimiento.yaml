@@ -1,6 +1,6 @@
 # N9.78: límites de la carga de la portada; los comprueba tests/e2e/web.mjs (X102). Se miden sin comprimir contra el servidor de la prueba.
 # Subirlos exige una razón escrita aquí; bajarlos, cuando una mejora lo permita.
-carga_kb_max: 2900        # sin comprimir (medido 23-dic: 2.715 KB; 22-dic: 2.016). Suben los nombres del buscador y los sellos (498 KB, unos 130 comprimidos), que ahora se adelantan con el móvil ya parado para que Sellos y el buscador se abran con sus datos (mensaje 534)
+carga_kb_max: 1700        # sin comprimir, hasta ver la primera pantalla: medido 1.170 el 27-dic (antes 2.900, con lo que se adelanta después dentro: eso lo limita pantallas/precarga.spec.cjs)
 carga_peticiones_max: 18      # medido 22-dic: 14 peticiones (antes, tope 24); no cuenta las portadas
 carga_portadas_max: 40        # portadas pedidas hasta ver la primera pantalla (N9.635); las que se adelantan después no cuentan
 # Abrir directamente ?artista= en la web publicada (tests/e2e/rendimiento.cjs, lo lanza publicar.yml): KB nuestros por la red (datos, código y estilos, comprimidos), sin las fotos.
@@ -44,11 +44,7 @@ fluidez_primera_pantalla_propio_kb_max: 375   # datos, código y estilos hasta v
 fluidez_primera_pantalla_fotos_max: 30   # portadas pedidas hasta que lo que se ve está puesto (medido 27 el 26-dic; las que la web adelanta después, cinco más o menos según el instante, se apuntan aparte: `adelantadas`; 25 el 23-dic; 13 con la portada vieja). Era 28 sin contar las que salían de nuestra propia web (3 de revista); desde el 26-dic salen del almacén y se cuentan: con la misma cuenta, 27 en la web de antes y 27 en la nueva. Las que no se ven no retrasan a las que sí: con 4G lenta simulada, cuatro medidas de cada, las cuatro primeras están en 3,15-3,28 s con todas y en 3,14-3,18 s sin las de más abajo; ese tiempo lo limita `pantalla_portada_fotos_ms_max`; lo que pesa cada una, `fluidez_imagen_kb_max`
 fluidez_nodos_3_scrolls_max: 1500         # elementos del documento tras 3 desplazamientos de una pantalla
 fluidez_imagen_kb_max: 120                # ninguna imagen del recorrido pesa más (las simuladas pesan según ancho/formato; las propias, su tamaño real)
-fluidez_hosts_imagen_max: 0               # peticiones de imagen a un host que no está en `imagen_hosts` (W2)
-# N9.102-4.2 (W2): hosts de los que la web puede pedir portadas. Cualquier otro (revistas: americana-uk.com pesó 836 KB en una portada) solo se enseña si hay copia propia reducida
-# (img/ext/<hash>.jpg, scraper/portadas.py); si no, el disco sale sin portada. Una entrada con «.» delante vale para todo el dominio. Lo lee scraper/web.py (escribe `hosts_imagen`
-# en el índice), site/app.js (cierre en el navegador) y tests/e2e/fluidez.cjs (falla si aparece un host nuevo); tests/test_hosts_imagen.py comprueba que el respaldo de app.js coincide.
-imagen_hosts: [cdn-images.dzcdn.net, coverartarchive.org, .bcbits.com, .mzstatic.com, estebancobo-dot.github.io]     # la última: nuestras portadas por año (N9.503)
+fluidez_hosts_imagen_max: 0               # peticiones de imagen a un host que no está en data/imagenes.yaml (W2)
 fluidez_buscador_ms_max: 200              # buscador con un caso con resultados (artista que existe), con el índice ya cargado: de escribir a ver sugerencias y de Intro a ver el resultado
 fluidez_buscador_resultados_min: 1        # y la búsqueda devuelve al menos una tarjeta
 

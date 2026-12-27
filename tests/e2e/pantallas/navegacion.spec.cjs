@@ -89,7 +89,7 @@ test('una lista larga no se rehace al guardar un disco: solo sale su marca: ni u
     await abrirDisco(page); await page.locator('#fGuardar').click(); await page.locator('#ficha .f-cerrar').click(); await expect(page.locator('#ficha')).toBeHidden(); await expect(marcas).toHaveCount(cuantas);
     expect(await page.evaluate(() => VIEJAS.every(x => x.isConnected))).toBe(true); expect((await sitio(page)).id).toBe(antes.id);
   }
-  await page.evaluate(() => document.querySelector('#mas').click()); await expect.poll(() => page.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length > VIEJAS.length)).toBe(true); expect(await page.evaluate(() => VIEJAS.every(x => x.isConnected))).toBe(true);
+  await page.evaluate(() => scrollBy(0, 9000)); await expect.poll(() => page.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length > VIEJAS.length)).toBe(true); expect(await page.evaluate(() => VIEJAS.every(x => x.isConnected))).toBe(true);
 });
 
 test('dos «atrás» seguidos, sin esperar a que se cierre la ficha: ninguno se pierde', async ({ page }) => {
@@ -106,7 +106,7 @@ test('un disco que no llegó por la red se vuelve a pedir al tocarlo otra vez', 
   const id = await page.evaluate(() => DATOS.discos.find(d => d.n_resenas > 3).id);
   await page.route(`**/data/d/${id}.json`, r => { pedidos++; return corte ? r.abort() : r.continue(); });
   const pide = () => page.evaluate(i => datosDisco(i).then(x => !!x), id);
-  expect(await pide()).toBe(false); corte = false; expect(await pide()).toBe(true); expect(await pide()).toBe(true); expect(pedidos).toBe(2);
+  expect(await pide()).toBe(false); expect(pedidos).toBe(2); corte = false; expect(await pide()).toBe(true); expect(await pide()).toBe(true); expect(pedidos).toBe(3);      // cada vez que falla la conexión, un segundo intento solo
 });
 
 test('«Lo mejor»: cambiar de género, de año o a las listas cambia la pantalla una sola vez, sin cuadros grises por medio', async ({ page }) => {      // mensaje 597

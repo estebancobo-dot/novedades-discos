@@ -19,7 +19,8 @@ function combinacion(r, D, medios) {
   if (si(.3)) f.orden = ['nota', 'resenas', 'fama', 'artista'][Math.floor(r() * 4)];
   return f;
 }
-const cumple = (d, f, medios) => (!f.familia || d.familias.includes(f.familia)) && (!f.sub || f.sub.split(',').some(s => d.subgeneros.includes(s))) && (!f.pais || d.pais === f.pais)
+// lo que aún no ha salido solo se enseña si se pide una fecha futura (mensaje 694)
+const cumple = (d, f, medios, hoy) => (d.fecha <= hoy || f.desde > hoy) && (!f.familia || d.familias.includes(f.familia)) && (!f.sub || f.sub.split(',').some(s => d.subgeneros.includes(s))) && (!f.pais || d.pais === f.pais)
   && (!f.medio || (d.medios || []).some(i => medios[i].id === f.medio)) && (!f.nmin || (d.nota ?? -1) >= +f.nmin) && (!f.resenas || d.n_resenas > 0) && (!f.dest || !!d.destacado)
   && d.fecha >= f.desde && (!f.hasta || d.fecha <= f.hasta);
 
@@ -27,9 +28,9 @@ for (let tanda = 0; tanda < TANDAS; tanda++) test(`combinaciones de filtros al a
   const resp = await request.get('data/discos.json'); test.skip(!resp.ok(), 'la web publicada no lleva discos.json');
   test.setTimeout(150_000);      // el motor del iPhone tarda más en cada paso
   const { discos, medios } = await resp.json(), r = azar(SEMILLA * 1000 + tanda + 1); let vacias = 0;
-  await preparar(page);
+  await preparar(page); await page.goto('./'); const hoy = await page.evaluate(() => HOY);
   for (let i = 0; i < POR_TANDA; i++) {
-    const f = combinacion(r, discos, medios), url = './?' + new URLSearchParams(f), buenos = new Set(discos.filter(d => cumple(d, f, medios)).map(d => d.id)), hay = buenos.size; if (!hay) vacias++;
+    const f = combinacion(r, discos, medios), url = './?' + new URLSearchParams(f), buenos = new Set(discos.filter(d => cumple(d, f, medios, hoy)).map(d => d.id)), hay = buenos.size; if (!hay) vacias++;
     // una de cada tres se abre de cero; las otras, sin recargar (como al ir atrás y adelante), con lo que la web ya tenía cargado
     if (i % 3 === 0) await page.goto(url); else await page.evaluate(u => { history.pushState(null, '', u); dispatchEvent(new PopStateEvent('popstate')); }, url);
     await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS);

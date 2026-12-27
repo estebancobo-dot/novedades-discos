@@ -93,15 +93,15 @@ const recientes = () => restarMeses(HOY, 5);      // N9.685 (mensaje 675): sin l
 // Novedades sin nada elegido: la portada, por semanas
 const enPortada = () => seccionActual() === "novedades" && !estado.artista && estado.orden === "fecha" && !hayBusqueda();
 // D1: la página del artista (todos sus discos, sin límite de fechas)
-// Las partes de un disco o de un artista (N9.598; N9.639, mensaje 545): pestañas que se quedan arriba al bajar, marcan en cuál se está y llevan a ella. No esconden nada: todo sigue
+// Las partes de un disco o de un artista (N9.598; N9.639, mensaje 545): pestañas que llevan a cada una (hasta el mensaje 696 se quedaban fijas arriba, encima del texto). No esconden nada: todo sigue
 // en la misma página, que se lee de seguido y donde «buscar en la página» lo encuentra
 function ponerSaltos(raiz, partes) {
   const nav = $(".saltos", raiz); if (!nav) return;
   const barra = raiz.id === "ficha" ? $(".f-barra", raiz) : EN_MOVIL.matches ? $("#paginaBarra") : $(".cab");
-  raiz.style.setProperty("--tope", `${barra?.offsetHeight || 0}px`);
+  const medir = () => raiz.style.setProperty("--tope", `${barra?.offsetHeight || 0}px`);      // al tocar y no antes: la ficha se escribe entera sin abrir y ahí todo mide 0
   const hay = partes.filter(([sel]) => $(sel, raiz)?.textContent.trim());      // se busca cada vez: «Parecidos» se vuelve a escribir cuando llega el año entero, y la pestaña se quedaba apuntando a lo de antes
   nav.replaceChildren(...hay.map(([sel, texto]) => { const b = document.createElement("button"); b.textContent = texto;
-    b.onclick = () => { const x = $(sel, raiz); if (!x) return; x.scrollIntoView({ block: "start" }); x.tabIndex = -1; x.focus({ preventScroll: true }); }; return b; }));
+    b.onclick = () => { const x = $(sel, raiz); if (!x) return; medir(); x.scrollIntoView({ block: "start" }); x.tabIndex = -1; x.focus({ preventScroll: true }); }; return b; }));
   nav.marcar = () => {      // la última que ha pasado del tercio de arriba de la pantalla
     let mejor = -1, alto = -Infinity; hay.forEach(([sel], k) => { const y = $(sel, raiz)?.getBoundingClientRect().top ?? Infinity; if (y < innerHeight * .34 && y > alto) { alto = y; mejor = k; } });
     [...nav.children].forEach((b, k) => { const si = k === mejor; if (si === b.hasAttribute("aria-current")) return;
@@ -129,7 +129,7 @@ function focoEncabezado() {
 //    su lista y, si ya se está en ella, sube arriba; no deja pasos repetidos.
 // El cambio es un corte, sin fundido: mientras dura un fundido el navegador no atiende las pulsaciones, y el menú «no funcionaba» al tocarlo seguido.
 history.scrollRestoration = "manual";
-const NAV = { paso: history.state?.paso || 0, sec: history.state?.sec || "", ultimo: history.state?.paso || 0, sitios: {}, listas: {}, nuevo: false, busca: false, sitio: null, bajo: null, volviendo: 0 };
+const NAV = { paso: history.state?.paso || 0, sec: history.state?.sec || "", ultimo: history.state?.paso || 0, sitios: {}, listas: {}, nuevo: false, busca: false, sitio: null, bajo: null, volviendo: 0, idas: 0 };      // `idas`: veces que la persona ha ido a otro sitio (el aviso de que se cerró un disco no cuenta)
 try { const g = JSON.parse(sessionStorage.getItem("nd:nav")); if (g) Object.assign(NAV, { sitios: g.sitios, listas: g.listas, ultimo: Math.max(NAV.ultimo, g.ultimo) }); } catch (e) { /* modo privado: no recuerda al recargar */ }
 NAV.paso ||= ++NAV.ultimo;      // se numeran desde el 1
 const guardarNav = () => { apuntarSitio(); try { sessionStorage.setItem("nd:nav", JSON.stringify({ sitios: NAV.sitios, listas: NAV.listas, ultimo: NAV.ultimo })); } catch (e) { /* modo privado */ } };
@@ -143,7 +143,7 @@ function sitioActual() {
   const s = { y: Math.round(scrollY), tandas: estado.tandas }; if (!s.y) return s;
   for (let y = 70; y < innerHeight - 80; y += 45) for (const x of [.25, .6]) {
     const c = document.elementFromPoint(innerWidth * x, y)?.closest("#contenido [data-id]");
-    if (c) return { ...s, id: c.dataset.id, top: Math.round(c.getBoundingClientRect().top) };
+    if (c) { const de = c.closest(".trozo")?.dataset.de; return { ...s, ...(de ? { tandas: Math.ceil((+de + 60) / discosPorTanda()) } : {}), id: c.dataset.id, top: Math.round(c.getBoundingClientRect().top) }; }
   }
   return s;
 }
@@ -155,13 +155,13 @@ function apuntarSitio() {
 // Coloca la pantalla recién pintada. Si le faltan datos se queda pendiente y se coloca al llegar, salvo que la persona ya la haya movido
 function ponerSitio() {
   const s = NAV.sitio; if (!s) return;
-  const cab = $(".cab"), partes = [cab, $(".cab-fila", cab)];
-  if (cab.classList.contains("oculta") !== (s.y >= 160 && EN_MOVIL.matches)) { partes.forEach(x => x.classList.add("al-momento")); cab.classList.toggle("oculta"); cab.offsetHeight; partes.forEach(x => x.classList.remove("al-momento")); }      // sin deslizarse (mensaje 597)
+  medirCab(); moverCab(s.y >= CAB.alto ? CAB.alto : 0);      // ya en su sitio, sin deslizarse (mensaje 597)
   if (!s.y) { NAV.sitio = null; scrollTo(0, 0); return; }
   if (Math.abs(scrollY - s.y) > 1) scrollTo(0, s.y);
+  if (s.id) escribirDisco(s.id);
   const cs = s.id ? [...document.querySelectorAll(`#contenido [data-id="${CSS.escape(s.id)}"]`)].map(c => c.getBoundingClientRect().top - s.top) : [];
   const dif = cs.sort((a, b) => Math.abs(a) - Math.abs(b))[0] || 0; if (Math.abs(dif) > 1) scrollBy(0, dif);
-  if (cs.length || VISTAS.actual?.ok) NAV.sitio = null;
+  if (cs.length || VISTAS.actual?.ok) NAV.sitio = null; rellenar();
 }
 for (const ev of ["wheel", "touchmove", "keydown"]) addEventListener(ev, () => { if (DATOS) NAV.sitio = null; }, { passive: true, capture: true });
 // La única puerta para cambiar de pantalla: arriba del todo si es nueva, en su sitio si se vuelve
@@ -170,7 +170,7 @@ function mostrar(sitio) { NAV.sitio = sitio?.y ? sitio : { y: 0 }; estado.tandas
 // Lo que se va escribiendo en el buscador tiene su paso; al elegir una sugerencia, la página elegida ocupa ese mismo paso: «atrás» vuelve a donde se empezó a buscar,
 // no a una lista de resultados que nadie abrió (N9.616)
 let SUSTITUYE_PASO = false;
-function nuevoPaso() { apuntarSitio(); clearTimeout(TEMP_Q); ESCRIBIENDO = false; NAV.sitio = null; NAV.nuevo = true; }      // el paso se escribe con su dirección, en escribirURL()
+function nuevoPaso() { NAV.idas++; apuntarSitio(); clearTimeout(TEMP_Q); ESCRIBIENDO = false; NAV.sitio = null; NAV.nuevo = true; }      // el paso se escribe con su dirección, en escribirURL()
 function escribirURL() {
   if (!paginaActual()) NAV.sec = seccionActual(); else NAV.sec ||= estado.lista ? "mejor" : estado.artista || estado.q ? "novedades" : "explorar";      // de qué sección cuelga lo que se ve
   if (VOLVIENDO_CAPA || VOLVIENDO) return;      // se está volviendo: se escribe al llegar (popstate)
@@ -199,10 +199,26 @@ function dejarCapa() {
 let VOLVIENDO_CAPA = false;
 const pasoFiltro = () => { if (!CAPA) nuevoPaso(); };      // cada filtro u orden elegido fuera de una hoja es una pantalla: «atrás» lo deshace
 
-function irArtista(nombre) {
+// Lo que cambia en `estado` al ir a cada sitio. Lo usan quien navega (irArtista, irSello…) y quien lo prepara antes de tocarlo (07b-destinos.js)
+const IR = {
+  artista: artista => ({ ...sinFiltros(), milista: false, orden: "fecha", artista, discoTipo: "", discoOrden: "nuevo", discoQ: "", discografiaEntera: "" }),
+  sello: sello => ({ ...sinFiltros(), milista: false, orden: "fecha", sello }),
+  sub: s => ({ ...sinFiltros(), milista: false, orden: "fecha", subs: new Set([s]) }),
+  lista: (lista, anio = estado.anio) => ({ ...sinFiltros(), milista: false, orden: "mejor", periodo: "listas", anio: String(anio), lista }),
+  familia: familia => ({ familia, generos: false, subs: familia === "todas" ? estado.subs : new Set([...estado.subs].filter(s => s === SIN_SUB || SUB[s]?.familias?.includes(familia))) }),
+  periodo: periodo => ({ ...(periodo === "listas" ? { ...sinFiltros(), familia: estado.familia } : {}), periodo }),      // los demás filtros son de discos, no de listas
+  fechas: (desde, hasta) => ({ desde, hasta, tandas: 1, orden: estado.orden === "mejor" ? "fecha" : estado.orden }),      // en «Lo mejor» manda el año, no las fechas
+  rapido: r => { const [, desde, hasta] = rangosRapidos().find(x => x[0] === r); return { ...IR.fechas(desde, hasta), destacados: false }; },      // también si ya era ese: «Todas» es todo
+};
+// Mientras llegan sus datos y su foto se queda la pantalla de antes (artistaListo, 05-artista.js): la página sale entera y no con un hueco. Si entre tanto se va a otro sitio, no se abre
+let TOQUE_ARTISTA = 0;      // si se tocan dos seguidos, vale el último
+async function irArtista(nombre) {
+  const dlg = $("#ficha"), toque = ++TOQUE_ARTISTA, donde = () => [toque === TOQUE_ARTISTA, NAV.idas, dlg.open, dlg.open || ABRIENDO].join(), antes = donde();
+  await artistaListo(nombre);
+  if (donde() !== antes) return;
   nuevoPaso();
-  Object.assign(estado, sinFiltros(), { milista: false, orden: "fecha", artista: nombre,
-    discoTipo: "", discoOrden: "nuevo", discoQ: "", discografiaEntera: "" });
+  if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }      // el disco conserva su paso: «atrás» vuelve a él (N9.605)
+  Object.assign(estado, IR.artista(nombre));
   FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
   mostrar();
 }
@@ -215,11 +231,13 @@ function irSeccion(s, cambios) {
   if (enSuLista) { NAV.sitio = null; scrollTo(0, 0); return; }
   nuevoPaso(); FOCO_SECCION = true;
   if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }
-  const lista = !cambios && NAV.listas[s], lang = estado.lang;
-  leerURL(lista ? lista.url : ""); estado.lang = lang; RANGO_PREVIO = null;
+  const lista = ponerSeccion(s, cambios); RANGO_PREVIO = null; mostrar(lista?.sitio);
+}
+function ponerSeccion(s, cambios) {
+  const lista = !cambios && NAV.listas[s], lang = estado.lang; leerURL(lista ? lista.url : ""); estado.lang = lang;
   if (!lista) Object.assign(estado, PROPIO[s], cambios);
   if (s === "mejor" && !DATOS.mejores?.[estado.anio]) estado.anio = anioPorDefecto();
-  mostrar(lista?.sitio);
+  return lista;
 }
 // N9.643: las listas de fin de año, dentro de «Lo mejor»: la elegida, o las de un año del que solo hay listas
 const enListas = () => seccionActual() === "mejor" && !estado.artista && (estado.periodo === "listas" || DATOS.mejores?.[estado.anio]?.tipo === "listas");
@@ -346,7 +364,7 @@ function aplicarTextos() {
   const sel = $("#idioma");
   if (sel) { sel.innerHTML = IDIOMAS.map(l => `<option value="${l}" lang="${l}">${esc(new Intl.DisplayNames([l], { type: "language" }).of(l).replace(/^./, x => x.toUpperCase()))}</option>`).join(""); sel.value = LANG; }
   if (DATOS) {
-    $("#actualizado").textContent = t("pie.actualizado", { n: DATOS.total ?? DATOS.discos.length, fecha: fechaLarga(DATOS.actualizado) });
+    $("#actualizado").textContent = t("pie.actualizado", { n: publicados(), fecha: fechaLarga(DATOS.actualizado) });
     // N4.21: las cifras de la base (fuentes y listas anuales), solo si el índice las trae
     pintarPublicada();
     if (DATOS.cifras) $("#actualizado").textContent += " · " + t("pie.cifras", { fuentes: FMT.num.format(DATOS.cifras.fuentes), listas: FMT.num.format(DATOS.cifras.listas) });
@@ -378,10 +396,14 @@ function haceCuanto(iso) {
   if (!(dias >= 0)) return "";
   return dias < 1 ? t("hace.hoy") : dias < 31 ? t("hace.dias", { n: dias }) : dias < 365 ? t(dias < 60 ? "hace.mes" : "hace.meses", { n: Math.floor(dias / 30) }) : t(dias < 730 ? "hace.anio" : "hace.anios", { n: Math.floor(dias / 365) });
 }
+const LUNES = new Map();      // miles de discos y unos cientos de días: se calcula una vez por día y no una por disco
 function lunes(iso) {
-  const d = new Date(iso + "T12:00:00Z");
-  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
-  return d.toISOString().slice(0, 10);
+  if (!LUNES.has(iso)) {
+    const d = new Date(iso + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    LUNES.set(iso, d.toISOString().slice(0, 10));
+  }
+  return LUNES.get(iso);
 }
 function restarMeses(iso, n) {
   const d = new Date(iso + "T12:00:00Z"), dia = d.getUTCDate();
@@ -393,16 +415,6 @@ function restarMeses(iso, n) {
 // N9.555 (como las listas de éxitos de Rate Your Music): un disco por fila con la portada a todo el ancho. A ese tamaño, 500 px se ven borrosos en un móvil: Deezer da también 800
 const TAMANOS_GRANDE = "(min-width: 900px) 380px, (min-width: 560px) 46vw, 92vw";
 const TAMANOS = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw";
-// N9.95: la portada grande de la ficha (600 px) en webp cuando el servicio la sirve (Deezer: 47 KB frente a 86 KB en jpg, medido); si falla, vuelve a la jpg (portadaFallida)
-// 19-dic: en pantallas de alta densidad (móviles: 412 px × 2,6 = 1.070 px) 600 px se ve borroso; allí se pide la de 1.000 px (también webp)
-const urlGrande = u => { const lado = (window.devicePixelRatio || 1) >= 2 ? "1000" : "600";
-  return (u || "").replace("/1000x1000-", `/${lado}x${lado}-`).replace(new RegExp(`(dzcdn\\.net/.*/${lado}x${lado}-[^/]*)\\.jpg$`), "$1.webp"); };
-// Los tamaños que puede pedir el navegador. Con mala conexión, uno menos de cada foto (index.html hace lo mismo con las tarjetas ya escritas)
-function juegoPortada(url, tamanos, lenta = redLenta()) {
-  const juego = srcsetPortada(url, lenta); if (!juego) return juego;
-  const todo = url.includes("dzcdn.net") && (tamanos === TAMANOS_GRANDE || tamanos === TAMANOS_HEROE) ? [juego, ...(tamanos === TAMANOS_GRANDE && !lenta ? [800, 1000] : [800]).map(n => `${url.replace("/250x250-", `/${n}x${n}-`).replace(/\.jpg$/, ".webp")} ${n}w`)].join(", ") : juego;      // N9.686: en «Portadas grandes» un móvil necesita unos 995 px
-  return lenta ? todo.replace(/, \S+ (800w|500w)$/, "") : todo;      // de cualquier servicio, no solo de Deezer: con las de Cover Art Archive no coincidía y la foto se pedía dos veces
-}
 function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   const url = grande ? (imagenPermitida(d.portada_grande) || d.portada) : d.portada;
   // sin portada: marcador neutro, sin texto. N9.500: con portada, el color medio de la foto (`tono`, scraper/web/portadas.py) mientras llega, en vez de un hueco gris
@@ -418,7 +430,7 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
     // ficha (N9.94, F5): la portada «base» es EXACTAMENTE la que ya se ve en el listado (misma dirección, ya en la caché: sale pintada en el primer
     // fotograma); la grande (600 px) se pide detrás y entra con un fundido cuando está descodificada, no por franjas
     const lista = document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"] .portada img`);
-    const vista = lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc;
+    const ya = FOTOS.listas.get(urlGrande(url)), vista = ya?.complete && ya.naturalWidth > 0 ? urlGrande(url) : lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc;      // si la grande ya está bajada (07b-destinos.js), sale ella y no se pide otra
     const base = `<img class="base" src="${esc(vista || portadaMediana(d.portada || url))}" alt="" decoding="${vista ? "sync" : "async"}"`;
     if (d.portada && url !== d.portada) return `${vacia}${base}><img class="grande" src="${esc(urlGrande(url))}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
     if (vista) return `${vacia}${base}${alt} onerror="portadaFallida(this)">`;          // N9.526: el esqueleto aún no sabe la grande: la misma foto del listado, no otra versión
@@ -439,7 +451,7 @@ function portadaMediana(url) {
 // N9.577: si Deezer ha retirado una foto, no da error: redirige a su dibujo genérico (el md5 de «nada»), que taparía nuestra portada buena
 const VACIA_DZ = "/d41d8cd98f00b204e9800998ecf8427e/";
 function portadaLista(img) {
-  const esFoto = img.src.includes("dzcdn.net/") ? fetch(img.src, { method: "HEAD" }).then(r => !r.url.includes(VACIA_DZ), () => true) : true;
+  const esFoto = esDeezer(img.src) ? fetch(img.src, { method: "HEAD" }).then(r => !r.url.includes(VACIA_DZ), () => true) : true;
   Promise.all([esFoto, img.decode().catch(() => {})]).then(([si]) => { if (!si) { img.remove(); return; }
     img.classList.add("lista");
     const d = POR_ID[$("#ficha").dataset.id];      // N9.681: con la ficha quieta, la de 1.200 px entra encima con el mismo fundido. Al pasar de un disco a otro no se pide
@@ -451,8 +463,8 @@ function portadaLista(img) {
 // N9.681: nuestra copia mide 800 px y un móvil enseña más (998 en un Pixel 9a). La nuestra se ve al momento y, por detrás, se pide la de 1.200 del original: `poner` la recibe ya
 // descodificada. No se pide con mala conexión, si la pantalla no la aprovecha o si la nuestra ya es la original; ni se pone si no es la misma foto (una copia antigua, recortada)
 function masNitida(img, d, poner) {
-  const a = RX_ANIO.exec(img.currentSrc || img.src), forma = i => i.naturalWidth / i.naturalHeight;
-  const url = a && (d.portada_nitida || (a[1].length === 36 ? `https://coverartarchive.org/release-group/${a[1]}/front-1200` : null));
+  const a = deImagen(img.currentSrc || img.src), forma = i => i.naturalWidth / i.naturalHeight;
+  const url = a?.origen === "propia" && (d.portada_nitida || originalDe(a.id, "nitida"));
   if (!url || redLenta() || Math.max(img.naturalWidth, img.naturalHeight) < 800 || img.clientWidth * (devicePixelRatio || 1) <= 800) return;
   const n = new Image(); n.fetchPriority = "low"; n.src = url;
   n.decode().then(() => { if (img.isConnected && n.naturalWidth > img.naturalWidth && Math.abs(forma(n) / forma(img) - 1) < .02) poner(n); }, () => {});
@@ -462,39 +474,6 @@ window.portadaLista = portadaLista;
 const verEntera = i => { if (i.naturalWidth && Math.max(i.naturalWidth / i.naturalHeight, i.naturalHeight / i.naturalWidth) > 1.05) i.classList.add("entera"); };
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") verEntera(e.target); }, true);      // en `document`: el «load» de una foto no llega a `window`, y ninguna se enseñaba entera
 document.querySelectorAll("img").forEach(verEntera);
-// N9.102-4.2 (W2): solo se piden portadas de una lista cerrada de hosts (data/presupuesto_rendimiento.yaml → imagen_hosts; scraper/web.py la escribe en el índice como
-// `hosts_imagen`) o copias propias (img/…). Una portada de revista sin copia (americana-uk.com llegó a pesar 836 KB) no se pide: el disco sale con el marcador neutro.
-// El respaldo es solo para un índice antiguo sin la lista; tests/test_hosts_imagen.py comprueba que coincide con el yaml.
-const HOSTS_IMAGEN_RESPALDO = ["cdn-images.dzcdn.net", "coverartarchive.org", ".bcbits.com", ".mzstatic.com", "estebancobo-dot.github.io"];
-function imagenPermitida(u) {
-  if (!u || !/^https?:\/\//i.test(u)) return u || null;
-  let h = ""; try { h = new URL(u).hostname.toLowerCase(); } catch (e) { return null; }
-  return (DATOS?.hosts_imagen || HOSTS_IMAGEN_RESPALDO).some(x => x.startsWith(".") ? h.endsWith(x) : h === x) ? u : null;
-}
-// Portada abreviada en el índice ("caa:<id>", "dz:<id>"): debe coincidir con compactar_portada() de scraper/web.py.
-// N9.503: nuestras copias en AVIF (400 y 800 px), en el repositorio de su año: "pa:<año>/<id>". Debe coincidir con data/config.yaml → portadas_anio.base
-const PORTADAS_ANIO = "https://estebancobo-dot.github.io/portadas-", RX_ANIO = /\/portadas-\d+\/p\/..\/([0-9a-f-]{16,36})-\d+\.avif$/;
-function expandirPortada(u) {
-  if (!u) return u;
-  if (u.startsWith("pa:")) return `${PORTADAS_ANIO}${u.slice(3, 7)}/p/${u.slice(8, 10)}/${u.slice(8)}-400.avif`;
-  if (u.startsWith("caa:")) return `https://coverartarchive.org/release-group/${u.slice(4)}/front-250`;
-  if (u.startsWith("dz:")) return `https://cdn-images.dzcdn.net/images/cover/${u.slice(3)}/250x250-000000-80-0-0.jpg`;
-  return u;
-}
-// La misma portada al doble de tamaño (pantallas de alta densidad), según el servicio que la sirve.
-// Las versiones de la portada con su ancho (el navegador elige la que necesita). Debe coincidir con srcset_portada().
-// Mensaje 506: la foto nítida pesa el triple. Con mala conexión (lo dice el navegador) o con ahorro de datos, la de 400 px: medido a 1,6 Mb/s bajando deprisa, 1,9 s en lugar de 2,8
-const redLenta = () => document.documentElement.classList.contains("red-lenta");      // se decide en index.html, una vez
-function srcsetPortada(url, lenta = redLenta()) {
-  if (!url) return null;
-  // Cada copia con su ancho de verdad (mensaje 506): la de 400 se anunciaba como 500 para ahorrar 27 KB y en un Pixel 9a (tarjeta de 483 px reales) se veía borrosa
-  if (RX_ANIO.test(url)) return lenta ? null : `${url} 400w, ${url.replace("-400.avif", "-800.avif")} 800w`;
-  if (url.includes("coverartarchive.org") && url.endsWith("front-250")) return `${url} 250w, ${url.slice(0, -3)}500 500w`;
-  if (url.includes("dzcdn.net") && url.includes("/250x250-")) return [250, 350, 500].map(n => `${url.replace("/250x250-", `/${n}x${n}-`).replace(/\.jpg$/, ".webp")} ${n}w`).join(", ");   // N9.94 (F6): webp, −46 % de bytes
-  if (url.includes("mzstatic.com") && url.includes("/250x250bb")) return [250, 350, 500].map(n => `${url.replace("/250x250bb", `/${n}x${n}bb`)} ${n}w`).join(", ");
-  if (/bcbits\.com\/img\/.*_2\.(jpg|png)$/.test(url)) return `${url} 350w, ${url.replace(/_2\.(jpg|png)$/, "_16.$1")} 700w`;
-  return null;
-}
 // Transforma "viejo" en "nuevo" conservando los nodos que coinciden (U10): la portada que ya venía escrita en la
 // página sigue siendo la misma imagen y no se vuelve a pintar ni a descargar.
 function fusionar(viejo, nuevo) {
@@ -534,11 +513,11 @@ const ESPERA_CAA = 4000;
 // portada que no carga: primero la versión jpg (si falló la webp), luego la alternativa (Deezer) y, si tampoco, queda el fondo con el nombre
 function portadaFallida(img) {
   const actual = img.currentSrc || img.src || "";
-  const a = RX_ANIO.exec(actual);                  // N9.503: nuestra copia no llega (o el navegador no abre AVIF): el original
-  if (a) { img.removeAttribute("srcset"); img.src = a[1].length === 36 ? `https://coverartarchive.org/release-group/${a[1]}/front-500` : actual.replace(/-\d+\.avif$/, "-500.jpg"); return; }
-  if (/\/\d+x\d+-000000-80-0-0\.webp$/.test(actual) && !img.dataset.jpg) {       // N9.94: la webp no está: la jpg de siempre (la grande de la ficha, a su tamaño)
+  const a = deImagen(actual);                      // N9.503: nuestra copia no llega (o el navegador no abre AVIF): el original
+  if (a?.origen === "propia") { img.removeAttribute("srcset"); img.src = originalDe(a.id, "grande") || actual.replace(/-\d+\.avif$/, "-500.jpg"); return; }
+  if (a?.origen === "deezer" && a.ext === "webp" && !img.dataset.jpg) {       // N9.94: la webp no está: la jpg de siempre (la grande de la ficha, a su tamaño)
     img.dataset.jpg = "1"; img.removeAttribute("srcset");
-    img.src = img.classList.contains("grande") ? actual.replace(/\.webp$/, ".jpg") : actual.replace(/\/\d+x\d+-000000-80-0-0\.webp$/, "/250x250-000000-80-0-0.jpg"); return;
+    img.src = conLado(actual, img.classList.contains("grande") ? +a.lado : "base", "jpg"); return;
   }
   const alt = img.dataset.alt;
   if (alt && img.src !== alt) { img.removeAttribute("data-alt"); img.removeAttribute("srcset"); img.src = alt; return; }
@@ -554,7 +533,7 @@ function portadaFallida(img) {
 // N9.531: Cover Art Archive falla a ratos (la misma portada llega unos segundos después): se pide una vez más antes de dejar el hueco
 function sinPortada(img) {
   const dir = img.src;
-  if (!dir.includes("coverartarchive.org") || img.dataset.otra) { const v = img.previousElementSibling; if (v?.matches(".vacia.tono:not([style])")) v.classList.remove("tono"); img.remove(); return; }
+  if (deImagen(dir)?.origen !== "cover_art_archive" || img.dataset.otra) { const v = img.previousElementSibling; if (v?.matches(".vacia.tono:not([style])")) v.classList.remove("tono"); img.remove(); return; }
   img.dataset.otra = "1"; img.removeAttribute("srcset");
   setTimeout(() => { if (img.isConnected) img.src = dir; }, ESPERA_CAA);
 }

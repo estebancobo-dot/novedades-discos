@@ -44,12 +44,16 @@ def nombres_sin_mbid(discos: list[dict]) -> Counter:
     return Counter(d["artista"] for d in discos if d.get("artista") and not (d.get("mbid_artistas") or []))
 
 
-def aplicar_resueltos(discos: list[dict], busqueda: dict, artistas: dict | None = None) -> int:
+def aplicar_resueltos(discos: list[dict], busqueda: dict, artistas: dict | None = None, ajenos: dict[str, set[str]] | None = None) -> int:
     """Une con su artista los discos sin identificar cuyo nombre se resolvió por búsqueda, y lo marca (`artista_por_nombre`) para poder rehacerlo. → nº de discos.
     N9.620: no se adivina si otro disco del catálogo es de otro artista con ese mismo nombre (hay dos «Black Swan»), ni si el encontrado murió o se separó antes del
-    disco y no se sabe qué hacía («John Jenkins» no es el compositor muerto en 1678). `artistas`: identificador → ficha con su `origen`."""
+    disco y no se sabe qué hacía («John Jenkins» no es el compositor muerto en 1678). `artistas`: identificador → ficha con su `origen`.
+    N9.690: `ajenos` ({disco de Deezer: los que se llaman igual y no son}) se quitan y quedan en `no_es_artista`, para que ningún paso posterior los vuelva a poner."""
     n, otros = 0, {}
     for d in discos:
+        d.pop("no_es_artista", None)
+        if not d.get("mbid") and (no := (ajenos or {}).get(str((d.get("deezer") or {}).get("id")))):
+            d["no_es_artista"], d["mbid_artistas"] = sorted(no), [m for m in d.get("mbid_artistas") or [] if m not in no]
         if d.pop("artista_por_nombre", None) and not d.get("mbid"):      # con `mbid`, MusicBrainz ya encontró el disco: su artista es ese
             d["mbid_artistas"] = []
         if d.get("mbid_artistas") and d.get("artista"):
@@ -60,18 +64,19 @@ def aplicar_resueltos(discos: list[dict], busqueda: dict, artistas: dict | None 
         k = _clave_nombre(d["artista"])
         m = (busqueda.get(k) or {}).get("m")
         o = ((artistas or {}).get(m) or {}).get("origen") or {}
-        if not m or (k in otros and m not in otros[k]) or (o.get("fin") and str(o["fin"])[:4] < str(d.get("fecha") or "9999")[:4] and not o.get("genero")):
+        if not m or m in (d.get("no_es_artista") or []) or (k in otros and m not in otros[k]) or (o.get("fin") and str(o["fin"])[:4] < str(d.get("fecha") or "9999")[:4] and not o.get("genero")):
             continue
         d["mbid_artistas"], d["artista_por_nombre"] = [m], True
         n += 1
     return n
 
 
-def nombres_resueltos(config: dict) -> tuple[dict, dict]:
-    """(lo resuelto en cargas anteriores, las fichas de los artistas): lo que pide `aplicar_resueltos`, sin peticiones."""
+def nombres_resueltos(config: dict) -> tuple[dict, dict, dict]:
+    """(lo resuelto en cargas anteriores, las fichas de los artistas, los que se llaman igual y no son): lo que pide `aplicar_resueltos`, sin peticiones."""
+    from .artistas_deezer import ajenos
     R = config["rutas"]
     busq = _leer_json(ruta(R.get("cache_artistas_busqueda", "data/cache/artistas_busqueda.json")), {})
-    return {k: v for k, v in busq.items() if v.get("m")}, _leer_json(ruta(R.get("artistas", "data/artistas.json")), {})
+    return {k: v for k, v in busq.items() if v.get("m")}, _leer_json(ruta(R.get("artistas", "data/artistas.json")), {}), ajenos(_leer_json(ruta(R.get("fama_artistas", "data/fama_artistas.json")), {}))
 
 
 def resolver_nombres(config: dict, discos: list[dict], nav: Navegador, plazo: Plazo | None = None, ind=None) -> tuple[dict, str | None]:
@@ -148,7 +153,7 @@ def conciliar_nombres(discos: list[dict], cache: dict) -> dict[str, list[str]]:
     for d in discos:
         if principal(d) or not d.get("artista"):
             continue
-        ms = por_nombre.get(normalizar(d["artista"])) or set()
+        ms = (por_nombre.get(normalizar(d["artista"])) or set()) - set(d.get("no_es_artista") or [])
         if len(ms) == 1:
             alias.setdefault(next(iter(ms)), set()).add(d["artista"])
     return {m: sorted(ns) for m, ns in alias.items()}
