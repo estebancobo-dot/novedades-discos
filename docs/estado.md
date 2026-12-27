@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-27 05:30 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-27T04:47:57+00:00.
+Escrito solo el 2026-12-27 05:31 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-27T05:31:15+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 339 de 359 en verde (**94 %**) · 🟡 aviso 9 · 🔴 fallo 6 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 199 de 312 cumplidas (**64 %**); 87 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Requisitos**: 340 de 360 en verde (**94 %**) · 🟡 aviso 10 · 🔴 fallo 5 · ⚫ sin comprobar 5
+- **Tus peticiones del chat**: 200 de 312 cumplidas (**64 %**); 86 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 19/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 9/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 696 hechas · 656 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
@@ -37,12 +37,11 @@ Escrito solo el 2026-12-27 05:30 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R13: Clasificación correcta — lo arregla N9.676 (lleva 2 validaciones seguidas en rojo)
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 48 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 49 validaciones seguidas en rojo)
 - 🔴 B1: Portada real, cuadrada, protagonista — **sin tarea que lo arregle**
 - 🔴 K2: Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visibles, nota visible si existe, sin cuadros de color — **sin tarea que lo arregle**
 - 🔴 X62: La ficha de un disco sin reseñas lo dice en una línea de la cabecera y no tiene parte de crítica; ninguna parte sale vacía, hay el mismo aire entre todas y los botones anterior/siguiente no tienen borde doble — **sin tarea que lo arregle**
-- 🔴 P18: Hay un modelo escrito de la aplicación (data/modelo): entidades, campos obligatorios y opcionales, relaciones y casos de uso; los datos de cada carga lo cumplen y cada caso de uso tiene su prueba — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
+- 🔴 X316: Al menos 9 de los 12 primeros discos de «Esta semana» tienen portada — **sin tarea que lo arregle**
 
 ## Fuentes de artistas
 
@@ -65,9 +64,8 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q046 (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) — falta P4
 - Q048 (mensaje 55): Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros — falta B1
 - Q051 (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden — falta R44
-- Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4, R13
+- Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4
 - Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4
-- Q058 (mensaje 76): Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) — falta R13
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
 - Q068 (mensaje 85): Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados — falta R47
 - Q070 (mensaje 85): Cómo se decidieron los géneros y subgéneros — falta R46
