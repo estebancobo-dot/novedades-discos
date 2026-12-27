@@ -21,7 +21,7 @@ from rapidfuzz.distance import Levenshtein
 from .config import cargar_yaml, ruta
 from .fusion import de_relleno, fusionar_etiquetas_extra, sin_repetir
 from .resenas import completar_resenas
-from .util import CIFRAS, canon, clave_nombre, de_una_lista, fraccion_no_latina, normalizar, similitud, sin_acentos
+from .util import CIFRAS, canon, clave_nombre, de_una_lista, fraccion_no_latina, normalizar, similitud, sin_acentos, sin_la_edicion
 
 LISTAS = ("fuentes", "resenas", "etiquetas_originales", "etiquetas_musicbrainz_bandcamp", "descripciones")
 
@@ -62,6 +62,8 @@ def fusionar(base: dict, otro: dict) -> dict:
     if len(otro.get("fuentes", [])) > len(base.get("fuentes", [])) or (otro.get("mbid") and not base.get("mbid")):
         base, otro = otro, base
     res = dict(base)
+    if res.get("titulo"):
+        res["titulo"] = sin_la_edicion(res["titulo"], [otro.get("titulo")])
     for k in LISTAS:
         res[k] = _unir_lista(base.get(k) or [], otro.get(k) or [])
     res["enlaces"] = {**(otro.get("enlaces") or {}), **(base.get("enlaces") or {})}

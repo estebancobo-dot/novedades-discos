@@ -243,7 +243,7 @@ def test_lo_que_se_pide_a_bandcamp_por_adelantado_es_lo_mismo_que_pide_la_ficha(
     assert D._args_bandcamp(d, FUENTES) == ("Long Gone", None, "b1")
     assert D._args_bandcamp({"items": d["items"], "mb": None, "mb_artistas": None}, FUENTES) is None
     otros = {"items": [Item("rev", "Ruby H.", "Long gone"), Item("lis", "Ruby Hollow", "Long Gone")], "mb_artistas": [{"enlaces": {"bandcamp": "b"}}]}
-    assert D._args_bandcamp(otros, FUENTES)[0] == "Long Gone" and D._args_bandcamp({**otros, "mb": {"titulo": "Long Gone (Deluxe)"}}, FUENTES)[0] == "Long Gone (Deluxe)"
+    assert D._args_bandcamp(otros, FUENTES)[0] == "Long Gone" and D._args_bandcamp({**otros, "mb": {"titulo": "Long Gone!"}}, FUENTES)[0] == "Long Gone!"
     medio = [Item("lis", "Ruby Hollow", "LONG GONE"), Item("rev", "Ruby H.", "Long gone")]                      # basta con que el título esté en mayúsculas para dejarlo el último
     assert D._args_bandcamp({**otros, "items": medio}, FUENTES)[0] == "Long gone" == ficha(medio)["titulo"]
     assert D._args_bandcamp({"items": d["items"][:1], "mb_artistas": [{"enlaces": {"bandcamp": "b"}}]}, FUENTES) == ("LONG GONE", None, "b")
@@ -319,3 +319,12 @@ def test_una_revista_que_titula_en_mayusculas_no_las_lleva_a_la_web():
         assert mb["titulo"] == "BACK WITH A BANG"                       # así lo escribe MusicBrainz
     finally:
         del FUENTES["mvm"]
+
+
+@pytest.mark.parametrize("mb, lineas, queda", [
+    (None, [("cat", "Perfect Strangers (Deluxe Edition)"), ("lis", "Perfect Strangers")], "Perfect Strangers"),
+    ({"titulo": "OCMS XMAS"}, [("cat", "OCMS XMAS (Deluxe)")], "OCMS XMAS"),                          # en mayúsculas ganaba la otra lectura
+    (None, [("cat", "Karma Alarm (Deluxe)")], "Karma Alarm (Deluxe)"),                                # nadie da el normal: sigue siendo una edición
+])
+def test_la_edicion_ampliada_no_tapa_el_titulo_del_disco(mb, lineas, queda):
+    assert ficha([Item(f, "Ruby Hollow", t, dt.date(2026, 11, 6)) for f, t in lineas], mb)["titulo"] == queda
