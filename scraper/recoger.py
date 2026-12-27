@@ -107,7 +107,8 @@ def fase_preparar(c):
     # útil con --solo para añadir fuentes nuevas sin rehacer la recogida completa.
     fusionar = incremental or ("--fusionar" in args and hay_candidatos)
     rec = config.get("recogida") or {}
-    lectura_desde = hoy - dt.timedelta(days=int(rec.get("dias_relectura_incremental", 21))) if incremental else desde - margen
+    # 27-dic: con `--fechas` se lee ese tramo también en la incremental; se quedaba en las tres semanas de siempre sin decir nada
+    lectura_desde = hoy - dt.timedelta(days=int(rec.get("dias_relectura_incremental", 21))) if incremental and not fechas else desde - margen
     log(f"Modo de lectura: {'incremental' if incremental else 'completa'} (pedido: {'incremental' if pide_incremental else 'completa'}; candidatos previos: {'sí' if hay_candidatos else 'no'}); se lee desde {lectura_desde.isoformat()}")
     c.huella_ventana = ventana_huella(config, args, incremental)
     nav = Navegador(config, RAIZ)
@@ -146,7 +147,7 @@ def fase_leer(c):
     previo = (json.load(open(p_estado_prev, encoding="utf-8")).get("fuentes", {}) if os.path.exists(p_estado_prev) else {})
     # N9.675: en la incremental, cada fuente desde su última lectura buena; sin estado anterior (o en la completa), todas desde el mismo día
     margen = int(config.get("reglas", {}).get("margen_dias", 14))
-    desde_f = {f["id"]: leer_desde(previo.get(f["id"]), lectura_desde, c.desde - c.margen, margen) if incremental and previo else lectura_desde for f in fuentes}
+    desde_f = {f["id"]: leer_desde(previo.get(f["id"]), lectura_desde, c.desde - c.margen, margen) if incremental and previo and not any(a.startswith("--fechas=") for a in args) else lectura_desde for f in fuentes}
     huella_f = {f["id"]: _huella(f, c.huella_ventana) for f in fuentes}
     for i, d in desde_f.items():
         if d < lectura_desde:
