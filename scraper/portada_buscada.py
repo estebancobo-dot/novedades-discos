@@ -6,7 +6,7 @@ import datetime as dt
 from .util import normalizar
 
 
-VERSION_PORTADA_PAGINA = 3     # súbela al mejorar lectores.portada_de_pagina: lo recordado como «sin portada» se vuelve a mirar (Empath, N9.576)
+VERSION_PORTADA_PAGINA = 4     # súbela al mejorar lectores.portada_de_pagina: lo recordado como «sin portada» y las fotos elegidas se vuelven a mirar (Empath, N9.576)
 
 
 def portada_de_bandcamp(d: dict, bc, candado) -> str | None:
@@ -19,6 +19,30 @@ def portada_de_bandcamp(d: dict, bc, candado) -> str | None:
         return (bc.disco(d.get("titulo"), url, None) or {}).get("portada")
 
 
+def _paginas(d: dict, roles: dict) -> list[tuple[str, str]]:
+    """Las páginas de reseña de un disco: (dirección, con qué nombre se recuerda que no traía portada)."""
+    return [(r["url"], f"sinp{VERSION_PORTADA_PAGINA}:{normalizar(d.get('titulo'))}|{r['url']}") for r in (d.get("resenas") or []) + (d.get("fuentes") or [])
+            if r.get("url") and roles.get((r.get("fuente") or r.get("id") or "").split(":")[0]) == "resena"]
+
+
+def revisar_la_de_resena(d: dict, nav, roles: dict, vistas: dict, dias: int = 180) -> None:
+    """27-dic: la foto elegida se guarda con el disco, y con una regla mejor nadie la volvía a mirar (99 discos con el cartel del número de DPRP). Una vez por
+    versión de la regla: si la página da otra, se cambia; si ya no da ninguna, se quita; si no contesta, se queda la que hay y se mira en la próxima carga."""
+    k = f"rev{VERSION_PORTADA_PAGINA}:{d.get('portada')}|{normalizar(d.get('titulo'))}"
+    if d.get("portada_origen") != "resena" or not d.get("portada") or k in vistas:
+        return
+    paginas = _paginas(d, roles)
+    if buena := portada_de_resena(d, nav, roles, vistas, dias):
+        d["portada"] = buena
+        k = f"rev{VERSION_PORTADA_PAGINA}:{buena}|{normalizar(d.get('titulo'))}"
+    elif paginas and all(q in vistas for _, q in paginas):
+        d["portada"] = None
+        d.pop("portada_origen")
+    else:
+        return
+    vistas[k] = dt.date.today().isoformat()
+
+
 def portada_de_resena(d: dict, nav, roles: dict, vistas: dict | None = None, dias: int = 180) -> str | None:
     """J1 (4-dic): sin portada en Deezer ni Cover Art Archive, la imagen principal de la página de su reseña
     (solo si el archivo lleva el título del disco o "cover"; lectores.portada_de_pagina).
@@ -26,11 +50,7 @@ def portada_de_resena(d: dict, nav, roles: dict, vistas: dict | None = None, dia
     from .lectores import portada_de_pagina
     vistas = {} if vistas is None else vistas
     caduca = (dt.date.today() - dt.timedelta(days=dias)).isoformat()
-    for r in (d.get("resenas") or []) + (d.get("fuentes") or []):
-        url, fid = r.get("url"), (r.get("fuente") or r.get("id") or "")
-        if not url or roles.get(fid.split(":")[0]) != "resena":
-            continue
-        k = f"sinp{VERSION_PORTADA_PAGINA}:{normalizar(d.get('titulo'))}|{url}"
+    for url, k in _paginas(d, roles):
         if (vistas.get(k) or "") > caduca:
             continue
         try:
