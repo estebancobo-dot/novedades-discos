@@ -157,8 +157,8 @@ function eventosFiltros() {
 }
 // cómo y en qué orden se ven los discos; salidas de una pantalla vacía
 function eventosVista() {
-  $("#contenido").addEventListener("change", e => { const v = e.target.closest?.("[data-vista-sel]"); if (v) ponerVista(v.value); });
-  $("#contenido").addEventListener("change", e => { const o = e.target.closest?.("[data-orden-vista]"); if (!o) return; pasoFiltro(); estado.orden = o.value; mostrar(); });
+  for (const caja of [$("#contenido"), $("#mandos")]) caja.addEventListener("change", e => { const v = e.target.closest?.("[data-vista-sel]"); if (v) ponerVista(v.value); });
+  for (const caja of [$("#contenido"), $("#mandos")]) caja.addEventListener("change", e => { const o = e.target.closest?.("[data-orden-vista]"); if (!o) return; pasoFiltro(); estado.orden = o.value; mostrar(); });
   $("#orden").onchange = e => { estado.orden = e.target.value; mostrar(); };
   // el año de «Lo mejor» está en su propia cabecera (W9)
   document.addEventListener("click", e => { const l = e.target.closest("[data-ir-lista]"); if (l) irLista(l.dataset.irLista, l.dataset.anio || estado.anio); });      // N9.643: también desde un disco
@@ -193,9 +193,9 @@ function eventosCabecera() {
   $("#ficha").addEventListener("click", e => { const b = e.target.closest("[data-destino]"); if (b) irSeccion(b.dataset.destino); });
   // Con el teclado, el género elegido se ve entero: el navegador no mueve la fila si ya asoma un trozo, y quedaba debajo del desplegable de fechas (N9.597)
   $("#familias").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) e.target.scrollIntoView({ block: "nearest", inline: "nearest" }); });
-  $("#abrirBuscar").onclick = $("#buscarPagina").onclick = () => { $(".cab").classList.add("buscando"); $("#q").focus(); $("#q").select(); };
-  $("#cerrarBuscar").onclick = () => { $("#q").blur(); $(".cab").classList.remove("buscando"); };
-  $("#q").addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== $("#q")) $(".cab").classList.remove("buscando"); }, 200));      // N9.598: en el móvil, la página del artista lleva la barra del disco; el buscador se abre aquí
+  $("#abrirBuscar").onclick = $("#buscarPagina").onclick = () => { $(".cab").classList.add("buscando"); medirCab(); $("#q").focus(); $("#q").select(); };
+  $("#cerrarBuscar").onclick = () => { $("#q").blur(); $(".cab").classList.remove("buscando"); medirCab(); };
+  $("#q").addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== $("#q")) { $(".cab").classList.remove("buscando"); medirCab(); } }, 200));      // N9.598: en el móvil, la página del artista lleva la barra del disco; el buscador se abre aquí
   $("#volver").onclick = () => { if (PASOS > 0) return atras();
     const de = paginaActual()?.[0] || ""; if (de === "lista") return irSeccion("mejor", { orden: "mejor", periodo: "listas", anio: estado.anio }); if (!/^(sub:|sello)/.test(de)) return irSeccion(NAV.sec || "novedades");      // quien llega por un enlace no tiene pasos: un género sube a Géneros y un sello a Sellos
     irSeccion("explorar", { generos: de === "sello" ? "sellos" : "1" }); };
@@ -371,7 +371,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
 
 // N9.500: la foto de la primera pantalla para la próxima recarga (la pone un guion corto de index.html antes del primer pintado; la web la transforma después sin quitarla).
 // Solo la portada sin filtros. Se guarda al esconderse la página (recargar, cambiar de pestaña), así no cuesta nada mientras se usa.
-const FOTO_CAB = ["secciones", "familias", "rapidos"], FOTO_TARJETAS = 6;
+const FOTO_CAB = ["secciones", "familias", "mandos", "rapidos"], FOTO_TARJETAS = 6;
 function guardarFoto() {
   try {
     if (!DATOS || location.search || location.hash || estado.generos || estado.artista || seccionActual() !== "novedades" || VISTA !== "rejilla") return;
@@ -403,24 +403,32 @@ if ("serviceWorker" in navigator && window.PerformanceObserver) { let l = [], ti
   addEventListener("pagehide", mandar); }
 if ("serviceWorker" in navigator) { let ya = false; const poner = () => { if (!ya) { ya = true; navigator.serviceWorker.register("sw.js").catch(() => {}); } }; addEventListener("load", poner); setTimeout(poner, 5000); }
 
-// cabecera que se esconde al bajar y reaparece al subir (solo pantallas estrechas)
+// La cabecera del móvil (mensaje 680): se queda fija una sola fila (géneros, número, orden y vista; o «←» y el título) y la del nombre y la lupa se va y vuelve pegada al dedo, píxel a píxel.
+// Antes, con subir 8 px bajaban las dos solas, 97 px de golpe
+const CAB = { el: $(".cab"), alto: 0, sube: 0, y: scrollY };
+function medirCab() {
+  const fila = $(".cab-fila"), h = EN_MOVIL.matches && !CAB.el.classList.contains("buscando") ? fila.offsetHeight : 0;      // 0 si no se ve (artista, sello, búsqueda): su única fila no se mueve
+  CAB.alto = h && h - Math.max(0, parseFloat(getComputedStyle(fila).paddingTop) - 2);      // la franja de la hora del teléfono sigue tapada
+  moverCab(Math.min(CAB.sube, CAB.alto));
+}
+function moverCab(sube, sola) {
+  CAB.sube = sube; CAB.el.classList.toggle("sola", !!sola); CAB.el.classList.toggle("oculta", sube > 0 && sube >= CAB.alto);
+  CAB.el.style.setProperty("--sube", -sube + "px"); CAB.el.style.setProperty("--se-ve", CAB.alto ? 1 - sube / CAB.alto : 1);
+}
 (() => {
-  const cab = document.querySelector(".cab");
-  if (!cab) return;
-  let giro = window.scrollY, pendiente = false;      // `giro`: donde se cambió de sentido. Se cuenta desde ahí y no de un fotograma al siguiente: subiendo despacio la cabecera no volvía nunca (mensaje 672)
-  const ventanas = document.getElementsByTagName("dialog"), panel = $("#panel");      // (colección viva: buscar en toda la página en cada fotograma, con 1.500 discos, frenaba la bajada)
-  window.addEventListener("scroll", () => {
-    if (pendiente) return;
-    pendiente = true;
-    requestAnimationFrame(() => {
-      const y = window.scrollY, estrecha = window.innerWidth < 760;
-      const abierto = [...ventanas].some(d => d.open) || !panel?.hidden;
-      if (!estrecha || y < 160 || abierto) cab.classList.remove("oculta");
-      else if (y > giro + 8) cab.classList.add("oculta");
-      else if (y < giro - 8) cab.classList.remove("oculta");
-      if (cab.classList.contains("oculta") ? y > giro : y < giro) giro = y;      // sigue en el mismo sentido
-      pendiente = false;
+  let pendiente = false, quieta, dedo = false, baja = false;
+  const parar = () => { if (!dedo && CAB.sube > 0 && CAB.sube < CAB.alto && scrollY > CAB.alto) moverCab(baja ? CAB.alto : 0, true); };      // al soltar no se queda a medias: acaba lo que iba haciendo (con el dedo puesto, quieta)
+  const espera = () => { clearTimeout(quieta); quieta = setTimeout(parar, 140); };
+  addEventListener("touchstart", () => { dedo = true; }, { passive: true });
+  for (const fin of ["touchend", "touchcancel"]) addEventListener(fin, e => { dedo = !!e.touches?.length; espera(); }, { passive: true });
+  addEventListener("scroll", () => {
+    espera(); if (pendiente) return; pendiente = true;
+    requestAnimationFrame(() => { pendiente = false;
+      const y = Math.max(0, scrollY), d = y - CAB.y; CAB.y = y;
+      if (!CAB.alto || !d) return; baja = d > 0;
+      const sube = Math.min(Math.max(0, Math.min(CAB.alto, CAB.sube + d)), y); if (sube !== CAB.sube) moverCab(sube);
     });
   }, { passive: true });
-  cab.addEventListener("focusin", () => cab.classList.remove("oculta"));
+  addEventListener("resize", medirCab);
+  $(".cab-fila").addEventListener("focusin", () => moverCab(0));
 })();

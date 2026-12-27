@@ -561,7 +561,8 @@ const enVentana = d => !DATOS.desde_primera || d.fecha >= DATOS.desde_primera;  
 // N9.633: el resto de la ventana (300 KB) se pedía a la vez que las fotos y con mala conexión les quitaba el sitio: en un género, la primera pantalla tardaba 4,2 s. Primero las fotos que se ven (como mucho 2,5 s)
 let SIN_ESPERAR = null;      // quien llega abajo del todo ya quiere el resto: no espera a las fotos
 const fotosVistas = (cortar = true) => {      // `cortar`: quien espera al resto del índice puede dejar de esperar (SIN_ESPERAR); las filas no, y pisaban su aviso
-  const v = pideResto() ? [] : [...document.querySelectorAll("#contenido img")].filter(i => !i.complete && i.getBoundingClientRect().top < innerHeight);
+  const fondo = EN_MOVIL.matches ? $("#secciones").getBoundingClientRect().top : innerHeight;      // lo que asoma unos píxeles por encima de la barra no retrasa los datos: «Próximos» salía medio segundo más tarde
+  const v = pideResto() ? [] : [...document.querySelectorAll("#contenido img")].filter(i => { if (i.complete) return false; const r = i.getBoundingClientRect(); return r.top + r.height / 4 < fondo; });
   return v.length ? Promise.race([new Promise(r => { if (cortar) SIN_ESPERAR = r; }), Promise.all(v.map(i => new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }))), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve(); };
 function cargarResto(ya) {
   if (!RESTO_PENDIENTE) return Promise.resolve();
@@ -646,12 +647,19 @@ function coberturaDesde() {
   }
   return cov;
 }
+const coberturaMeses = () => {      // solo meses enteros
+  const cov = coberturaDesde(); if (cov >= HOY || cov.slice(8) === "01") return cov;
+  const m = comoFecha(cov); m.setUTCMonth(m.getUTCMonth() + 1, 1); return m.toISOString().slice(0, 10);
+};
+// Con parte de los años por bajar, los discos que ya tienen su sitio definitivo: los publicados desde donde está todo. Los demás, al llegar lo que falta
+const aMedias = () => necesitaCompleto() && listaParcialValida(1);
+const aSalvo = orden => { if (!aMedias()) return orden; const cov = coberturaMeses(); return orden.filter(d => d.fecha >= cov && d.fecha <= HOY); };
+const semanasQueFaltan = ultima => Math.max(1, Math.round((Date.parse(ultima) - Date.parse(`${todosLosAnios()[0]}-01-01`)) / 6048e5));      // de la portada, hasta el primer año
 function listaParcialValida(tandas = estado.tandas) {
   if (COMPLETO || estado.q || estado.sello || estado.milista || estado.artista || estado.generos || estado.orden !== "fecha" || porDias() || (enPortada() && VISTA !== "tabla")) return false;
   if (VISTA === "tabla" && estado.tabla && !(estado.tabla.campo === "fecha" && estado.tabla.dir === "desc")) return false;      // por artista, sello…: hacen falta todos
-  let cov = coberturaDesde();
+  const cov = coberturaMeses();
   if (cov >= HOY) return false;
-  if (cov.slice(8) !== "01") { const m = comoFecha(cov); m.setUTCMonth(m.getUTCMonth() + 1, 1); cov = m.toISOString().slice(0, 10); }
   const necesarios = tandas * discosPorTanda(); let n = 0;
   for (const d of DATOS.discos) if (d.fecha >= cov && d.fecha <= HOY && pasa(d) && ++n > necesarios) return true;
   return false;
@@ -659,11 +667,11 @@ function listaParcialValida(tandas = estado.tandas) {
 // El total de la cabecera («1.234 discos») cuenta solo lo cargado: lleva «+» hasta que llegan todos los años y entonces se corrige en su sitio (sin repintar la lista)
 function totalCabecera(antes, despues) {
   const span = $("#contenido .barra-lista > .b-n"); if (!span) return;
-  const tn = [...span.childNodes].reverse().find(n => n.nodeType === 3 && n.nodeValue.includes(antes)); if (tn) tn.nodeValue = tn.nodeValue.replace(antes, despues);
+  const tn = [...span.childNodes].reverse().find(n => n.nodeType === 3 && n.nodeValue.includes(antes)); if (tn) tn.nodeValue = tn.nodeValue.replace(antes, despues); ponerCuenta();
 }
 // N9.564: en la portada, la vista compacta se quedaba con el total de lo primero que llega (1.497 de 4.141)
 function totalTabla() {
-  const n = $('#contenido [data-seccion="tabla"] .b-n'); if (n && !necesitaCompleto() && !estado.artista) n.textContent = t("discos.n", { n: DATOS.discos.filter(d => pasa(d)).length });
+  const n = $('#contenido [data-seccion="tabla"] .b-n'); if (n && !necesitaCompleto() && !estado.artista) { n.textContent = t("discos.n", { n: DATOS.discos.filter(d => pasa(d)).length }); ponerCuenta(); }
 }
 function completarParcial(carga) {
   const turno = TURNO_PINTADO, n0 = FMT.num.format(DATOS.discos.filter(d => pasa(d)).length);
@@ -679,7 +687,7 @@ function completarParcial(carga) {
     listo = true;
     if (turno !== TURNO_PINTADO) return;                 // ya se ha pintado otra cosa
     if (VISTAS.actual) Object.assign(VISTAS.actual, { ok: !VISTAS.espera, seq: VISTAS.nuevos.length });      // ya está entera: se guarda para volver a ella (N9.635: no se quitaba la marca y «atrás» la rehacía desde arriba)
-    if (espera) espera();      // la tanda que se pidió antes de tiempo se añade debajo, sin tocar la cabecera: el total se corrige igual (en Fanzine se quedaba en «168+»)
+    if (espera) espera(); else if (mas?.isConnected) mas.onclick();      // la tanda que se pidió antes de tiempo se añade debajo, sin tocar la cabecera: el total se corrige igual (en Fanzine se quedaba en «168+»)
     totalCabecera(n0 + "+", FMT.num.format(DATOS.discos.filter(d => pasa(d)).length));
   });
 }

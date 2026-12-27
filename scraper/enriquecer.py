@@ -72,8 +72,9 @@ class Enriquecedor:
 
     def procesar(self, d: dict) -> tuple[int, int]:
         """→ (1 si estaba sin subgénero, 1 si las etiquetas extra se lo dieron)."""
-        if not d.get("mbid_artistas") and self.por_nombre.get(normalizar(d.get("artista"))):
-            d["mbid_artistas"] = list(self.por_nombre[normalizar(d["artista"])])      # el disco no se encontró, el artista sí
+        conocido = self.por_nombre.get(normalizar(d.get("artista"))) or []
+        if conocido and not d.get("mbid_artistas") and not set(conocido) & set(d.get("no_es_artista") or []):
+            d["mbid_artistas"] = list(conocido)      # el disco no se encontró, el artista sí
         self.poner_agregadores(d)
         if self.usar_deezer:                          # a todos: enlace, tipo, reproductor y portada
             self.poner_de_deezer(d)

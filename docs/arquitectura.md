@@ -110,7 +110,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 - Del 21-dic 15:23 al 22-dic 04:43: **13 h 20 min**, con tres reanudaciones. 30.207 unidades en recoger; 12.065 llamadas de red y 1.040 de caché **en las últimas pasadas**; 41 respuestas 304.
 
 ### Decisiones tomadas y lo que se probó y no sirvió
-- **Orquestador propio, en revisión (N9.675).** Airflow y Kestra piden servidor. Luigi, Snakemake, DVC y Dagster no, y reanudan bien (probado el 26-dic).
+- **Orquestador propio: se queda (N9.675).** Airflow y Kestra piden servidor. Luigi falla en 10 de 21 situaciones de corte; Kedro empata con `graphlib`.
 - **asyncio, httpx, aiohttp**: mismo tiempo que con hilos (±3 %).
 - **No repartir MusicBrainz entre varias máquinas**: el límite de 1 petición por segundo es del proyecto. Lo legítimo es el volcado.
 - **SQLite sí**: 247 MB en bruto, 42 MB comprimido, consulta en menos de 0,1 ms, copia segura con `VACUUM INTO` en 0,14 s. **DuckDB no**: las comprobaciones de datos ya tardan unos 6 s.
@@ -242,7 +242,7 @@ Lo medido antes sigue en «Decisiones tomadas y lo que se probó» de cada parte
 | Alojamiento | GitHub Pages, 1 GB | Cloudflare, Netlify, Vercel (tabla de arriba) | Se queda. Vigilar el tamaño: 75 % |
 | Máquinas y procesos | GitHub Actions | Blacksmith, Depot, Namespace, RunsOn: de pago. BuildJet y Cirrus CI han cerrado | Se queda: gratis y sin tope en público |
 | Fusión a `main` | `publicar-rama.yml` | [cola de fusión de GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) | Se queda: la cola es solo para organizaciones, no para una cuenta personal |
-| Orquestación | `pipeline.py` | Luigi, Snakemake, DVC, Dagster, Prefect, doit, Kestra | En revisión: cuatro reanudan igual de bien sin servidor (N9.675) |
+| Orquestación | `pipeline.py` | Luigi, Snakemake, DVC, Dagster, Prefect, doit, Kestra | Se queda: ninguno lo mejora en 21 situaciones (N9.675) |
 | Datos de la máquina | rama `datos`, SQLite y Releases | [Hugging Face](https://huggingface.co/docs/hub/storage-limits): público gratis, menos de 100.000 ficheros | Se queda: pide cuenta. Es la mejor salida si GitHub se queda corto |
 | Fotos | un repositorio por año | Cloudflare R2 (10 GB gratis), ImageKit (20 GB al mes), Bunny y Cloudinary (de pago al crecer) | Se queda: piden cuenta |
 | Vigilancia | `vigilante.yml` | [Healthchecks.io](https://healthchecks.io) (20 avisos gratis, pide cuenta), Uptime Kuma (pide servidor), Upptime (usa el mismo reloj de GitHub que falla) | Se queda |

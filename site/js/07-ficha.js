@@ -356,7 +356,7 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
     FOCO_ORIGEN = !!document.activeElement?.closest?.("[data-id]");          // N9.22: si la ficha se abrió desde una tarjeta o fila, al cerrarla el foco vuelve a ella
     FICHA_PRIMERA = id; apuntarSitio(); NAV.bajo = NAV.sitios[NAV.paso];
     LISTA_AL_ABRIR = urlEstado(); FIRMA_AL_ABRIR = firmaLista(); GUARDADOS_AL_ABRIR = guardadosAhora();            // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
-    NAV_FICHA = [...new Set([...document.querySelectorAll("#contenido [data-id]")].map(x => x.dataset.id))];
+    NAV_FICHA = idsLista();
   }
   // Mensaje 559: al recargar, la lista de debajo (un artista, una búsqueda) aún no está pintada y las flechas se perdían: valen las que había
   const antes = sitio?.lista; if (antes?.includes(id) && !(NAV_FICHA.includes(id) && NAV_FICHA.length >= antes.length)) NAV_FICHA = antes;

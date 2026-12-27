@@ -255,7 +255,7 @@ APARTE = {     # las que ya se ven fallar en otro fichero (23-dic: comprobado ap
     "muestra_ciega_cobertura": "test_la_muestra_ciega_falla_si_un_subgenero_tiene_menos_de_6_filas", "intervalo_y_crawl_delay": "test_validar_intervalo_efectivo_menor_que_crawl_delay_falla",
     "frescura_fuente": "test_frescura_holler_falla_y_melodicrock_avisa", "caida_de_items": "test_caida_de_items_con_lecturas_simuladas",
     "ids_unicos": "test_ids_unicos_validar_detecta_repetidos", "resenas_enlazan_a_su_disco": "test_la_validacion_ve_las_resenas_de_otro_disco",
-    "calidad_artistas": "test_calidad_validar", "aportacion_fuentes_artistas": "test_estado_y_validar_muestran_las_fuentes",
+    "calidad_artistas": "test_calidad_validar", "discografias_vacias": "test_una_discografia_a_cero_con_un_disco_en_musicbrainz_es_un_fallo", "aportacion_fuentes_artistas": "test_estado_y_validar_muestran_las_fuentes",
     "tamano_ficheros": "test_tamano_ficheros_avisa_al_70_y_falla_al_95", "portadas_de_casa": "test_portadas_de_casa_cuenta_cada_origen",
     "cache_fuera_de_git": "test_cache_fuera_de_git_detecta_paginas_versionadas", "ejecucion_sin_parar": "test_ejecucion_sin_parar_avisa_si_la_carga_quedo_parcial",
     "pruebas_web_que_faltan": "test_pruebas_web_que_faltan_cuenta_las_que_no_estan_en_e2e", "peticiones_registradas": "test_un_mensaje_sin_apuntar_o_una_tarea_inventada_se_ve",

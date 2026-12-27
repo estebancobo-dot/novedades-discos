@@ -12,7 +12,7 @@ from .artistas_estado import Plazo, agotado
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from . import wikidata_artistas as W
 from .punto_control import registrar_guardado     # N9.301: si paran la fase a mitad (SIGTERM), se guarda lo que hay en memoria
-from .artistas_deezer import NADA, Enlaces, identificar, numeros_de_musicbrainz, quitar_homonimos_deezer, quitar_siluetas
+from .artistas_deezer import NADA, Enlaces, comparar_discografias, identificar, numeros_de_musicbrainz, quitar_homonimos_deezer, quitar_siluetas
 from .artistas_ficha import _cache_http, _json_lb, _leer_json, caducado, fecha_repartida
 
 
@@ -171,6 +171,8 @@ def _fama_dz(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, candado:
         for d in discos:
             if aid := dz.artista_del_disco(d):
                 dz.ficha(aid)
+        if (cfg.get("homonimos") or {}).get("activo"):
+            comparar_discografias(cfg["homonimos"], discos, fichas, fama, dz.pedir, candado)
         limpia = {**fama, "dz_disco": dict(fama["dz_disco"])}         # la web no usa los enlaces de los homónimos: aquí tampoco cuentan como «ya tiene foto»
         for k in ("dz_mb", "dz_titulos"):
             limpia[k] = fama.setdefault(k, {})

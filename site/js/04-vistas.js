@@ -22,10 +22,14 @@ function ordenFama(ds) {
 // botón, para que no tapen a los importantes. Si casi todos son poco conocidos, se enseñan al menos MIN_VISIBLES.
 const MIN_VISIBLES = 8, MIN_ESTA_SEMANA = 4, MAX_POR_ARTISTA = 2;      // N9.611: en una semana floja (Navidad), «Esta semana» no llena la portada de discos sin nota: enseguida vienen los mejores del mes
 const MAX_CARRIL = 12;
-function rejillaFama(ds, minimo = MIN_VISIBLES, conHeroe = false, clase = "") {
+function repartirFama(ds, minimo = MIN_VISIBLES) {
   // N9.498: de un artista poco conocido, dos a la vista como mucho (Rumonoise, 249 discos en un año, llenaba los días flojos)
   const n = Math.max(minimo, ds.filter(d => (d.interes || 0) >= 3).length), vis = [], resto = [], de = {};
   for (const d of ds) ((d.interes || 0) >= 3 || (vis.length < n && (de[d.artista] = (de[d.artista] || 0) + 1) <= MAX_POR_ARTISTA) ? vis : resto).push(d);
+  return { vis, resto };
+}
+function rejillaFama(ds, minimo = MIN_VISIBLES, conHeroe = false, clase = "") {
+  const { vis, resto } = repartirFama(ds, minimo);
   if (clase && vis.length > MAX_CARRIL) resto.unshift(...vis.splice(MAX_CARRIL));      // N9.633: una fila que se desliza no lleva 150 portadas; las demás, debajo o en «Ver todo»
   const lista = conHeroe ? `<div class="rejilla protagonista">${heroe(vis[0])}</div>${carril(vis.slice(1).map(d => tarjeta(d)), undefined, Math.max(EN_FILA, document.querySelectorAll(".previa .carril > .tarjeta").length))}` : clase ? carril(vis.map(d => tarjeta(d))) : `<div class="rejilla">${vis.map(d => tarjeta(d)).join("")}</div>`;
   return lista + (resto.length
@@ -33,13 +37,18 @@ function rejillaFama(ds, minimo = MIN_VISIBLES, conHeroe = false, clase = "") {
        <div class="rejilla" hidden data-plegados="${esc(resto.map(d => d.id).join(" "))}"></div>` : "");
 }
 
+// Las semanas anteriores se bajan antes de llegar a ellas, cuando se acaban las fotos que preparar (pedirFotos): si no, bajando deprisa sus portadas llegaban tarde. `toca`: ya se ha llegado y se escriben al venir
+function traerAntes(mas) {
+  const v = VISTAS.actual;
+  mas.traer ||= traerSemanas().then(() => { mas.traer = null; if (!mas.isConnected || v !== VISTAS.actual) return; if (mas.toca) { mas.toca = false; mas.onclick(); } else { FOTOS.espera = v.k; revisarFotos(); } });
+}
 function conectarMas() {
   const mas = $("#mas");
   mas?.classList.remove("espera");
   if (mas) mas.onclick = () => { const v = VISTAS.actual;
     if (!mas.hasAttribute("data-resto") || !faltaPortada() || v?.lista?.hay?.(estado.tandas + 1)) pintarMas();
-    else if (!mas.traer) mas.traer = traerSemanas().then(() => { mas.traer = null; if (mas.isConnected && v === VISTAS.actual) mas.onclick(); }); };      // portada: las semanas anteriores se bajan al llegar a ellas (N9.102-4.9, N9.685)
-  alVagar(medirTrozos);
+    else { mas.toca = true; traerAntes(mas); } };      // portada: las semanas anteriores (N9.102-4.9, N9.685)
+  reservar(); rellenar(); alVagar(medirTrozos);
   // carga continua: al acercarse el botón "Ver más", se pinta la tanda siguiente (el botón sigue para teclado)
   observadorMas?.disconnect();
   if (mas && "IntersectionObserver" in window) {
@@ -69,19 +78,18 @@ function tablaDiscos(ds, orden, puestos) {
       <td class="c-disco"><button class="abre-ficha enlace-filtro" data-id="${esc(d.id)}" title="${esc(d.titulo)}">${esc(d.titulo)}</button></td>
       <td class="c-sello" title="${esc(d.sello || "")}">${esc(d.sello || "")}</td><td class="c-genero">${esc(estiloDe(d, 1))}</td>
       <td class="c-nota">${cajaNota(d)}</td><td class="t-num c-resenas">${d.n_resenas || ""}</td><td class="c-pais">${esc(d.pais ? nombrePais(d.pais) : "")}</td></tr>`;
-  const filas = ds => { let h = ""; for (let i = 0; i < ds.length; i += 100) h += `<tbody class="trozo" data-caben="100">${ds.slice(i, i + 100).map(fila).join("")}</tbody>`; return h; };
+  const filas = ds => { let h = ""; for (let i = 0; i < ds.length; i += 50) { const de = ESCRITOS, l = ds.slice(i, i + 50); h += trozo(l, () => `<tbody class="trozo" data-de="${de}">${l.map(fila).join("")}</tbody>`, "tbody"); } return h; };
   return { orden: ordenar([...ds]), ordenar, filas, html: vis => `<div class="tabla-caja"><table class="tabla-discos${puestos ? " con-puesto" : ""}"><thead><tr>${cab}</tr></thead>${filas(vis)}</table></div>`,
     conectar: (main, poner) => { main.querySelector("thead").onclick = e => { const c = e.target.closest("button[data-col]")?.dataset.col; if (!c) return;
       poner({ campo: c, dir: c === campo ? (dir === "asc" ? "desc" : "asc") : (["fecha", "nota", "resenas"].includes(c) ? "desc" : "asc") }); estado.tandas = 1; pintar(); }; } };
 }
 function pintarTabla(lista, main) {
-  const T = tablaDiscos(lista, estado.tabla || { campo: "fecha", dir: "desc" }), vis = T.orden.slice(0, estado.tandas * FILAS_POR_TANDA), total = totalPerezoso();
+  const T = tablaDiscos(lista, estado.tabla || { campo: "fecha", dir: "desc" }), vis = aSalvo(T.orden), total = totalPerezoso();
   main.innerHTML = `<section class="semana" data-seccion="tabla"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: total ?? T.orden.length })}${RESTO_PENDIENTE && total == null ? "+" : ""}</span>${botonesVista()}</h2>
     ${T.html(vis)}
-    ${T.orden.length > vis.length ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}</section>`;
+    ${botonMas(vis.length, total)}</section>`;
   T.conectar(main, x => { estado.tabla = x; });
-  conectarMas();
-  const tabla = main.querySelector("table"); crecer(FILAS_POR_TANDA, T.orden, T.ordenar, T.filas, ds => anadirHTML(tabla, T.filas(ds)));
+  const tabla = main.querySelector("table"); listaLarga(T.orden, T.ordenar, ds => anadirHTML(tabla, T.filas(ds))); conectarMas();
 }
 
 const masEsperados = lista => ordenFama(lista.filter(d => d.fecha > HOY && d.portada)).slice(0, 12);
@@ -241,18 +249,17 @@ function pintarRanking(lista, main) {
   let { orden, titulo, meses } = ordenRanking(lista);
   const puesto = new Map(orden.map((d, i) => [d, i + 1])), T = VISTA === "tabla" && orden.length ? tablaDiscos(orden, estado.tablaMejor || { campo: "puesto", dir: "asc" }, puesto) : null;
   if (T) orden = T.orden;
-  const hasta = estado.tandas * DISCOS_POR_TANDA;      // como los demás listados: los 100 de golpe tardaban en salir el doble que cualquier otra pestaña
+  const filas = ds => { let h = ""; for (let i = 0; i < ds.length; i += 10) { const l = ds.slice(i, i + 10); h += trozo(l, () => l.map(d => filaRanking(d, puesto.get(d) - 1)).join(""), "li"); } return h; };      // los 100 de golpe tardaban en salir el doble que cualquier otra pestaña
   const r = DATOS.imprescindible || { nota: 8, resenas: 3 };
   main.innerHTML = `<section class="semana" data-seccion="ranking"><h2 class="barra-lista"><span>${esc(titulo)}</span><button class="abre-leyenda" aria-haspopup="dialog" aria-label="${esc(t("leyenda.abrir"))}" title="${esc(t("leyenda.abrir"))}"><i class="ico-i" aria-hidden="true">i</i></button>${botonesVista()}</h2>
     ${barraPeriodos(`${estado.periodo === "mes" ? `<label class="orden"><span class="sr">${t("mejores.mes")}</span><select id="mesRanking">${meses.slice().reverse().map(m =>
         `<option value="${m}"${m === estado.mesRanking ? " selected" : ""}>${esc(FMT.mesAnio.format(comoFecha(m + "-01")))}</option>`).join("")}</select></label>` : ""}
       <label class="con-resenas"><input type="checkbox" id="unoPorArtista"${estado.unoPorArtista ? " checked" : ""}> <span>${t("mejores.uno_por_artista")}</span></label>`)}
-    ${orden.length ? `${T ? T.html(orden.slice(0, hasta)) : `<ol class="ranking-lista">${orden.slice(0, hasta).map((d, i) => filaRanking(d, i)).join("")}</ol>`}${orden.length > hasta ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}` : `<p class="estado">${t("mejores.sin_discos")}</p>`}
+    ${orden.length ? `${T ? T.html(orden) : `<ol class="ranking-lista">${filas(orden)}</ol>`}` : `<p class="estado">${t("mejores.sin_discos")}</p>`}
     <p class="aviso">${t("mejores.top", { n: orden.length })} · ${t("mejores.orden")} ${t("mejores.imprescindible_def", { nota: nota1(r.nota), n: r.resenas })}</p></section>`;
   main.insertAdjacentHTML("beforeend", seccionTalDia());
-  const filas = T ? T.filas : ds => ds.map(d => filaRanking(d, puesto.get(d) - 1)).join(""), fila = main.querySelector(".ranking-lista, .tabla-discos");
   T?.conectar(main, x => { estado.tablaMejor = x; });
-  crecer(DISCOS_POR_TANDA, orden, () => orden, filas, ds => anadirHTML(fila, filas(ds))); conectarMas();
+  conectarMas();
   conectarPeriodos(main);
   const sel = main.querySelector("#mesRanking");
   if (sel) sel.onchange = () => { pasoFiltro(); estado.mesRanking = sel.value; mostrar(); };
@@ -343,14 +350,14 @@ function pintarUnaLista(main) {
   const puesto = new Map(l.d.map((d, i) => [d[2], i + 1])), veces = new Map(l.d.map(d => [d[2], d[3]]));
   let ds = [...new Set(l.d.map(d => POR_ID[d[2]]).filter(Boolean))]; if (!l.o && !suma) ds.sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha));      // sin puestos, los mejor valorados primero
   const fuera = l.d.filter(d => !POR_ID[d[2]]), foto = ordenFama(ds.filter(d => d.portada)), caras = l.o || suma ? ds.filter(d => d.portada) : foto;
-  const una = d => tarjeta(d, tamanosVista(), suma ? enCuantas(veces.get(d.id)) : l.o ? `<div class="t-sello">${t("listas.puesto", { n: puesto.get(d.id) })}</div>` : ""), filas = x => x.map(una).join(""), hasta = estado.tandas * DISCOS_POR_TANDA;
+  const una = d => tarjeta(d, tamanosVista(), suma ? enCuantas(veces.get(d.id)) : l.o ? `<div class="t-sello">${t("listas.puesto", { n: puesto.get(d.id) })}</div>` : "");
   main.innerHTML = cabeceraPagina({ seccion: "lista", tipo: t("listas.titulo", { anio }), nombre: tituloLista(), foto: caras.length ? mosaico(caras, "(min-width: 900px) 120px, 60px") : `<span class="mosaico m0">${logoMedio(l.c || l.m || "Σ")}</span>`, de: caras[0],
     texto: suma ? t("listas.suma_txt", { n: DATOS.mejores[anio].n_listas }) : `<b${LE()}>${esc(l.t)}</b>${l.g ? ` · ${esc(nombreFamilia(l.g))}` : ""}<br>${t(l.o ? "listas.con_puesto" : "listas.sin_puesto")}`,
     datos: [dato("discos", l.n), dato("cara_a", l.h), l.c && l.m && dato("medio", esc(l.m))],
     acciones: `<button class="b-compartir" data-compartir-lista>${t("ficha.compartir")}</button>` })
-    + (ds.length ? `<section class="semana" data-seccion="lista-discos"><h2><span>${t("artista.en_cara_a")}</span></h2><div class="rejilla" id="discosLista">${filas(ds.slice(0, hasta))}</div>${ds.length > hasta ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}</section>` : "")
+    + (ds.length ? `<section class="semana" data-seccion="lista-discos"><h2><span>${t("artista.en_cara_a")}</span></h2><div id="discosLista">${enTrozos(ds, false, una)}</div></section>` : "")
     + parte("lista-fuera", t(ds.length ? "listas.fuera" : "dato.discos"), fuera.length ? filasLista(fuera) : "");
-  const caja = $("#discosLista", main); if (caja) crecer(DISCOS_POR_TANDA, ds, () => ds, filas, x => anadirHTML(caja, filas(x))); conectarMas();
+  conectarMas();
   $("[data-compartir-lista]", main).onclick = () => compartir(tituloLista(), tituloLista(), location.href);
 }
 

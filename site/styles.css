@@ -49,7 +49,7 @@ button, input { font: inherit; color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* ---------- cabecera ---------- */
-.cab { position: sticky; top: 0; z-index: 10; background: var(--fondo-cab); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); padding: 10px var(--gutter) 0; transition: transform .22s ease; will-change: transform; padding-top: max(8px, env(safe-area-inset-top)); }
+.cab { position: sticky; top: 0; z-index: 10; background: var(--fondo-cab); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); padding: 10px var(--gutter) 0; transform: translateY(var(--sube, 0px)); will-change: transform; padding-top: max(8px, env(safe-area-inset-top)); }
 .cab-fila { display: flex; align-items: center; position: relative; flex-wrap: nowrap; gap: 12px; margin-bottom: 10px; }
 /* X25: en pantallas anchas la cabecera empieza en la misma línea izquierda que el contenido (main: 1280 px centrado) */
 @media (min-width: 1281px) { .cab { padding-inline: calc((100% - 1280px) / 2 + var(--gutter)); } }
@@ -268,10 +268,8 @@ dialog#ficha::backdrop { background: rgb(0 0 0 / .55); }
 /* la barra cabe en una línea en móvil */
 .orden { min-width: 0; }
 
-/* en móvil la cabecera se esconde al bajar y vuelve al subir: deja más sitio a las portadas */
-.cab.oculta { transform: translateY(-100%); }
-:is(.cab, .cab .cab-fila).al-momento { transition: none; }      /* al cambiar de pantalla la cabecera ya está en su sitio; solo se desliza al mover la página */
-@media (prefers-reduced-motion: reduce) { .cab { transition: none; } }
+/* en el móvil la fila del nombre se va al bajar y vuelve con el dedo al subir (mensaje 680): la mueve 08-arranque.js con --sube */
+.cab.oculta { --sube: -48px; }
 /* subgéneros sin discos con los filtros actuales: se atenúan */
 /* sin opacidad (bajaba el contraste del texto por debajo de AA): borde punteado y texto suave */
 .chip[data-vacio="1"] { opacity: 1; border-style: dashed; color: var(--tinta-suave); background: none; }
@@ -502,7 +500,7 @@ img.entera { object-fit: contain !important; background: var(--linea); }
 .tabla-discos .nota-caja { min-width: 30px; height: 24px; font-size: 13px; }
 
 /* ---- E11/E12: filtros rápidos de fecha a la vista y todos los años y meses en Filtros */
-.rapidos { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 4px 0 6px; }
+.rapidos { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 8px max(var(--gutter), calc((100% - 1280px) / 2 + var(--gutter))) 0; }      /* fuera de la cabecera: se va al bajar, fija ocupaba una fila más (mensaje 680) */
 .rapidos::-webkit-scrollbar { display: none; }
 .rapidos .chip { flex: none; white-space: nowrap; min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
 .anio-meses { margin-bottom: 10px; }
@@ -514,7 +512,7 @@ img.entera { object-fit: contain !important; background: var(--linea); }
 #contenido:has(.previa) #estado { display: none; }
 
 /* ---- U2/U3: filtros activos a la vista y nota mínima */
-.activos { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px 0 2px; }
+.activos { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 8px max(var(--gutter), calc((100% - 1280px) / 2 + var(--gutter))) 0; }
 .activos[hidden] { display: none; }
 .panel.contando .chip small { visibility: hidden; }
 .activos .activo { background: var(--tinta); color: var(--superficie); border-color: var(--tinta); }
@@ -607,10 +605,11 @@ dialog.leyenda .lista-badge { position: static; }
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
 .mas.menos-conocidos { margin-top: 12px; }
 /* mensaje 672: las listas siguen solas; mientras llega lo siguiente se ve una rueda, no un botón (con el teclado, sí) */
-#mas:not(:focus-visible) { border-color: transparent; background: none; color: transparent; pointer-events: none; position: relative; min-height: 60vh; width: 100%; }
-#mas:not(:focus-visible)::after { content: ""; position: absolute; top: 24px; left: 50%; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; border: 3px solid var(--linea); border-top-color: var(--acento); }
+#mas:not(:focus-visible) { border-color: transparent; background: none; color: transparent; pointer-events: none; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: max(60vh, var(--falta, 0px)); width: 100%; }
+#mas:not(:focus-visible)::after { content: ""; position: sticky; top: 45vh; flex: none; width: 24px; height: 24px; margin-top: 8px; border-radius: 50%; border: 3px solid var(--linea); border-top-color: var(--acento); }
 #mas.espera:not(:focus-visible)::after { animation: girar 1s linear infinite; }      /* solo cuando de verdad se está esperando */
 #mas, #mas ~ *, footer { overflow-anchor: none; }      /* lo nuevo entra por encima: si el navegador se agarra a esto, arrastra la página hacia abajo y no para de cargar */
+body:has(#mas) footer { visibility: hidden; }      /* mensaje 678: el pie es el final; si aún falta algo por bajar, no se enseña */
 @keyframes girar { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) { #mas::after { animation: none !important; } }
 
@@ -1064,15 +1063,22 @@ button.f-ins { cursor: pointer; }
 @media (max-width: 759px) {
   .cab { padding: 0; }
   .cab-fila { position: relative; z-index: 1; margin: 0; padding: max(8px, env(safe-area-inset-top)) var(--gutter) 8px; }
-  .cab > .activos, .cab > .pagina-barra { margin-inline: 0; padding-inline: var(--gutter); }
+  .cab > .pagina-barra { margin-inline: 0; padding-inline: var(--gutter); }
 }
 /* N9.597 (mensaje 507): en el móvil la cabecera era un tercio de la pantalla (252 px de 762). Dos filas: buscador, y géneros con las fechas en un desplegable; la vista, un solo botón */
-.vista-sel, .b-cuantos { display: none; }
+.vista-sel, .b-cuantos, .mandos { display: none; }
 @media (max-width: 759px) {
   .cab-generos { display: flex; align-items: center; padding-right: var(--gutter); }
   .cab-generos > .familias { flex: 1 1 auto; min-width: 0; margin: 0; padding-inline: var(--gutter) 0; }
-  .cab-generos > .rapidos { display: none; }
+  .rapidos { display: none; }
   .vistas-lista { display: none !important; }
+  .cab-generos > .mandos { flex: none; display: flex; margin-right: -10px; }
+  .con-mandos #contenido :is(.barra-lista > .b-n, .orden-vista, .vista-sel), .previa .vista-sel { display: none; }
+  .con-mandos #contenido :is([data-seccion="orden"], [data-seccion="resultados"], [data-seccion="tabla"]) > .barra-lista { display: none; }
+  .familias button[aria-selected="true"][data-n]::after { content: attr(data-n); margin-left: 6px; font-weight: 400; font-size: 13px; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+  .cab-fila { opacity: var(--se-ve, 1); }
+  .cab .volver .ico { display: block; margin: auto; }      /* con la letra del móvil al doble, la lupa bajaba 5 px */
+  @media (prefers-reduced-motion: no-preference) { .cab.sola { transition: transform .18s ease-out; } .cab.sola > .cab-fila { transition: opacity .18s; } }
   .vista-sel { color: var(--tinta); position: relative; width: 44px; height: 44px; border-radius: var(--r); display: grid; place-items: center; overflow: hidden; }      /* en iPhone el desplegable invisible sobresalía y la página se podía arrastrar de lado */
   .vista-sel select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
   .vista-sel .ico { width: 20px; height: 20px; }
@@ -1142,7 +1148,7 @@ button.f-ins { cursor: pointer; }
 #abrirFiltros .contador:not([hidden])::before { content: "· "; }
 @media (max-width: 759px) {
   #abrirBuscar { display: block; margin-left: auto; }
-  .cab-fila { gap: 0; min-height: 52px; box-sizing: border-box; padding-block: max(4px, env(safe-area-inset-top)) 4px !important; }
+  .cab-fila { gap: 0; min-height: 48px; box-sizing: border-box; padding-block: max(2px, env(safe-area-inset-top)) 2px !important; }
   .cab-fila > .buscar { display: none; }
   .marca { gap: 8px; }
   #abrirFiltros { width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; position: relative; }
@@ -1154,8 +1160,8 @@ button.f-ins { cursor: pointer; }
   .cab.buscando > .cab-fila > :is(.marca, #abrirBuscar, #abrirFiltros) { display: none; }
   .cab.buscando > .cab-fila > .buscar, .cab.buscando #cerrarBuscar { display: block; }
   .secciones button { font-size: 13px; padding-inline: 2px; flex: 1 1 auto; white-space: nowrap; }
-  .pagina-barra { gap: 6px; min-height: 52px; }
-  .cab > .pagina-barra:not([hidden]) { position: sticky; top: 0; z-index: 9; padding: 4px 8px; padding-top: max(4px, env(safe-area-inset-top)); background: color-mix(in srgb, var(--cab) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
+  .pagina-barra { gap: 6px; min-height: 48px; box-sizing: border-box; }
+  .cab > .pagina-barra:not([hidden]) { position: sticky; top: 0; z-index: 9; padding: 1px 8px; padding-top: max(1px, env(safe-area-inset-top)); background: color-mix(in srgb, var(--cab) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
   body:has(main.pagina-artista) { background: var(--fondo); }
   .artista-cab { margin-bottom: 0; }
   .a-izq:not(:has(> .a-foto)) { padding-top: 14px; }
@@ -1418,7 +1424,8 @@ select, button, input { font-family: var(--letra); }
 [data-estilo="escenario"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista, .carril) > .tarjeta { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; align-items: center; padding: 0 12px 0 0; border-radius: var(--radio); overflow: hidden; background: color-mix(in srgb, var(--tono, var(--superficie)) var(--tono-pct), var(--superficie)); --tinta-suave: var(--tinta); }
 [data-estilo="escenario"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista, .carril) .portada { border-radius: 0; box-shadow: none; }
 /* listas largas en trozos (02-portadas.js, N9.635): entre trozo y trozo, el mismo aire que entre filas; los que ya se han medido no se colocan ni se pintan mientras están lejos */
-.trozo + .trozo { margin-top: var(--aire-filas, 26px); }
+:is(.trozo, div.hueco) + :is(.trozo, div.hueco) { margin-top: var(--aire-filas, 26px); }
+.hueco { display: block; margin: 0; padding: 0; border: 0; visibility: hidden; }
 main.lista, main.tabla { --aire-filas: 0; }
 main.grande { --aire-filas: 28px; }
 @media (min-width: 1100px) { main.lista { --aire-filas: 26px; } }

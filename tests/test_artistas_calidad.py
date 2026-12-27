@@ -167,3 +167,15 @@ def test_calidad_validar(tmp_path, en_validar):             # 5.14 / 5.2 / N9.92
     assert V.calidad_artistas(c)["estado"] == "aviso"          # solo queda el 50 % de discos sin artista
     c.rutas = {"cache_artistas": str(ficheros["cache"]) + ".no_existe"}      # sin la caché de artistas (aunque haya una real en data/cache)
     assert V.calidad_artistas(c)["estado"] == "sin_datos"
+
+
+def test_una_discografia_a_cero_con_un_disco_en_musicbrainz_es_un_fallo(tmp_path):
+    """N9.690: Kesha tenía cero discos y uno suyo en la web."""
+    from scraper.validar.artistas import discografias_vacias
+    p = tmp_path / "artistas.json"
+    p.write_text(json.dumps({"A": {"nombre": "Kesha", "fecha_discografia": "2026-12-22", "rg_total": 0}, "B": {"nombre": "Wilco", "fecha_discografia": "2026-12-22", "rg_total": 9}}))
+    c = SimpleNamespace(rutas={"artistas": str(p)}, umb={}, hoy=HOY, discos=[{"fecha": "2026-12-01", "mbid": "r", "mbid_artistas": ["A"]}, {"fecha": "2026-12-01", "mbid": "s", "mbid_artistas": ["B"]}])
+    r = discografias_vacias(c)
+    assert (r["estado"], r["ejemplos"]) == ("fallo", ["Kesha"])
+    c.discos.pop(0)
+    assert discografias_vacias(c)["estado"] == "ok"
