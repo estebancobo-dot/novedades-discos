@@ -43,3 +43,11 @@ def test_canciones_la_mas_oida_primero_una_vez_por_artista_y_con_tope(tmp_path):
     assert ficheros_canciones(str(tmp_path), ds, 3, 1) == 2
     lee = lambda k: json.loads((tmp_path / f"data/canciones/{k}.json").read_text(encoding="utf-8"))
     assert lee("lov") == [["Love song", "b", "UNO"]] and lee("son") == [["Love song", "b", "UNO"]]
+
+
+def test_lo_mejor_sale_en_el_mismo_orden_lleguen_como_lleguen_los_discos():
+    """Dos discos empatados salían en el orden del fichero que llegase antes; ahora: puntos, fecha, escuchas y, al final, siempre el mismo."""
+    from scraper.web.comun import por_puntos
+    ds = [{"id": i, "puntos": p, "fecha": f, "fama": e} for i, p, f, e in
+          [("c", 5, "2026-01-01", 3), ("a", 5, "2026-01-01", 3), ("b", 5, "2026-01-01", 9), ("d", 5, "2026-02-01", 0), ("e", 7, "2025-01-01", None)]]
+    assert [x["id"] for x in por_puntos(ds)] == [x["id"] for x in por_puntos(ds[::-1])] == ["e", "d", "b", "a", "c"]

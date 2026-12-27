@@ -20,7 +20,9 @@ test('la portada, Géneros y los filtros no los cuentan; la fila «Próximos» s
   expect(await page.evaluate(() => [...document.querySelectorAll('#contenido [data-seccion]:not([data-seccion="proximos"]) [data-id]')].map(e => POR_ID[e.dataset.id].fecha).filter(f => f > HOY))).toEqual([]);
   if (Object.keys(base.futuros).some(f => f > hoy)) expect((await fechas(page)).length).toBeGreaterThan(0);
   expect(+(await page.locator('#actualizado').textContent()).match(/\d[\d.,]*/)[0].replace(/\D/g, '')).toBe(total);
-  expect(await page.evaluate(() => [...document.querySelectorAll('#meses [data-desde]')].map(b => b.dataset.desde).filter(d => d > HOY))).toEqual([]);
+  await page.locator('#abrirFiltros').click();
+  const enMeses = await page.evaluate(() => [...document.querySelectorAll('#meses [data-desde]')].map(b => [b.dataset.desde, HOY]));
+  expect(enMeses.length).toBeGreaterThan(12); expect(enMeses.filter(([d, h]) => d > h)).toEqual([]); await page.locator('#cerrarFiltros').click();
   await page.goto('./?generos=1'); await page.waitForSelector('.genero'); expect(+(await page.locator('[data-seccion="generos"] h2 span').last().textContent()).replace(/\D/g, '')).toBe(total);
   expect(+await page.locator('.genero[data-sub="thrash"]').getAttribute('data-n')).toBe(suman(base.cuentas['s-thrash'], hoy, base.futuros, 's-thrash'));
 });

@@ -300,7 +300,7 @@ function pintarArtista(lista, main) {
   html += parecidos() + (cargada ? parte("a-datos", t("artista.en_datos"), resumenArtista(ds, unico)) : "")
     + (redArtista(unico) ? parte("a-red", t("artista.en_la_red"), redArtista(unico)) : "")
     + parte("a-fuentes", t("ficha.fuentes"), otrasWebs(nombre, dzA) + (homonimos.length || info?.parecidos?.length ? `<p class="aviso">${t("artista.fuentes_txt")}${unico?.commons ? ` ${t("artista.foto_commons")} <a href="${esc(paginaCommons(unico.commons))}" target="_blank" rel="noopener">Wikimedia Commons</a>.` : ""}</p>` : "") + enlacesArtista(unico, avisar));      // al final, como el «Submit corrections» de AllMusic (N9.567)
-  main.innerHTML = html; pintarMeses();
+  main.innerHTML = html;
   ponerSaltos(main, homonimos.length > 1 ? [] : [["[data-seccion=artista-discos]", t("artista.en_cara_a")], ["[data-seccion=a-canciones]", t("ficha.canciones")], ["[data-seccion=a-bio]", t(unico?.bio ? "salto.bio" : "artista.sobre")],
     ["[data-seccion=a-miembros]", t("artista.miembros")], ["[data-seccion=a-parecidos]", t("salto.parecidos")]]);
   if (cargada) anunciar(main.querySelector(".vacio-disco") ? main.querySelector(".vacio-disco").textContent.trim() : t("artista.n_cara_a", { n: ds.length }) + (estado.discoQ || estado.discoTipo ? " · " + [...main.querySelectorAll("[data-disco-n]")].map(e => e.textContent).join(" + ") : ""));
@@ -326,7 +326,7 @@ function enlazarDiscografia(main) {
 }
 // La discografía entera (?dtipo=…) es su propia pantalla: «atrás» o el nombre vuelven al artista por donde iba
 function pintarEntera(html, nombre, main) {
-  main.innerHTML = `<div class="d-de"><h1 class="a-nombre" tabindex="-1"${LE()}><button class="enlace-filtro" data-ver-artista>${esc(nombre)}</button></h1></div>${html}`; pintarMeses();
+  main.innerHTML = `<div class="d-de"><h1 class="a-nombre" tabindex="-1"${LE()}><button class="enlace-filtro" data-ver-artista>${esc(nombre)}</button></h1></div>${html}`;
   $("[data-ver-artista]", main).onclick = () => { nuevoPaso(); Object.assign(estado, { discoTipo: "", discoQ: "", discografiaEntera: "" }); mostrar(); };
   if (!main.querySelector("[data-disco-n]")) return;
   anunciar(main.querySelector(".vacio-disco")?.textContent.trim() || `${t("artista.discografia")}: ${main.querySelector("[data-disco-n]").textContent}`);

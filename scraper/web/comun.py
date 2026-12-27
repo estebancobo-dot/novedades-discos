@@ -120,3 +120,8 @@ def _absoluta(u: str | None) -> str | None:
     if re.match(r"https?://", u):
         return u
     return URL_WEB + u if URL_WEB else None
+
+
+def por_puntos(ds: list[dict]) -> list[dict]:
+    """«Lo mejor»: por puntos; a igualdad, el más reciente, el más escuchado y, si aún empatan, siempre el mismo (`desempate`, site/js/03-listado.js)."""
+    return sorted(sorted(ds, key=lambda x: x["id"]), key=lambda x: (x.get("puntos") or 0, x["fecha"], x.get("fama") or 0), reverse=True)

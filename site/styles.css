@@ -1512,7 +1512,7 @@ main.pagina-artista h2 small { font: 400 14px/1 var(--letra); color: var(--tinta
 .parte > :is(.a-resumen, .f-datos) dt { font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--tinta-suave); margin: 0; }
 .parte > :is(.a-resumen, .f-datos) dd { margin: 0; font-size: 16px; font-weight: 500; overflow-wrap: anywhere; }
 .a-resumen dd small { display: block; font-weight: 400; font-size: 14px; color: var(--tinta-suave); }
-.lista-comas .enlace-filtro { display: inline-block; } .lista-comas > :not(:last-child)::after { content: ","; display: inline-block; margin-right: 6px; }
+.lista-comas > * { display: inline-block; } .lista-comas > :not(:last-child)::after { content: ","; display: inline-block; margin-right: 6px; }
 @media (min-width: 900px) { .parte > .a-resumen, .f-cuerpo .parte > .f-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; } }
 .parte > .a-linea { margin-top: 24px; } .a-linea .a-barras { height: 64px; }
 /* la discografía entera, en su propia pantalla */

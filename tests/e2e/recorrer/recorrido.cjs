@@ -17,7 +17,16 @@ const PANTALLAS = {
   proximos: () => '?orden=calendario', esperados: () => '?orden=calendario&prox=esperados', explorar: () => '?generos=1', sellos: () => '?generos=sellos',
   sello: d => '?sello=' + e(d.sello), buscar: () => '?q=love', por_nota: () => '?orden=nota', por_artista: () => '?orden=artista', pais: d => '?pais=' + d.pais,
   medio: d => '?medio=' + e(d.medio), nota_minima: () => '?nmin=8', con_criticas: () => '?resenas=1',
+  mi_musica: () => '?milista=1', mi_musica_vacia: () => '?milista=1',
   un_anio: d => `?desde=${d.anio}-01-01&hasta=${d.anio}-12-31`, semana: d => `?desde=${d.semana}&hasta=${d.hoy}`, artista: d => '?artista=' + e(d.artista),
+};
+
+// Lo que ya tendría guardado en su móvil quien abre la pantalla: discos en los tres estados, artistas y sellos
+const GUARDADO = {
+  mi_musica: d => ({
+    milista: Object.fromEntries(d.suyos.map((x, i) => [x.id, { a: x.artista, t: x.titulo, f: x.fecha, guardado: d.hoy, e: { [['luego', 'fav', 'escuchado'][i % 3]]: 1 } }])),
+    siguiendo: Object.fromEntries(d.suyos.map(x => [x.artista.toLowerCase(), x.artista])), sellos: { [d.sello.toLowerCase()]: d.sello },
+  }),
 };
 
 async function leerDatos(base, elegir) {
@@ -29,6 +38,7 @@ async function leerDatos(base, elegir) {
     hoy, semana: new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10), anio: 2025, familia: uno(Object.keys(general.familias)),
     genero: uno(generos), generos: [uno(generos), uno(generos)], sello: masDe(inicio.discos, d => d.sello), pais: masDe(inicio.discos, d => d.pais),
     medio: general.medios?.[0]?.id || '', artista: uno(conFicha).artista,
+    suyos: conFicha.filter(d => /^[a-z ]+$/i.test(d.artista)).slice(0, 9),
   };
 }
 
@@ -191,4 +201,4 @@ class Recorrido {
   }
 }
 
-module.exports = { Recorrido, PANTALLAS, LISTA_LISTA, leerDatos };
+module.exports = { GUARDADO, Recorrido, PANTALLAS, LISTA_LISTA, leerDatos };

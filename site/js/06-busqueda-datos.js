@@ -339,6 +339,7 @@ function pintarPanel() {
     }
   }
   html += `<div class="grupo"><h4>${t("panel.otros")}</h4><div class="chips">${chip(SIN_SUB, t("panel.sin_subgenero"), "")}</div></div>`;
+  pintarMeses();
   $("#subgeneros").innerHTML = html;
   filtrarSubs();
   $("#fDesde").value = estado.desde; $("#fHasta").value = estado.hasta; $("#fSello").value = estado.sello;
@@ -406,7 +407,8 @@ function anotarFallo(k) { FALLOS.add(k); if (VISTAS.actual) VISTAS.actual.ok = f
 const htmlFallo = (dato = "data-reintentar-carga") => `<div class="estado vacio-caja" data-seccion="fallo-carga"><p>${t("aviso.fallo")}</p><button class="chip" ${dato}>${t("estado.reintentar")}</button></div>`;
 function faltaPorFallo() {
   if (!FALLOS.size || estado.artista || (estado.generos && DATOS.cuentas)) return false;      // (el artista tiene su propio aviso)
-  if (enListas()) return ["", estado.lista && "-" + estado.lista].some(x => FALLOS.has(`listas-${estado.anio}${x}`));
+  if (enListas()) return ["", "-" + (estado.lista || claveSuma())].some(x => FALLOS.has(`listas-${estado.anio}${x}`));
+  if (estado.sello && FALLOS.has(urlSello(estado.sello))) return true;
   if (COMPLETO) return false;
   if (!sobraInicio() && (FALLOS.has("inicio") || (FALLOS.has("resto") && pideResto()))) return true;
   if (bastaBuscar() || bastaTop() || bastaMias()) return false;
