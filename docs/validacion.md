@@ -10,7 +10,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
 | clasificacion | 8 | 1 | 0 | 0 | 0 |
-| datos | 14 | 1 | 1 | 0 | 1 |
+| datos | 15 | 1 | 1 | 0 | 1 |
 | descubrimiento | 5 | 1 | 0 | 0 | 0 |
 | estudio | 1 | 0 | 0 | 0 | 0 |
 | fuentes | 16 | 1 | 0 | 0 | 0 |
@@ -22,9 +22,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | validacion | 3 | 0 | 0 | 0 | 0 |
 | web | 272 | 0 | 0 | 0 | 1 |
 
-**Total: 360 requisitos** · cumplen 348 · aviso 6 · no cumplen 1 · sin datos 0 · sin comprobación 5
+**Total: 361 requisitos** · cumplen 349 · aviso 6 · no cumplen 1 · sin datos 0 · sin comprobación 5
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 0, 🟡 0) · vigila 215 (🔴 1, 🟡 6) · info 4 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 0, 🟡 0) · vigila 216 (🔴 1, 🟡 6) · info 4 (🔴 0, 🟡 0)
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -34,15 +34,15 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **resenas_cobertura**: 9857 de 21997 discos publicados tienen reseña = 44.8 % (mínimo 30.0 %); tres o más: 11.8 %; por familia: blues 75.7 %; country 54.8 %; folk 52.6 %; hardrock 55.8 %; indiepop 37.9 %; metal 58.3 %; punkgarage 44.3 %; rock 44.0 %; synthdark 17.9 %; 9393 discos solo de radar = 42.7 % (máximo 40.0 %) — 44.8
+- 🔴 **resenas_cobertura**: 9857 de 21996 discos publicados tienen reseña = 44.8 % (mínimo 30.0 %); tres o más: 11.8 %; por familia: blues 75.7 %; country 54.8 %; folk 52.6 %; hardrock 55.8 %; indiepop 37.9 %; metal 58.3 %; punkgarage 44.3 %; rock 44.0 %; synthdark 17.9 %; 9392 discos solo de radar = 42.7 % (máximo 40.0 %) — 44.8
 - 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 67.6, '2025-02': 75.6, '2025-03': 67.5, '2025-04': 82.2, '2025-05': 61.7, '2025-06': 80.4, '2025-07': 68.8, '2025-08': 80.4, '2025-09': 75.8, '2025-10': 78.7, '2025-11': 73.3, '2026-01': 85.0, '2026-02': 86.2, '2026-03': 69.0, '2026-04': 80.0, '2026-05': 84.3, '2026-06': 68.6, '2026-07': 78.6, '2026-08': 88.9, '2026-09': 75.0, '2026-10': 74.1}, country {'2025-01': 64.1, '2025-02': 62.1, '2025-03': 56.0, '2025-04': 55.3, '2025-05': 59.5, '2025-06': 55.9, '2025-07': 61.3, '2025-08': 57.3, '2025-09': 58.8, '2025-10': 58.3, '2025-11': 65.9, '2025-12': 24.4, '2026-01': 50.0, '2026-02': 44.6, '2026-03': 50.8, '2026-04': 50.5, '2026-05': 52.5, '2026-06': 50.4, '2026-07': 50.0, '2026-08': 48.5, '2026-09': 61.9, '2026-10': 58.6}, folk {'2025-01': 56.6, '2025-02': 64.1, '2025-03': 47.7, '2025-04': 59.8, '2025-05': 57.8, '2025-06': 49.2, '2025-07': 47.1, '2025-08': 58.3, '2025-09': 65.6, '2025-10': 50.9, '2025-11': 43.7, '2025-12': 51.1, '2026-01': 43.0, '2026-02': 43.2, '2026-03': 54.9, '2026-04': 41.7, '2026-05': 54.0, '2026-06': 50.0, '2026-07': 53.8, '2026-08': 55.0, '2026-09': 61.1, '2026-10': 50.3}, hardrock {'2025-01': 62.3, '2025-02': 54.4, '2025-03': 64.2, '2025-04': 60.6, '2025-05': 58.7, '2025-06': 49.4, '2025-07': 58.7, '2025-08': 57.9, '2025-09': 63.9, '2025-10': 53.4, '2025-11': 60.9, '2025-12': 50.0, '2026-01': 58.3, '2026-02': 51.4, '2026-03': 72.3, '2026-04': 51.7, '2026-05': 74.7, '2026-06': 78.5, '2026-07': 50.0, '2026-08': 31.3, '2026-09': 50.4, '2026-10': 48.1}, indiepop {'2025-01': 31.0, '2025-02': 44.3, '2025-03': 40.2, '2025-04': 43.9, '2025-05': 46.2, '2025-06': 34.8, '2025-07': 43.2, '2025-08': 36.7, '2025-09': 42.3, '2025-10': 34.7, '2025-11': 37.6, '2025-12': 25.0, '2026-01': 35.3, '2026-02': 39.5, '2026-03': 41.5, '2026-04': 29.1, '2026-05': 39.7, '2026-06': 41.0, '2026-07': 42.3, '2026-08': 36.4, '2026-09': 39.1, '2026-10': 32.7}, metal {'2025-01': 63.7, '2025-02': 62.9, '2025-03': 58.3, '2025-04': 57.8, '2025-05': 57.6, '2025-06': 56.4, '2025-07': 59.9, '2025-08': 62.1, '2025-09': 56.6, '2025-10': 58.4, '2025-11': 58.8, '2025-12': 32.4, '2026-01': 55.6, '2026-02': 57.7, '2026-03': 62.8, '2026-04': 54.7, '2026-05': 56.6, '2026-06': 57.5, '2026-07': 58.7, '2026-08': 61.4, '2026-09': 60.7, '2026-10': 58.9}, punkgarage {'2025-01': 52.4, '2025-02': 51.2, '2025-03': 39.3, '2025-04': 45.1, '2025-05': 47.3, '2025-06': 40.6, '2025-07': 36.1, '2025-08': 46.5, '2025-09': 42.2, '2025-10': 35.2, '2025-11': 37.8, '2025-12': 28.9, '2026-01': 43.4, '2026-02': 47.9, '2026-03': 50.0, '2026-04': 50.0, '2026-05': 47.9, '2026-06': 48.9, '2026-07': 52.7, '2026-08': 51.2, '2026-09': 44.1, '2026-10': 40.8}, rock {'2025-01': 34.5, '2025-02': 46.5, '2025-03': 48.4, '2025-04': 50.3, '2025-05': 46.0, '2025-06': 44.1, '2025-07': 46.3, '2025-08': 45.0, '2025-09': 46.8, '2025-10': 42.8, '2025-11': 34.7, '2025-12': 25.6, '2026-01': 42.5, '2026-02': 41.7, '2026-03': 39.7, '2026-04': 35.1, '2026-05': 46.5, '2026-06': 50.8, '2026-07': 47.4, '2026-08': 53.8, '2026-09': 56.8, '2026-10': 49.4}
     - country 2025-12: 24.4 % (media de la familia 54 %)
-- 🟡 **titulos_de_noticia**: la web no los enseña y siguen en los datos: recopilatorios, bandas sonoras y EP según el título o la reseña, títulos en otro alfabeto y discos que nadie más confirma — 269
-    - Pale Jay – Low End Love Songs (Instrumentals)
+- 🟡 **titulos_de_noticia**: la web no los enseña y siguen en los datos: recopilatorios, bandas sonoras y EP según el título o la reseña, títulos en otro alfabeto y discos que nadie más confirma — 267
     - GUILD MERCHANT – キャップストーン
     - undersaken – 試合終了
     - crying chiyo – (=ዋωዋ=)
     - Botanique le système – 勝利
+    - Macroblank – 栄光の探求 lp
 - 🟡 **alias_dudosos**: 89 discos de alias dudosos revisados — 89
     - «R&B» → soul-blues: 10.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
     - «vaporwave» → synthwave: 20.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
@@ -87,7 +87,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**320 peticiones** sacadas del chat · cumplidas 218 · pendientes 75 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
+**334 peticiones** sacadas del chat · cumplidas 222 · pendientes 85 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
 
 | Petición | Mensaje | Qué pediste | Estado | Qué falta |
 |---|---:|---|---|---|
@@ -159,13 +159,23 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q309 | 642 | Saber en qué fase va y cómo funciona la descarga de portadas en alta calidad; revisarla desde cero y rediseñar | 🔴 pendiente | N9.681 |
 | Q310 | 651 | Que las portadas e imágenes se vean a calidad completa, sin perder nada, y tan rápido o más que en la web de a | 🔴 pendiente | N9.681 |
 | Q311 | 653 | Implementar y acabar todas las tareas de los bloques; no entiende qué se le pide de Deezer (contestado: nada;  | 🔴 pendiente | N9.675 |
-| Q314 | 667 | Acabar las tareas de los seis bloques; al bajar y subir muy rápido la pantalla parpadea (probarlo con todos lo | 🔴 pendiente | N9.683, N9.675 |
-| Q315 | 668 | Las imágenes tardan mucho en salir en todas las vistas, mucho peor que antes | 🔴 pendiente | N9.683 |
+| Q314 | 667 | Acabar las tareas de los seis bloques; al bajar y subir muy rápido la pantalla parpadea (probarlo con todos lo | 🔴 pendiente | N9.675 |
 | Q316 | 669 | Faltan muchos artistas sin foto | 🔴 pendiente | N9.684 |
-| Q317 | 670 | La página tarda en cargar, no es suave y al entrar se carga a cachos | 🔴 pendiente | N9.683 |
-| Q318 | 671 | La tira horizontal de imágenes tiene un movimiento muy raro | 🔴 pendiente | N9.683 |
-| Q319 | 672 | Fanzine con 2 discos por fila y no 3; las listas y la tabla sin botón de «ver más»; listas con márgenes y port | 🔴 pendiente | N9.683 |
-| Q320 | 675 | Quitar el límite de 5 meses por defecto; cerrar bien los seis bloques y los fallos y mejoras vistos hoy; la si | 🔴 pendiente | N9.685, N9.686 |
+| Q320 | 675 | Quitar el límite de 5 meses por defecto; cerrar bien los seis bloques y los fallos y mejoras vistos hoy; la si | 🔴 pendiente | N9.686 |
+| Q321 | 677 | Saber si se han pasado todas las pruebas completas de la web, cómo se ha medido y qué cubre el conjunto de pru | 🔴 pendiente | N9.687 |
+| Q322 | 678 | Que el final de una lista sea el final de verdad: hoy se llega abajo y luego aparecen discos que no se habían  | 🔴 pendiente | N9.688 |
+| Q323 | 680 | La cabecera sale muy brusca y es muy grande: unir en algo compacto el número de discos, los géneros y el tipo  | 🔴 pendiente | N9.689 |
+| Q324 | 682 | Los listados no pueden llamar a Deezer ni a ningún servidor de fuera que se atasque: el funcionamiento normal  | 🔴 pendiente | N9.691 |
+| Q325 | 685 | Publicar primero la cabecera y el final de las listas; después, analizar a fondo todo lo de Deezer (código, pr | 🔴 pendiente | N9.691 |
+| Q326 | 686 | Primero la portada en HD de Cover Art Archive, después las demás alternativas y Deezer la última; datos y fuen | 🔴 pendiente | N9.691, N9.692 |
+| Q327 | 688 | Que todo elemento de la web y del código esté modelado y normalizado, también las imágenes, con su origen y có | 🔴 pendiente | N9.692 |
+| Q328 | 689 | Sin dibujos ni arreglos provisionales en las portadas y sin llamar a Deezer; las fichas de disco y artista, in | 🔴 pendiente | N9.691, N9.692 |
+| Q329 | 690 | Buscar alternativas a Deezer en todo internet sin dejar información incompleta en la web; revisar el modelo de | 🔴 pendiente | N9.691, N9.692 |
+| Q330 | 693 | En todas las pantallas, vistas y fichas: revisar a qué enlaza cada una, preparar antes esos datos y fotos (tam | 🔴 pendiente | N9.691, N9.693 |
+| Q331 | 694 | Estado de los bloques, los fallos y todo lo escrito desde las 10:00; por qué los listados enseñan discos con f | 🔴 pendiente | N9.694 |
+| Q332 | 695 | Quitar los discos futuros de los listados como se propuso; acabar las tareas de los bloques que se puedan y la | 🔴 pendiente | N9.692, N9.694 |
+| Q333 | 696 | Quitar la fila fija de los listados y rehacer la cabecera con un uso moderno; que un disco se abra de una vez, | 🔴 pendiente | N9.696, N9.697, N9.698 |
+| Q334 | 699 | Una prueba automática de toda la web, con todas sus combinaciones de opciones y aspectos, para que los fallos  | 🔴 pendiente | N9.699 |
 | Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | ⚪ sin comprobar | — |
 | Q074 | 90 | Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens | ⚪ sin comprobar | — |
 | Q081 | 107 | Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado | ⚪ sin comprobar | — |
@@ -411,6 +421,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q302 | 631 | En las listas de lo mejor del año entran también los discos en otros idiomas y las mixtapes | 🟢 cumplida | — |
 | Q312 | 658 | La lista de géneros se queda como está (no se juntan vecinos); el rediseño de géneros le decepciona: no ha cam | 🟢 cumplida | — |
 | Q313 | 659 | Resolver los géneros y no parar | 🟢 cumplida | — |
+| Q315 | 668 | Las imágenes tardan mucho en salir en todas las vistas, mucho peor que antes | 🟢 cumplida | — |
+| Q317 | 670 | La página tarda en cargar, no es suave y al entrar se carga a cachos | 🟢 cumplida | — |
+| Q318 | 671 | La tira horizontal de imágenes tiene un movimiento muy raro | 🟢 cumplida | — |
+| Q319 | 672 | Fanzine con 2 discos por fila y no 3; las listas y la tabla sin botón de «ver más»; listas con márgenes y port | 🟢 cumplida | — |
 
 ## Acierto de la clasificación (muestra ciega revisada)
 
@@ -590,6 +604,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | J4 | Origen del artista | datos | bloquea | consolidar | 🟢 cumple |
 | J5 | Popularidad | datos | bloquea | consolidar | 🟢 cumple |
 | J6 | Discografía del artista | datos | bloquea | consolidar | 🟢 cumple |
+| J7 | Ningún artista con la discografía a cero si MusicBrainz tiene un disco suyo | datos | vigila | consolidar | 🟢 cumple |
 | K1 | Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica so | validacion | vigila | validar | 🟢 cumple |
 | K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | vigila | validar | 🟢 cumple |
 | K4 | Accesibilidad WCAG 2.1 AA | validacion | vigila | validar | 🟢 cumple |
@@ -771,7 +786,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X252 | N9.99: estados claros de la página del artista: sin origen ni año (lo dice), sin ficha en  | web | vigila | web | 🟢 cumple |
 | X253 | N9.99: los discos de la discografía que no tenemos enlazan a su ficha de MusicBrainz (rele | web | vigila | web | 🟢 cumple |
 | X270 | N9.102-4.3 (W3): al pasar de la lista a un artista o a otra sección y volver (con «Atrás»  | web | vigila | web | 🟢 cumple |
-| X271 | N9.102-4.2 (W2): las portadas solo salen de una lista cerrada de hosts (data/presupuesto_r | web | vigila | web | 🟢 cumple |
+| X271 | N9.102-4.2 (W2): las portadas solo salen de una lista cerrada de hosts (data/imagenes.yaml | web | vigila | web | 🟢 cumple |
 | X272 | N9.102-4.1 (W1): el presupuesto de rendimiento (primera pantalla, elementos del documento  | web | vigila | web | 🟢 cumple |
 | X150 | N9.101: la vista de lista añade a cada tarjeta el sello, el país y la frase de la mejor re | web | vigila | web | 🟢 cumple |
 | X151 | N9.101: la tabla tiene las columnas Reseñas y País (ordenables; reseñas de mayor a menor p | web | vigila | web | 🟢 cumple |
