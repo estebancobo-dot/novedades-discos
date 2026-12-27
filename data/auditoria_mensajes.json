@@ -1,12 +1,12 @@
 {
  "cuenta": {
-  "datos": 161,
-  "fallo": 17,
+  "datos": 164,
+  "fallo": 13,
   "navegador": 35,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 67
+  "pendiente": 68
  },
  "peticiones": [
   {
@@ -517,10 +517,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: aviso"
+    "R37 · ejecucion_sin_parar: ok (datos)"
    ]
   },
   {
@@ -631,9 +631,9 @@
     "R31",
     "R33"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "R37 · ejecucion_sin_parar: aviso",
+    "R37 · ejecucion_sin_parar: ok (datos)",
     "R31 · web_publicada: ok (datos)",
     "R33 · estudio_repetible: ok (datos)"
    ]
@@ -652,9 +652,9 @@
     "R33",
     "R36"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "R37 · ejecucion_sin_parar: aviso",
+    "R37 · ejecucion_sin_parar: ok (datos)",
     "R38 · modulos_con_prueba: ok (datos)",
     "R39 · rendimiento_movil: ok (datos)",
     "R12 · llm_sin_pago: ok (datos)",
@@ -707,10 +707,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: aviso"
+    "R37 · ejecucion_sin_parar: ok (datos)"
    ]
   },
   {
@@ -760,9 +760,9 @@
     "D1",
     "I3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "B1 · web:B1: pasa en el navegador",
+    "B1 · web:B1: falla",
     "J1 · cobertura_portadas: ok (datos)",
     "B4 · web:B4: pasa en el navegador",
     "C4 · web:C4: pasa en el navegador",
@@ -854,7 +854,7 @@
     "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
-    "R37 · ejecucion_sin_parar: aviso",
+    "R37 · ejecucion_sin_parar: ok (datos)",
     "K1 · capturas_al_dia: ok (datos)"
    ]
   },
@@ -3849,14 +3849,13 @@
     "X82",
     "D3"
    ],
-   "nivel": "pendiente",
+   "nivel": "fallo",
    "detalle": [
-    "X62 · web:X62: pasa en el navegador",
+    "X62 · web:X62: falla",
     "X24 · web:X24: pasa en el navegador",
     "X31 · web:X31: pasa en el navegador",
     "X82 · web:X82: pasa en el navegador",
-    "D3 · web:D3: pasa en el navegador",
-    "faltan N9.644"
+    "D3 · web:D3: pasa en el navegador"
    ]
   },
   {
@@ -3918,9 +3917,10 @@
    "requisitos": [
     "R37"
    ],
-   "nivel": "fallo",
+   "nivel": "pendiente",
    "detalle": [
-    "R37 · ejecucion_sin_parar: aviso"
+    "R37 · ejecucion_sin_parar: ok (datos)",
+    "faltan N9.644, N9.649"
    ]
   },
   {
@@ -3931,9 +3931,10 @@
    "requisitos": [
     "R37"
    ],
-   "nivel": "fallo",
+   "nivel": "pendiente",
    "detalle": [
-    "R37 · ejecucion_sin_parar: aviso"
+    "R37 · ejecucion_sin_parar: ok (datos)",
+    "faltan N9.644, N9.649, N0.27, N9.596"
    ]
   },
   {

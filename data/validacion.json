@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-27T04:40:56+00:00",
+ "fecha": "2026-12-27T04:47:57+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -33,9 +33,9 @@
    "ok": 3
   },
   "procesos": {
-   "ok": 17,
+   "ok": 18,
    "sin_comprobar": 2,
-   "aviso": 4,
+   "aviso": 3,
    "fallo": 1
   },
   "publicacion": {
@@ -46,10 +46,12 @@
    "aviso": 1
   },
   "validacion": {
-   "ok": 3
+   "ok": 2,
+   "fallo": 1
   },
   "web": {
-   "ok": 272,
+   "ok": 270,
+   "fallo": 2,
    "sin_comprobar": 1
   }
  },
@@ -188,7 +190,7 @@
    "severidad": "vigila",
    "fase_duena": "clasificar",
    "tarea": "N9.676",
-   "rojo_seguidas": 1
+   "rojo_seguidas": 2
   },
   "R14": {
    "estado": "ok",
@@ -315,7 +317,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 47
+   "rojo_seguidas": 48
   },
   "R27": {
    "estado": "ok",
@@ -421,7 +423,7 @@
    "fase_duena": "orquestacion"
   },
   "R37": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Persistencia, tolerancia a fallos y reanudar. El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación",
    "comprobaciones": [
@@ -629,14 +631,15 @@
    "fase_duena": "web"
   },
   "B1": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Portada real, cuadrada, protagonista",
    "comprobaciones": [
     "web:B1"
    ],
    "severidad": "bloquea",
-   "fase_duena": "web"
+   "fase_duena": "web",
+   "rojo_seguidas": 1
   },
   "B2": {
    "estado": "ok",
@@ -1264,14 +1267,15 @@
    "fase_duena": "validar"
   },
   "K2": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "validacion",
    "texto": "Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visibles, nota visible si existe, sin cuadros de color",
    "comprobaciones": [
     "web:contenido"
    ],
    "severidad": "vigila",
-   "fase_duena": "validar"
+   "fase_duena": "validar",
+   "rojo_seguidas": 1
   },
   "K4": {
    "estado": "ok",
@@ -2378,14 +2382,15 @@
    "fase_duena": "web"
   },
   "X62": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "La ficha de un disco sin reseñas lo dice en una línea de la cabecera y no tiene parte de crítica; ninguna parte sale vacía, hay el mismo aire entre todas y los botones anterior/siguiente no tienen borde doble",
    "comprobaciones": [
     "web:X62"
    ],
    "severidad": "vigila",
-   "fase_duena": "web"
+   "fase_duena": "web",
+   "rojo_seguidas": 1
   },
   "X64": {
    "estado": "ok",
@@ -3331,7 +3336,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion",
-   "rojo_seguidas": 1
+   "rojo_seguidas": 2
   },
   "X280": {
    "estado": "ok",
@@ -5029,17 +5034,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 96,
-   "detalle": "Lighthouse móvil 96 (mínimo 90) · 2026-12-26 · LCP 2.8 s · bloqueo 60 ms · 1072 elementos",
+   "valor": 97,
+   "detalle": "Lighthouse móvil 97 (mínimo 90) · 2026-12-27 · LCP 2.6 s · bloqueo 60 ms · 1072 elementos",
    "ejemplos": [
-    "fecha: 2026-12-26",
+    "fecha: 2026-12-27",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.8 s",
+    "lcp: 2.6 s",
     "tbt: 60 ms",
     "cls: 0",
-    "fcp: 1.0 s",
+    "fcp: 0.9 s",
     "elementos: 1072",
-    "peso: Total size was 1,337 KiB"
+    "peso: Total size was 958 KiB"
    ]
   },
   "web_publicada": {
@@ -5065,7 +5070,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 1,
+   "valor": 0,
    "detalle": "días desde las capturas (máximo 8)",
    "ejemplos": []
   },
@@ -5115,12 +5120,10 @@
    "ejemplos": []
   },
   "ejecucion_sin_parar": {
-   "estado": "aviso",
-   "valor": "a medias",
-   "detalle": "la ejecución del 2026-12-27T00:51 sigue a medias (sin terminar); la diaria la continúa",
-   "ejemplos": [
-    "validar: en_curso"
-   ]
+   "estado": "ok",
+   "valor": "terminada",
+   "detalle": "la última ejecución terminó",
+   "ejemplos": []
   },
   "llm_sin_pago": {
    "estado": "ok",
@@ -5204,9 +5207,11 @@
  "fases": {
   "W1": {
    "total": 20,
-   "ok": 20,
-   "faltan": [],
-   "lista": true
+   "ok": 19,
+   "faltan": [
+    "B1"
+   ],
+   "lista": false
   },
   "W2": {
    "total": 20,
@@ -5276,9 +5281,11 @@
   },
   "W13": {
    "total": 10,
-   "ok": 10,
-   "faltan": [],
-   "lista": true
+   "ok": 9,
+   "faltan": [
+    "X62"
+   ],
+   "lista": false
   },
   "W14": {
    "total": 19,
@@ -5366,19 +5373,20 @@
   }
  },
  "totales": {
-  "ok": 341,
-  "aviso": 10,
-  "fallo": 3,
+  "ok": 339,
+  "aviso": 9,
+  "fallo": 6,
   "sin_comprobar": 5
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 141
+   "ok": 140,
+   "fallo": 1
   },
   "vigila": {
-   "ok": 200,
-   "aviso": 10,
-   "fallo": 3,
+   "ok": 199,
+   "aviso": 9,
+   "fallo": 5,
    "sin_comprobar": 1
   },
   "info": {
@@ -5387,8 +5395,8 @@
  },
  "peticiones": {
   "total": 313,
-  "cumplida": 196,
-  "pendiente": 90,
+  "cumplida": 199,
+  "pendiente": 87,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -5636,10 +5644,8 @@
     "id": "Q034",
     "mensaje": 25,
     "pide": "Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q035",
@@ -5689,19 +5695,15 @@
     "id": "Q041",
     "mensaje": 42,
     "pide": "Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q042",
     "mensaje": 43,
     "pide": "Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q043",
@@ -5723,10 +5725,8 @@
     "id": "Q045",
     "mensaje": 49,
     "pide": "Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q046",
@@ -5748,8 +5748,10 @@
     "id": "Q048",
     "mensaje": 55,
     "pide": "Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "B1"
+    ]
    },
    {
     "id": "Q049",
@@ -5790,8 +5792,7 @@
     "pide": "Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada",
     "estado": "pendiente",
     "faltan": [
-     "P4",
-     "R37"
+     "P4"
     ]
    },
    {
@@ -7322,6 +7323,7 @@
     "pide": "Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos opcionales y pestañas; qué enseña cada vista; listas de fin de año por género y crítico; y sellos con logotipo y más datos",
     "estado": "pendiente",
     "faltan": [
+     "X62",
      "N9.644"
     ]
    },
@@ -7354,7 +7356,6 @@
     "pide": "Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web",
     "estado": "pendiente",
     "faltan": [
-     "R37",
      "N9.644",
      "N9.649"
     ]
@@ -7365,7 +7366,6 @@
     "pide": "Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se pueda",
     "estado": "pendiente",
     "faltan": [
-     "R37",
      "N9.644",
      "N9.649",
      "N0.27",
