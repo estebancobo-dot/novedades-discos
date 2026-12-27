@@ -16,7 +16,7 @@ const RAIZ = path.resolve(args[0] && !args[0].startsWith('--') ? args[0] : path.
 const MOTOR = opt('--motor', 'chromium'), CDP = MOTOR === 'chromium';
 const URL_EXTERNA = opt('--url', null), REAL = !!opt('--real', false), VECES = +opt('--veces', 3), SALIDA = opt('--json', null);
 // N9.102-4.2 (W2): servidores de fotos permitidos («.» delante = todo el dominio), los mismos que usa la web
-const HOSTS_OK = JSON.parse(fs.readFileSync(path.join(__dirname, '../../site/js/00b-imagenes.js'), 'utf8').match(/HOSTS_IMAGEN = (\[[^\]]*\])/)[1]);
+const HOSTS_OK = JSON.parse(fs.readFileSync(path.join(__dirname, '../../site/js/00b-imagenes.js'), 'utf8').match(/HOSTS_IMAGEN\s*=\s*(\[[^\]]*\])/)[1]);
 const hostOk = u => { try { const h = new URL(u).hostname.toLowerCase(); return HOSTS_OK.some(x => x.startsWith('.') ? h.endsWith(x) : h === x); } catch (e) { return false; } };
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml' };
 // perfil de red de las portadas (4G de Lighthouse): 9 Mbit/s y 100 ms de ida y vuelta
