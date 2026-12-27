@@ -416,14 +416,16 @@ function moverCab(sube, sola) {
   CAB.el.style.setProperty("--sube", -sube + "px"); CAB.el.style.setProperty("--se-ve", CAB.alto ? 1 - sube / CAB.alto : 1);
 }
 (() => {
-  let pendiente = false, quieta;
-  const parar = () => { if (CAB.sube > 0 && CAB.sube < CAB.alto && scrollY > CAB.alto) moverCab(CAB.sube > CAB.alto / 2 ? CAB.alto : 0, true); };      // a medias no se queda: acaba de salir o de irse
+  let pendiente = false, quieta, dedo = false, baja = false;
+  const parar = () => { if (!dedo && CAB.sube > 0 && CAB.sube < CAB.alto && scrollY > CAB.alto) moverCab(baja ? CAB.alto : 0, true); };      // al soltar no se queda a medias: acaba lo que iba haciendo (con el dedo puesto, quieta)
+  const espera = () => { clearTimeout(quieta); quieta = setTimeout(parar, 140); };
+  addEventListener("touchstart", () => { dedo = true; }, { passive: true });
+  for (const fin of ["touchend", "touchcancel"]) addEventListener(fin, e => { dedo = !!e.touches?.length; espera(); }, { passive: true });
   addEventListener("scroll", () => {
-    clearTimeout(quieta); quieta = setTimeout(parar, 140);
-    if (pendiente) return; pendiente = true;
+    espera(); if (pendiente) return; pendiente = true;
     requestAnimationFrame(() => { pendiente = false;
       const y = Math.max(0, scrollY), d = y - CAB.y; CAB.y = y;
-      if (!CAB.alto || !d) return;
+      if (!CAB.alto || !d) return; baja = d > 0;
       const sube = Math.min(Math.max(0, Math.min(CAB.alto, CAB.sube + d)), y); if (sube !== CAB.sube) moverCab(sube);
     });
   }, { passive: true });

@@ -237,12 +237,12 @@ function anadirHTML(main, html) { main.append(plantilla(html)); }
 // N9.635 (mensajes 534 y 542): UNA reserva de fotos para toda la web. La foto se baja antes de llegar a ella: primero las que se ven, luego las que vienen al bajar (las que ya están
 // escritas y las del trozo siguiente de la lista), después las que se han dejado atrás y, con el móvil parado, las primeras de las otras pestañas. Siempre la misma foto que se
 // va a enseñar (mismo `srcset` y `sizes`, no otra más pequeña). Sustituye al vigilante de «3.000 px antes», que al bajar deprisa se quedaba corto, y a los `new Image()` sueltos.
-const FOTOS_A_LA_VEZ = 24, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto antes del final se añade el trozo siguiente
+const FOTOS_A_LA_VEZ = 24, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto antes del final se añade el trozo siguiente.
 // Cuántas fotos por delante: al abrir, desde que se empieza a bajar y con mala conexión (solo al bajar). Con el dedo sin parar pasan de 50 a 75 por segundo: con 120 por delante y 20
 // a la vez, a los 8 segundos faltaba la mitad (N9.637, mensaje 546: Country, todos los años)
 const RESERVA = { quieto: 90, bajando: 360, lenta: 12 };
 let ABIERTA = false;
-const FOTOS = { listas: new Map(), enCurso: new Set(), cola: [], de: "", tanda: 0, tic: 0, movida: false, otras: false };
+const FOTOS = { ritmo: 0, listas: new Map(), enCurso: new Set(), cola: [], de: "", tanda: 0, tic: 0, movida: false, otras: false };
 const alVagar = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
 const revisarFotos = () => { FOTOS.tic ||= alVagar(() => { FOTOS.tic = 0; pedirFotos(); }); };
 function enCurso(img) {
@@ -287,14 +287,15 @@ function pedirFotos() {
       const l = (FOTOS.tanda - estado.tandas - 1) * discosPorTanda() < faltan ? v.lista.fotos(FOTOS.tanda) : null; if (!l) break;
       FOTOS.tanda++; FOTOS.cola = l;
     }
-    const m = $("#mas[data-resto]"); if (m && FOTOS.movida && !lenta && faltaPortada() && (FOTOS.tanda - estado.tandas - 1) * discosPorTanda() < faltan) traerAntes(m);
+    const m = $("#mas[data-resto]"); if (m && FOTOS.movida && !lenta && faltaPortada() && (FOTOS.tanda - estado.tandas) * innerHeight / 2 < Math.max(MARGEN_LISTA, FOTOS.ritmo * 1500)) traerAntes(m);      // lo preparado se acaba en segundo y medio a este paso (una semana ocupa media pantalla)
   }
   if (lenta) return;
   for (let i = a - 1; i >= 0; i--) { if (!libre()) return; pedir(imgs[i]); }
   if (!FOTOS.otras) { FOTOS.otras = true; fotosDeOtrasPestanas().then(l => { FOTOS.otras = l; revisarFotos(); }); }
   else while (FOTOS.otras.length) { if (!libre()) return; prepararFoto(FOTOS.otras.shift()); }
 }
-addEventListener("scroll", () => { FOTOS.movida = true; rellenar(); revisarFotos(); }, { passive: true, capture: true });
+let PASO = [0, 0];      // para saber a qué paso se baja (px por ms)
+addEventListener("scroll", () => { FOTOS.movida = true; const t = performance.now(), dt = t - PASO[0]; if (dt > 30) { FOTOS.ritmo = dt < 500 ? Math.abs(scrollY - PASO[1]) / dt : 0; PASO = [t, scrollY]; } rellenar(); revisarFotos(); }, { passive: true, capture: true });
 document.addEventListener("visibilitychange", revisarFotos); { const ya = () => { ABIERTA = true; revisarFotos(); }; addEventListener("load", ya); setTimeout(ya, 2500); }      // con tope: una sola foto lenta de otra web retenía el «load» más de 9 s
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") revisarFotos(); }, true);      // (en `document`: el «load» de una foto no llega a `window`)
 for (const d of [$("#contenido"), $("#ficha")]) new MutationObserver(revisarFotos).observe(d, { childList: true, subtree: true });
