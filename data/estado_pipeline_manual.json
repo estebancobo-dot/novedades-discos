@@ -2003,10 +2003,30 @@
    "desviacion_pct": -19.6
   },
   "referencias": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-27T21:05:00+00:00",
-   "segundos": 0,
-   "estimado_seg": 94
+   "segundos": 8,
+   "estimado_seg": 94,
+   "fin": "2026-12-27T21:05:11+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -91.5,
+   "servicios": {
+    "metacritic.com": {
+     "red": 0,
+     "cache": 3,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "api.listenbrainz.org": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    }
+   },
+   "peticiones": 0
   }
  },
  "ejecucion": {
@@ -3277,7 +3297,7 @@
   },
   "api.listenbrainz.org": {
    "red": 1,
-   "cache": 0,
+   "cache": 1,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
@@ -3305,7 +3325,14 @@
    "no_hallados": 1,
    "hallados": 6,
    "bytes": 1824436
+  },
+  "metacritic.com": {
+   "red": 0,
+   "cache": 3,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
   }
  },
- "renovada": "2026-12-27T21:04:57+00:00"
+ "renovada": "2026-12-27T21:05:11+00:00"
 }
