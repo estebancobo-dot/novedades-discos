@@ -41,6 +41,8 @@ def test_la_imagen_de_la_resena_es_la_portada_si_la_pagina_lo_dice_o_es_cuadrada
     assert portada_de_pagina(pag("https://f.com/phoenix.jpg", "", 1200, 1200), "The End of the World") == "https://f.com/phoenix.jpg"
     for url, alt, w, h in (("https://f.com/band.jpg", "Will Graefe", 1200, 633), ("https://f.com/site-logo.png", "", 512, 512), ("https://f.com/mini.jpg", "", 150, 150)):
         assert portada_de_pagina(pag(url, alt, w, h), "Otro Disco") is None
+    assert portada_de_pagina(pag("https://f.com/x.jpg", "", "auto", "300px"), "Otro Disco") is None
+    assert portada_de_pagina(pag("https://f.com/banda.jpg", "", 1200, 630) + pag("https://f.com/banda.jpg", "", 600, 600), "Otro Disco") is None      # la medida es la de la primera
 
 
 def test_la_nota_que_trajo_el_agregador_se_corrige_y_la_de_la_revista_no():
