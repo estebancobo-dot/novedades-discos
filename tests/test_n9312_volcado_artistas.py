@@ -138,11 +138,18 @@ def test_artistas_no_consulta_musicbrainz_para_los_que_estan_en_el_indice(indice
     assert cache[A1]["rg_total"] == cache[A1]["rg_leidos"] == 2 and "truncada" not in cache[A1]
     # N9.538: fichas viejas y discografías de una sola página se rehacen todas de la copia aunque el tope de peticiones ya esté gastado
     for e in cache.values():
-        e.pop("wd_visto"), e.pop("rg_total"), e.update(discografia=[])
+        e.pop("wd_visto"), e.pop("rg_total"), e.pop("copia_discografia"), e.update(discografia=[])
     json.dump(cache, open(tmp_path / "artistas.json", "w"))
     artistas._discografias({**c, "wd_max_por_ejecucion": 0}, R, discos, Nav())
     cache = json.load(open(tmp_path / "artistas.json"))
     assert Nav.llamadas == [] and all(e["wd_visto"] == artistas_ficha.VERSION_FICHA and "rg_total" in e and e["discografia"] for e in cache.values())
+    # N9.690: leída hoy de una copia anterior y a cero (Beastie Boys): con otra copia se relee, sin esperar los 60 días y sin preguntar
+    for e in cache.values():
+        e.update(discografia=[], rg_total=0, rg_leidos=0, copia_discografia="20000101-000000")
+    json.dump(cache, open(tmp_path / "artistas.json", "w"))
+    artistas._discografias(c, R, discos, Nav())
+    cache = json.load(open(tmp_path / "artistas.json"))
+    assert Nav.llamadas == [] and all(e["discografia"] and e["copia_discografia"] > "2026" for e in cache.values())
 
 
 def test_la_recogida_toma_el_artista_de_la_copia_sin_preguntar(indice, tmp_path):

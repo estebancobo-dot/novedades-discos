@@ -2,9 +2,9 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**33 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 703 hechas, 106 unidas a otra y 159 descartadas.
+**34 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 703 hechas, 106 unidas a otra y 159 descartadas.
 
-## 0. Ciclo de datos: análisis antes de seguir (12)
+## 0. Ciclo de datos: análisis antes de seguir (13)
 
 1. **N9.652** · en curso — El radar de Deezer solo mira a los 6.000 primeros artistas por orden alfabético (hasta la K) de 13.432: se recorta la lista antes de poner delante a los que hace más que no se miran (scraper/radar.py, `nombres[:maximo]`). Además, en la carga corta solo acepta discos de los últimos 21 días, pero la vuelta completa a los artistas tarda más: lo que salga entre dos visitas se pierde. Encontrado el 24-dic leyendo el código y comprobado con data/cache/radar_deezer.json (las dos últimas lecturas, 22 y 23-dic, preguntaron por artistas de la A a la F)
    - Se comprueba: Prueba con más artistas que el tope: en cargas seguidas se pregunta por todos, y un disco salido entre dos visitas entra. Tras una carga en GitHub, artistas de todas las letras en radar_deezer.json, y cuántos discos nuevos da
@@ -32,6 +32,8 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: `tests/e2e/gestos.cjs` («el final es el final», 4 estilos × 4 vistas) en verde en Pruebas y en la web publicada
 33. **N9.689** — Mensaje 680 (27-dic): la cabecera del móvil salía de golpe (97 px con subir 8) y ocupaba tres filas con la del número y la vista. Ahora número de discos, géneros, orden y vista van en una sola fila, la única que se queda fija (45 px); la del nombre, la lupa y los filtros se va y vuelve pegada al dedo. Las fechas (ordenador y tableta) y los filtros puestos salen de lo fijo. Primer disco de un género: de 207 a 143 px; con filtros, de 259 a 195
    - Se comprueba: tests/e2e/pantallas/listados.spec.cjs («vuelve pegada al dedo» y «el primer disco empieza arriba», topes nuevos) en verde en Pruebas y sobre la web publicada; medida la publicada en las 10 pantallas, 4 estilos, español e inglés
+34. **N9.690** — Datos de artista equivocados o vacíos, encontrados el 27-dic al revisar las fotos nuevas. 1) 1.137 artistas con la discografía a cero (Beastie Boys, My Chemical Romance, Mike Oldfield); 120 tienen un disco nuestro que está en MusicBrainz, así que es imposible. Se leyeron el 22 y el 23-dic y no se releían en 60 días: ahora, con cada copia semanal nueva, que no cuesta peticiones. 2) 1.804 discos unidos a un artista solo por llamarse igual; en una muestra de 48 con biografía, unos 5 artistas son otro (Isis, Mecano, Suspiria). Ahora se compara la discografía de MusicBrainz con la de quien firma el disco en Deezer y, si no comparten ninguno, no se unen. Medido: con 4.924 artistas seguros se equivoca en el 0,4 %. Probado y descartado: separar por género (de 37 avisos, 36 falsos). Quedan sin prueba posible los que tienen menos de tres discos en alguna de las dos webs o ninguno en Deezer (Elan, el dúo de Norwich, sale con la ficha de un grupo eslovaco; Kyle Harvey, con la de un rapero)
+   - Se comprueba: tests/test_artistas_deezer.py y tests/test_n9312_volcado_artistas.py; tras una carga, Beastie Boys con sus discos en la web publicada, 0,2 % como mucho de discografías vacías imposibles, e Isis («Stardust Remains») y Mecano («Polis 1») sin la ficha del otro grupo
 
 ## 1. Fotos y rapidez en todas las pantallas (7)
 
