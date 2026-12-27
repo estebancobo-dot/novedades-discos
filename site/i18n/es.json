@@ -109,7 +109,6 @@
     "one": "Ver 1 disco menos conocido",
     "other": "Ver {n} discos menos conocidos"
   },
-  "inicio.semanas_anteriores": "Ver semanas anteriores",
   "cal.dia": {
     "one": "{dia}: {n} disco",
     "other": "{dia}: {n} discos"

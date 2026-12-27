@@ -572,6 +572,7 @@ dialog#ficha .f-barra .f-nav button { height: 44px; background: none; color: var
 @media (max-width: 559px) {
   dialog#ficha { margin: 0; width: 100vw; height: 100dvh; max-height: none; border-radius: 0; inset: 0; }
   dialog#ficha::backdrop { background: var(--fondo); }
+  body:has(> #ficha[open]) #contenido { content-visibility: hidden; }      /* la ficha tapa la pantalla: la lista de debajo guarda su alto (mostrarFicha) y no se repasa al abrir ni al cerrar; era la mitad de lo que tardaba */
   dialog#ficha .f-cuerpo { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }      /* N9.636: el menú de abajo también se ve en el disco */
 }
 @media (min-width: 560px) { .secciones.en-ficha { display: none; } }
@@ -1425,7 +1426,10 @@ select, button, input { font-family: var(--letra); }
 [data-estilo="escenario"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista, .carril) .portada { border-radius: 0; box-shadow: none; }
 /* listas largas en trozos (02-portadas.js, N9.635): entre trozo y trozo, el mismo aire que entre filas; los que ya se han medido no se colocan ni se pintan mientras están lejos */
 :is(.trozo, div.hueco) + :is(.trozo, div.hueco) { margin-top: var(--aire-filas, 26px); }
+[data-sin-letra] { --titulos: system-ui, sans-serif !important; --letra: system-ui, sans-serif !important; --cita: Georgia, serif !important; }      /* la letra del estilo elegido aún se está bajando */
 .hueco { display: block; margin: 0; padding: 0; border: 0; visibility: hidden; }
+.semana:is(.hueco, .semana-falta) { visibility: visible; overflow: hidden; }      /* la portada: el título de cada semana está siempre; sus discos, al llegar */
+.semana:is(.hueco, .semana-falta)::after { content: ""; display: block; height: min(42vw, 200px); margin-top: 12px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--tinta) 9%, var(--fondo)) 0 min(42vw, 200px), transparent 0 calc(min(42vw, 200px) + 14px)); }
 main.lista, main.tabla { --aire-filas: 0; }
 main.grande { --aire-filas: 28px; }
 @media (min-width: 1100px) { main.lista { --aire-filas: 26px; } }

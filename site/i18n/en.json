@@ -109,7 +109,6 @@
     "one": "Show 1 lesser-known album",
     "other": "Show {n} lesser-known albums"
   },
-  "inicio.semanas_anteriores": "Show earlier weeks",
   "cal.dia": {
     "one": "{dia}: {n} album",
     "other": "{dia}: {n} albums"

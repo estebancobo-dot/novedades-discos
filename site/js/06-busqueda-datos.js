@@ -562,7 +562,7 @@ function aniosNecesarios() {
   if ((INICIO_PENDIENTE || (RESTO_PENDIENTE && estado.desde < DATOS.desde_primera)) && soloGeneros() && estado.desde) return todos.filter(a => a >= estado.desde.slice(0, 4) && a <= (estado.hasta || "9999").slice(0, 4));      // N9.115: sin el índice de inicio entero, el género sale de sus ficheros
   if (estado.generos || estado.artista || estado.q || estado.sello || estado.milista) return todos;          // buscar: en todos los años
   if (estado.orden === "mejor") return todos.filter(a => a === String(estado.anio));
-  if ((estado.desde && estado.desde >= DATOS.desde_inicio) || (!estado.desde && (estado.orden === "calendario" || (enPortada() && VISTA !== "tabla")))) return [];      // (la portada baja sus semanas al llegar a ellas: traerSemanas)
+  if ((estado.desde && estado.desde >= DATOS.desde_inicio) || (!estado.desde && (estado.orden === "calendario" || (enPortada() && VISTA !== "tabla")))) return [];      // (la portada baja sus semanas al llegar a ellas: pedirSemanas)
   const desde = (estado.desde || "0000").slice(0, 4), hasta = (estado.hasta || "9999").slice(0, 4);
   return todos.filter(a => a >= desde && a <= hasta);
 }
@@ -666,7 +666,6 @@ const coberturaMeses = () => {      // solo meses enteros
 // Con parte de los años por bajar, los discos que ya tienen su sitio definitivo: los publicados desde donde está todo. Los demás, al llegar lo que falta
 const aMedias = () => necesitaCompleto() && listaParcialValida(1);
 const aSalvo = orden => { if (!aMedias()) return orden; const cov = coberturaMeses(); return orden.filter(d => d.fecha >= cov && d.fecha <= HOY); };
-const semanasQueFaltan = ultima => Math.max(1, Math.round((Date.parse(ultima) - Date.parse(`${todosLosAnios()[0]}-01-01`)) / 6048e5));      // de la portada, hasta el primer año
 function listaParcialValida(tandas = estado.tandas) {
   if (COMPLETO || estado.q || estado.sello || estado.milista || estado.artista || estado.generos || estado.orden !== "fecha" || porDias() || (enPortada() && VISTA !== "tabla")) return false;
   if (VISTA === "tabla" && estado.tabla && !(estado.tabla.campo === "fecha" && estado.tabla.dir === "desc")) return false;      // por artista, sello…: hacen falta todos
@@ -715,9 +714,15 @@ function totalPerezoso() {      // el total de la lista si aún está a medias y
   return aniosNecesarios().reduce((s, a) => s + (n[a] || 0), 0);
 }
 const mesQueFalta = (cov = coberturaDesde()) => porMeses() && Object.keys(DATOS.meses).sort().reverse().find(k => k + "-01" < cov && k >= estado.desde.slice(0, 7) && !mesListo(k));      // el mes más reciente que falta por bajar
-// N9.685: la portada sigue hacia atrás, semana a semana, hasta el primer disco: un mes cada vez (unos 70 KB)
-const faltaPortada = () => !COMPLETO && (RESTO_PENDIENTE || (porMeses() ? !!mesQueFalta() : todosLosAnios().some(a => !anioListo(a))));
-const traerSemanas = () => { if (RESTO_PENDIENTE) return cargarResto(true); const m = mesQueFalta(); return m ? cargarMes(m) : cargarAnios(todosLosAnios()); };
+// Lo que falta por bajar para enseñar una semana entera de la portada (N9.685, N9.702): el resto de la ventana de inicio y sus meses (unos 70 KB cada uno); sin ellos, su año
+function faltaDeSemana(k) {
+  if (COMPLETO || k >= (RESTO_PENDIENTE ? DATOS.desde_primera : DATOS.desde_inicio)) return [];
+  const pide = [], fin = finSemana(k); if (RESTO_PENDIENTE && fin >= DATOS.desde_inicio) pide.push(() => cargarResto(true));
+  if (k >= DATOS.desde_inicio) return pide;
+  for (const m of new Set([k.slice(0, 7), fin.slice(0, 7)])) { if (m + "-01" >= DATOS.desde_inicio) continue; const a = m.slice(0, 4);
+    if (porMeses() ? !mesListo(m) : !!DATOS.anios?.[a] && !anioListo(a)) pide.push(() => porMeses() ? cargarMes(m) : cargarAnios([a])); }
+  return pide;
+}
 function pasoPerezosa(mas = 1) {          // lo siguiente que hace falta para una tanda más (null: nada): primero el resto del inicio y luego un año cada vez, del más reciente al más antiguo
   if (!necesitaCompleto() || listaParcialValida(estado.tandas + mas)) return null;
   if ((INICIO_PENDIENTE || RESTO_PENDIENTE) && !sobraInicio()) return cargarInicio();

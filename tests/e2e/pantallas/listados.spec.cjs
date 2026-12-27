@@ -184,7 +184,7 @@ for (const [nombre, ruta, vista] of [['la portada', './'], ['todas las fechas', 
     const r = await page.evaluate(async () => {
       const ids = () => { const l = [], ver = n => { for (const e of n.querySelectorAll('img, .vacia')) if (e.tagName === 'IMG' || !e.parentNode.querySelector('img')) l.push(e.closest('[data-id], tr')); for (const t of n.querySelectorAll('template')) ver(t.content); }; ver(document.querySelector('#contenido')); return l; };
       observadorMas?.disconnect(); await cargarResto(true); const original = portadaHTML, pasos = [];
-      for (let i = 0; i < 5 && (SIN_ESCRIBIR.length || document.querySelector('#mas')); i++) { if (!SIN_ESCRIBIR.length && !document.querySelector('#mas[data-resto]')) { pintarMas(); observadorMas?.disconnect(); } const antes = new Set(ids()); let escritas = 0; window.portadaHTML = (...a) => { escritas++; return original(...a); };
+      for (let i = 0; i < 5 && (SIN_ESCRIBIR.length || document.querySelector('#mas')); i++) { if (!SIN_ESCRIBIR.length) { pintarMas(); observadorMas?.disconnect(); } const antes = new Set(ids()); let escritas = 0; window.portadaHTML = (...a) => { escritas++; return original(...a); };
         if (SIN_ESCRIBIR.length) escribirHueco(0, false); else pintarMas(); observadorMas?.disconnect(); window.portadaHTML = original; const ahora = ids(), quedan = new Set(ahora); pasos.push({ escritas, nuevas: ahora.filter(e => !antes.has(e)).length, quitadas: [...antes].filter(e => !quedan.has(e)).length }); }
       const todos = [...document.querySelectorAll('#contenido [data-seccion="resultados"] .tarjeta, #contenido [data-seccion="orden"] .tarjeta, #contenido [data-seccion="dia"] .tarjeta, #contenido tbody button[data-id]')].map(e => e.dataset.id);
       return { pasos, repetidos: todos.length - new Set(todos).size }; });
@@ -226,4 +226,32 @@ for (const estilo of ['revista', 'vinilo', 'escenario', 'fanzine']) test(`${esti
   await page.evaluate(() => { document.body.offsetHeight; const h = document.querySelector('.hueco'), n = h.cloneNode(); h.replaceWith(n); document.body.offsetHeight; });
   const n = Math.max(...JSON.parse((await browser.stopTracing()).toString()).traceEvents.filter(e => e.name === 'UpdateLayoutTree').map(e => e.args.elementCount || 0));
   expect(n, `con ${discos} discos escritos`).toBeLessThan(400);
+});
+
+// Mensajes 710 y 713: la portada bajaba los meses en fila, del más nuevo al más viejo; de un salto al final se veía más de 4 s un círculo sobre el fondo. Ahora cada semana tiene su sitio y pide solo lo suyo
+test('portada: de un salto al final, a la mitad y al principio, en el dibujo siguiente ya hay semanas y solo se pide lo de ese sitio', async ({ page }) => {
+  const pedidos = []; page.on('request', r => { const m = /\/data\/(?:mes|anio)\/([\d-]+)\.json/.exec(r.url()); if (m) pedidos.push(m[1]); });
+  await preparar(page); await page.goto('./'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('[data-seccion="recientes"]') && !RESTO_PENDIENTE);
+  const alto = () => page.evaluate(() => document.documentElement.scrollHeight), alAbrir = await alto();
+  for (const [sitio, f] of [['final', 1], ['mitad', .5], ['cuarto', .25], ['principio', 0]]) {
+    pedidos.length = 0;
+    const r = await page.evaluate(async f => { const h = document.documentElement; scrollTo(0, f * (h.scrollHeight - innerHeight)); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const y = scrollY, a = innerHeight, enSitio = [.3, .5, .7].map(p => !!document.elementFromPoint(innerWidth / 3, a * p)?.closest('#contenido section, footer')).filter(Boolean).length > 1;      // (uno puede caer en el margen entre dos semanas)
+      const titulos = [...document.querySelectorAll('#contenido section h2')].filter(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < a; }).length;
+      const vistas = () => [...document.querySelectorAll('.semana-falta, .semana.hueco')].filter(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < a; }).length;
+      const t0 = performance.now(); while (vistas() && performance.now() - t0 < 5000) await new Promise(r => requestAnimationFrame(r));
+      return { enSitio, titulos, faltan: vistas(), movida: Math.abs(scrollY - y) > 1 }; }, f);
+    expect(r, sitio).toEqual({ enSitio: true, titulos: expect.any(Number), faltan: 0, movida: false }); if (f && f < 1) expect(r.titulos, sitio).toBeGreaterThan(0);
+    if (f === 1) { await expect(page.locator('footer')).toBeVisible(); expect(pedidos[0]).toBe(await page.evaluate(() => Object.keys(DATOS.meses).sort()[0])); }
+    expect(pedidos.length, `${sitio}: ${pedidos}`).toBeLessThan(9);
+  }
+  expect(Math.abs(await alto() - alAbrir) / alAbrir).toBeLessThan(.05);
+});
+
+// Con el sitio guardado en una semana que aún no ha llegado: al recargar se vuelve a ella y no a otra
+test('portada: al recargar abajo del todo se vuelve al mismo disco', async ({ page }) => {
+  await preparar(page); await page.goto('./'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('[data-seccion="recientes"]') && !RESTO_PENDIENTE);
+  const visto = () => page.evaluate(() => { const s = sitioActual(); return { id: s.id, top: s.top }; });
+  await page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * .6)); await expect.poll(async () => (await visto()).id).toBeTruthy(); await page.waitForLoadState('networkidle'); const antes = await visto();
+  await page.reload(); await expect.poll(async () => (await visto()).id, { timeout: 8000 }).toBe(antes.id); expect(Math.abs((await visto()).top - antes.top)).toBeLessThan(3);
 });

@@ -197,7 +197,7 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
                 if e.estado not in (400, 404, 410):
                     raise
         if not fotos:
-            raise EstadoHTTP("coverartarchive.org", 404)
+            raise EstadoHTTP(urllib.parse.urlsplit(original_edicion("")).hostname, 404)
         return max(fotos, key=lambda f: min(abrir_srgb(f[0]).size))
 
     def bajar(i: str, urls: list[str]) -> dict | None:

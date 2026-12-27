@@ -329,7 +329,7 @@ function alCerrarFicha() {
 }
 const ICO_VOLVER = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // Mensaje 506: el foco, a la ficha y no a su primer botón: salía un recuadro en «←»
-function mostrarFicha(dlg) { ABRIENDO = ""; dlg.tabIndex = -1; dlg.showModal(); dlg.focus({ preventScroll: true }); }
+function mostrarFicha(dlg) { ABRIENDO = ""; dlg.tabIndex = -1; const lista = $("#contenido"); lista.style.containIntrinsicHeight = `${lista.offsetHeight}px`; dlg.showModal(); dlg.focus({ preventScroll: true }); }
 // Mensaje 711: al tocar un disco su ficha sale en el acto, con todo lo que la lista ya sabe de él (portada, título, artista, nota, sello y botones, en su sitio definitivo). Lo que falta es su
 // fichero (2 KB): mientras llega, el cuerpo lleva unas rayas. Nunca se espera a nada antes de abrir: hasta el 27-dic se esperaba hasta 0,25 s y parecía que el toque no había hecho nada
 const rayas = () => [[40, 18], [90], [75], [85], [60]].map(([w, h = 14]) => `<div style="height:${h}px;width:${w}%;border-radius:7px;background:var(--linea);opacity:.25;margin:14px 0"></div>`).join("");
@@ -542,9 +542,9 @@ function pintarFicha(d, dlg, { id, nivel, alto, entera }) {
   if (!nivel) pasoFicha(id);
   if (entera) dlg.removeAttribute("aria-busy");
   // al volver, por donde se iba leyendo; «Parecidos» llega después y hasta entonces puede no haber bastante página
-  if (alto) { const fin = new AbortController(), poner = () => { if (!fin.signal.aborted && dlg.open && FICHA_ABIERTA === id && dlg.scrollTop < alto) dlg.scrollTop = alto; };
-    for (const ev of ["wheel", "touchmove", "keydown"]) dlg.addEventListener(ev, () => fin.abort(), { passive: true, signal: fin.signal });
-    for (const ms of [0, 80, 300, 800]) setTimeout(poner, ms); }
+  if (alto) { const fin = new AbortController(), crece = new ResizeObserver(() => { if (!dlg.open || FICHA_ABIERTA !== id) return fin.abort(); if (dlg.scrollTop < alto) dlg.scrollTop = alto; });
+    fin.signal.addEventListener("abort", () => crece.disconnect()); for (const ev of ["wheel", "touchmove", "keydown", "close"]) dlg.addEventListener(ev, () => fin.abort(), { passive: true, signal: fin.signal });
+    for (const x of dlg.children) crece.observe(x); }
 }
 
 function ampliarPortada(dlg, d) {

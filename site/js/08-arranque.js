@@ -229,22 +229,20 @@ function eventosAjustes() {
   $("#leyenda").addEventListener("click", e => { if (e.target === $("#leyenda")) $("#leyenda").close(); });
   // N9.473: tema claro, oscuro o el del móvil; `ponerTema` está en index.html porque corre antes de pintar
   $("#tema").value = local.get("tema", "auto"); $("#tema").onchange = e => { local.set("tema", e.target.value); ponerTema(e.target.value); };
-  // N9.630: el estilo. La letra se baja antes de cambiar: con `font-display: optional`, si no está lista al pintar no entra hasta la siguiente visita
+  // N9.630: el estilo cambia en el mismo toque; su letra, si aún se está bajando, entra al llegar (`data-sin-letra`: con `font-display: optional`, si se usa antes de tenerla no entra hasta la siguiente visita)
   const hoja = $("#aspecto"), estilos = [...hoja.querySelectorAll("[data-poner-estilo]")];
   const marcarEstilo = () => estilos.forEach(b => { const si = b.dataset.ponerEstilo === document.documentElement.dataset.estilo; b.setAttribute("aria-checked", si); b.tabIndex = si ? 0 : -1; });
-  const elegirEstilo = async b => {
-    const e = b.dataset.ponerEstilo; local.set("estilo", e); b.focus();
-    try { await Promise.race([document.fonts.load(`700 20px ${getComputedStyle(b).getPropertyValue("--titulos").split(",")[0]}`), new Promise(r => setTimeout(r, 1500))]); } catch (x) { /* sin letra propia: la del aparato */ }
-    if (local.get("estilo", "") === e) { ponerEstilo(e); marcarEstilo(); }
-  };
+  const LETRAS = Object.fromEntries(estilos.map(b => [b.dataset.ponerEstilo, `700 20px ${getComputedStyle(b).getPropertyValue("--titulos").split(",")[0]}`])), llegadas = new Set(), raiz = document.documentElement;
+  const conLetra = (el, e) => { el.toggleAttribute("data-sin-letra", !llegadas.has(e)); if (!llegadas.has(e)) document.fonts.load(LETRAS[e]).catch(() => {}).then(() => { llegadas.add(e); if (el !== raiz || raiz.dataset.estilo === e) el.removeAttribute("data-sin-letra"); }); };
+  const elegirEstilo = b => { const e = b.dataset.ponerEstilo; local.set("estilo", e); b.focus(); if (e !== raiz.dataset.estilo) { conLetra(raiz, e); ponerEstilo(e); marcarEstilo(); } };
   hoja.querySelector(".estilos").onclick = e => { const b = e.target.closest("[data-poner-estilo]"); if (b) elegirEstilo(b); };
   hoja.querySelector(".estilos").onkeydown = e => {      // un grupo de opciones: se cambia con las flechas
     const paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!paso) return;
     e.preventDefault(); elegirEstilo(estilos[(estilos.indexOf(document.activeElement) + paso + estilos.length) % estilos.length]);
   };
   marcarEstilo();
-  $("#abrirAspecto").onclick = async () => {      // cada muestra, con su letra de verdad: se bajan al abrir la hoja (unos 130 KB), no antes
-    await Promise.race([Promise.all(estilos.map(b => document.fonts.load(`700 20px ${getComputedStyle(b).getPropertyValue("--titulos").split(",")[0]}`))).catch(() => {}), new Promise(r => setTimeout(r, 400))]);
+  $("#abrirAspecto").onclick = () => {      // cada muestra, con su letra de verdad: se bajan al abrir la hoja (unos 130 KB), no antes
+    for (const b of estilos) conLetra(b, b.dataset.ponerEstilo);
     pintarSuscribir(); hoja.showModal(); abrirCapa(() => hoja.close());
   };
   hoja.addEventListener("close", dejarCapa);
