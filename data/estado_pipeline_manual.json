@@ -896,10 +896,13 @@
    "desviacion_pct": -71.9
   },
   "sellos": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-27T05:29:47+00:00",
-   "segundos": 0,
-   "estimado_seg": 386
+   "segundos": 2,
+   "estimado_seg": 386,
+   "fin": "2026-12-27T05:29:52+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -99.5
   }
  },
  "ejecucion": {
@@ -1472,5 +1475,5 @@
    "bytes": 1318558
   }
  },
- "renovada": "2026-12-27T05:29:38+00:00"
+ "renovada": "2026-12-27T05:29:52+00:00"
 }
