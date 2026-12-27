@@ -1,12 +1,12 @@
 {
  "cuenta": {
-  "datos": 165,
-  "fallo": 12,
+  "datos": 166,
+  "fallo": 10,
   "navegador": 35,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 68
+  "pendiente": 69
  },
  "peticiones": [
   {
@@ -760,9 +760,9 @@
     "D1",
     "I3"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "B1 · web:B1: falla",
+    "B1 · web:B1: pasa en el navegador",
     "J1 · cobertura_portadas: ok (datos)",
     "B4 · web:B4: pasa en el navegador",
     "C4 · web:C4: pasa en el navegador",
@@ -3849,13 +3849,14 @@
     "X82",
     "D3"
    ],
-   "nivel": "fallo",
+   "nivel": "pendiente",
    "detalle": [
-    "X62 · web:X62: falla",
+    "X62 · web:X62: pasa en el navegador",
     "X24 · web:X24: pasa en el navegador",
     "X31 · web:X31: pasa en el navegador",
     "X82 · web:X82: pasa en el navegador",
-    "D3 · web:D3: pasa en el navegador"
+    "D3 · web:D3: pasa en el navegador",
+    "faltan N9.644"
    ]
   },
   {

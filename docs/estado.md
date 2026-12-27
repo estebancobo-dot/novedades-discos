@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-27 05:31 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-27T05:31:15+00:00.
+Escrito solo el 2026-12-27 05:37 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-27T05:37:04+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 340 de 360 en verde (**94 %**) · 🟡 aviso 10 · 🔴 fallo 5 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 200 de 312 cumplidas (**64 %**); 86 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
-- **Fases de la web**: W1 19/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 9/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
+- **Requisitos**: 343 de 360 en verde (**95 %**) · 🟡 aviso 10 · 🔴 fallo 2 · ⚫ sin comprobar 5
+- **Tus peticiones del chat**: 201 de 312 cumplidas (**64 %**); 85 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 696 hechas · 656 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
 ## Publicado, a la espera de que digas si vale
@@ -37,11 +37,8 @@ Escrito solo el 2026-12-27 05:31 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 49 validaciones seguidas en rojo)
-- 🔴 B1: Portada real, cuadrada, protagonista — **sin tarea que lo arregle**
-- 🔴 K2: Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visibles, nota visible si existe, sin cuadros de color — **sin tarea que lo arregle**
-- 🔴 X62: La ficha de un disco sin reseñas lo dice en una línea de la cabecera y no tiene parte de crítica; ninguna parte sale vacía, hay el mismo aire entre todas y los botones anterior/siguiente no tienen borde doble — **sin tarea que lo arregle**
-- 🔴 X316: Al menos 9 de los 12 primeros discos de «Esta semana» tienen portada — **sin tarea que lo arregle**
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 50 validaciones seguidas en rojo)
+- 🔴 X316: Al menos 9 de los 12 primeros discos de «Esta semana» tienen portada — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -62,7 +59,6 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P4
 - Q046 (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) — falta P4
-- Q048 (mensaje 55): Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros — falta B1
 - Q051 (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden — falta R44
 - Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4
 - Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4
@@ -103,7 +99,7 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q255 (mensaje 540): Que el análisis de las imágenes esté hecho en todas las pantallas, no en unas cuantas — falta N9.635
 - Q256 (mensaje 542): Terminar sin parar, con agentes en paralelo, para mañana por la mañana: el rediseño, las imágenes al instante en todas las pantallas (listas y fichas con cientos o miles) sin huecos, parpadeo ni bajar la calidad de ahora, y las tareas a corto plazo; revisar cada línea y si hay frameworks que mejoren la velocidad. La calidad HD y el resto, mañana — falta N9.635, N9.633
 - Q257 (mensaje 544): Usar frameworks que ya existen en lugar de código propio, y hacerlo todo de cero si hace falta; y que se le conteste cuando escribe — falta N9.635
-- Q260 (mensaje 547): Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos opcionales y pestañas; qué enseña cada vista; listas de fin de año por género y crítico; y sellos con logotipo y más datos — falta X62, N9.644
+- Q260 (mensaje 547): Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos opcionales y pestañas; qué enseña cada vista; listas de fin de año por género y crítico; y sellos con logotipo y más datos — falta N9.644
 - Q262 (mensaje 552): En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin cargar por defecto; hacerlo bien en otra fase — falta N9.647
 - Q264 (mensaje 556): Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web — falta N9.644, N9.649
 - Q265 (mensaje 558): Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se pueda — falta N9.644, N9.649, N0.27, N9.596

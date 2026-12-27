@@ -2,16 +2,16 @@
 
 Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/peticiones.yaml` con sus requisitos y con la evidencia real de la última validación (comprobaciones de datos y prueba en navegador). **Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); naranja = falta la prueba; rojo = falla.**
 
-**200 de 313 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
+**201 de 313 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
 
 | Evidencia | Peticiones |
 |---|---:|
 | 🟢 navegador | 35 |
-| 🟡 solo datos | 165 |
+| 🟡 solo datos | 166 |
 | ⚪ sin comprobar: solo cita un requisito general | 26 |
 | 🟠 sin prueba | 6 |
-| ⏳ pendiente de una tarea | 68 |
-| 🔴 falla | 12 |
+| ⏳ pendiente de una tarea | 69 |
+| 🔴 falla | 10 |
 | ⛔ rechazada por una regla tuya | 1 |
 
 ## Peticiones por revisar (naranja y rojo)
@@ -31,8 +31,6 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
   - P4 · descartes_con_resenas: aviso
 - **Q046** (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53)
   - P4 · descartes_con_resenas: aviso
-- **Q048** (mensaje 55): Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros
-  - B1 · web:B1: falla
 - **Q051** (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden
   - R44 · perdidos_reportados: aviso
 - **Q052** (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas)
@@ -49,8 +47,6 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
   - R46 · sin ninguna comprobación
 - **Q245** (mensaje 524): Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales, relaciones, casos de uso, requisitos y flujos de usuario
   - P18 · sellos_revisados: aviso
-- **Q260** (mensaje 547): Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos opcionales y pestañas; qué enseña cada vista; listas de fin de año por género y crítico; y sellos con logotipo y más datos
-  - X62 · web:X62: falla
 - **Q291** (mensaje 610): Sí, quitar los discos que son otra versión de uno que ya existía (ediciones especiales, sin voz y sesiones de radio); y decir el estado actual
   - R41 · titulos_de_noticia: aviso
 
@@ -105,7 +101,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🟡 solo datos | P9, R37 |
 | Q046 | 52 (+53) | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 falla | R36, P4 |
 | Q047 | 54 | Aprobar las peticiones de cambio de forma automática | 🟡 solo datos | K1 |
-| Q048 | 55 | Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros | 🔴 falla | B1, J1, B4, C4, C5, D1, I3 |
+| Q048 | 55 | Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros | 🟡 solo datos | B1, J1, B4, C4, C5, D1, I3 |
 | Q049 | 56 | Revisar a fondo New Music Tracker | 🟡 solo datos | R33 |
 | Q050 | 57 | Poder cargar el año 2025 en el futuro | 🟡 solo datos | P1 |
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 falla | R35, R3, R43, R44 |
@@ -317,7 +313,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q257 | 544 | Usar frameworks que ya existen en lugar de código propio, y hacerlo todo de cero si hace falta; y que se le co | ⏳ pendiente de una tarea | X132, X136 |
 | Q258 | 545 | El rediseño aún tiene muchos fallos: Tidal como servicio principal, desplegables raros que se quedan marcados, | 🟢 navegador | X137, X42, X43, X270 |
 | Q259 | 546 | Navegación a varios niveles, vertical (álbum, artista) y horizontal (vistas y menú de abajo), y que bajando si | 🟢 navegador | X137, X270, X136 |
-| Q260 | 547 | Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos op | 🔴 falla | X62, X24, X31, X82, D3 |
+| Q260 | 547 | Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos op | ⏳ pendiente de una tarea | X62, X24, X31, X82, D3 |
 | Q261 | 550 (+548) | No quiere discos antiguos: solo los años configurados (2025, 2026 y 2027); los demás los pedirá él por el fluj | ⚪ sin comprobar: solo cita un requisito general | P10 |
 | Q262 | 552 | En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin c | ⏳ pendiente de una tarea | X304, X24 |
 | Q263 | 553 | Revisar letra, tamaño y color de cada dato, en los 4 estilos y en claro y oscuro: que nada sea blanco o negro  | 🟢 navegador | I2, X310, X130 |

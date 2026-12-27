@@ -19,14 +19,12 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | procesos | 18 | 4 | 0 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 3 | 1 | 0 | 0 | 0 |
-| validacion | 2 | 0 | 1 | 0 | 0 |
-| web | 270 | 0 | 2 | 0 | 1 |
+| validacion | 3 | 0 | 0 | 0 | 0 |
+| web | 272 | 0 | 0 | 0 | 1 |
 
-**Total: 360 requisitos** · cumplen 340 · aviso 10 · no cumplen 5 · sin datos 0 · sin comprobación 5
+**Total: 360 requisitos** · cumplen 343 · aviso 10 · no cumplen 2 · sin datos 0 · sin comprobación 5
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 1, 🟡 0) · vigila 215 (🔴 4, 🟡 10) · info 4 (🔴 0, 🟡 0)
-
-Requisitos que bloquean y hoy no cumplen: B1 (fallo)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 0, 🟡 0) · vigila 215 (🔴 2, 🟡 10) · info 4 (🔴 0, 🟡 0)
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -112,7 +110,7 @@ Requisitos que bloquean y hoy no cumplen: B1 (fallo)
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**313 peticiones** sacadas del chat · cumplidas 200 · pendientes 86 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
+**313 peticiones** sacadas del chat · cumplidas 201 · pendientes 85 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
 
 | Petición | Mensaje | Qué pediste | Estado | Qué falta |
 |---|---:|---|---|---|
@@ -123,7 +121,6 @@ Requisitos que bloquean y hoy no cumplen: B1 (fallo)
 | Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🔴 pendiente | P4 |
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P4 |
 | Q046 | 52 | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 pendiente | P4 |
-| Q048 | 55 | Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros | 🔴 pendiente | B1 |
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R44 |
 | Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4 |
 | Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4 |
@@ -164,7 +161,7 @@ Requisitos que bloquean y hoy no cumplen: B1 (fallo)
 | Q255 | 540 | Que el análisis de las imágenes esté hecho en todas las pantallas, no en unas cuantas | 🔴 pendiente | N9.635 |
 | Q256 | 542 | Terminar sin parar, con agentes en paralelo, para mañana por la mañana: el rediseño, las imágenes al instante  | 🔴 pendiente | N9.635, N9.633 |
 | Q257 | 544 | Usar frameworks que ya existen en lugar de código propio, y hacerlo todo de cero si hace falta; y que se le co | 🔴 pendiente | N9.635 |
-| Q260 | 547 | Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos op | 🔴 pendiente | X62, N9.644 |
+| Q260 | 547 | Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos op | 🔴 pendiente | N9.644 |
 | Q262 | 552 | En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin c | 🔴 pendiente | N9.647 |
 | Q264 | 556 | Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web | 🔴 pendiente | N9.644, N9.649 |
 | Q265 | 558 | Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se  | 🔴 pendiente | N9.644, N9.649, N0.27, N9.596 |
@@ -267,6 +264,7 @@ Requisitos que bloquean y hoy no cumplen: B1 (fallo)
 | Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🟢 cumplida | — |
 | Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🟢 cumplida | — |
 | Q047 | 54 | Aprobar las peticiones de cambio de forma automática | 🟢 cumplida | — |
+| Q048 | 55 | Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros | 🟢 cumplida | — |
 | Q049 | 56 | Revisar a fondo New Music Tracker | 🟢 cumplida | — |
 | Q050 | 57 | Poder cargar el año 2025 en el futuro | 🟢 cumplida | — |
 | Q054 | 62 | Web en inglés y español con selector (y el 63: cambiar el título) | 🟢 cumplida | — |
@@ -458,7 +456,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 
 | Fase | Cumplen | Faltan |
 |---|---|---|
-| W1 | 19 de 20 | B1 |
+| W1 | 🟢 20 de 20 | — |
 | W2 | 🟢 20 de 20 | — |
 | W3 | 🟢 3 de 3 | — |
 | W4 | 🟢 2 de 2 | — |
@@ -470,7 +468,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W10 | 🟢 7 de 7 | — |
 | W11 | 🟢 5 de 5 | — |
 | W12 | 🟢 36 de 36 | — |
-| W13 | 9 de 10 | X62 |
+| W13 | 🟢 10 de 10 | — |
 | W14 | 🟢 19 de 19 | — |
 | W15 | 🟢 8 de 8 | — |
 | W17 | 🟢 5 de 5 | — |
@@ -546,7 +544,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | A9 | "Mejores notas recientes": lista corta con nota, artista y medio | web | bloquea | web | 🟢 cumple |
 | A10 | "Discos a seguir": portada + una frase de una reseña con su nota y medio | web | bloquea | web | 🟢 cumple |
 | A11 | Sin publicidad ni rastreo | web | bloquea | web | 🟢 cumple |
-| B1 | Portada real, cuadrada, protagonista | web | bloquea | web | 🔴 no cumple |
+| B1 | Portada real, cuadrada, protagonista | web | bloquea | web | 🟢 cumple |
 | B2 | Título del disco (con la letra del estilo elegido) y artista debajo, sin repetir el nombre | web | bloquea | web | 🟢 cumple |
 | B3 | Fecha · estilo en una línea | web | bloquea | web | 🟢 cumple |
 | B4 | Nota visible tipo Metacritic: cuadro de color (verde ≥ 8, amarillo 6–7,9, rojo < 6) + nº d | web | bloquea | web | 🟢 cumple |
@@ -609,7 +607,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | J5 | Popularidad | datos | bloquea | consolidar | 🟢 cumple |
 | J6 | Discografía del artista | datos | bloquea | consolidar | 🟢 cumple |
 | K1 | Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica so | validacion | vigila | validar | 🟢 cumple |
-| K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | vigila | validar | 🔴 no cumple |
+| K2 | Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visible | validacion | vigila | validar | 🟢 cumple |
 | K4 | Accesibilidad WCAG 2.1 AA | validacion | vigila | validar | 🟢 cumple |
 | P1 | Cargar un año entero (p. ej. 2025) cambiando solo la configuración | procesos | bloquea | orquestacion | 🟢 cumple |
 | P4 | Validación automática del procesamiento | procesos | vigila | orquestacion | 🟡 aviso |
@@ -719,7 +717,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X59 | En móvil las pestañas de familia avisan con un degradado de que hay más, «Géneros» se alca | web | vigila | web | 🟢 cumple |
 | X60 | Al buscar no hay fechas rápidas (se busca en todos los años) y una búsqueda sin resultados | web | vigila | web | 🟢 cumple |
 | X61 | Mi música vacío tiene un botón «Ver novedades» dentro del contenido que lleva a Novedades | web | vigila | web | 🟢 cumple |
-| X62 | La ficha de un disco sin reseñas lo dice en una línea de la cabecera y no tiene parte de c | web | vigila | web | 🔴 no cumple |
+| X62 | La ficha de un disco sin reseñas lo dice en una línea de la cabecera y no tiene parte de c | web | vigila | web | 🟢 cumple |
 | X64 | En Filtros las fechas están en una sola sección (un título de fechas con «Año y mes» dentr | web | vigila | web | 🟢 cumple |
 | X65 | El número de cada día del calendario va sobre fondo opaco con contraste ≥ 4,5 : 1 en claro | web | vigila | web | 🟢 cumple |
 | X66 | Géneros tiene saltos a cada familia y la barra inferior no marca ningún destino mientras s | web | vigila | web | 🟢 cumple |

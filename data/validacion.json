@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-27T05:31:15+00:00",
+ "fecha": "2026-12-27T05:37:04+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -44,12 +44,10 @@
    "aviso": 1
   },
   "validacion": {
-   "ok": 2,
-   "fallo": 1
+   "ok": 3
   },
   "web": {
-   "ok": 270,
-   "fallo": 2,
+   "ok": 272,
    "sin_comprobar": 1
   }
  },
@@ -314,7 +312,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 49
+   "rojo_seguidas": 50
   },
   "R27": {
    "estado": "ok",
@@ -628,16 +626,14 @@
    "fase_duena": "web"
   },
   "B1": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Portada real, cuadrada, protagonista",
    "comprobaciones": [
     "web:B1"
    ],
    "severidad": "bloquea",
-   "fase_duena": "web",
-   "de_la_web_anterior": true,
-   "rojo_seguidas": 1
+   "fase_duena": "web"
   },
   "B2": {
    "estado": "ok",
@@ -1265,16 +1261,14 @@
    "fase_duena": "validar"
   },
   "K2": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "validacion",
    "texto": "Pruebas automáticas de contenido: portada en la primera pantalla, título y artista visibles, nota visible si existe, sin cuadros de color",
    "comprobaciones": [
     "web:contenido"
    ],
    "severidad": "vigila",
-   "fase_duena": "validar",
-   "de_la_web_anterior": true,
-   "rojo_seguidas": 1
+   "fase_duena": "validar"
   },
   "K4": {
    "estado": "ok",
@@ -2381,16 +2375,14 @@
    "fase_duena": "web"
   },
   "X62": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "La ficha de un disco sin reseñas lo dice en una línea de la cabecera y no tiene parte de crítica; ninguna parte sale vacía, hay el mismo aire entre todas y los botones anterior/siguiente no tienen borde doble",
    "comprobaciones": [
     "web:X62"
    ],
    "severidad": "vigila",
-   "fase_duena": "web",
-   "de_la_web_anterior": true,
-   "rojo_seguidas": 1
+   "fase_duena": "web"
   },
   "X64": {
    "estado": "ok",
@@ -3696,7 +3688,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "consolidar",
-   "rojo_seguidas": 1
+   "rojo_seguidas": 2
   },
   "X314": {
    "estado": "ok",
@@ -5053,17 +5045,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 97,
-   "detalle": "Lighthouse móvil 97 (mínimo 90) · 2026-12-27 · LCP 2.6 s · bloqueo 60 ms · 1072 elementos",
+   "valor": 95,
+   "detalle": "Lighthouse móvil 95 (mínimo 90) · 2026-12-27 · LCP 2.9 s · bloqueo 10 ms · 1085 elementos",
    "ejemplos": [
     "fecha: 2026-12-27",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.6 s",
-    "tbt: 60 ms",
+    "lcp: 2.9 s",
+    "tbt: 10 ms",
     "cls: 0",
     "fcp: 0.9 s",
-    "elementos: 1072",
-    "peso: Total size was 958 KiB"
+    "elementos: 1085",
+    "peso: Total size was 952 KiB"
    ]
   },
   "web_publicada": {
@@ -5226,11 +5218,9 @@
  "fases": {
   "W1": {
    "total": 20,
-   "ok": 19,
-   "faltan": [
-    "B1"
-   ],
-   "lista": false
+   "ok": 20,
+   "faltan": [],
+   "lista": true
   },
   "W2": {
    "total": 20,
@@ -5300,11 +5290,9 @@
   },
   "W13": {
    "total": 10,
-   "ok": 9,
-   "faltan": [
-    "X62"
-   ],
-   "lista": false
+   "ok": 10,
+   "faltan": [],
+   "lista": true
   },
   "W14": {
    "total": 19,
@@ -5392,20 +5380,19 @@
   }
  },
  "totales": {
-  "ok": 340,
+  "ok": 343,
   "aviso": 10,
-  "fallo": 5,
+  "fallo": 2,
   "sin_comprobar": 5
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 140,
-   "fallo": 1
+   "ok": 141
   },
   "vigila": {
-   "ok": 200,
+   "ok": 202,
    "aviso": 10,
-   "fallo": 4,
+   "fallo": 2,
    "sin_comprobar": 1
   },
   "info": {
@@ -5414,8 +5401,8 @@
  },
  "peticiones": {
   "total": 313,
-  "cumplida": 200,
-  "pendiente": 86,
+  "cumplida": 201,
+  "pendiente": 85,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -5767,10 +5754,8 @@
     "id": "Q048",
     "mensaje": 55,
     "pide": "Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros",
-    "estado": "pendiente",
-    "faltan": [
-     "B1"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q049",
@@ -7339,7 +7324,6 @@
     "pide": "Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos opcionales y pestañas; qué enseña cada vista; listas de fin de año por género y crítico; y sellos con logotipo y más datos",
     "estado": "pendiente",
     "faltan": [
-     "X62",
      "N9.644"
     ]
    },
