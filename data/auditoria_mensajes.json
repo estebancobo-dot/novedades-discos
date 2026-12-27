@@ -1,12 +1,12 @@
 {
  "cuenta": {
-  "datos": 166,
-  "fallo": 10,
+  "datos": 183,
+  "fallo": 4,
   "navegador": 35,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 69
+  "pendiente": 65
  },
  "peticiones": [
   {
@@ -582,12 +582,12 @@
     "R36",
     "P4"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "R14 · fuentes_estado: ok (datos)",
     "R36 · datos_al_dia: ok (datos)",
     "R36 · llm_sin_pago: ok (datos)",
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)"
    ]
@@ -675,10 +675,10 @@
     "P4",
     "R33"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
     "R33 · estudio_repetible: ok (datos)"
@@ -724,11 +724,11 @@
     "R36",
     "P4"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "R36 · datos_al_dia: ok (datos)",
     "R36 · llm_sin_pago: ok (datos)",
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)"
    ]
@@ -828,9 +828,9 @@
     "R13",
     "R3"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
     "R13 · coherencia_fuentes: ok (datos)",
@@ -849,9 +849,9 @@
     "R37",
     "K1"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
     "R37 · ejecucion_sin_parar: ok (datos)",
@@ -3611,10 +3611,10 @@
    "requisitos": [
     "P18"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "P18 · modelo_de_datos: ok (datos)",
-    "P18 · sellos_revisados: aviso"
+    "P18 · sellos_revisados: ok (datos)"
    ]
   },
   {
@@ -3979,7 +3979,7 @@
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "P9 · peticiones_registradas: ok (datos)",
-    "faltan N9.651, N9.652"
+    "faltan N9.652"
    ]
   },
   {
@@ -4042,7 +4042,7 @@
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "P9 · peticiones_registradas: ok (datos)",
-    "faltan N9.657, N0.27"
+    "faltan N0.27"
    ]
   },
   {
@@ -4058,7 +4058,7 @@
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "P9 · peticiones_registradas: ok (datos)",
-    "faltan N9.657, N0.27"
+    "faltan N0.27"
    ]
   },
   {
@@ -4074,7 +4074,7 @@
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "P9 · peticiones_registradas: ok (datos)",
-    "faltan N9.658, N9.596, N9.657"
+    "faltan N9.658, N9.596"
    ]
   },
   {
@@ -4161,11 +4161,10 @@
     "P44",
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
     "P44 · apagados_revisados: ok (datos)",
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.651, N9.657"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4231,10 +4230,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.669"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4245,10 +4243,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.669"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4259,10 +4256,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.669"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4276,7 +4272,7 @@
    "nivel": "pendiente",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.669, N9.672"
+    "faltan N9.672"
    ]
   },
   {
@@ -4301,10 +4297,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.676"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4345,7 +4340,7 @@
    "nivel": "pendiente",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.669, N9.672, N9.675"
+    "faltan N9.672, N9.675"
    ]
   },
   {
@@ -4369,10 +4364,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.676"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4386,7 +4380,7 @@
    "nivel": "pendiente",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.676, N9.672"
+    "faltan N9.672"
    ]
   },
   {
@@ -4400,7 +4394,7 @@
    "nivel": "pendiente",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.679, N9.669, N9.675, N9.676"
+    "faltan N9.679, N9.675"
    ]
   },
   {
@@ -4411,10 +4405,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.676"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4425,10 +4418,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.676"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4439,10 +4431,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.676"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4606,10 +4597,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.676"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4620,10 +4610,120 @@
    "requisitos": [
     "P10"
    ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q314",
+   "mensaje": 667,
+   "tambien": [],
+   "pide": "Acabar las tareas de los seis bloques; al bajar y subir muy rápido la pantalla parpadea (probarlo con todos los temas y vistas, country de todos los años); si portadas y artistas están en alta calidad; si discos y artistas tienen toda la información posible; qué fase se rediseña después",
+   "requisitos": [
+    "P10",
+    "X132"
+   ],
    "nivel": "pendiente",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.676"
+    "X132 · web:X132: pasa en el navegador",
+    "faltan N9.683, N9.675"
+   ]
+  },
+  {
+   "id": "Q315",
+   "mensaje": 668,
+   "tambien": [],
+   "pide": "Las imágenes tardan mucho en salir en todas las vistas, mucho peor que antes",
+   "requisitos": [
+    "X132",
+    "X136"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "X132 · web:X132: pasa en el navegador",
+    "X136 · web:X136: pasa en el navegador",
+    "faltan N9.683"
+   ]
+  },
+  {
+   "id": "Q316",
+   "mensaje": 669,
+   "tambien": [],
+   "pide": "Faltan muchos artistas sin foto",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.684"
+   ]
+  },
+  {
+   "id": "Q317",
+   "mensaje": 670,
+   "tambien": [],
+   "pide": "La página tarda en cargar, no es suave y al entrar se carga a cachos",
+   "requisitos": [
+    "X132",
+    "X133"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "X132 · web:X132: pasa en el navegador",
+    "X133 · web:X133: pasa en el navegador",
+    "faltan N9.683"
+   ]
+  },
+  {
+   "id": "Q318",
+   "mensaje": 671,
+   "tambien": [],
+   "pide": "La tira horizontal de imágenes tiene un movimiento muy raro",
+   "requisitos": [
+    "X132"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "X132 · web:X132: pasa en el navegador",
+    "faltan N9.683"
+   ]
+  },
+  {
+   "id": "Q319",
+   "mensaje": 672,
+   "tambien": [],
+   "pide": "Fanzine con 2 discos por fila y no 3; las listas y la tabla sin botón de «ver más»; listas con márgenes y portadas rápidas; por qué el filtro por defecto son 5 meses; sacar la cabecera entera desde el fondo de una lista larga; arreglar el contador de discos al filtrar",
+   "requisitos": [
+    "P10",
+    "X132"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "X132 · web:X132: pasa en el navegador",
+    "faltan N9.683"
+   ]
+  },
+  {
+   "id": "Q320",
+   "mensaje": 675,
+   "tambien": [],
+   "pide": "Quitar el límite de 5 meses por defecto; cerrar bien los seis bloques y los fallos y mejoras vistos hoy; la siguiente fase, esperar",
+   "requisitos": [
+    "P10",
+    "R29",
+    "X48"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "R29 · web:filtros: pasa en el navegador",
+    "R29 · web:X48: pasa en el navegador",
+    "X48 · web:X48: pasa en el navegador",
+    "faltan N9.685, N9.686"
    ]
   }
  ]
