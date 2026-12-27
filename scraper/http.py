@@ -141,6 +141,10 @@ class _Adaptador(HTTPAdapter):
 
     def send(self, request, **kw):
         nav, host, intento, esperado = self.nav, self.nav._host(request.url), 0, 0.0
+        if request.method == "GET":
+            if request.url in nav.bajadas:                    # N9.679: la misma dirección, dos veces de la red en una fase: gasto seguro
+                nav._contar(host, "repetidas")
+            nav.bajadas.add(request.url)
         while True:
             nav._esperar(host)
             nav.peticiones += 1
@@ -197,6 +201,7 @@ class Navegador:
         self.contadores: dict[str, dict[str, int]] = {}          # por web: red, cache, 304, 404_cache, errores
         self.latencias_ms: dict[str, collections.deque] = {}     # N9.313: ms de las últimas 2000 peticiones reales de cada web
         self.peticiones = 0
+        self.bajadas: set[str] = set()                           # direcciones pedidas a la red (para contar las repetidas)
         self.fallos_seguidos: dict[str, int] = {}
         self.hosts_caidos: dict[str, str] = {}
         self.hosts_bloqueados: dict[str, str] = {}

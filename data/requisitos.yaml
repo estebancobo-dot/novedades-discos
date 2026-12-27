@@ -138,7 +138,6 @@ requisitos:
   - coherencia_fuentes
   - muestra_de_referencia
   - acuerdo_wikipedia
-  tarea: N9.676
 - id: R14
   texto: 'Usar todas las fuentes posibles y verificar cada una: prensa, listados y sellos concretos, y las de r/Music (Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY)'
   tambien: [R16, M4, M6]
@@ -1996,7 +1995,7 @@ requisitos:
   capa: descubrimiento
   comprobaciones: [discos_de_las_listas]
 - id: R53
-  texto: Los discos están clasificados con la versión actual de las reglas y la caché sirve el mínimo de peticiones
+  texto: Los discos están clasificados con la versión actual de las reglas y ninguna página se baja dos veces en la misma fase
   origen: data/tareas.yaml (N9.103-7.3, N9.99)
   capa: procesos
   comprobaciones: [reglas_y_cache_al_dia]
