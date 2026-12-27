@@ -252,7 +252,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await q.goto(BASE, { waitUntil: 'networkidle' });
     const pie = await q.locator('#actualizado').textContent();
     const soloInicio = { tarjetas: await q.locator('[data-seccion="semana"] .tarjeta').count(), completo: pedidas.length,
-      total: pie.replace(/\D/g, '').includes(String(completoJ.discos.length)),
+      total: pie.replace(/\D/g, '').includes(String(completoJ.discos.filter(d => d.fecha <= completoJ.actualizado).length)),      // mensaje 694: lo anunciado no cuenta
       previa: await q.locator('[data-seccion="semana"] img[data-previa="1"]').count() };
     const viejo = inicioJ.discos.length < completoJ.discos.length
       ? completoJ.discos.filter(d => d.fecha < inicioJ.desde_inicio).sort((x, y) => x.fecha.localeCompare(y.fecha))[0] : null;
@@ -484,7 +484,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   }
   // E11: todos los años y meses con discos, agrupados por año, con su número; tocar un mes filtra a ese mes
   const datosE = await p.evaluate(async () => { const x = await (await fetch('data/discos.json')).json();
-    const meses = [...new Set(x.discos.map(d => d.fecha.slice(0, 7)))].sort();
+    const meses = [...new Set(x.discos.filter(d => d.fecha <= x.actualizado).map(d => d.fecha.slice(0, 7)))].sort();
     return { meses, anios: [...new Set(meses.map(m => m.slice(0, 4)))], hoy: x.actualizado, fechas: Object.fromEntries(x.discos.map(d => [d.id, d.fecha])) }; });
   const enPanel = await p.evaluate(() => ({ anios: document.querySelectorAll('#meses .anio').length, meses: document.querySelectorAll('#meses .chip-sm').length }));
   comprobar(enPanel.anios === datosE.anios.length && enPanel.meses === datosE.meses.length,
@@ -519,13 +519,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const ok30 = ids30.length > 0 && ids30.every(i => datosE.fechas[i] >= desde30 && datosE.fechas[i] <= datosE.hoy)
     && await p.evaluate(() => document.querySelector('#rapidos button[data-rapido="30"]').getAttribute('aria-pressed') === 'true');
   await abrirFiltros(p); await p.waitForTimeout(150);
-  await linea(p, '#rapidosPanel'); await p.click('#rapidosPanel button[data-rapido="proximos"]'); await p.waitForTimeout(300);
   await p.click('#cerrarFiltros'); await p.waitForTimeout(250);
-  const idsProx = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta, #contenido .abre-ficha')].map(e => e.dataset.id));
-  const okProx = idsProx.length > 0 && idsProx.every(i => datosE.fechas[i] > datosE.hoy);
   comprobar(['recientes', 'semana', '30', 'anio', 'todo'].every(k => rapidos.includes(k)) && rapidos.length <= 5
-    && ['recientes', 'semana', '30', '90', 'mes', 'anio', 'proximos', 'todo'].every(k => rapidosPanel.includes(k)) && ok30 && okProx,
-    `filtros rápidos de fecha: ${rapidos.length} a la vista y ${rapidosPanel.length} en Filtros; "30 días" (${ids30.length}) y "Próximos" (${idsProx.length}) filtran bien`, 'E12');
+    && ['recientes', 'semana', '30', '90', 'mes', 'anio', 'todo'].every(k => rapidosPanel.includes(k)) && !rapidosPanel.includes('proximos') && ok30,
+    `filtros rápidos de fecha: ${rapidos.length} a la vista y ${rapidosPanel.length} en Filtros; "30 días" (${ids30.length}) filtra bien; «Próximos» no está: es una sección (mensaje 694)`, 'E12');
   comprobar(ok30, 'periodo "30 días" en un toque', 'E1');
   await fecha(p, 'recientes'); await p.waitForTimeout(300);
   // E9: tabla de todos los lanzamientos, ordenable
@@ -1313,7 +1310,7 @@ for (const ancho of [360, 412, 768, 1280]) {
     semanas: document.querySelectorAll('#contenido [data-seccion="semana"], #contenido [data-seccion="recientes"]').length,
     cabecera: document.querySelector('[data-seccion="resultados"] h2')?.innerText.replace(/\s+/g, ' ') || '',
     tarjetas: document.querySelectorAll('[data-seccion="resultados"] .tarjeta').length,
-    total: Object.values(DATOS.cuentas['f-country']).reduce((s, n) => s + n, 0) }));      // el recuento de los datos: los años viejos se bajan al llegar a ellos
+    total: sumar(recuento('f-country')) }));      // el recuento de los datos: los años viejos se bajan al llegar a ellos
   comprobar(r.secciones.includes('resultados') && r.semanas === 0, `con un filtro hay una lista de resultados y ninguna semana (${r.secciones.join(', ')})`, 'X21');
   comprobar(r.tarjetas > 0 && r.cabecera.includes(String(r.total)), `la cabecera dice cuántos hay (${r.cabecera}) y salen tarjetas (${r.tarjetas} de ${r.total})`, 'X21');
   await ctx.close();
@@ -1619,14 +1616,14 @@ async function estable(p, medir) {
   const p = await ctx.newPage();
   await p.goto(BASE, { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
-  const defecto = await p.evaluate(() => ({ desde: estado.desde, hasta: estado.hasta, chip: document.querySelector('#rapidos [aria-pressed=true]')?.dataset.rapido, total: DATOS.total }));
+  const defecto = await p.evaluate(() => ({ desde: estado.desde, hasta: estado.hasta, chip: document.querySelector('#rapidos [aria-pressed=true]')?.dataset.rapido, total: publicados() }));
   await abrirFiltros(p); await p.locator('#panel').waitFor({ state: 'visible' }); await p.waitForTimeout(400);
   defecto.boton = +(await p.locator('#numResultados').textContent()).replace(/\D/g, '');      // sin nada elegido, el catálogo entero, sin bajarlo
   const dos = await p.evaluate(() => [...document.querySelectorAll('#subgeneros .chip[data-s]')].filter(b => +b.dataset.vacio === 0 && b.dataset.s !== '_sin').slice(0, 2).map(b => b.dataset.s));
   await linea(p, '#subgeneros'); for (const sub of dos) { await p.click(`#subgeneros .chip[data-s="${sub}"]`); await p.waitForTimeout(250); }
   await p.waitForFunction(() => /\d/.test(document.querySelector('#numResultados').textContent) && !necesitaCompleto(), null, { timeout: 30000 });
   const r = await p.evaluate(async subs => { await cargarCompleto();
-    const esperados = DATOS.discos.filter(d => d.subgeneros.some(s => subs.includes(s))).length;
+    const esperados = DATOS.discos.filter(d => d.fecha <= HOY && d.subgeneros.some(s => subs.includes(s))).length;
     return { esperados, boton: +document.querySelector('#numResultados').textContent.replace(/\D/g, ''), activos: estado.subs.size }; }, dos);
   comprobar(!defecto.desde && !defecto.hasta && defecto.chip === 'todo' && defecto.boton === defecto.total && dos.length === 2 && r.activos === 2 && r.boton === r.esperados,
     `filtros: por defecto todas las fechas (${defecto.boton} de ${defecto.total} discos); con ${dos.join(' + ')} el botón dice ${r.boton} y la cuenta aparte ${r.esperados}`, 'X48');
@@ -2565,13 +2562,13 @@ for (const ancho of [412, 1280]) {
   comprobar(f.desc && f.ids[0] === f.max && a.ok && opc.includes('fama') && opc.includes('artista'), `N9.54: «Más escuchados» empieza por la fama máxima (${f.ids[0]} de ${f.max}) y baja; «Artista A–Z» ordena (${a.ok}); opciones ${opc.join(',')}`, 'X91');
   await ctx.close();
 }
-// X92 (N9.56): en la tabla por fecha lo ya publicado va primero y lo anunciado, al final
+// X92 (N9.56; mensaje 694): la tabla por fecha solo lleva lo ya publicado
 {
   const ctx = await ctxN9(1280); const p = await ctx.newPage();
   await listoN9(p, '?desde=&hasta='); await p.evaluate(() => ponerVista('tabla')); await p.waitForTimeout(600);
   const r = await p.evaluate(() => { const hoy = HOY; const ids = [...document.querySelectorAll('.tabla-discos .abre-ficha')].map(b => POR_ID[b.dataset.id].fecha);
-    const primerFut = ids.findIndex(f => f > hoy); return { primera: ids[0], primerFut, n: ids.length, tras: primerFut < 0 || ids.slice(primerFut).every(f => f > hoy) }; });
-  comprobar(r.primera <= (await p.evaluate(() => HOY)) && r.tras, `N9.56: la tabla por fecha empieza por lo publicado (${r.primera}) y lo anunciado va después (primer anunciado en la fila ${r.primerFut} de ${r.n})`, 'X92');
+    const primerFut = ids.findIndex(f => f > hoy); return { primera: ids[0], primerFut, n: ids.length }; });
+  comprobar(r.n > 0 && r.primerFut < 0, `N9.56: la tabla por fecha empieza por lo publicado (${r.primera}) y no lleva nada anunciado (${r.n} filas)`, 'X92');
   await ctx.close();
 }
 // X93 (N9.58 y N9.60): «Destacados» a la vista en el ordenador (en el móvil está en Filtros, N9.597) y etiquetas de periodo iguales en la barra y el panel
@@ -2750,7 +2747,7 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   const ctx = await ctxN9(412); const p = await ctx.newPage(); const pet = [];
   p.on('request', r => { const m = r.url().match(/\/data\/((?:genero|anio|artistas)\/[^?]*)$/); if (m) pet.push(m[1]); });
   const leer = f => JSON.parse(fs.readFileSync(path.join(RAIZ, 'data', f), 'utf8')), base = leer('base.json');
-  const todos = Object.keys(base.anios).flatMap(a => leer(`anio/${a}.json`).discos), anios = () => pet.filter(u => /^anio/.test(u)).length;
+  const todos = Object.keys(base.anios).flatMap(a => leer(`anio/${a}.json`).discos).filter(d => d.fecha <= base.actualizado), anios = () => pet.filter(u => /^anio/.test(u)).length;
   const sub = Object.entries(base.cuentas).filter(([k]) => /^s-[^_]/.test(k)).map(([k, x]) => [k.slice(2), Object.values(x).reduce((s, n) => s + n, 0)]).sort((a, b) => Math.abs(a[1] - 300) - Math.abs(b[1] - 300))[0][0];
   const real = todos.filter(d => d.subgeneros.includes(sub)), cab = () => p.evaluate(() => +document.querySelector('[data-seccion="resultados"] .b-n').textContent.replace(/\D/g, ''));
   await listoN9(p, '?generos=1'); await p.waitForSelector('.genero');

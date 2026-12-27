@@ -61,7 +61,7 @@ function tarjeta(d, tamanos = tamanosVista(), extra = "") {
   const estilo = estiloDe(d);
   const resenas = d.n_resenas && !(conAnio() && VISTA === "rejilla") ? ` · ${t("resenas.n", { n: d.n_resenas })}` : "";
   return `<button class="tarjeta${tamanos === TAMANOS_HEROE ? " con-ambiente" : ""}" data-id="${esc(d.id)}"${d.nota != null ? ` data-nota="${d.nota}"` : ""}${d.portada ? " data-portada" : ""}${tonoDe(d, tamanos === TAMANOS_HEROE)}>
-    <div class="t-img"><div class="portada">${portadaHTML(d, false, tamanos)}</div>${marcaTipo(d)}${d.destacado ? `<span class="t-dest" role="img" aria-label="${esc(t("tarjeta.destacado"))}" title="${esc(t("tarjeta.destacado"))}">★<span class="txt"> ${t("tarjeta.destacado")}</span></span>` : ""}
+    <div class="t-img"><div class="portada">${portadaHTML(d, false, tamanos)}</div>${marcaFuturo(d)}${marcaTipo(d)}${d.destacado ? `<span class="t-dest" role="img" aria-label="${esc(t("tarjeta.destacado"))}" title="${esc(t("tarjeta.destacado"))}">★<span class="txt"> ${t("tarjeta.destacado")}</span></span>` : ""}
       ${marcaLista(d.id)}</div>
     <div class="t-texto"><div class="t-titulo"${LE()}>${esc(d.titulo)}</div>
     <div class="t-artista"${LE()}>${esc(d.artista)}</div>
@@ -74,6 +74,8 @@ function extraLista(d) {
   const donde = [d.sello, d.pais && nombrePais(d.pais)].filter(Boolean).join(" · "), c = d.cita, frase = c?.f ? c.f.replace(SOLO_IMPRESA, "").trim() : "";
   return (donde ? `<div class="t-sello">${esc(donde)}</div>` : "") + (frase ? `<div class="t-cita"><q${LE()}>${esc(frase)}</q> <span class="t-cita-medio">${esc(c.m || "")}${c.n != null ? ` · ${nota1(c.n)}` : ""}</span></div>` : "");
 }
+// Mensaje 694: en un artista, un sello, una búsqueda o lo guardado, lo que aún no ha salido se dice (en «Próximos» lo son todos)
+const marcaFuturo = d => esFuturo(d) && estado.orden !== "calendario" ? `<span class="t-tipo t-futuro">${t("tarjeta.proximo")}</span>` : "";
 // B6: marca cuando no es un disco de estudio (en directo, recopilatorio…), como New Music Tracker
 function marcaTipo(d) {
   if (!d.tipo || d.tipo === "álbum") return "";
@@ -165,8 +167,8 @@ const finMes = m => { const [a, b] = m.split("-").map(Number); return new Date(D
 function pintarMeses() {
   const nav = $("#meses");
   // los recuentos de todos los meses vienen en el índice de inicio (sin tener que cargar todos los años)
-  const porMes = { ...(DATOS.meses || {}) };
-  if (!DATOS.meses) for (const d of DATOS.discos) porMes[d.fecha.slice(0, 7)] = (porMes[d.fecha.slice(0, 7)] || 0) + 1;
+  const porMes = recuento("meses");
+  if (!DATOS.meses) for (const d of DATOS.discos) if (!esFuturo(d)) porMes[d.fecha.slice(0, 7)] = (porMes[d.fecha.slice(0, 7)] || 0) + 1;
   const anios = [...new Set(Object.keys(porMes).map(m => m.slice(0, 4)))].sort().reverse();
   const boton = (desde, hasta, texto, n, clase) => `<button class="chip ${clase}" data-desde="${desde}" data-hasta="${hasta}"
     aria-pressed="${estado.desde === desde && estado.hasta === hasta}">${texto}<small>${FMT.num.format(n)}</small></button>`;
@@ -186,7 +188,7 @@ function rangosRapidos() {
   const mes = HOY.slice(0, 7), anio = HOY.slice(0, 4);
   return [["todo", "", ""], ["semana", lunes(HOY), finSemana(lunes(HOY))], ["30", dias(-30), HOY],
     ["90", dias(-90), HOY], ["mes", mes + "-01", finMes(mes)], ["anio", anio + "-01-01", anio + "-12-31"],
-    ["recientes", recientes(), ""], ["proximos", dias(1), ""]];
+    ["recientes", recientes(), ""]];
 }
 // 4-dic (Q064, menos confuso): arriba solo 5; todos, en Filtros → Fechas. «Próximos» ya es una sección de la barra.
 const RAPIDOS_ARRIBA = ["todo", "semana", "30", "anio", "recientes"];
@@ -256,8 +258,8 @@ const fotosSello = nombre => (SELLOS.fotos?.f?.[nombre] || []).map(portada => ({
 const caraSello = nombre => SELLOS.fotos?.l?.[nombre] ? logoSello(SELLOS.fotos.l[nombre], ' loading="lazy"', mosaico(fotosSello(nombre))) : mosaico(fotosSello(nombre));
 // N5.1: pantalla de géneros: cada subgénero de nuestra clasificación con su número real de discos; al tocarlo, esos discos
 function pintarGeneros() {
-  const cuenta = cuentasGenero() || {}, total = DATOS.cuentas ? DATOS.total : DATOS.discos.length;      // N9.488: el recuento ya viene hecho; no hace falta bajar los discos
-  if (!DATOS.cuentas) for (const d of DATOS.discos) { for (const s of d.subgeneros) cuenta[s] = (cuenta[s] || 0) + 1; if (!d.subgeneros.length) cuenta[SIN_SUB] = (cuenta[SIN_SUB] || 0) + 1; }
+  const cuenta = cuentasGenero() || {}, total = publicados();      // N9.488: el recuento ya viene hecho; no hace falta bajar los discos
+  if (!DATOS.cuentas) for (const d of DATOS.discos) if (!esFuturo(d)) { for (const s of d.subgeneros) cuenta[s] = (cuenta[s] || 0) + 1; if (!d.subgeneros.length) cuenta[SIN_SUB] = (cuenta[SIN_SUB] || 0) + 1; }
   const fila = (id, nombre, desc) => `<button class="genero" data-sub="${id}" data-n="${cuenta[id] || 0}"><span class="g-foto"><span class="portada g-cara">${caraGenero(id)}</span><span class="g-nombre">${esc(nombre)}</span>
     <span class="g-n">${FMT.num.format(cuenta[id] || 0)}</span></span>${desc ? `<span class="g-desc">${esc(desc)}</span>` : ""}</button>`;
   let html = `<section class="semana" data-seccion="generos">${indiceHTML("1")}<h2><span>${esc(t("generos.titulo"))}</span><span>${t("discos.n", { n: total })}</span></h2><p class="g-intro">${esc(t("generos.intro"))}</p>
@@ -331,10 +333,10 @@ function cabeceraActual() {
   const p = paginaActual()?.[0] || "", limpia = estado.orden === "fecha";
   if (p === "sello") return cabeceraSello(estado.sello, limpia);
   if (!p.startsWith("sub:")) return "";
-  const id = p.slice(4), cara = expandirPortada(DATOS.caras?.[id]), desde = recientes(), n = DATOS.cuentas?.["s-" + id], a = +HOY.slice(0, 4), por = k => n?.[k] ? FMT.num.format(n[k]) : "";
+  const id = p.slice(4), cara = expandirPortada(DATOS.caras?.[id]), desde = recientes(), n = DATOS.cuentas?.["s-" + id] && recuento("s-" + id), a = +HOY.slice(0, 4), por = k => n?.[k] ? FMT.num.format(n[k]) : "";
   return cabeceraPagina({ seccion: "genero", tipo: t("dato.genero"), nombre: tituloPagina(), foto: `<span class="portada">${portadaHTML({ portada: cara }, false, TAMANOS_CARA)}</span>`, de: { portada: cara }, texto: esc(tx(SUB[id] || {}, "descripcion") || ""),
-    datos: n && [dato("discos", FMT.num.format(Object.values(n).reduce((x, y) => x + y, 0))), por(a) && `<div><dt>${a}</dt><dd>${por(a)}</dd></div>`, por(a - 1) && `<div><dt>${a - 1}</dt><dd>${por(a - 1)}</dd></div>`] || [] })
-    + (limpia ? filaMejores(t("pagina.mejor_reciente"), DATOS.discos.filter(d => d.fecha >= desde && d.subgeneros.includes(id))) : "");
+    datos: n && [dato("discos", FMT.num.format(sumar(n))), por(a) && `<div><dt>${a}</dt><dd>${por(a)}</dd></div>`, por(a - 1) && `<div><dt>${a - 1}</dt><dd>${por(a - 1)}</dd></div>`] || [] })
+    + (limpia ? filaMejores(t("pagina.mejor_reciente"), DATOS.discos.filter(d => d.fecha >= desde && !esFuturo(d) && d.subgeneros.includes(id))) : "");
 }
 // N9.644 (mensaje 547): la ficha de cada sello (data/sello/<trozo>.json; scraper/web/sellos.py). Baja a la vez que sus discos; si no está o falla, la página sale sin esos datos
 const trozoSello = k => [...k].reduce((n, c) => (n * 31 + c.codePointAt(0)) % 199, 0);
@@ -383,9 +385,9 @@ function gruposBusqueda(lista) {
   [...sellos.values()].slice(0, 6).forEach(([s, ...ds], i) => caras.splice(Math.min(caras.length, i * 4 + 3), 0, `<button class="a-par" data-ir-sello="${esc(s)}">${mosaico(ds, "44px")}<span class="a-par-nombre"${LE()}>${esc(s)}<small>${esc(t("ficha.dato.sello"))}</small></span></button>`));
   return caras.length ? filaArtistas(t(sellos.size ? arts.size ? "buscar.artistas_y_sellos" : "sellos.titulo" : "buscar.artistas"), "q-grupos", caras) : "";
 }
-// N9.617: lo nuevo y lo próximo de los sellos que sigues
+// N9.617: lo nuevo de los sellos que sigues
 function seccionDeSellos() {
-  const desde = restarMeses(HOY, 2), ds = Object.keys(SELLOS_SEGUIDOS).length ? DATOS.discos.filter(d => d.fecha >= desde && sigueSello(d.sello)).sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 24) : [];
+  const desde = restarMeses(HOY, 2), ds = Object.keys(SELLOS_SEGUIDOS).length ? DATOS.discos.filter(d => d.fecha >= desde && !esFuturo(d) && sigueSello(d.sello)).sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 24) : [];
   return !ds.length ? "" : `<section class="semana" data-seccion="de-tus-sellos"><h2><span>${t("sello.de_los_que_sigues")}</span><span>${ds.length}</span></h2><div class="rejilla">${ds.map(d => tarjeta(d)).join("")}</div></section>`;
 }
 // G4: los artistas que sigues, para ir a su página; también cuando aún no has guardado ningún disco (N9.570: antes no salían)
@@ -524,7 +526,7 @@ function pintarVista() {
     const seccion = main.querySelector('[data-seccion="resultados"]');
     listaLarga(orden, ordenar, ds => anadirHTML(seccion, porMeses ? porGrupos(ds) : enTrozos(ds)));      // lo que llega empieza siempre en un mes nuevo (`aSalvo`)
   } else {
-    const prox = lista.filter(d => d.fecha > HOY).sort((a, b) => a.fecha.localeCompare(b.fecha));
+    const prox = DATOS.discos.filter(d => esFuturo(d) && pasa(d, "", true)).sort((a, b) => a.fecha.localeCompare(b.fecha));
     const publ = lista.filter(d => d.fecha <= HOY);
     let semanas, claves;
     const agrupar = ds => { semanas = new Map();
@@ -535,7 +537,7 @@ function pintarVista() {
     // con portada primero y, entre ellos, las de tamaño de tarjeta (Deezer, Cover Art Archive, Bandcamp) antes que las
     // grandes de las revistas: la primera imagen llega antes (U10). Debe coincidir con scraper/web.py (_orden_semana).
     const ordenSemana = ordenFama;
-    // 0. D4: novedades de los artistas que sigues, arriba (los dos últimos meses y lo próximo)
+    // 0. D4: novedades de los artistas que sigues, arriba (los dos últimos meses)
     if (Object.keys(SIGUIENDO).length || Object.keys(SELLOS_SEGUIDOS).length) {
       const desdeSeg = restarMeses(HOY, 2);
       const deSeguidos = lista.filter(d => (sigue(d.artista) || sigueSello(d.sello)) && d.fecha >= desdeSeg).sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 12);

@@ -108,6 +108,8 @@ def test_que_discos_van_en_la_primera_pantalla(web):
     assert (i["desde_inicio"], i["desde_primera"], i["total"], i["aviso_datos_dias"], i["por_meses"]) == ("2026-06-24", "2026-11-02", 6, 4, True)
     assert w.ids("inicio") == ["y", "hoy", "z"] and w.ids("inicio_resto") == ["w", "x"] and [x["id"] for x in i["radar_discos"]] == ["w", "x"]          # los de la primera pantalla no se repiten
     assert i["anios"] == {"2026": 6} and i["meses"] == {"2026-06": 2, "2026-11": 2, "2026-12": 2} and w.ids("mes/2026-12") == ["hoy", "z"] and len(w.ids("anio/2026")) == 6
+    futuros = base.pop("futuros")          # mensaje 694: con la fecha, para restarlos de los recuentos hasta el día en que salen; hoy no cuenta
+    assert list(futuros) == ["2026-12-24"] and futuros["2026-12-24"][""] == 1 and set(futuros["2026-12-24"]) - {""} <= set(base["cuentas"]) and len(futuros["2026-12-24"]) > 1
     assert base == {k: v for k, v in i.items() if k not in ("discos", "radar_discos")} and "gmbh" in i["sellos_finales"]
     w = web([d(i, f, f"Artista {i}", notas=() if i == "x" else (5, 5)) for i, f in fechas.items()], {"inicio_meses": 2, "inicio_primera_dias": 90, "under_radar": {"resenas": 2, "fama_max": 101, "max": 1}})
     assert (w("inicio")["desde_inicio"], w("inicio")["desde_primera"]) == ("2026-09-24", "2026-09-24") and w.ids("inicio") == ["x", "y", "hoy", "z"] and w.ids("inicio_resto") == [] == w("inicio")["radar_discos"]

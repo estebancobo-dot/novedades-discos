@@ -5,7 +5,7 @@ const U = (process.argv[2] || 'https://estebancobo-dot.github.io/novedades-disco
 let fallos = 0;
 const filas = [];
 const di = (id, ok, t) => { if (!ok) fallos++; filas.push(`| ${ok ? '✓' : '✗'} | ${id} | ${t.replace(/\|/g, '/')} |`); console.log(`${ok ? '✓' : '✗'} ${id}: ${t}`); };
-const MAX = { cls: 0.01, lcpRecarga: 600, primerScrollKB: 100, fichaKB: 150, tareaLarga: 200, artistaKB: 260, hover: 150, loMejorKB: 40, buscarKB: 40, letra: 13, control: 24 };
+const MAX = { cls: 0.01, lcpRecarga: 600, primerScrollKB: 100, fichaKB: 150, tareaLarga: 200, artistaKB: 260, hover: 150, loMejorKB: 40, preparadoKB: 80, buscarKB: 40, letra: 13, control: 24 };
 
 // sin service worker salvo en la recarga: con él las respuestas salen de su caché con tamaño 0 y los topes de KB no medirían nada
 async function abrir(b, movil = true, sw = false) {
@@ -25,6 +25,10 @@ async function abrir(b, movil = true, sw = false) {
   return p;
 }
 const kb = p => Math.round(p.datos.reduce((a, r) => a + r.b, 0) / 1024);
+// Lo que la pantalla necesita y lo que deja preparado para lo siguiente que se toque (mensaje 693: site/js/07b-destinos.js; con ahorro de datos, nada) se cuentan aparte, cada cosa con su tope.
+// Lo que no se conozca cuenta como necesario
+const preparado = (p, u, k) => /\/data\/(d|artistas|sello|listas)\//.test(u) || (/\/data\/top\//.test(u) && p.datos.findIndex(r => /\/data\/top\//.test(r.u)) !== k);
+const reparto = p => { const s = [0, 0]; p.datos.forEach((r, k) => { s[+preparado(p, r.u, k)] += r.b; }); return s.map(b => Math.round(b / 1024)); };
 const lista = async (p, q = '') => {
   await p.goto(U + q, { waitUntil: 'load', timeout: 45000 });
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && document.querySelector('.tarjeta'), null, { timeout: 25000 });
@@ -46,7 +50,7 @@ const PARTES = {
     p.datos.length = 0;
     for (let k = 0; k < 3; k++) { await p.evaluate(() => scrollBy(0, innerHeight * 2)); await p.waitForTimeout(400); }
     await p.waitForTimeout(4500);       // N9.482: lo que se pedía de más llegaba 1,5 s o más después del scroll; una medida corta no lo veía
-    di('N9.75', kb(p) <= MAX.primerScrollKB, `bajar por la lista pide ${kb(p)} KB de datos ${p.datos.map(r => r.u.split('/').pop()).join(', ')}`);
+    { const [hace, listo] = reparto(p); di('N9.693', listo <= MAX.preparadoKB, `bajar por la lista deja preparados ${listo} KB`); di('N9.75', hace <= MAX.primerScrollKB, `bajar por la lista pide ${hace} KB de datos, más ${listo} preparados: ${p.datos.map(r => r.u.split('/').pop()).join(', ')}`); }
     await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(500);
     const cdp = await p.context().newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });      // un móvil modesto
     p.datos.length = 0; await p.evaluate(() => { window.__lt.length = 0; document.querySelector('.tarjeta').click(); });
@@ -68,7 +72,7 @@ const PARTES = {
     await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(1000);
     const antes = await p.evaluate(() => scrollY); p.datos.length = 0;
     await p.evaluate(() => [...document.querySelectorAll('nav button, nav a')].find(x => /Lo mejor/.test(x.textContent)).click()); await p.waitForTimeout(2500);
-    di('N9.102-4.9', kb(p) <= MAX.loMejorKB, `«Lo mejor» pide ${kb(p)} KB`);
+    { const [hace, listo] = reparto(p); di('N9.693', listo <= MAX.preparadoKB, `«Lo mejor» deja preparados ${listo} KB`); di('N9.102-4.9', hace <= MAX.loMejorKB, `«Lo mejor» pide ${hace} KB, más ${listo} preparados`); }
     // N9.483 y N9.102-4.9: buscar encuentra lo de hace años y no baja los años enteros
     const p2 = await abrir(b); await lista(p2); await p2.waitForTimeout(2500); p2.datos.length = 0;
     if (!await p2.locator('#q').isVisible()) await p2.click('#abrirBuscar'); await p2.fill('#q', 'deftones'); await p2.locator('#contenido .tarjeta', { hasText: 'Deftones' }).first().waitFor({ timeout: 15000 }).catch(() => {});      // las tarjetas de la portada ya están: se espera a la buscada

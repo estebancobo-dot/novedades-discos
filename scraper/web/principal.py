@@ -20,7 +20,7 @@ from . import comun
 from .artistas import _paginas_artista
 from .buscar import fichero_sellos, ficheros_buscar, ficheros_canciones, ficheros_nombres
 from .sellos import ficheros_sellos, finales_de, nombres_de_sello
-from .generos import ficheros_genero
+from .generos import ficheros_genero, futuros
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
 from .fama import compartir_fama_artista, con_escuchas, cortes_fama, fama, interes, quitar_homonimos_deezer, senales_fama
@@ -345,7 +345,7 @@ def main():
         f.write(json.dumps(con_esquema(inicio), ensure_ascii=False, separators=(",", ":")))
     # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)
     with escribir(os.path.join(base, "data/base.json")) as f:
-        f.write(json.dumps(con_esquema({k: v for k, v in inicio.items() if k not in ("discos", "radar_discos")}), ensure_ascii=False, separators=(",", ":")))
+        f.write(json.dumps(con_esquema({**{k: v for k, v in inicio.items() if k not in ("discos", "radar_discos")}, "futuros": futuros(completo["discos"], actualizado)}), ensure_ascii=False, separators=(",", ":")))
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
     _previa_portada(base, salida, actualizado, int(cfg_web.get("previa_tarjetas", 6)), familias)

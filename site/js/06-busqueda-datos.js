@@ -85,7 +85,12 @@ function urlEstado() {
 const ESPERA_BUSQUEDA_MS = 110;      // pausa tras la última letra antes de buscar (con todos los años ya cargados)
 const NORMA = { q: null, palabras: [], artista: null, artistaN: "" };
 const normArtista = d => d._na ??= norm(d.artista);
-function pasa(d, ignorar = "") {
+// Mensaje 694: lo que aún no ha salido no está en los listados ni en sus números; su sitio es «Próximos» y, señalado, donde se busca algo en concreto: un artista, un sello, una búsqueda, lo guardado
+// o unas fechas futuras puestas a mano. El día que sale entra solo
+const esFuturo = d => d.fecha > HOY;
+const conFuturos = () => !!(estado.artista || estado.sello || estado.q || estado.milista) || estado.orden === "calendario" || estado.desde > HOY;
+function pasa(d, ignorar = "", futuros = conFuturos()) {
+  if (!futuros && esFuturo(d)) return false;
   if (estado.artista) { if (NORMA.artista !== estado.artista) { NORMA.artista = estado.artista; NORMA.artistaN = norm(estado.artista); } return normArtista(d) === NORMA.artistaN; }      // D1: página del artista (todos sus discos)
   if (estado.orden === "mejor") {             // en "lo mejor del año" manda el año, no el rango de fechas
     if (!d.fecha.startsWith(estado.anio)) return false;
@@ -341,7 +346,7 @@ function pintarPanel() {
   $("#misArtistas").checked = estado.misArtistas;
   $("#unoEnPanel").checked = estado.unoPorArtista; $("#unoEnPanel").closest("label").hidden = estado.orden !== "mejor";      // N9.611: en el móvil no cabía en la fila de «Lo mejor»
   pintarPaises(); pintarMedios(); pintarLineas();
-  const nRes = portada ? DATOS.total : DATOS.discos.filter(d => pasa(d)).length;
+  const nRes = portada ? publicados() : DATOS.discos.filter(d => pasa(d)).length;
   $("#panel").classList.toggle("contando", contando); $("#aplicar").setAttribute("aria-busy", contando);
   $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${contando ? "…" : m}</span>`);
 }
@@ -493,7 +498,20 @@ const busquedaLista = () => !!tengo(urlBuscar(claveBuscar(textoPedido())))
 const cargarBusqueda = () => { const q = estado.q; return Promise.all([cargarBuscar(textoPedido()), !q && estado.sello && cargarFichaSello(estado.sello)]).then(() => q && !COMPLETO && !hayCoincidencia(q) ? cargarParecidos(q) : undefined); };
 // N9.488: un género (subgéneros elegidos o familia) pide sus propios ficheros por año (data/genero/<clave>-<año>.json; scraper/web/generos.py), no los años enteros
 const urlGenero = (k, a) => `data/genero/${k}-${a}.json`; let GENERO_FALLA = false;
-const cuentasGenero = () => DATOS.cuentas ? Object.fromEntries(Object.entries(DATOS.cuentas).filter(([k]) => k.startsWith("s-")).map(([k, x]) => [k.slice(2), Object.values(x).reduce((s, n) => s + n, 0)])) : null;
+// Los recuentos vienen hechos con todo lo que hay en los ficheros (`cuentas`, `anios`, `meses`: por ellos se sabe qué bajar); lo que se enseña es sin lo anunciado (mensaje 694).
+// Lo anunciado está entero en inicio.json; sin él, base.json trae `futuros`: { fecha: { clave de género o "": cuántos } }
+function anunciados() {
+  const r = {}, pon = (c, k, n) => { (r[c] ||= {})[k] = (r[c][k] || 0) + n; };
+  const de = (f, cs) => { if (f > HOY) for (const [c, n] of cs) { pon(c, f.slice(0, 4), n); if (!c) pon("meses", f.slice(0, 7), n); } };
+  if (DATOS.futuros) for (const [f, cs] of Object.entries(DATOS.futuros)) de(f, Object.entries(cs));
+  else for (const d of DATOS.discos) if (esFuturo(d)) de(d.fecha, [["", 1], ...(d.subgeneros.length ? d.subgeneros : [SIN_SUB]).map(s => ["s-" + s, 1]), ...d.familias.map(f => ["f-" + f, 1])]);
+  return r;
+}
+// { año o mes: discos ya publicados } de un género, de todo ("") o por meses ("meses")
+function recuento(c, fut = anunciados()) { const n = c === "meses" ? DATOS.meses : c ? DATOS.cuentas[c] : DATOS.anios; return Object.fromEntries(Object.entries(n || {}).map(([k, x]) => [k, x - (fut[c]?.[k] || 0)]).filter(([, x]) => x > 0)); }
+const sumar = x => Object.values(x).reduce((s, n) => s + n, 0);
+const publicados = () => DATOS.anios ? sumar(recuento("")) : DATOS.discos.filter(d => !esFuturo(d)).length;
+const cuentasGenero = () => { if (!DATOS.cuentas) return null; const fut = anunciados(); return Object.fromEntries(Object.keys(DATOS.cuentas).filter(k => k.startsWith("s-")).map(k => [k.slice(2), sumar(recuento(k, fut))])); };
 const sinMasFiltros = () => !estado.q && !estado.artista && !estado.generos && !estado.sello && !estado.milista && !estado.notaMin && !estado.conResenas && !estado.misArtistas && !estado.pais && !estado.medio && !estado.destacados;
 const soloSubs = () => !!DATOS.cuentas && estado.subs.size > 0 && estado.familia === "todas" && !estado.desde && !estado.hasta && estado.orden !== "mejor" && sinMasFiltros();
 function clavesGenero() {          // de qué ficheros salen los discos de lo que se ve; [] si no es un género
@@ -539,7 +557,7 @@ const conexionRapida = () => { const c = navigator.connection; return !c || (!c.
 const cargarRecientes = () => cargarAnios(todosLosAnios().filter(a => a >= HOY.slice(0, 4)));
 // años que necesita lo que se ve (además del índice de inicio)
 function aniosNecesarios() {
-  const todos = todosLosAnios();
+  const todos = todosLosAnios().filter(a => conFuturos() || a <= HOY.slice(0, 4));
   if ((INICIO_PENDIENTE || (RESTO_PENDIENTE && estado.desde < DATOS.desde_primera)) && soloGeneros() && estado.desde) return todos.filter(a => a >= estado.desde.slice(0, 4) && a <= (estado.hasta || "9999").slice(0, 4));      // N9.115: sin el índice de inicio entero, el género sale de sus ficheros
   if (estado.generos || estado.artista || estado.q || estado.sello || estado.milista) return todos;          // buscar: en todos los años
   if (estado.orden === "mejor") return todos.filter(a => a === String(estado.anio));
@@ -633,7 +651,7 @@ function coberturaDesde() {
   if (!cov) return "9999-12-31";
   if (estado.hasta && estado.hasta < cov) { const s = comoFecha(estado.hasta); s.setUTCDate(s.getUTCDate() + 1); cov = s.toISOString().slice(0, 10); }      // N9.115: nada posterior a «hasta» hace falta
   for (const y of todosLosAnios().reverse()) {
-    const ini = y + "-01-01"; if (ini >= cov) continue;
+    const ini = y + "-01-01"; if (ini >= cov || (ini > HOY && !conFuturos())) continue;
     if (anioListo(y)) { cov = ini; continue; }
     if (porMeses()) for (let m = 12; m; m--) { const k = `${y}-${String(m).padStart(2, "0")}`; if (k + "-01" >= cov) continue; if (!mesListo(k)) break; cov = k + "-01"; }
     break;
@@ -692,7 +710,7 @@ function perezosaPosible() {
 }
 function totalPerezoso() {      // el total de la lista si aún está a medias y se puede seguir así; null si no
   if (!perezosaPosible() || !necesitaCompleto() || !listaParcialValida()) return null;
-  const n = (clavesGenero().length ? DATOS.cuentas[clavesGenero()[0]] : DATOS.anios) || {};
+  const n = recuento(clavesGenero()[0] || "");
   return aniosNecesarios().reduce((s, a) => s + (n[a] || 0), 0);
 }
 const mesQueFalta = (cov = coberturaDesde()) => porMeses() && Object.keys(DATOS.meses).sort().reverse().find(k => k + "-01" < cov && k >= estado.desde.slice(0, 7) && !mesListo(k));      // el mes más reciente que falta por bajar

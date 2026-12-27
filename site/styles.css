@@ -601,6 +601,7 @@ dialog.leyenda .interes { --d: 8px; }
 dialog.leyenda .chip { display: inline-flex; align-items: center; min-height: 28px; }
 dialog.leyenda .lista-badge { position: static; }
 .t-tipo-leyenda { position: static; display: inline-block; }
+.t-futuro + .t-tipo { top: 32px; }      /* un directo que aún no ha salido lleva las dos marcas */
 .lista-badge-leyenda { display: inline-block; width: 12px; height: 16px; background: var(--acento);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
 .mas.menos-conocidos { margin-top: 12px; }

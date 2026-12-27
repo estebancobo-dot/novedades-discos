@@ -17,6 +17,17 @@ def claves(disco: dict) -> set[str]:
     return {f"s-{s}" for s in disco.get("subgeneros") or [SIN_SUB]} | {f"f-{f}" for f in disco.get("familias") or []}
 
 
+def futuros(indice: list[dict], hoy: str) -> dict[str, dict[str, int]]:
+    """{fecha: {clave de género, o "" = todos: cuántos}} de lo anunciado (mensaje 694): la web lo resta de los recuentos hasta el día en que sale."""
+    por: dict[str, dict[str, int]] = {}
+    for d in indice:
+        if d["fecha"] > hoy:
+            for c in ("", *sorted(claves(d))):
+                n = por.setdefault(d["fecha"], {})
+                n[c] = n.get(c, 0) + 1
+    return dict(sorted(por.items()))
+
+
 def ficheros_genero(base: str, indice: list[dict]) -> dict[str, dict[str, int]]:
     """Escribe los ficheros y devuelve {clave: {año: nº de discos}}."""
     trozos: dict[str, dict[str, list[dict]]] = {}
