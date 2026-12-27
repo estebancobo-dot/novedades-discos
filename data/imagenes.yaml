@@ -1,0 +1,85 @@
+# De dónde salen las fotos de la web y cómo se pide cada una (mensajes 686, 688 y 695). Es el ÚNICO sitio donde se escribe la dirección de un servicio de fotos:
+# lo leen scraper/imagenes.py y, copiado en su primera línea, site/js/00b-imagenes.js (`python -m scraper.imagenes` lo pone al día; tests/test_imagenes.py falla si no coinciden
+# o si otra parte del código escribe una dirección por su cuenta). Una fuente nueva = un bloque aquí.
+#   direccion   plantilla; {id} es la foto, {lado} el tamaño tal como lo llama el servicio, {ext} la extensión
+#   hosts       servidores que la web acepta («.» delante: todo el dominio)
+#   corta       cómo se escribe en los datos de la web, para que pesen menos («caa:<id>»)
+#   base        el tamaño con el que se guarda la dirección · grande: el de la ficha · nitida: el mayor, para copiar y para la ficha quieta
+#   juego       los tamaños que se ofrecen al navegador y su ancho en píxeles; juego_grande, los que se añaden donde la foto va a todo el ancho
+#   copiar      si sus condiciones dejan guardar copia. licencia: lo que consta por escrito (docs/fuentes-y-generos.md); si no consta, «por comprobar»
+origenes:
+  propia:
+    nombre: Copia nuestra
+    direccion: "https://estebancobo-dot.github.io/portadas-{repo}/p/{dos}/{id}-{lado}.avif"      # un repositorio por año; {dos}, las dos primeras letras de {id}
+    hosts: [estebancobo-dot.github.io]
+    corta: pa
+    base: 400
+    grande: 800
+    juego: {400: 400, 800: 800}      # cada copia con su ancho de verdad (mensaje 506)
+    copiar: true
+    licencia: la de la foto de la que se hizo
+  cover_art_archive:
+    nombre: Cover Art Archive
+    direccion: "https://coverartarchive.org/release-group/{id}/front-{lado}"
+    edicion: "https://coverartarchive.org/release/{id}/front-{lado}"      # la de una edición concreta (N9.681)
+    hosts: [coverartarchive.org]
+    corta: caa
+    base: 250
+    grande: 500
+    nitida: 1200
+    juego: {250: 250, 500: 500}
+    copiar: true
+    licencia: por comprobar
+  bandcamp:
+    nombre: Bandcamp
+    direccion: "https://f{servidor}.bcbits.com/img/{id}_{lado}.{ext}"
+    hosts: [.bcbits.com]
+    base: 2
+    grande: 16
+    nitida: 10
+    juego: {2: 350, 16: 700}
+    foto_sello: {grande: 25, pequena: 23}
+    copiar: true
+    licencia: por comprobar
+  revista:      # la foto de la página de una reseña. Solo se enseña si hay copia nuestra: una llegó a pesar 836 KB
+    nombre: La revista de la reseña
+    copiar: true
+    licencia: por comprobar
+  deezer:
+    nombre: Deezer
+    direccion: "https://cdn-images.dzcdn.net/images/{clase}/{id}/{lado}x{lado}-000000-80-0-0.{ext}"
+    hosts: [cdn-images.dzcdn.net]
+    corta: dz
+    base: 250
+    grande: 1000
+    mini: 56
+    juego: {250: 250, 350: 350, 500: 500}
+    juego_grande: {800: 800, 1000: 1000}
+    ext: jpg
+    ext_juego: webp      # la misma foto pesa un 46 % menos
+    copiar: false        # sus condiciones lo prohíben: solo se enlaza
+    licencia: por comprobar
+  commons:
+    nombre: Wikimedia Commons
+    direccion: "https://commons.wikimedia.org/wiki/Special:FilePath/{id}?width={lado}"
+    pagina: "https://commons.wikimedia.org/wiki/File:{id}"      # autor y licencia
+    base: 500
+    grande: 1000
+    juego: {500: 500, 1000: 1000}
+    copiar: true
+    licencia: la de cada foto, en su página
+
+# Qué fotos hay, a qué se unen y de dónde se intenta sacar cada una, por orden.
+usos:
+  portada:
+    de: disco
+    elegir: [cover_art_archive, bandcamp, revista, deezer]      # cuál se queda el disco (mensaje 686)
+    ensenar: [propia, deezer, cover_art_archive, bandcamp]      # cuál pide la web: la nuestra y, los pocos días que tarda en copiarse una nueva, la que antes llegue
+  foto_artista:
+    de: artista
+    elegir: [deezer, commons, portada]
+    ensenar: [deezer, commons, portada]
+  logo_sello:
+    de: sello
+    elegir: [bandcamp, commons]
+    ensenar: [propia, bandcamp]

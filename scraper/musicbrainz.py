@@ -17,6 +17,7 @@ import urllib.parse
 from collections import Counter
 
 from . import cache_almacen as _ca
+from . import imagenes
 from .http import Bloqueado, Navegador, guardar_json
 from .util import dias_escalonados, mismos_numeros, normalizar, similitud
 
@@ -429,7 +430,7 @@ class MusicBrainz:
             "pistas": pistas,
             "enlaces": enlaces,
             "creditos": creditos,       # N9.100: [] = consultado y sin créditos (no se vuelve a pedir)
-            "portada": f"https://coverartarchive.org/release-group/{rg}/front-250" if portada else None,
+            "portada": imagenes.url("cover_art_archive", rg) if portada else None,
         }
 
     # -------------------------------------------------------------- artista

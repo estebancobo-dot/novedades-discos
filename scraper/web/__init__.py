@@ -24,7 +24,7 @@ from .confianza import (  # noqa: F401
     ROLES_CON_FECHA_DE_LANZAMIENTO, _SIN_LANZAMIENTO, _ids_sin_lanzamiento, _da_lanzamiento, confianza_fecha, exactitud_fuentes,
 )
 from .portadas import (  # noqa: F401
-    hosts_imagen, portada_permitida, _portadas, _portadas_remotas, expandir_portada, _RX_CAA, _RX_DZ, DEFECTOS_INDICE, compactar_portada, compactar, TAMANOS_TARJETA, srcset_portada, tono,
+    portada_permitida, _portadas, _portadas_remotas, expandir_portada, DEFECTOS_INDICE, compactar_portada, compactar, TAMANOS_TARJETA, srcset_portada, tono,
 )
 from .resenas import (  # noqa: F401
     etiquetas_visibles, nota_10, nota_agregada_disco, medios_filtro, puestos_del_anio, cita, resumen, nombre_publico, listas_por_medio, es_destacado, puntuacion,
@@ -45,7 +45,7 @@ from .feeds import (  # noqa: F401
     escribir_sitemap, _rss, _ics, _ics_txt,
 )
 from .previa import (  # noqa: F401
-    regenerar_previa, _versionar_shell, _RX_LIGERA, _orden_semana, MIN_ESTA_SEMANA, _previa_portada, _precargar_portadas,
+    regenerar_previa, _versionar_shell, _orden_semana, MIN_ESTA_SEMANA, _previa_portada, _precargar_portadas,
 )
 from .entidades import (  # noqa: F401
     escribir_entidades,

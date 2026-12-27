@@ -7,7 +7,7 @@ import hashlib
 import json
 import re
 
-from .. import fusion
+from .. import fusion, imagenes
 from ..lectores import Item, primera_frase
 from ..resenas import es_anuncio_por_url, es_resena_por_url
 from ..util import clave, limpiar, normalizar, sin_la_edicion
@@ -130,7 +130,7 @@ def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str], conocid
             if valor and not d.get(campo):
                 d[campo] = valor
                 n[nombre] += 1
-        if x["portada"] and "coverartarchive.org" not in (d.get("portada") or ""):      # mensaje 686: la suya va primero aunque ya hubiera otra
+        if x["portada"] and not imagenes.es_de(d.get("portada"), "cover_art_archive"):      # mensaje 686: la suya va primero aunque ya hubiera otra
             d["portada"] = x["portada"]
             d.pop("portada_origen", None)
             n["portadas de Cover Art Archive"] += 1

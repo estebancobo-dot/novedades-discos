@@ -20,6 +20,11 @@ NORMA = ["Cro‐Mags", "Cro-Mags", "Bong‑Ra", "Macross 82–99", "Don’t Look
 SELLOS = ["Nuclear Blast Records", "New West Records, LLC", "Frontiers Music s.r.l.", "Records", "[PIAS] Recordings", "Oráculo Record", "Mom+Pop Music", "Arts & Crafts Productions Inc.", "ホテル", "!!!", "A_B Co."]
 FECHAS = ["2026-01-01", "2026-12-20", "2026-12-21", "2026-12-27", "2025-12-29", "2024-02-29", "2026-03-01", "2027-01-03", "2026-06-15"]
 PONDERADA = [([8.0], 7.0, 2), ([10.0], 7.0, 2), ([7.0, 8.0, 8.0], 7.0, 2), ([6.5, 7.5, 9.0, 8.0], 7.3, 2), ([9.0] * 12, 7.0, 2), ([5.0, 5.0], 7.2, 3)]
+# Fotos (mensaje 695): una de cada servicio y tamaño, y las que no son de ninguno
+_CAA, _DZ = "0a1b2c3d-1111-2222-3333-444455556666", "0123456789abcdef0123456789abcdef"
+FOTOS = [f"https://estebancobo-dot.github.io/portadas-2026/p/0a/{_CAA}-400.avif", f"https://coverartarchive.org/release-group/{_CAA}/front-250", f"https://coverartarchive.org/release-group/{_CAA}/front-500",
+         f"https://cdn-images.dzcdn.net/images/cover/{_DZ}/250x250-000000-80-0-0.jpg", f"https://cdn-images.dzcdn.net/images/cover/{_DZ}/1000x1000-000000-80-0-0.jpg", f"https://cdn-images.dzcdn.net/images/artist/{_DZ}/500x500-000000-80-0-0.jpg",
+         "https://f4.bcbits.com/img/a123_2.jpg", "https://f4.bcbits.com/img/a123_10.png", "https://americana-uk.com/a-800x800.png", "img/sellos/x.webp", "https://f4.bcbits.com.malo.net/img/a1_2.jpg", None]
 NOTAS = [0.0, 0.1, 5.0, 7.1, 7.3, 7.4, 7.5, 8.7, 9.9, 10.0]      # las notas llegan a la web ya redondeadas a un decimal
 
 
@@ -29,7 +34,9 @@ def _lunes(f):
 
 
 def generar() -> dict:
+    from scraper import imagenes
     from scraper.util import normalizar
+    from scraper.web.portadas import es_ligera, portada_permitida
     from scraper.web.buscar import norma
     from scraper.web.comun import clave_archivo, clave_respaldo
     from scraper.web.sellos import clave_sello, finales_de, trozo_sello
@@ -50,6 +57,12 @@ def generar() -> dict:
         "clave_sello": [{"entrada": s, "esperado": clave_sello(s, finales), "finales": finales} for s in SELLOS],
         "semana_lunes": [{"entrada": f, "esperado": _lunes(f)} for f in FECHAS],
         "ponderada": ponder,
+        "foto_corta": [{"entrada": c, "esperado": imagenes.expandir(c)} for c in [f"pa:2026/{_CAA}", f"caa:{_CAA}", f"dz:{_DZ}", *FOTOS]],
+        "foto_tamanos": [{"entrada": u, "esperado": imagenes.juego(u)} for u in FOTOS],
+        "foto_a_todo_el_ancho": [{"entrada": u, "esperado": imagenes.juego(u, True)} for u in FOTOS],
+        "foto_grande": [{"entrada": u, "esperado": imagenes.con_lado(u, "grande")} for u in FOTOS],
+        "foto_permitida": [{"entrada": u, "esperado": portada_permitida(u)} for u in FOTOS],
+        "foto_ligera": [{"entrada": u, "esperado": es_ligera(u)} for u in FOTOS],
         "nota_en_pantalla": [{"entrada": x, "esperado": x} for x in NOTAS],
     }
 

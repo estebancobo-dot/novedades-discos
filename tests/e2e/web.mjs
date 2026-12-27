@@ -2837,7 +2837,7 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
     return { sigue: !!una && una.isConnected && una === document.querySelector('#ficha .f-portada img'), fotos: document.querySelectorAll('#ficha .f-portada img').length };
   });
   comprobar(f && f.sigue && f.fotos <= 2, `N9.500: al llegar el detalle, la portada de la ficha es la misma imagen que ya se veía (${JSON.stringify(f)})`, 'X300');
-  const c = await p.evaluate(async () => { const suyos = new Set((await (await fetch('data/inicio.json')).json()).discos.map(d => d.id)), v = DATOS.discos.filter(d => suyos.has(d.id) && RX_ANIO.test(d.portada || '')), x = v.find(d => d.tono), h = x ? portadaHTML(x) : ''; return { propias: v.length, con: v.filter(d => /^[0-9a-f]{6}$/.test(d.tono || '')).length, hueco: !!x && h.includes(`background:#${x.tono}`) }; });
+  const c = await p.evaluate(async () => { const suyos = new Set((await (await fetch('data/inicio.json')).json()).discos.map(d => d.id)), v = DATOS.discos.filter(d => suyos.has(d.id) && deCasa(d.portada)), x = v.find(d => d.tono), h = x ? portadaHTML(x) : ''; return { propias: v.length, con: v.filter(d => /^[0-9a-f]{6}$/.test(d.tono || '')).length, hueco: !!x && h.includes(`background:#${x.tono}`) }; });
   comprobar(c.propias > 0 && c.con >= c.propias * .95 && c.hueco, `N9.500: ${c.con} de ${c.propias} portadas propias de la portada llevan su color para el hueco mientras llegan`, 'X301');
   await ctx.close();
 }
@@ -3559,7 +3559,7 @@ if (corre('B')) {
   const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p, '');
   const r = await p.evaluate(() => { const ds = [{ id: 'a', portada: 'https://americana-uk.com/wp-content/uploads/x-800x800.png', portada_alt: 'caa:00000000-0000-0000-0000-000000000000', fecha: '2026-01-01', subgeneros: [] },
       { id: 'b', portada: 'https://americana-uk.com/x.png', portada_alt: null, fecha: '2026-01-01', subgeneros: [] }, { id: 'c', portada: 'dz:abc', fecha: '2026-01-01', subgeneros: [] }, { id: 'd', portada: 'img/ext/0123456789abcdef.jpg', fecha: '2026-01-01', subgeneros: [] }];
-    normalizar(ds); return { a: ds[0].portada, aAlt: ds[0].portada_alt, b: ds[1].portada, c: ds[2].portada, d: ds[3].portada, html: portadaHTML(ds[1]), hosts: DATOS.hosts_imagen || null,
+    normalizar(ds); return { a: ds[0].portada, aAlt: ds[0].portada_alt, b: ds[1].portada, c: ds[2].portada, d: ds[3].portada, html: portadaHTML(ds[1]), hosts: HOSTS_IMAGEN,
       externas: [...new Set(DATOS.discos.flatMap(x => [x.portada, x.portada_alt]).filter(u => /^https?:/.test(u || '')).map(u => new URL(u).hostname))] }; });
   comprobar(/coverartarchive\.org/.test(r.a || '') && r.aAlt === null && r.b === null && /dzcdn\.net/.test(r.c) && r.d === 'img/ext/0123456789abcdef.jpg' && !/americana/.test(r.html), `N9.102-4.2: una portada de revista sin copia no se pide (${r.b}); si hay alternativa permitida, pasa a principal (${(r.a || '').slice(0, 40)}); las copias propias valen (${r.d})`, 'X271');
   comprobar(Array.isArray(r.hosts) && r.hosts.length >= 3 && r.externas.every(h => r.hosts.some(x => x.startsWith('.') ? h.endsWith(x) : h === x)), `N9.102-4.2: todas las portadas externas de los datos son de hosts permitidos (${r.externas.join(', ')}; lista ${r.hosts})`, 'X271');

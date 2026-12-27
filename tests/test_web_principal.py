@@ -17,7 +17,6 @@ CONFIG = {
     "rutas": {"taxonomia": "data/taxonomia.yaml", "discos": "data/discos.json", "estado_fuentes": "data/estado.json", "fuentes": "data/fuentes.yaml", "mapeo_etiquetas": "data/mapeo.csv",
               "listas_anuales": "data/listas.json", "artistas": "data/art.json", "popularidad": "data/pop.json", "fama_artistas": "data/fama.json", "parecidos_artistas": "data/par.json", "artistas_discos": "data/ad.json"},
     "ventana": {"meses_atras": 5}, "web": {"idiomas": ["es", "en"], "destacado": {"nota_ponderada": 8, "listas": 2}}}
-HOSTS = {"imagen_hosts": ["ok.test"]}
 
 
 def d(id, fecha, artista="Ruby Hollow", fam=("country",), sub=("honky-tonk",), notas=(), **k):
@@ -30,6 +29,8 @@ def web(raiz_temporal, monkeypatch, capsys):
     """web(discos, …) genera la web en una carpeta vacía y devuelve una función que lee cualquiera de sus ficheros JSON."""
     (raiz_temporal / "data").mkdir()
     (raiz_temporal / "site").mkdir()
+    from scraper import imagenes
+    monkeypatch.setitem(imagenes._origenes()["bandcamp"], "hosts", ["ok.test"])
     for f in ("clasificacion", "sellos", "listas_fin_de_anio"):
         shutil.copy(os.path.join(AQUI, f"data/{f}.yaml"), raiz_temporal / "data")
     shutil.copy(os.path.join(AQUI, "site/index.html"), raiz_temporal / "site")
@@ -37,7 +38,7 @@ def web(raiz_temporal, monkeypatch, capsys):
 
     def f(discos, cfg=None, estado={"fecha": "2026-12-23"}, raiz=None, **datos):
         c = {**CONFIG, **(raiz or {}), "web": {**CONFIG["web"], **(cfg or {})}}
-        for nombre, x in (("config", c), ("taxonomia", TAX), ("fuentes", {"fuentes": [{"id": "rev", "nombre": "Revista – listado"}]}), ("presupuesto_rendimiento", HOSTS)):
+        for nombre, x in (("config", c), ("taxonomia", TAX), ("fuentes", {"fuentes": [{"id": "rev", "nombre": "Revista – listado"}]})):
             (raiz_temporal / f"data/{nombre}.yaml").write_text(yaml.safe_dump(x, allow_unicode=True, sort_keys=False), encoding="utf-8")
         for nombre, x in {"discos": discos, "estado": estado, "art": {}, "pop": {}, "fama": {}, **datos}.items():
             fichero = raiz_temporal / f"data/{nombre}.json"
@@ -92,7 +93,7 @@ def test_la_cabecera_de_la_web(web):
     assert x["mejores"] == {"2023": {"tipo": "listas", "n_listas": 2}} and x["cifras"] == {"fuentes": 1, "listas": 2} and x["ponderacion"] == {"media": 7.0, "peso": 2.0} and x["actualizado"] == "2026-12-23"
     assert {y["m"] for y in w("listas/2023")["l"]} == {"NME", "Uncut"} and not (w.raiz / "site/data/listas/2022.json").exists()
     assert (x["imprescindible"], x["under_radar"], x["ranking_max"]) == ({"nota": 8.0, "resenas": 3}, {"resenas": 2, "fama_max": 31, "max": 8}, {"anio": 100, "mes": 50, "semana": 20})
-    assert (x["mi_musica_artistas"], x["resenas_visibles"], x["hosts_imagen"], x["puesto_en_detalle"], x["top_por_anio"]) == (60, 6, ["ok.test"], True, True) and "medios" not in x
+    assert (x["mi_musica_artistas"], x["resenas_visibles"], x["puesto_en_detalle"], x["top_por_anio"]) == (60, 6, True, True) and "medios" not in x
     assert x["caras"] == {"honky-tonk": "https://ok.test/a2.jpg", "aor": "https://ok.test/d.jpg"} and x["buscar"]["canciones"] == 1 and x["cuentas"]["f-rock"] == {"2024": 1, "2026": 1, "2027": 1}
     assert '<html lang="es" data-idiomas="es en" data-defecto="es">' in (w.raiz / "site/index.html").read_text(encoding="utf-8")
     y = web(DISCOS(), {"mi_musica_artistas": 5, "resenas_visibles": 2, "imprescindible": {"nota": 1}, "under_radar": {"resenas": 9}, "ranking_max": {"anio": 1}, "filtro_medios": {"minimo_discos": 1}, "idioma_por_defecto": "en", "idiomas": ["es"]})("discos")
@@ -172,12 +173,10 @@ def test_la_portada_de_cada_genero_sin_puntos_o_empatadas():
     assert principal.caras_genero([x("b", None, "f2", "punk", "ska"), x("a", 0, "f1", "ska"), x("z", 9, "f0"), x("c", 5, "f1", "aor")]) == {"aor": "f1", "punk": "f2"}
 
 
-def test_la_copia_propia_de_la_portada_no_lleva_respaldo_y_da_su_color(web, monkeypatch):
-    from scraper.web import portadas
+def test_la_copia_propia_de_la_portada_no_lleva_respaldo_y_da_su_color(web):
     from scraper.portadas import nombre_propia
     url = "http://ok.test/p.jpg"
     n = nombre_propia(url)
-    monkeypatch.setattr(portadas, "base_anio", lambda: "https://ok.test/portadas-")
     os.makedirs(comun.ruta("data"), exist_ok=True)
     with open(comun.ruta("data/portadas_anio.json"), "w") as f:
         json.dump({"2026": {n: "ff0000"}}, f)

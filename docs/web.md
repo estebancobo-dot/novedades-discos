@@ -59,8 +59,7 @@ Los 11 ficheros son scripts normales con `defer` y comparten variables globales:
 - **Versión** (N9.632): `site/version.json` lo escribe `scraper.web --publicada` al publicar; la web lo mira al abrir y al volver, y si hay otra ofrece «Actualizar».
 
 ### Cómo se cargan las portadas
-1. `portadaHTML` (01-base.js:267) pone la dirección y los tamaños: copia de Cover Art Archive 400/800, copia de revistas 200/600, Deezer 250/350/500 en WebP. Solo 4 servidores permitidos (`imagen_hosts` en
-   `data/presupuesto_rendimiento.yaml`); una portada de revista sin copia propia no se pide.
+1. `portadaHTML` (01-base.js, `00b-imagenes.js`) pone la dirección y los tamaños: copia de Cover Art Archive 400/800, copia de revistas 200/600, Deezer 250/350/500 en WebP. Solo 4 servidores permitidos (`data/imagenes.yaml`); una portada de revista sin copia propia no se pide.
 2. Una sola reserva para todas las pantallas (`pedirFotos`, `02-portadas.js`, N9.635): 24 a la vez de cada web, para que Deezer no frene a las nuestras (N9.637); primero las que se ven, luego las que vienen al bajar (12 hasta preparar lo que se puede tocar, 90 después, 360 desde que se baja) y lo que se dejó atrás. Siempre la foto que se va a enseñar, nunca otra más pequeña (mensaje 535). Con mala conexión o ahorro de datos, solo al bajar.
    Lo vigila `tests/e2e/huecos.cjs`: 18 pantallas a 1.000, 3.000 y 9.000 px/s, en cada subida y en la web publicada. Sin la reserva, 75 % de huecos en un mes a 9.000 px/s; con ella, 0. También 20 s seguidos por Country entero, con las de Deezer: 41–69 % en el peor tramo antes, 0–8 ahora.
 3. Las tarjetas no se quitan al bajar. Hasta 400 imágenes se reutilizan entre pantallas.

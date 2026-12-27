@@ -19,8 +19,6 @@ def test_srcset_portada_coincide_con_la_web():
     assert dz.endswith("/500x500-000000-80-0-0.webp 500w") and "/350x350-000000-80-0-0.webp 350w" in dz      # N9.94: webp (−46 % de bytes)
     assert srcset_portada("https://f4.bcbits.com/img/a123_2.jpg") == \
         "https://f4.bcbits.com/img/a123_2.jpg 350w, https://f4.bcbits.com/img/a123_16.jpg 700w"
-    apple = srcset_portada("https://is1-ssl.mzstatic.com/image/thumb/a/b.jpg/250x250bb.jpg")
-    assert apple.endswith("/500x500bb.jpg 500w") and "/350x350bb.jpg 350w" in apple
     assert srcset_portada("https://otra.web/x.jpg") is None and srcset_portada(None) is None
 
 
@@ -49,8 +47,6 @@ def test_la_previa_de_index_no_lleva_direcciones_abreviadas(tmp_path, monkeypatc
 
 def test_portada_permitida_esquinas():
     from scraper.web.portadas import portada_permitida
-    assert portada_permitida(None, [".bcbits.com"]) is None and portada_permitida("", ["x"]) is None
-    assert portada_permitida("img/p/abc.webp", [".bcbits.com"]) == "img/p/abc.webp"           # copia propia
-    assert portada_permitida("https://f4.bcbits.com/img/a1_10.jpg", [".bcbits.com"])
-    assert portada_permitida("https://malo.example.org/a.jpg", [".bcbits.com"]) is None
-    assert portada_permitida("https://malo.example.org/a.jpg", []) == "https://malo.example.org/a.jpg"   # lista vacía: no se cierra nada
+    assert portada_permitida(None) is None and portada_permitida("") is None
+    assert portada_permitida("img/p/abc.webp") == "img/p/abc.webp"           # copia propia
+    assert portada_permitida("https://f4.bcbits.com/img/a1_10.jpg") and portada_permitida("https://malo.example.org/a.jpg") is None

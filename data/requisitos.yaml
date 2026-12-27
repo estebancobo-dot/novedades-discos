@@ -1900,7 +1900,7 @@ requisitos:
   comprobaciones:
   - web:X270
 - id: X271
-  texto: 'N9.102-4.2 (W2): las portadas solo salen de una lista cerrada de hosts (data/presupuesto_rendimiento.yaml → imagen_hosts) o de copias propias reducidas; una portada de revista sin copia (americana-uk.com pesó 836 KB) no se pide y el disco sale con el marcador neutro; una portada alternativa permitida pasa a principal'
+  texto: 'N9.102-4.2 (W2): las portadas solo salen de una lista cerrada de hosts (data/imagenes.yaml) o de copias propias reducidas; una portada de revista sin copia (americana-uk.com pesó 836 KB) no se pide y el disco sale con el marcador neutro; una portada alternativa permitida pasa a principal'
   origen: estudio de la web de diciembre de 2026
   capa: web
   comprobaciones:
