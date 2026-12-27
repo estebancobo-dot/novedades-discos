@@ -30,8 +30,8 @@
   "exactitud": 94.0
  },
  "pauseandplay": {
-  "con_fecha": 3040,
-  "coinciden": 2823,
+  "con_fecha": 3041,
+  "coinciden": 2824,
   "exactitud": 92.9
  },
  "pitchfork_proximos": {
@@ -60,8 +60,8 @@
   "exactitud": 100.0
  },
  "scm_radar": {
-  "con_fecha": 1201,
-  "coinciden": 1134,
+  "con_fecha": 1202,
+  "coinciden": 1135,
   "exactitud": 94.4
  },
  "silverlining": {
@@ -70,8 +70,8 @@
   "exactitud": 0.0
  },
  "titulares_revistas": {
-  "con_fecha": 1042,
-  "coinciden": 1041,
+  "con_fecha": 1044,
+  "coinciden": 1043,
   "exactitud": 99.9
  },
  "ucr_lanzamientos": {
