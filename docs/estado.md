@@ -22,7 +22,7 @@ Escrito solo el 2026-12-27 01:09 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-27 00:51 UTC: fase **—** (1 de 14). Faltan: recoger, enriquecer, criticas, busqueda_inversa, clasificar, artistas, sellos, informe, portadas, web, referencias, validar, auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-27 00:51 UTC: fase **recoger** (2 de 14). Faltan: enriquecer, criticas, busqueda_inversa, clasificar, artistas, sellos, informe, portadas, web, referencias, validar, auditoria.
 
 ## Qué falta para terminar
 
