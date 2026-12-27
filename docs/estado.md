@@ -1,6 +1,8 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-26 23:57 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T23:57:53+00:00.
+Escrito solo el 2026-12-27 00:51 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T23:57:53+00:00.
+
+> Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
@@ -16,11 +18,11 @@ Escrito solo el 2026-12-26 23:57 UTC (proceso y validación: `python -m scraper.
 ## Fase siguiente: revisarlo todo, uno a uno
 
 - 961 de las 961 tareas cerradas, por volver a comprobar (`data/tareas_cerradas`).
-- 193 de los 347 ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`).
+- 202 de los 347 ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`).
 
 ## En marcha
 
-- Nada. Último proceso de datos terminado el 2026-12-26 19:16 UTC. El siguiente, solo, el sábado (cada día se retoma lo que quede a medias).
+- Proceso de datos (incremental), empezado el 2026-12-27 00:51 UTC: fase **titulares** (1 de 14). Faltan: recoger, enriquecer, criticas, busqueda_inversa, clasificar, artistas, sellos, informe, portadas, web, referencias, validar, auditoria.
 
 ## Qué falta para terminar
 
@@ -29,7 +31,7 @@ Escrito solo el 2026-12-26 23:57 UTC (proceso y validación: `python -m scraper.
 | Bloque | Sin empezar | A medias |
 |---|---:|---:|
 | 0. Ciclo de datos: análisis antes de seguir | 3 | 9 |
-| 1. Fotos y rapidez en todas las pantallas | 1 | 6 |
+| 1. Fotos y rapidez en todas las pantallas | 0 | 7 |
 | 5. Discos y géneros correctos y completos | 0 | 2 |
 | 9. Orden interno, lo último | 2 | 1 |
 | 10. Esperan una decisión tuya | 6 | 1 |
