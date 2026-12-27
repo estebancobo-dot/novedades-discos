@@ -40,7 +40,7 @@ function rejillaFama(ds, minimo = MIN_VISIBLES, conHeroe = false, clase = "") {
 // Las semanas anteriores se bajan antes de llegar a ellas, cuando se acaban las fotos que preparar (pedirFotos): si no, bajando deprisa sus portadas llegaban tarde. `toca`: ya se ha llegado y se escriben al venir
 function traerAntes(mas) {
   const v = VISTAS.actual;
-  mas.traer ||= traerSemanas().then(() => { mas.traer = null; if (!mas.isConnected || v !== VISTAS.actual) return; if (mas.toca) { mas.toca = false; mas.onclick(); } else revisarFotos(); });
+  mas.traer ||= traerSemanas().then(() => { mas.traer = null; if (!mas.isConnected || v !== VISTAS.actual) return; if (mas.toca) { mas.toca = false; mas.onclick(); } else { FOTOS.espera = v.k; revisarFotos(); } });
 }
 function conectarMas() {
   const mas = $("#mas");

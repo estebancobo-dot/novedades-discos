@@ -242,7 +242,7 @@ const FOTOS_A_LA_VEZ = 24, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto an
 // a la vez, a los 8 segundos faltaba la mitad (N9.637, mensaje 546: Country, todos los años)
 const RESERVA = { quieto: 90, bajando: 360, lenta: 12 };
 let ABIERTA = false;
-const FOTOS = { ritmo: 0, listas: new Map(), enCurso: new Set(), cola: [], de: "", tanda: 0, tic: 0, movida: false, otras: false };
+const FOTOS = { espera: "", ritmo: 0, listas: new Map(), enCurso: new Set(), cola: [], de: "", tanda: 0, tic: 0, movida: false, otras: false };
 const alVagar = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
 const revisarFotos = () => { FOTOS.tic ||= alVagar(() => { FOTOS.tic = 0; pedirFotos(); }); };
 function enCurso(img) {
@@ -279,7 +279,8 @@ function pedirFotos() {
   }
   const mas = $("#mas:not([data-resto])"); if (!ficha?.open && faltan > 0 && mas?.onclick && (FOTOS.movida || listaParcialValida(estado.tandas + 1))) mas.onclick();      // se acaba lo bajado: el año siguiente, antes de llegar
   const v = VISTAS.actual;
-  if (!ficha?.open && faltan > 0 && v?.lista?.fotos) {      // las tandas que aún no están escritas, de una en una: cada una se mira una sola vez
+  if (FOTOS.espera && (FOTOS.espera !== v?.k || (FOTOS.tanda - estado.tandas) * innerHeight / 2 < MARGEN_LISTA)) FOTOS.espera = "";      // los datos del mes siguiente se traen antes; sus fotos, solo al acercarse a él
+  if (!ficha?.open && faltan > 0 && !FOTOS.espera && v?.lista?.fotos) {      // las tandas que aún no están escritas, de una en una: cada una se mira una sola vez
     const de = [v.k, DATOS.discos.length].join("|"); if (FOTOS.de !== de) Object.assign(FOTOS, { de, cola: [], tanda: 0 });
     FOTOS.tanda = Math.max(FOTOS.tanda, estado.tandas + 1);
     for (;;) {
@@ -287,7 +288,7 @@ function pedirFotos() {
       const l = (FOTOS.tanda - estado.tandas - 1) * discosPorTanda() < faltan ? v.lista.fotos(FOTOS.tanda) : null; if (!l) break;
       FOTOS.tanda++; FOTOS.cola = l;
     }
-    const m = $("#mas[data-resto]"); if (m && FOTOS.movida && !lenta && faltaPortada() && (FOTOS.tanda - estado.tandas) * innerHeight / 2 < Math.max(MARGEN_LISTA, FOTOS.ritmo * 700)) traerAntes(m);      // lo preparado se acaba en 0,7 s a este paso, lo que tarda un mes en venir (una semana ocupa media pantalla)
+    const m = $("#mas[data-resto]"); if (m && FOTOS.movida && !lenta && faltaPortada() && (FOTOS.tanda - estado.tandas) * innerHeight / 2 < Math.max(MARGEN_LISTA, FOTOS.ritmo * 1500)) traerAntes(m);      // lo preparado se acaba en segundo y medio a este paso (una semana ocupa media pantalla)
   }
   if (lenta) return;
   for (let i = a - 1; i >= 0; i--) { if (!libre()) return; pedir(imgs[i]); }
