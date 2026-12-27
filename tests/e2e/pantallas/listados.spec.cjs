@@ -230,22 +230,36 @@ for (const estilo of ['revista', 'vinilo', 'escenario', 'fanzine']) test(`${esti
 
 // Mensajes 710 y 713: la portada bajaba los meses en fila, del más nuevo al más viejo; de un salto al final se veía más de 4 s un círculo sobre el fondo. Ahora cada semana tiene su sitio y pide solo lo suyo
 test('portada: de un salto al final, a la mitad y al principio, en el dibujo siguiente ya hay semanas y solo se pide lo de ese sitio', async ({ page }) => {
-  const pedidos = []; page.on('request', r => { const m = /\/data\/(?:mes|anio)\/([\d-]+)\.json/.exec(r.url()); if (m) pedidos.push(m[1]); });
+  const pedidos = []; page.on('request', r => { const m = /\/data\/((?:mes|anio|semanas)\/[\d-]+)\.json/.exec(r.url()); if (m) pedidos.push(m[1]); });
   await preparar(page); await page.goto('./'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('[data-seccion="recientes"]') && !RESTO_PENDIENTE);
   const alto = () => page.evaluate(() => document.documentElement.scrollHeight), alAbrir = await alto();
   for (const [sitio, f] of [['final', 1], ['mitad', .5], ['cuarto', .25], ['principio', 0]]) {
     pedidos.length = 0;
     const r = await page.evaluate(async f => { const h = document.documentElement; scrollTo(0, f * (h.scrollHeight - innerHeight)); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       const y = scrollY, a = innerHeight, enSitio = [.3, .5, .7].map(p => !!document.elementFromPoint(innerWidth / 3, a * p)?.closest('#contenido section, footer')).filter(Boolean).length > 1;      // (uno puede caer en el margen entre dos semanas)
-      const titulos = [...document.querySelectorAll('#contenido section h2')].filter(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < a; }).length;
+      const titulos = [...document.querySelectorAll('#contenido section h2, #contenido section[data-titulo]')].filter(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < a; }).length;
       const vistas = () => [...document.querySelectorAll('.semana-falta, .semana.hueco')].filter(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < a; }).length;
       const t0 = performance.now(); while (vistas() && performance.now() - t0 < 5000) await new Promise(r => requestAnimationFrame(r));
       return { enSitio, titulos, faltan: vistas(), movida: Math.abs(scrollY - y) > 1 }; }, f);
     expect(r, sitio).toEqual({ enSitio: true, titulos: expect.any(Number), faltan: 0, movida: false }); if (f && f < 1) expect(r.titulos, sitio).toBeGreaterThan(0);
-    if (f === 1) { await expect(page.locator('footer')).toBeVisible(); expect(pedidos[0]).toBe(await page.evaluate(() => Object.keys(DATOS.meses).sort()[0])); }
-    expect(pedidos.length, `${sitio}: ${pedidos}`).toBeLessThan(9);
+    if (f === 1) { await expect(page.locator('footer')).toBeVisible(); expect(pedidos).toEqual([await page.evaluate(() => 'semanas/' + Object.keys(DATOS.semanas).sort()[0])]); }
+    expect(pedidos.length, `${sitio}: ${pedidos}`).toBeLessThan(3); expect(pedidos.filter(x => !x.startsWith('semanas/')), 'ningún mes entero').toEqual([]);
   }
   expect(Math.abs(await alto() - alAbrir) / alAbrir).toBeLessThan(.05);
+});
+
+// El fichero de cada semana (scraper/web/semanas.py) elige los discos con las mismas reglas que la web: se comparan todas las semanas de todos los años con lo que saldría de los datos enteros
+test('portada: las semanas antiguas enseñan justo los discos que tocan, y al desplegar salen los demás', async ({ page }, info) => {
+  await preparar(page); await page.goto('./'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('[data-seccion="recientes"]') && !RESTO_PENDIENTE);
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); const boton = page.locator('.semana .menos-conocidos').last(); await expect(boton).toBeVisible(); await expect.poll(() => page.evaluate(() => SEM_FALTAN.length === 0 || SEM_TOP.size > 0)).toBe(true);
+  const dice = +(await boton.innerText()).replace(/\D/g, ''), seccion = page.locator('.semana', { has: page.locator('.menos-conocidos') }).last(), k = await seccion.getAttribute('data-semana'), rejilla = seccion.locator('.rejilla[data-de-semana]');
+  await boton.click(); await expect(boton).toHaveAttribute('aria-expanded', 'true'); await expect(rejilla).toBeVisible(); expect(await rejilla.locator('.tarjeta').count(), k).toBe(dice);
+  expect(await seccion.locator('[data-id]').evaluateAll(l => new Set(l.map(x => x.dataset.id)).size === l.length)).toBe(true); await boton.click(); await expect(rejilla).toBeHidden();
+  if (info.project.name !== 'movil-es') return;
+  const mal = await page.evaluate(async () => { await Promise.all(Object.keys(DATOS.semanas).map(cargarSemanas)); await cargarCompleto(); const mal = [];
+    for (const [k, { n, ds }] of SEM_TOP) { const todos = discosDeSemana(k), v = repartirFama(todos).vis.slice(0, MAX_CARRIL).map(d => d.id); if (n !== todos.length || v.join() !== ds.map(d => d.id).join()) mal.push([k, n, todos.length, v.join(), ds.map(d => d.id).join()]); }
+    return { mal: mal.slice(0, 3), n: SEM_TOP.size }; });
+  expect(mal.mal).toEqual([]); expect(mal.n).toBeGreaterThan(80);
 });
 
 // Con el sitio guardado en una semana que aún no ha llegado: al recargar se vuelve a ella y no a otra

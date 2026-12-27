@@ -432,8 +432,8 @@ function ordenDeLista(porMes = new Map()) {      // `porMes`: ahí quedan los di
 const semanaAntes = k => { const x = comoFecha(k); x.setUTCDate(x.getUTCDate() - 7); return x.toISOString().slice(0, 10); };
 const mesSemana = k => { const m = finSemana(k).slice(0, 7), hoy = HOY.slice(0, 7); return m > hoy ? hoy : m; };
 const tituloDeSemana = k => `<h2><span>${t("inicio.semana_del", { fecha: fechaLarga(k) })}</span><span>${verTodo({ desde: k, hasta: finSemana(k), orden: "fecha" })}</span></h2>`;
-const semanaHTML = (k, ds) => ds.length ? `<section class="semana" data-semana="${k}" data-mes="${mesSemana(k)}">${tituloDeSemana(k)}${rejillaFama(ds, MIN_VISIBLES, false, " carril")}</section>` : "";
-const sitioSemana = k => { const llego = !faltaDeSemana(k).length; return `<section class="semana ${llego ? "hueco" : "semana-falta"}" data-semana="${k}" data-mes="${mesSemana(k)}"${llego ? ` data-hueco="${huecoDeSemana(k)}"` : ""}>${tituloDeSemana(k)}</section>`; };
+const semanaHTML = (k, top = SEM_TOP.get(k), ds = top?.ds || discosDeSemana(k)) => ds.length ? `<section class="semana" data-semana="${k}" data-mes="${mesSemana(k)}">${tituloDeSemana(k)}${top ? carril(ds.map(d => tarjeta(d))) + menosConocidos(top.n - ds.length, `data-de-semana="${k}"`) : rejillaFama(ds, MIN_VISIBLES, false, " carril")}</section>` : "";
+const sitioSemana = k => { const llego = !faltaDeSemana(k).length; return `<section class="semana ${llego ? "hueco" : "semana-falta"}" data-semana="${k}" data-mes="${mesSemana(k)}"${llego ? ` data-hueco="${huecoDeSemana(k)}"` : ""} data-titulo="${esc(t("inicio.semana_del", { fecha: fechaLarga(k) }))}"></section>`; };      // un solo elemento: son más de cien
 function pintarVista() {
   TURNO_PINTADO++;
   PRIORITARIAS = 4; ALTAS = 0; ESCRITOS = 0; FILA = null; olvidarHuecos();
@@ -587,7 +587,7 @@ function pintarVista() {
       <ol class="lista-compacta">${prox.slice(0, nProx).map(d => filaCompacta(d)).join("")}</ol>
       ${prox.length > nProx ? `<button class="mas" id="masProx">${t("inicio.ver_proximos", { n: prox.length })}</button>` : ""}</section>`;
     // 5. Recientes: las semanas anteriores
-    if (claves.length > 1) html += `<div data-seccion="recientes">${claves.slice(1).map((k, i) => i < 2 && !faltaDeSemana(k).length ? semanaHTML(k, discosDeSemana(k)) : sitioSemana(k)).join("")}</div>`;
+    if (claves.length > 1) html += `<div data-seccion="recientes">${claves.slice(1).map((k, i) => i < 2 && !faltaDeSemana(k).length ? semanaHTML(k) : sitioSemana(k)).join("")}</div>`;
     const resto = html.slice(corte), turno = TURNO_PINTADO;
     // U10: las tarjetas que ya venían escritas en la página se transforman en las de verdad sin quitarlas: la primera
     // portada que se ve no depende de descargar los datos y no se vuelve a pintar

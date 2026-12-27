@@ -1429,6 +1429,10 @@ select, button, input { font-family: var(--letra); }
 [data-sin-letra] { --titulos: system-ui, sans-serif !important; --letra: system-ui, sans-serif !important; --cita: Georgia, serif !important; }      /* la letra del estilo elegido aún se está bajando */
 .hueco { display: block; margin: 0; padding: 0; border: 0; visibility: hidden; }
 .semana:is(.hueco, .semana-falta) { visibility: visible; overflow: hidden; }      /* la portada: el título de cada semana está siempre; sus discos, al llegar */
+.semana:is(.hueco, .semana-falta)::before { content: attr(data-titulo); display: block; font: var(--peso) clamp(18px, 5.6vw, 30px)/1.08 var(--titulos); letter-spacing: var(--apretar); white-space: nowrap; }      /* como `.semana > h2` */
+[data-estilo="revista"] .semana:is(.hueco, .semana-falta)::before { border-top: 3px solid var(--tinta); padding-top: 8px; }
+[data-estilo="fanzine"] .semana:is(.hueco, .semana-falta)::before { text-transform: uppercase; }
+@media (max-width: 359px) { .semana:is(.hueco, .semana-falta)::before { font-size: 16px; } }
 .semana:is(.hueco, .semana-falta)::after { content: ""; display: block; height: min(42vw, 200px); margin-top: 12px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--tinta) 9%, var(--fondo)) 0 min(42vw, 200px), transparent 0 calc(min(42vw, 200px) + 14px)); }
 main.lista, main.tabla { --aire-filas: 0; }
 main.grande { --aire-filas: 28px; }

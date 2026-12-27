@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape
 from ..ficheros import escribir
 from ..config import cargar_config
 from . import comun
-from .comun import marcar_modo
+from .comun import lunes, marcar_modo
 from .fama import interes
 from .portadas import TAMANOS_HEROE, TAMANOS_TARJETA, es_ligera, expandir_portada, srcset_portada
 
@@ -88,9 +88,9 @@ def _orden_semana(d: dict) -> tuple:
 MIN_ESTA_SEMANA, MAX_POR_ARTISTA = 4, 2        # deben coincidir con los de site/js/04-vistas.js (rejillaFama)
 
 
-def _a_la_vista(discos: list[dict]) -> list[dict]:
-    """Los que la web enseña sin desplegar (igual que rejillaFama): los conocidos y, hasta 4, los demás, con dos por artista como mucho (N9.498)."""
-    n, vis, de = max(MIN_ESTA_SEMANA, sum(1 for d in discos if (d.get("interes") or 0) >= 3)), [], {}
+def _a_la_vista(discos: list[dict], minimo: int = MIN_ESTA_SEMANA) -> list[dict]:
+    """Los que la web enseña sin desplegar (igual que rejillaFama): los conocidos y, hasta `minimo`, los demás, con dos por artista como mucho (N9.498)."""
+    n, vis, de = max(minimo, sum(1 for d in discos if (d.get("interes") or 0) >= 3)), [], {}
     for d in discos:
         if (d.get("interes") or 0) < 3:
             if len(vis) >= n:
@@ -134,7 +134,6 @@ def _cuantos(txt: dict, clave: str, n: int) -> str:
 
 def _primeras_de(discos: list[dict], dia: str, n: int) -> list[dict]:
     """Las `n` primeras tarjetas de «Esta semana» para quien abra la web ese día."""
-    lunes = lambda f: (dt.date.fromisoformat(f) - dt.timedelta(days=dt.date.fromisoformat(f).weekday())).isoformat()
     publ = [d for d in discos if d["fecha"] <= dia]
     semana = max((lunes(d["fecha"]) for d in publ), default=None)
     return _a_la_vista(sorted((d for d in publ if lunes(d["fecha"]) == semana), key=_orden_semana))[:n]

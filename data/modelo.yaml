@@ -552,7 +552,7 @@ entidades:
 ficheros_web:
   fila:
     que: Un disco en una lista. Es la misma fila en todos los ficheros; lo vacío no se escribe.
-    en: ['site/data/anio/*.json#discos/*', 'site/data/mes/*.json#discos/*', 'site/data/genero/*.json#*', 'site/data/top/*.json#*', 'site/data/buscar/*.json#*',
+    en: ['site/data/anio/*.json#discos/*', 'site/data/mes/*.json#discos/*', 'site/data/semanas/*.json#semanas/*/d/*', 'site/data/genero/*.json#*', 'site/data/top/*.json#*', 'site/data/buscar/*.json#*',
          'site/data/listas/*.json#x/*', 'site/data/artistas/*.json#d/*', 'site/data/d/*.json#r', 'site/data/d/*.json#p/*', 'site/data/d/*.json#m/*',
          'site/data/inicio.json#discos/*', 'site/data/inicio.json#radar_discos/*', 'site/data/inicio_resto.json#discos/*', 'site/data/discos.json#discos/*']
     esquema:

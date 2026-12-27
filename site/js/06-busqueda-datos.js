@@ -714,8 +714,19 @@ function totalPerezoso() {      // el total de la lista si aún está a medias y
   return aniosNecesarios().reduce((s, a) => s + (n[a] || 0), 0);
 }
 const mesQueFalta = (cov = coberturaDesde()) => porMeses() && Object.keys(DATOS.meses).sort().reverse().find(k => k + "-01" < cov && k >= estado.desde.slice(0, 7) && !mesListo(k));      // el mes más reciente que falta por bajar
-// Lo que falta por bajar para enseñar una semana entera de la portada (N9.685, N9.702): el resto de la ventana de inicio y sus meses (unos 70 KB cada uno); sin ellos, su año
+// Lo que falta por bajar para enseñar una semana de la portada (N9.702): data/semanas/AAAA.json lleva, de cada una, los 8-12 discos que se ven y cuántos hay (45 KB un año; scraper/web/semanas.py).
+// Hasta el 27-dic se bajaban sus meses enteros, unos 250 discos por semana, y al bajar deprisa no llegaban a tiempo
+const urlSemanas = a => `data/semanas/${a}.json`, SEM_TOP = new Map(); let SEMANAS_FALLA = false;
+function cargarSemanas(a) {
+  return pedirDatos(urlSemanas(a), { alLlegar: x => { for (const { k, n, d } of x.semanas) {
+    normalizar(d.filter(y => !POR_ID[y.id])); SEM_TOP.set(k, { n, ds: d.map(y => { if (!POR_ID[y.id]) { POR_ID[y.id] = y; RADAR_PEND.add(y); } return POR_ID[y.id]; }) }); } } }).catch(() => { SEMANAS_FALLA = true; });      // sin él, los meses enteros, como antes
+}
 function faltaDeSemana(k) {
+  const a = finSemana(k).slice(0, 4);
+  return SEM_TOP.has(k) ? [] : DATOS.semanas?.[a] && !SEMANAS_FALLA && !tengo(urlSemanas(a)) && k < DATOS.desde_primera ? [() => cargarSemanas(a)] : faltaDeSemanaEntera(k);
+}
+// y para tenerlos todos (al tocar «Ver N discos menos conocidos»): el resto de la ventana de inicio y sus meses (unos 70 KB cada uno); sin ellos, su año
+function faltaDeSemanaEntera(k) {
   if (COMPLETO || k >= (RESTO_PENDIENTE ? DATOS.desde_primera : DATOS.desde_inicio)) return [];
   const pide = [], fin = finSemana(k); if (RESTO_PENDIENTE && fin >= DATOS.desde_inicio) pide.push(() => cargarResto(true));
   if (k >= DATOS.desde_inicio) return pide;

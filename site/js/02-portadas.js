@@ -150,8 +150,8 @@ function rellenar() {      // lo que se ve, ya; lo que viene, con el móvil libr
 function seguirRellenando(plazo) {
   RELLENO = 0; let hecho = 0; if (FOTOS.ritmo > DEPRISA) return mirarFrenada();      // en marcha, solo lo que se va a ver (`rellenar`); al frenar se sigue
   do {
-    const i = primerHueco(0), abajo = SIN_ESCRIBIR[i], encima = SIN_ESCRIBIR[i - 1];
-    if (abajo && abajo.getBoundingClientRect().top < innerHeight + MARGEN_LISTA) escribirHueco(i, false); else if (encima && encima.getBoundingClientRect().bottom > -MARGEN_LISTA) escribirHueco(i - 1, true); else { if (hecho) alVagar(medirTrozos); return; }
+    const i = primerHueco(0), abajo = SIN_ESCRIBIR[i], encima = SIN_ESCRIBIR[i - 1], hasta = (abajo || encima)?.dataset.semana ? innerHeight * 2 : MARGEN_LISTA;      // una semana de la portada son 50 elementos y se escribe en nada: basta con dos pantallas
+    if (abajo && abajo.getBoundingClientRect().top < innerHeight + hasta) escribirHueco(i, false); else if (encima && encima.getBoundingClientRect().bottom > -hasta) escribirHueco(i - 1, true); else { if (hecho) alVagar(medirTrozos); return; }
     hecho++;
   } while (plazo?.timeRemaining?.() > 8);
   RELLENO = alVagar(seguirRellenando); alVagar(medirTrozos);
@@ -164,15 +164,21 @@ function discosDeSemana(k) {      // solo se miran los discos que han llegado de
   for (; SEMANAS.mirados < l.length; SEMANAS.mirados++) { const d = l[SEMANAS.mirados]; if (esFuturo(d)) continue; const s = lunes(d.fecha); if (!SEMANAS.de.has(s)) SEMANAS.de.set(s, []); SEMANAS.de.get(s).push(d); }
   return ordenFama([...(SEMANAS.de.get(k) || [])]);
 }
-const huecoDeSemana = k => { const ds = discosDeSemana(k); HUECOS.set(++N_HUECO, { ds, html: () => semanaHTML(k, ds), n: 0, semana: k }); return N_HUECO; };
+const huecoDeSemana = k => { HUECOS.set(++N_HUECO, { ds: SEM_TOP.get(k)?.ds || discosDeSemana(k), html: () => semanaHTML(k), n: 0, semana: k }); return N_HUECO; };
+// Al ir bajando, los discos de una semana se piden a tres márgenes y sus fotos a dos y medio (dos tercios de segundo a 9000 px/s): pedir los datos ya cerca era pedir las fotos cuando ya se veían (24-41 % sin pintar a 9000 px/s). Con tope
+// por distancia: contar «las 12 siguientes» acababa bajando la web entera
 function pedirSemanas(alto) {
-  const antes = FOTOS.movida && !redLenta() ? MARGEN_LISTA * (FOTOS.ritmo > DEPRISA ? 2 : 1) : alto, l = [];
-  for (let i = primerHueco(-antes, SEM_FALTAN), el; (el = SEM_FALTAN[i]) && el.getBoundingClientRect().top < alto + antes; i++) l.push([el, Math.abs(el.getBoundingClientRect().top - alto / 2)]);
-  let urge = false; for (const [el, lejos] of l.sort((a, b) => a[1] - b[1])) {
-    const k = el.dataset.semana, pide = faltaDeSemana(k); if (pide.length) { if (lejos < alto) urge = true; if (lejos < alto || !urge) traerSemana(k, pide); continue; }      // lo que se ve, lo primero y sin compartir la conexión; al llegar, lo de alrededor
-    if (!anioTraido(k.slice(0, 4)) && FALLOS.has(k.slice(0, 4)) && !discosDeSemana(k).length) continue;      // no se pudo bajar: se queda su sitio y el aviso ofrece reintentar
-    el.dataset.hueco = huecoDeSemana(k); el.classList.replace("semana-falta", "hueco");
+  const m = FOTOS.movida && !redLenta() ? MARGEN_LISTA : 0, antes = m * 3 || alto, cerca = []; let urge = false;
+  for (let i = primerHueco(-antes, SEM_FALTAN), el; el = SEM_FALTAN[i]; i++) { const r = el.getBoundingClientRect(); if (r.top >= alto + antes) break; cerca.push([el, r.top > alto ? r.top - alto : -r.bottom]); }      // a cuánto de lo que se ve; negativo: se ve
+  for (const [el, lejos] of cerca.sort((a, b) => a[1] - b[1])) {
+    const pide = lejos < (m * 2.5 || alto) ? ponerSemana(el) : faltaDeSemana(el.dataset.semana); if (!pide.length) continue;
+    if (lejos <= 0) urge = true; if (lejos <= 0 || !urge && (lejos < m || !SEM_EN_CAMINO.size)) traerSemana(el.dataset.semana, pide);      // lo que se ve, lo primero y sin compartir la conexión; lo lejano, de una en una
   }
+}
+function ponerSemana(el) {      // con sus discos ya bajados deja de faltar; si no, devuelve lo que hay que pedir
+  const k = el.dataset.semana, pide = faltaDeSemana(k); if (pide.length) return pide;
+  if (!anioTraido(k.slice(0, 4)) && FALLOS.has(k.slice(0, 4)) && !SEM_TOP.has(k) && !discosDeSemana(k).length) return pide;      // no se pudo bajar: se queda su sitio y el aviso ofrece reintentar
+  el.dataset.hueco = huecoDeSemana(k); el.classList.replace("semana-falta", "hueco"); return pide;
 }
 function traerSemana(k, pide) {
   if (SEM_EN_CAMINO.has(k)) return; SEM_EN_CAMINO.add(k);

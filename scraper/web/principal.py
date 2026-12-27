@@ -33,6 +33,7 @@ from .portadas import _portadas, compactar, compactar_portada, con_tono, es_nues
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, marcar_publicada, regenerar_previa
 from ..resenas import cargar_medios, deduplicar_medios
 from .listas import apuntar_en_discos, ficheros_listas, quitar_repetidas, titulos_propios
+from .semanas import ficheros_semanas
 from .resenas import cita, es_destacado, etiquetas_visibles, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
 
 
@@ -332,7 +333,8 @@ def main():
     impr, mes_antes = completo.get("imprescindible") or {}, (hoy_i.replace(day=1) - dt.timedelta(days=1)).isoformat()[:7]
     ids_radar = {x["id"] for x in radar}
     radar += [x for x in completo["discos"] if x["id"] not in ids_radar and x["fecha"][:7] == mes_antes and (x.get("nota") or 0) >= impr.get("nota", 8) and x.get("n_notas", 0) >= impr.get("resenas", 3)]
-    inicio = {**completo, "desde_inicio": desde_inicio, "aviso_datos_dias": int(cfg_web.get("aviso_datos_dias", 0)), "sellos_finales": finales_de(cfg_sellos), "desde_primera": desde_primera, "total": len(completo["discos"]),
+    semanas = ficheros_semanas(base, [d for d in salida if d["fecha"] <= actualizado], {x["id"]: x for x in sin_familias(completo["discos"], completo["familias"])}, desde_primera)
+    inicio = {**completo, "semanas": semanas, "desde_inicio": desde_inicio, "aviso_datos_dias": int(cfg_web.get("aviso_datos_dias", 0)), "sellos_finales": finales_de(cfg_sellos), "desde_primera": desde_primera, "total": len(completo["discos"]),
               "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": {m: len(xs) for m, xs in sorted(por_mes.items())}, "por_meses": True,
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}
     # N9.500: color medio de cada portada, solo en lo que enseña la primera pantalla (unos 8 KB comprimidos): el hueco no se ve gris mientras llega la foto

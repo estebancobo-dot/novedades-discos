@@ -31,9 +31,21 @@ function rejillaFama(ds, minimo = MIN_VISIBLES, conHeroe = false, clase = "") {
   const { vis, resto } = repartirFama(ds, minimo);
   if (clase && vis.length > MAX_CARRIL) resto.unshift(...vis.splice(MAX_CARRIL));      // N9.633: una fila que se desliza no lleva 150 portadas; las demás, debajo o en «Ver todo»
   const lista = conHeroe ? `<div class="rejilla protagonista">${heroe(vis[0])}</div>${carril(vis.slice(1).map(d => tarjeta(d)), undefined, Math.max(EN_FILA, document.querySelectorAll(".previa .carril > .tarjeta").length))}` : clase ? carril(vis.map(d => tarjeta(d))) : `<div class="rejilla">${vis.map(d => tarjeta(d)).join("")}</div>`;
-  return lista + (resto.length
-    ? `<button class="mas menos-conocidos" aria-expanded="false">${t("inicio.menos_conocidos", { n: resto.length })}</button>
-       <div class="rejilla" hidden data-plegados="${esc(resto.map(d => d.id).join(" "))}"></div>` : "");
+  return lista + menosConocidos(resto.length, `data-plegados="${esc(resto.map(d => d.id).join(" "))}"`);
+}
+const menosConocidos = (n, cuales) => n ? `<button class="mas menos-conocidos" aria-expanded="false">${t("inicio.menos_conocidos", { n })}</button>
+       <div class="rejilla" hidden ${cuales}></div>` : "";
+// Los plegados se escriben al desplegarlos (N9.635): eran unas cien tarjetas por semana que nadie veía. Los de una semana antigua de la portada, además, se piden entonces
+async function desplegarMenos(boton) {
+  const r = boton.nextElementSibling, k = r.dataset.deSemana;
+  if (k && !r.children.length) {
+    if (boton.getAttribute("aria-busy") === "true") return;
+    const pide = faltaDeSemanaEntera(k); if (pide.length) { boton.setAttribute("aria-busy", "true"); await Promise.all(pide.map(f => f())); boton.removeAttribute("aria-busy"); }
+    const vistos = new Set(SEM_TOP.get(k).ds), l = discosDeSemana(k).filter(d => !vistos.has(d)); if (!l.length) return;      // sin conexión: el aviso ya lo dice y se puede volver a tocar
+    r.innerHTML = l.map(d => tarjeta(d)).join("");
+  }
+  if (r.dataset.plegados) { r.innerHTML = r.dataset.plegados.split(" ").map(i => tarjeta(POR_ID[i])).join(""); r.removeAttribute("data-plegados"); }
+  r.hidden = !r.hidden; boton.setAttribute("aria-expanded", String(!r.hidden));
 }
 
 function conectarMas() {

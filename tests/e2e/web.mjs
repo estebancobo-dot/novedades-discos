@@ -752,7 +752,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     o.sort((a, b) => +b.textContent.match(/\((\d[\d.,]*)\)/)?.[1].replace(/\D/g, '') - +a.textContent.match(/\((\d[\d.,]*)\)/)?.[1].replace(/\D/g, ''));
     return o[0]?.value || ''; });
   if (paisElegido) {
-    await linea(p, '#fPais'); await p.selectOption('#fPais', paisElegido); await p.click('#cerrarFiltros'); await p.waitForTimeout(400);
+    await linea(p, '#fPais'); await p.selectOption('#fPais', paisElegido); await p.click('#cerrarFiltros'); await p.waitForFunction(() => document.querySelector('#activos [data-quitar="pais"]') && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true', null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(400);
     const e4 = await p.evaluate(async pa => { const x = await (await fetch('data/discos.json')).json(), por = {};
       for (const d of x.discos) por[d.id] = d.pais;
       const ids = [...document.querySelectorAll('#contenido .tarjeta')].map(t => t.dataset.id);
