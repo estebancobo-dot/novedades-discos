@@ -25,6 +25,9 @@ function INSTRUMENTO() {
   const URL_BASE = /^https?:/.test(donde) ? donde.replace(/\/?$/, '/') : await servir(path.resolve(donde));
   // antes de publicar, las fotos las da esta máquina, con la espera de siempre de su sitio; ya publicada, su sitio de verdad
   const fotos = /^https?:/.test(donde) ? null : await fotosLocales({ espera: 40 }), b = await chromium.launch(fotos?.navegador);
+  // 28-dic: la web publicada dejó de contestar 3 minutos a la máquina de la prueba y solo decía «tiempo agotado»: lo que no llega bien se cuenta y sale con el error
+  const mal_ = new Map(), abrirCtx = b.newContext.bind(b), queLlego = () => { const x = [...mal_].map(([k, n]) => `${k} ×${n}`).join(', '); mal_.clear(); return x ? ` · no llegó bien: ${x}` : ' · todo lo pedido contestó bien o sigue esperando'; };
+  b.newContext = async o => { const c = await abrirCtx(o), suma = (u, q) => { const k = `${new URL(u).host} ${q}`; mal_.set(k, (mal_.get(k) || 0) + 1); }; c.on('response', r => { if (r.status() >= 400) suma(r.url(), r.status()); }); c.on('requestfailed', r => { const e = r.failure()?.errorText || ''; if (!/ABORTED/.test(e)) suma(r.url(), e); }); return c; };
   async function medir(nombre, d) {
     const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, locale: 'es-ES', ignoreHTTPSErrors: true });
     try {
@@ -69,7 +72,7 @@ function INSTRUMENTO() {
   const mas = (f, n) => new Date(+f + n * 864e5).toISOString().slice(0, 10), pasado = new Date(ini.actualizado); pasado.setUTCDate(0);
   const datos = { semana: mas(lunes, 0), fin: mas(lunes, 6), mes: pasado.toISOString().slice(0, 7), discos: ini.discos.filter(d => d.portada).slice(0, 30) };
   const limite = [tope('huecos_despacio_pct_max'), tope('huecos_normal_pct_max'), tope('huecos_deprisa_pct_max')], abrirMax = tope('huecos_fotos_al_abrir_ms_max'), res = {};
-  const mal = r => r.error || r.abrir > abrirMax || r.pct.some((x, i) => x > limite[i]), una = async k => { try { return await medir(k, datos); } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) }; } };
+  const mal = r => r.error || r.abrir > abrirMax || r.pct.some((x, i) => x > limite[i]), una = async k => { try { return await medir(k, datos); } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) + queLlego() }; } };
   const cola = Object.keys(PANTALLAS).filter(k => !SOLO.length || SOLO.includes(k)), trabajar = async () => { for (let k; (k = cola.shift());) res[k] = await una(k); };
   await Promise.all([trabajar(), trabajar()]);      // dos a la vez: con más, el procesador falsea la medida
   const fallos = [];
@@ -79,7 +82,7 @@ function INSTRUMENTO() {
   // según la que tocó (27 y 28-dic). Solo se escribe, para saber si un rojo es de la web o de la máquina; no cambia ningún tope
   if (!SOLO.length || SOLO.includes('larga')) { const p = await b.newPage(); console.log('potencia de la máquina', await p.evaluate(() => { const t = performance.now(); let n = 0; while (performance.now() - t < 500) { let s = ''; for (let i = 0; i < 1e4; i++) s += 'a'; n += s.length === 1 ? 0 : 1; } return Math.round(n / ((performance.now() - t) / 1000)); })); await p.close(); }
   if (!SOLO.length || SOLO.includes('larga')) for (const [vista, ancho] of [['rejilla', 412], ['tabla', 412], ['rejilla', 1280], ['tabla', 1280]]) {
-    const una = async () => { try { return await larga(vista, ancho); } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) }; } }, mal = r => r.error || r.fps < tope('lista_larga_fps_min') || r.volver > tope('lista_larga_volver_ms_max') || r.salto > 4;
+    const una = async () => { try { return await larga(vista, ancho); } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) + queLlego() }; } }, mal = r => r.error || r.fps < tope('lista_larga_fps_min') || r.volver > tope('lista_larga_volver_ms_max') || r.salto > 4;
     // hasta tres veces: aquí dos tercios del tiempo son dibujar sin tarjeta gráfica, y la máquina que toca cada noche va un cuarto más deprisa o más despacio (28 y 38 con la misma web; 27-dic). El mínimo no cambia
     let r = await una(); for (let i = 0; i < 2 && mal(r); i++) r = await una(); const k = `1.500 discos, ${vista} a ${ancho} px`;
     console.log(k, r.error || `${r.fps} fotogramas/s al bajar · volver a la lista ${r.volver} ms · se mueve ${r.salto} px`); if (mal(r)) fallos.push(k);
@@ -98,7 +101,7 @@ function INSTRUMENTO() {
           const paso = now => { const dt = Math.min(100, now - ult); ult = now; if (now > sig) { v = Math.min(v + 7000, 11000); sig = now + 700; } v *= Math.exp(-dt / 900); scrollTo({ top: scrollY + v * dt / 1000, behavior: 'instant' });      // un empujón del dedo cada 0,7 s, que se va frenando
             const f = [...document.querySelectorAll('#contenido img')].slice(-900).filter(i => { const r = i.getBoundingClientRect(); return r.width > 20 && r.top < innerHeight && r.bottom > 0 && !(nuestras && /dzcdn|deezer/.test(i.currentSrc || i.src)); }); vistas += f.length; const no = f.filter(i => !__hecha(i)); faltan += no.length; for (const i of no) porque[i.loading === 'lazy' ? 'sin pedir' : i.complete ? 'sin pintar' : 'sin llegar']++;
             if (now - ts > 4000) { tramos.push(Math.round(100 * faltan / (vistas || 1))); vistas = faltan = 0; ts = now; } if (now - t0 < 20100) requestAnimationFrame(paso); else ok({ tramos, porque, discos: document.querySelectorAll('#contenido .tarjeta').length }); }; requestAnimationFrame(paso); }), !!lento); return { ...res, dice };
-      } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) }; } finally { await ctx.close(); } };
+      } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) + queLlego() }; } finally { await ctx.close(); } };
     const mal = r => r.error || r.discos < 500 || r.tramos.some(x => x > tope('huecos_seguido_pct_max')); 
     // El sitio de las portadas (GitHub Pages) deja a veces de contestar a la máquina de las pruebas tras miles de fotos: pedidas y ninguna llega (27-dic, dos ejecuciones de doce, una con la web de antes).
     // Entonces se dice, se espera un minuto y se repite; el tope es el mismo y, si sigue faltando, falla
