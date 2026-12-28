@@ -19,10 +19,44 @@
    "fin": "2026-12-28T03:31:50+00:00"
   },
   "recoger": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-28T03:31:50+00:00",
-   "segundos": 0,
-   "estimado_seg": 1273
+   "segundos": 58,
+   "estimado_seg": 1273,
+   "fin": "2026-12-28T03:32:52+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -95.4,
+   "unidades": {
+    "hechas": 388,
+    "total": 388,
+    "muestras": [
+     [
+      9.6,
+      1
+     ],
+     [
+      35.8,
+      2
+     ],
+     [
+      36.1,
+      388
+     ]
+    ]
+   },
+   "servicios": {
+    "nilsfrahm.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 690,
+     "hallados": 2,
+     "bytes": 330084
+    }
+   },
+   "peticiones": 2
   }
  },
  "ejecucion": {
@@ -45,5 +79,18 @@
    "codigo": "962a2dfd3d",
    "fecha": "2026-12-28T03:31:50+00:00"
   }
- ]
+ ],
+ "contadores": {
+  "nilsfrahm.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 690,
+   "hallados": 2,
+   "bytes": 330084
+  }
+ },
+ "renovada": "2026-12-28T03:32:52+00:00"
 }
