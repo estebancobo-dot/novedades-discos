@@ -77,12 +77,27 @@ def quitar_deezer(d: dict) -> None:
         d["portada"] = None
     if (d.get("enlaces") or {}).get("deezer") == viejo.get("url"):
         d["enlaces"].pop("deezer")
-    if d.get("pistas") and d["pistas"] == viejo.get("pistas"):
+    if d.get("pistas") and d["pistas"] == viejo.get("pistas") and d.get("pistas_origen") != "musicbrainz":
         origenes.poner(d, "pistas", None, None)
     if d.get("sello_origen") == "deezer":
         d["sello"] = d["sello_origen"] = None
     if d.get("fecha_origen") == "deezer":
         d["fecha_exacta"] = False
+
+
+def quitar_deezer_ajeno(discos: list[dict]) -> int:
+    """N9.672: un álbum de Deezer no puede ser de dos discos nuestros (lo que es el mismo disco ya lo ha juntado consolidar.py). Es del que anunció la propia Deezer; el otro
+    se unió por el parecido del nombre («Live: Waves From The Underground» llevaba la portada del de estudio). Si no se sabe de cuál es, no se toca."""
+    de, quitados = {}, 0
+    for d in discos:
+        if n := (d.get("deezer") or {}).get("id"):
+            de.setdefault(n, []).append((d, any(f.get("id") == "radar_deezer" for f in d.get("fuentes") or [])))
+    for ds in de.values():
+        if len(ds) > 1 and sum(suyo for _, suyo in ds) == 1:
+            for d in (d for d, suyo in ds if not suyo):
+                quitar_deezer(d)
+                quitados += 1
+    return quitados
 
 
 def poner_deezer(d: dict, dz: dict) -> None:

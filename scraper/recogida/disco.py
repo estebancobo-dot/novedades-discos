@@ -114,7 +114,7 @@ def _bc_seguro(bc, titulo, url_disco, url_artista) -> None:
 
 
 def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str], conocidos: set[str] = frozenset()) -> dict[str, int]:
-    """N9.653: rellena lo que falta (nunca pisa lo que hay, salvo la portada, que va primero la de Cover Art Archive) con los detalles de la copia completa de MusicBrainz, también en los discos que hoy no se
+    """N9.653: rellena lo que falta (no pisa lo que hay si se sabe de quién es; la portada, primero la de Cover Art Archive) con los detalles de la copia completa de MusicBrainz, también en los discos que hoy no se
     han leído. Un idioma que no es de los nuestros solo se cuenta: quitar un disco no se decide aquí.
     N9.672: las canciones son siempre las suyas (dominio público); las que se guardaron de Deezer se quitan, que sus condiciones prohíben tener copia."""
     n = {"sellos": 0, "números de canciones": 0, "idiomas": 0, "créditos": 0, "en otro idioma": 0, "listas de canciones": 0, "listas de Deezer quitadas": 0, "portadas de Cover Art Archive": 0}
@@ -128,7 +128,7 @@ def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str], conocid
         if not x:
             continue
         for campo, valor, nombre in (("sello", next(iter(x["sellos"]), None), "sellos"), ("pistas", x["pistas"], "números de canciones"), ("creditos", x["creditos"], "créditos")):
-            if valor and not d.get(campo):
+            if valor and (not d.get(campo) or origenes.sin_dueno(d, campo)):
                 d[campo] = valor
                 n[nombre] += 1
             if campo in origenes.CON_ORIGEN and valor and d[campo] == valor:      # también el que ya estaba y no decía de quién era
@@ -143,9 +143,10 @@ def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str], conocid
                 d["titulos_dicen_idioma"] = True
             n["listas de canciones"] += lista != d.get("canciones")
             d["canciones"], d["canciones_origen"] = lista, "musicbrainz"
-        if x["idioma"] and not d.get("idioma"):
+        if x["idioma"] and (not d.get("idioma") or origenes.sin_dueno(d, "idioma")):
             nuestro = x["idioma"] in idiomas | {"zxx", "mul"}
-            n["idiomas" if nuestro else "en otro idioma"] += 1
+            if not d.get("idioma"):
+                n["idiomas" if nuestro else "en otro idioma"] += 1
             if nuestro:
                 d["idioma"] = x["idioma"]
         if x["idioma"] and d.get("idioma") == x["idioma"]:

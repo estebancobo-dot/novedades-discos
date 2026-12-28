@@ -26,7 +26,7 @@ from .portada_buscada import portada_de_bandcamp, portada_de_resena, revisar_la_
 from .portadas import es_de_deezer
 from .punto_control import registrar, volcar_unidades
 from .resenas import fusionar_resenas, leer_agregador
-from .servicios import Extras, aplicar_intervalo_con_clave, completar_con_deezer, poner_deezer, quitar_deezer
+from .servicios import Extras, aplicar_intervalo_con_clave, completar_con_deezer, poner_deezer, quitar_deezer, quitar_deezer_ajeno
 from .util import normalizar
 
 
@@ -216,6 +216,7 @@ def main():
     en.precargar_wikidata(candidatos)
     pendientes, resueltos, errores_disco = recorrer(en, candidatos, config)
     en.guardar()
+    print(f"fichas de Deezer que eran de otro disco: {quitar_deezer_ajeno(candidatos)}")
     datos_io.escribir(config, "candidato", candidatos)   # atómico (R2/E5); almacén: solo los meses que cambian
     datos_io.terminar(config, "enriquecer")
     anotar_estado(config, en.ex, pendientes, resueltos, errores_disco)

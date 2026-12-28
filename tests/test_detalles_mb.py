@@ -140,7 +140,7 @@ def test_el_mismo_disco_por_nombre_y_por_id_es_una_sola_ficha(copia, tmp_path):
 
 
 def test_rellena_lo_que_falta_sin_pisar_lo_que_hay(copia):
-    uno = {"mbid": G1, "sello": "El que había", "pistas": None, "creditos": [], "idioma": None, "enlaces": {"bandcamp": "el mío"}}
+    uno = {"mbid": G1, "sello": "El que había", "sello_origen": "fuente", "pistas": None, "creditos": [], "idioma": None, "enlaces": {"bandcamp": "el mío"}}
     otro = {"mbid": G3, "sello": None}
     n = completar_con_la_copia([uno, otro, {"mbid": None}], copia, {"eng"})
     assert (uno["sello"], uno["pistas"], uno["idioma"], uno["enlaces"], len(uno["creditos"])) == ("El que había", 12, "eng", {"bandcamp": "el mío"}, 2) and otro["sello"] is None

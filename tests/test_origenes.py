@@ -1,5 +1,6 @@
 """N9.692 (mensaje 688): se sabe de quién es el sello, el idioma y el número de canciones de cada disco, y el origen no se separa de su dato."""
 import datetime as dt
+from types import SimpleNamespace
 
 from scraper import clasificar, consolidar, fusion, idioma, origenes
 from scraper.lectores import Item
@@ -71,7 +72,7 @@ def test_un_disco_sin_ficha_en_musicbrainz_tambien_dice_de_quien_es_cada_dato():
 
 
 def test_los_que_ya_estaban_se_apuntan_con_la_copia_de_musicbrainz():
-    """Lo que coincide con MusicBrainz es de MusicBrainz; lo que coincide con su ficha de Deezer, de Deezer; de lo demás no se dice nada."""
+    """Lo que coincide con MusicBrainz es de MusicBrainz; lo que coincide con su ficha de Deezer, de Deezer; lo demás toma lo que dice hoy MusicBrainz."""
     class Copia:
         def de(self, mbid):
             return {"sellos": ["S"], "pistas": 9, "idioma": "eng", "creditos": [], "portada": None, "enlaces": {}}
@@ -80,4 +81,21 @@ def test_los_que_ya_estaban_se_apuntan_con_la_copia_de_musicbrainz():
             return []
     d = [{"mbid": "1", "sello": "S", "sello_origen": "deezer", "pistas": 9, "idioma": "eng"}, {"mbid": "2", "sello": "Otro", "pistas": 11, "deezer": {"pistas": 11}, "idioma": "spa"}, {"mbid": "3"}]
     D.completar_con_la_copia(d, Copia(), {"eng"})
-    assert [[x.get(k + "_origen") for k in ("sello", "pistas", "idioma")] for x in d] == [["musicbrainz"] * 3, [None, "deezer", None], ["musicbrainz"] * 3]
+    assert [[x.get(k + "_origen") for k in ("sello", "pistas", "idioma")] for x in d] == [["musicbrainz"] * 3, ["musicbrainz", "deezer", "musicbrainz"], ["musicbrainz"] * 3] and (d[1]["sello"], d[1]["idioma"]) == ("S", "eng")
+
+
+def test_lo_que_no_se_sabe_de_quien_es_cede_ante_lo_que_hoy_dice_musicbrainz():
+    """28-dic: 468 sellos, 274 idiomas y 92 números de canciones de antes de apuntar el origen, que ya no coinciden con ninguna fuente. Con dueño, no se tocan."""
+    hoy = {"sellos": ["River Lea"], "pistas": 12, "creditos": [], "portada": None, "idioma": "eng", "enlaces": {}}
+    copia = SimpleNamespace(de=lambda _: hoy, canciones=lambda _: None)
+    huerfano = {"mbid": "m", "sello": "River Lea / Rough Trade", "pistas": 14, "idioma": "mul"}
+    con_dueno = {**huerfano, "sello_origen": "fuente", "pistas_origen": "deezer", "idioma_origen": "titulos"}
+    nadie = {"mbid": "m", "sello": "[no label]"}
+    D.completar_con_la_copia([huerfano, con_dueno, nadie], copia, {"eng"})
+    ver = lambda d: [(d[k], d[k + "_origen"]) for k in ("sello", "pistas", "idioma")]
+    assert ver(huerfano) == [("River Lea", "musicbrainz"), (12, "musicbrainz"), ("eng", "musicbrainz")]
+    assert ver(con_dueno) == [("River Lea / Rough Trade", "fuente"), (14, "deezer"), ("mul", "titulos")]
+    assert (nadie["sello"], nadie["sello_origen"]) == ("[no label]", "musicbrainz"), "«sin sello» solo lo escribe así MusicBrainz"
+    hoy["idioma"], ajeno = "spa", {"mbid": "m", "idioma": "eng"}
+    D.completar_con_la_copia([ajeno], copia, {"eng"})
+    assert ajeno["idioma"] == "eng" and not ajeno.get("idioma_origen"), "un idioma que no es de los nuestros no se decide aquí"

@@ -6,7 +6,7 @@ import pytest
 
 from scraper import musicbrainz, resenas
 from scraper.bandcamp import Bandcamp
-from scraper.servicios import Extras, poner_deezer, quitar_deezer
+from scraper.servicios import Extras, poner_deezer, quitar_deezer, quitar_deezer_ajeno
 from scraper.servicios.deezer import puntos_ficha
 from scraper.util import mismos_numeros, similitud
 from tests.red_falsa import Red, navegador
@@ -85,6 +85,17 @@ def test_al_cambiar_de_ficha_se_va_todo_lo_del_disco_equivocado():
     assert d["portada"] is d["pistas"] is d["sello"] is d["sello_origen"] is None and d["fecha_exacta"] is False
     quitar_deezer(otro)
     assert "deezer" not in otro and otro["enlaces"] == {"x": "y"} and (otro["portada"], otro["pistas"], otro["sello"], otro["fecha_exacta"]) == ("mia", 9, "S", True)
+
+
+def test_un_album_de_deezer_es_de_un_solo_disco():
+    """N9.672: «Live: Waves From The Underground», de Daal, llevaba la ficha y la portada del de estudio, que es el que anunció Deezer."""
+    ficha = lambda *fuentes: {"deezer": {"id": 9, "url": "u9", "portada": "p9"}, "portada": "p9", "enlaces": {"deezer": "u9"}, "fuentes": [{"id": f} for f in fuentes]}
+    estudio, directo = ficha("radar_deezer", "dprp"), ficha("dprp")
+    assert quitar_deezer_ajeno([directo, estudio]) == 1 and "deezer" not in directo and directo["portada"] is None and directo["enlaces"] == {} and estudio["portada"] == "p9"
+    suyas = {**ficha("a"), "pistas": 9, "pistas_origen": "musicbrainz"}
+    suyas["deezer"]["pistas"] = 9
+    assert quitar_deezer_ajeno([suyas, ficha("radar_deezer")]) == 1 and suyas["pistas"] == 9, "las canciones que cuenta MusicBrainz no eran de Deezer"
+    assert quitar_deezer_ajeno([ficha("a"), ficha("b")]) == 0 and quitar_deezer_ajeno([ficha("a")]) == 0, "no se sabe de cuál es: no se toca"
 
 
 def test_las_canciones_de_deezer_guardadas_se_van(tmp_path):
