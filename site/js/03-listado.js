@@ -389,7 +389,7 @@ function gruposBusqueda(lista) {
   for (const d of ordenFama([...lista])) { if (casa(d.artista) && !arts.has(d.artista)) arts.set(d.artista, d); if (d.sello && casa(d.sello) && d.portada) { const k = claveSello(d.sello); if (!sellos.has(k)) sellos.set(k, [d.sello]); if (sellos.get(k).length < 5) sellos.get(k).push(d); } }
   // en una sola fila, para que los discos encontrados no queden fuera de la pantalla: tres artistas y un sello, tres y uno…
   const caras = [...arts].slice(0, 12).map(([a, d]) => caraArtista(a, d));
-  [...sellos.values()].slice(0, 6).forEach(([s, ...ds], i) => caras.splice(Math.min(caras.length, i * 4 + 3), 0, `<button class="a-par" data-ir-sello="${esc(s)}">${mosaico(ds, "88px", "88px")}<span class="a-par-nombre"${LE()}>${esc(s)}<small>${esc(t("ficha.dato.sello"))}</small></span></button>`));
+  [...sellos.values()].slice(0, 6).forEach(([s, ...ds], i) => caras.splice(Math.min(caras.length, i * 4 + 3), 0, `<button class="a-par" data-ir-sello="${esc(s)}">${mosaico(ds, "88px", "88px")}<span class="a-par-nombre"${LE()}>${esc(s)}</span><small>${esc(t("ficha.dato.sello"))}</small></button>`));
   return caras.length ? filaArtistas(t(sellos.size ? arts.size ? "buscar.artistas_y_sellos" : "sellos.titulo" : "buscar.artistas"), "q-grupos", caras) : "";
 }
 // N9.617: lo nuevo de los sellos que sigues
