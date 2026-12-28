@@ -83,12 +83,14 @@ function soloLoQueSeVe(main) {
 const ANCHA = matchMedia("(min-width: 900px)"), ESTRECHA = matchMedia("(max-width: 559px)");
 function enTrozos(ds, grande = false, una = d => tarjeta(d)) {      // 12 y 60 dan filas enteras con cualquier número de columnas; el disco grande ocupa dos sitios o, si va a todo el ancho, su propio trozo
   const max = ANCHA.matches ? 60 : 12, solo = grande && VISTA === "rejilla" && (ESTRECHA.matches || document.documentElement.dataset.estilo === "escenario");
-  let h = ""; for (let i = 0, n = solo ? 1 : grande && VISTA === "rejilla" ? max - 1 : max; i < ds.length; i += n, n = max) { const de = ESCRITOS, l = ds.slice(i, i + n); h += trozo(l, () => `<div class="rejilla trozo" data-de="${de}">${l.map(una).join("")}</div>`); }
+  let h = ""; for (let i = 0, n = solo ? 1 : grande && VISTA === "rejilla" ? max - 1 : max; i < ds.length; i += n, n = max) { const de = ESCRITOS, l = ds.slice(i, i + n); h += trozo(l, () => `<div class="rejilla trozo${de > 1 && de < DISCOS_POR_TANDA && ESTRECHA.matches ? " nuevo" : ""}" data-de="${de}">${l.map(una).join("")}</div>`); }
   return h;
 }
 // Mensaje 678: una lista mide desde el principio lo que ocupan TODOS sus discos. Antes solo contaban los ya escritos: se llegaba a un final falso, con el pie de la página, y salían más.
 // Los primeros se escriben; los demás dejan un hueco con su alto, que se escribe al acercarse. La diferencia entre el alto calculado y el de verdad la absorbe el hueco vecino: nada se mueve
-const HUECOS = new Map(), SIN_ESCRIBIR = $("#contenido").getElementsByClassName("hueco"), LEJANOS = $("#contenido").getElementsByClassName("lejos"); let N_HUECO = 0, ESCRITOS = 0, RELLENO = 0, FILA = null;
+const HUECOS = new Map(), SIN_ESCRIBIR = $("#contenido").getElementsByClassName("hueco"), LEJANOS = $("#contenido").getElementsByClassName("lejos"),
+  NUEVOS = $("#contenido").getElementsByClassName("nuevo");      // al cambiar de lista, lo que cae fuera de la pantalla se coloca con el móvil libre (medirTrozos) o al bajar: colocarlo todo era la mitad de lo que tardaba un filtro
+let N_HUECO = 0, ESCRITOS = 0, RELLENO = 0, FILA = null;
 function trozo(ds, html, tag = "div", n = ds.length) {      // `n`: los que se ven (en un día, los menos conocidos van plegados)
   const de = ESCRITOS; ESCRITOS += ds.length; if (de < discosPorTanda()) return html();
   HUECOS.set(++N_HUECO, { ds, html, n }); return `<${tag} class="hueco" data-hueco="${N_HUECO}"></${tag}>`;
@@ -105,7 +107,7 @@ function reservar() {
   const semanas = [...main.querySelectorAll('[data-seccion="recientes"] > .semana')], escritas = semanas.filter(x => !x.matches(".hueco, .semana-falta"));
   if (semanas.length) { const alto = FILA?.semana || escritas.reduce((s, x) => s + x.getBoundingClientRect().height, 0) / escritas.length; if (alto) { FILA = { semana: alto }; for (const x of semanas) if (x.matches(".hueco, .semana-falta") && !x.style.height) x.style.height = `${Math.round(alto)}px`; } return; }
   if (!FILA) {      // se mide una vez por pantalla: si cambiara al llegar datos, la página cambiaría de alto con el dedo puesto
-    const todas = [...main.querySelectorAll(".trozo, .dia > .rejilla:not([hidden]), .ranking-lista")], l = todas.filter(x => !x.previousElementSibling?.matches(".con-grande")).slice(0, 8);
+    const todas = [...main.querySelectorAll(".trozo, .dia > .rejilla:not([hidden]), .ranking-lista")], l = todas.filter(x => !x.matches(".nuevo") && !x.previousElementSibling?.matches(".con-grande")).slice(0, 8);
     let alto = 0, filas = 0, aire = 0, col = 1;
     for (const x of l.length ? l : todas) {
       const c = getComputedStyle(x), n = [...x.children].filter(h => !h.matches(".hueco")); if (!n.length) continue;
@@ -115,6 +117,7 @@ function reservar() {
     if (!alto) return; FILA = { alto: alto / filas, aire, col };
   }
   const mide = n => Math.max(0, Math.ceil(n / FILA.col) * FILA.alto - FILA.aire);
+  for (const x of NUEVOS) x.style.containIntrinsicHeight ||= `${mide(x.childElementCount)}px`;
   for (const x of SIN_ESCRIBIR) if (!x.style.height) x.style.height = `${mide(deHueco(x)?.n || 0)}px`;
   if (mas) mas.style.setProperty("--falta", `${Math.round(mide(+mas.dataset.faltan || 0) + FILA.aire)}px`);      // con la separación de la última fila escrita; el botón no añade la suya (la tabla encogía 20 px al llegar lo último)
 }
@@ -146,6 +149,7 @@ function escribirHuecos(els, arriba) {
 function rellenar() {      // lo que se ve, ya; lo que viene, con el móvil libre y empezando por lo más cercano
   const alto = innerHeight, deprisa = FOTOS.ritmo > DEPRISA, abajo = alto * (deprisa ? 4 : 1.5), quitar = [];
   if (SEM_FALTAN.length) pedirSemanas(alto);
+  if (scrollY) colocarNuevos();
   for (let i = primerHueco(-alto, LEJANOS), el; (el = LEJANOS[i]) && el.getBoundingClientRect().top < alto * 2; i++) quitar.push(el);      // de un salto, el aviso de `LEJOS` llega un fotograma tarde: en blanco
   for (let vuelta = 0; vuelta < 5; vuelta++) {      // (si lo escrito mide menos que su hueco, entra otro)
     const l = []; for (let i = primerHueco(-alto / 2), el; (el = SIN_ESCRIBIR[i]) && el.getBoundingClientRect().top < abajo; i++) l.push(el);
@@ -208,9 +212,10 @@ function listaLarga(orden, ordenar, anadir) {
   };
 }
 const botonMas = (puestos, total) => aMedias() ? `<button class="mas" id="mas" data-faltan="${Math.max(0, (total ?? 0) - puestos)}">${t("comun.ver_mas")}</button>` : "";
+function colocarNuevos() { while (NUEVOS.length) { NUEVOS[0].style.containIntrinsicHeight = ""; NUEVOS[0].classList.remove("nuevo"); } }
 function medirTrozos() {
   if (FOTOS.ritmo > DEPRISA) return mirarFrenada();
-  const l = [...document.querySelectorAll("#contenido .trozo:not(.medido)")];
+  colocarNuevos(); const l = [...document.querySelectorAll("#contenido .trozo:not(.medido)")];
   l.map(x => [x, x.getBoundingClientRect().height]).forEach(([x, alto]) => { if (alto) { x.style.containIntrinsicHeight = `auto ${alto}px`; x.classList.add("medido"); LEJOS.observe(x); } });
 }
 // Mensaje 667: el navegador vuelve a dibujar un trozo cuando ya casi se ve y, bajando o subiendo deprisa, la pantalla se quedaba en blanco. Se decide aquí, con mucho más margen

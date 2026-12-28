@@ -42,7 +42,7 @@ jobs:
       # N1.3: el código no guarda datos generados; las pruebas los toman de la rama `datos` y regeneran lo que depende del código
       - name: Datos reales de la rama datos
         run: |
-          git fetch -q --depth=1 origin datos
+          baja() { GIT_HTTP_LOW_SPEED_LIMIT=300000 git fetch -q --depth=1 origin datos; }; baja || baja      # 28-dic: a cuentagotas (más de 1 KB/s) tardó 10 min y agotó el trabajo; menos de 300 KB/s un minuto seguido es atasco
           python -m scraper.ramas superponer --excluir=data/cache/http/
           # Una regla de clasificar nueva en esta rama aún no está aplicada en `datos` (las cargas usan el código de main): se aplica aquí, o las pruebas
           # con datos reales mirarían el resultado de las reglas viejas.
@@ -100,7 +100,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Datos reales de la rama datos
         run: |
-          git fetch -q --depth=1 origin datos
+          baja() { GIT_HTTP_LOW_SPEED_LIMIT=300000 git fetch -q --depth=1 origin datos; }; baja || baja      # 28-dic: a cuentagotas (más de 1 KB/s) tardó 10 min y agotó el trabajo; menos de 300 KB/s un minuto seguido es atasco
           python -m scraper.ramas superponer --excluir=data/cache/http/
           # 11-dic: la web se regenera entera con el código de ESTA rama y los datos de la rama datos. Antes solo la previa: los puntos y el
           # resto de site/data venían calculados con el código de main y una corrección de la rama no se podía probar (círculo: sin prueba

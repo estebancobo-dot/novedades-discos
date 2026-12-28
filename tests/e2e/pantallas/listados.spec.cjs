@@ -1,5 +1,5 @@
 // Cada pantalla con discos, en las cuatro formas de ver: cómo queda, no solo que esté. Cada proyecto (idioma y tamaño) lo repite entero.
-const { test, expect, CASOS, preparar, abrir, abreLinea } = require('./web.cjs');
+const { test, expect, CASOS, preparar, abrir, abreLinea, siguio } = require('./web.cjs');
 const VISTAS = ['rejilla', 'grande', 'lista', 'tabla'];
 
 for (const caso of Object.keys(CASOS)) test(`${caso}: se ve bien en las cuatro vistas`, async ({ page, datos, isMobile }, info) => {
@@ -277,4 +277,17 @@ test('«Lo mejor» del mes, con un país cuyos discos no tienen ninguna reseña:
   await preparar(page); await page.goto(`./?orden=mejor&anio=${anio}&periodo=mes&pais=${pais}`);
   await expect(page.locator('#contenido [data-seccion="ranking"] .estado')).toBeVisible(); await expect(page.locator('#mesRanking option')).toHaveCount(1);
   await page.locator('#activos [data-quitar="pais"]').click(); await expect(page.locator('#contenido .ranking-disco, #contenido .tabla-discos').first()).toBeVisible();
+});
+
+test('al cambiar de lista, lo que cae fuera de la pantalla se coloca después o al bajar, y nada cambia de sitio', async ({ page }, info) => {
+  test.skip(!/movil/.test(info.project.name), 'solo con una pantalla estrecha'); await preparar(page); await page.goto('./'); await siguio(page);
+  const r = await page.evaluate(async () => {
+    const cambia = f => document.querySelector(`#familias [data-f="${f}"]`).click(), hay = () => document.querySelectorAll('#contenido .tarjeta').length;
+    cambia('metal'); const alTocar = { sin: NUEVOS.length, discos: hay() }, alto = document.body.scrollHeight;
+    await new Promise(r => { const mira = () => NUEVOS.length ? setTimeout(mira, 20) : r(); mira(); });
+    const quieta = document.body.scrollHeight; cambia('country'); const otra = NUEVOS.length; scrollTo(0, 900); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const vacias = [...document.querySelectorAll('#contenido .trozo')].filter(x => { const q = x.getBoundingClientRect(); return q.top < innerHeight && q.bottom > 0 && x.matches('.nuevo'); }).length;
+    return { alTocar, movido: Math.abs(quieta - alto) / alto, otra, vacias };
+  });
+  expect(r.alTocar.sin).toBeGreaterThan(0); expect(r.alTocar.discos).toBeGreaterThan(20); expect(r.movido).toBeLessThan(.05); expect(r.otra).toBeGreaterThan(0); expect(r.vacias).toBe(0);
 });

@@ -1451,7 +1451,7 @@ main.grande { --aire-filas: 28px; }
   .tabla-discos td { max-width: none; border: 0; }
 }
 @media (min-width: 701px) and (max-width: 1000px) { .tabla-discos :is(thead, tbody) tr { grid-template-columns: var(--puesto,) 164px minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.2fr) 64px; } .tabla-discos :is(.c-resenas, .c-pais) { display: none; } }
-.trozo.lejos { content-visibility: auto; overflow-clip-margin: 16px; }
+.trozo:is(.lejos, .nuevo) { content-visibility: auto; overflow-clip-margin: 16px; }
 @media (max-width: 559px) { main:not(.lista):not(.grande):not(.tabla) .con-grande + .rejilla > .tarjeta:first-child { grid-column: 1 / -1; } }
 [data-estilo="escenario"] main:not(.lista, .grande, .tabla) .con-grande + .rejilla:not(.protagonista, .carril) > .tarjeta:first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, min(50%, 240px)) minmax(0, 1fr); }
 
