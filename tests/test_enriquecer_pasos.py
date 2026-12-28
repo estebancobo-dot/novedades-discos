@@ -99,6 +99,17 @@ def test_el_artista_se_reconoce_por_otros_discos_suyos(crear):
     assert crear().por_nombre["ruby hollow"] == ["a1"]                                   # es una copia: no ensucia lo guardado
 
 
+def test_se_quita_el_enlace_de_bandcamp_de_una_pagina_que_ya_no_existe(crear, monkeypatch):
+    monkeypatch.setattr(E, "portada_de_bandcamp", lambda *a: None)
+    en, preguntadas = crear(bandcamp={"activo": True}), []
+    en.bc.vive = lambda titulo, url: preguntadas.append((titulo, url)) or "viva" in url
+    muerta, viva, artista = (disco(enlaces={"bandcamp": u, "tidal": "t"}) for u in ("https://r.bandcamp.com/album/m", "https://r.bandcamp.com/album/viva", "https://r.bandcamp.com"))
+    for d in (muerta, viva, artista, disco()):
+        en.procesar(d)
+    assert [list(d["enlaces"]) for d in (muerta, viva, artista)] == [["tidal"], ["bandcamp", "tidal"], ["bandcamp", "tidal"]]
+    assert preguntadas == [("Long Gone", "https://r.bandcamp.com/album/m"), ("Long Gone", "https://r.bandcamp.com/album/viva")]          # la página del artista no es la de un disco
+
+
 def test_solo_se_piden_etiquetas_a_los_discos_sin_genero(crear):
     w = dict(wikidata={"activo": True}, dice={"wikidata": ["honky-tonk"]})
     con = disco(etiquetas_originales=["honky-tonk"])

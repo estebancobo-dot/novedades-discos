@@ -24,6 +24,7 @@ class Bandcamp:
         self.reintento_error_dias = reintento_error_dias     # un error pasajero (timeout, 5xx) se vuelve a probar pasado este tiempo
         self.abiertas = 0          # solo las páginas que salieron a la red: las que contesta la caché HTTP no gastan el tope
         self.transitorio = False   # la última lectura falló por algo pasajero (no es «la página no existe»)
+        self.falta = False         # la última contestó 404 o 410
         self.bloqueado = None
         self.cache = {}
         if os.path.exists(ruta_cache):
@@ -36,13 +37,14 @@ class Bandcamp:
     def _get(self, url):
         if self.bloqueado or self.abiertas >= self.maximo:
             return None
-        self.transitorio = False
+        self.transitorio = self.falta = False
         try:
             r = self.nav.get(url)
             if not getattr(r, "desde_cache", False):
                 self.abiertas += 1
             if r.estado != 200:
-                self.transitorio = r.estado not in (404, 410)      # 404/410: la página no existe (definitivo); otro estado: pasajero
+                self.falta = r.estado in (404, 410)      # la página no existe (definitivo); otro estado: pasajero
+                self.transitorio = not self.falta
                 return None
             return r
         except Bloqueado as e:
@@ -66,9 +68,9 @@ class Bandcamp:
 
     def disco(self, titulo: str, url_disco: str | None, url_artista: str | None) -> dict | None:
         k = url_disco or f"{url_artista}|{titulo}"
-        if k in self.cache and not self._caducado(self.cache[k]):
-            e = self.cache[k]
-            return None if (not e or "_no" in e) else e
+        # Hasta el 28-dic una página de disco sin datos se apuntaba vacía, sin decir por qué: 310, y 242 discos enlazaban a una; se leen una vez más
+        if k in self.cache and not self._caducado(self.cache[k]) and not (url_disco and not self.cache[k]):
+            return self.cache[k] if self.cache[k].get("url") else None
         self.transitorio = False
         if not url_disco and url_artista:
             url_disco = self._buscar_en_artista(url_artista, titulo)
@@ -81,7 +83,13 @@ class Bandcamp:
         if res is None:
             return None
         self.cache[k] = res
-        return res if res and "_no" not in res else None
+        return res if res.get("url") else None
+
+    def vive(self, titulo: str, url: str) -> bool:
+        """False si la página de ese disco contestó que ya no está: su enlace no se ofrece (como el de Tidal, `tidal_vivo`). No abre páginas nuevas: mira las ya leídas."""
+        if url in self.cache:
+            self.disco(titulo, url, None)
+        return "_no_existe" not in (self.cache.get(url) or {})
 
     def _buscar_en_artista(self, url_artista: str, titulo: str) -> str | None:
         u = urlparse(url_artista)
@@ -109,14 +117,16 @@ class Bandcamp:
         if not r:
             if self.transitorio:      # error pasajero: se apunta con fecha para reintentarlo más adelante, no «para siempre»
                 return {"_no": dt.date.today().isoformat()}
-            return None if (self.bloqueado or self.abiertas >= self.maximo) else {}
+            if self.falta:
+                return {"_no_existe": dt.date.today().isoformat()}
+            return None if (self.bloqueado or self.abiertas >= self.maximo) else {"_sin_datos": dt.date.today().isoformat()}
         m = re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', r.texto, re.S)
         if not m:
-            return {}
+            return {"_sin_datos": dt.date.today().isoformat()}
         try:
             d = json.loads(m.group(1))
         except ValueError:
-            return {}
+            return {"_sin_datos": dt.date.today().isoformat()}
         etiquetas = d.get("keywords") or []
         if isinstance(etiquetas, str):
             etiquetas = [e.strip() for e in etiquetas.split(",")]
