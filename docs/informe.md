@@ -6,21 +6,21 @@ Ventana: del **2025-01-01** (5 meses atrás, de data/config.yaml → ventana) al
 
 | | |
 |---|---|
-| Discos en la web | **22608** (22227 publicados · 381 próximamente) |
+| Discos en la web | **22605** (22225 publicados · 380 próximamente) |
 | Country y americana | 2580 |
 | Folk y cantautores | 2911 |
 | Blues | 937 |
 | Hard rock y AOR | 1982 |
-| Metal | 4211 |
+| Metal | 4209 |
 | Rock | 3342 |
-| Punk y garage | 2305 |
+| Punk y garage | 2304 |
 | Indie y pop-rock | 4578 |
 | Synthwave y dark wave | 3076 |
-| Con subgénero | 18693 (83 %) |
-| En Bandcamp | 13384 (59 %) |
-| Aparecen en una sola fuente | 4894 (22 %) |
-| Con al menos una reseña (de los publicados) | 9918 de 22227 (44.6 %) |
-| Descartados | 16104 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
+| Con subgénero | 18691 (83 %) |
+| En Bandcamp | 13381 (59 %) |
+| Aparecen en una sola fuente | 4892 (22 %) |
+| Con al menos una reseña (de los publicados) | 9918 de 22225 (44.6 %) |
+| Descartados | 16106 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
 
 > «En Bandcamp» = MusicBrainz enlaza el disco o el artista a Bandcamp, o se ha encontrado la página del disco. La búsqueda de Bandcamp está prohibida a robots y no se usa.
 
@@ -135,14 +135,14 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 
 ### ¿Los encuentra antes?
 
-- **381 discos anunciados** que todavía no han salido ya están en la web; 13 de ellos tienen ya alguna reseña.
+- **380 discos anunciados** que todavía no han salido ya están en la web; 13 de ellos tienen ya alguna reseña.
 - De los 9931 discos reseñados por la prensa, **8682 (87 %)** también estaban en listados, anuncios o sellos, es decir, se encuentran sin esperar a la reseña.
-- 12309 discos publicados (55 %) no tienen ninguna reseña en las fuentes leídas: son los que un lector de prensa no vería.
-- Antelación: 22608 de 22608 discos guardan la fecha en que el robot los vio por primera vez (`detectado`); con ella se mide cuántos días antes de salir se anunciaron.
+- 12307 discos publicados (55 %) no tienen ninguna reseña en las fuentes leídas: son los que un lector de prensa no vería.
+- Antelación: 22605 de 22605 discos guardan la fecha en que el robot los vio por primera vez (`detectado`); con ella se mide cuántos días antes de salir se anunciaron.
 
 ### ¿Asigna bien el subgénero?
 
-No hay una referencia independiente fiable (AOTY no es legible). En los 3100 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **98 %** de los casos (no mide el acierto: esas etiquetas son también las que deciden). Discos sin subgénero: **3915** (17 %).
+No hay una referencia independiente fiable (AOTY no es legible). En los 3100 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **98 %** de los casos (no mide el acierto: esas etiquetas son también las que deciden). Discos sin subgénero: **3914** (17 %).
 
 Ejemplos de desacuerdo para revisar:
 
@@ -163,14 +163,14 @@ Ejemplos de desacuerdo para revisar:
 
 | Campo | Discos | % |
 |---|---:|---:|
-| Portada | 21688 | 96 % |
-| Sello | 20318 | 90 % |
-| Número de pistas | 21428 | 95 % |
-| Fecha exacta (día) | 21691 | 96 % |
-| Idioma verificado | 20095 | 89 % |
-| Identificado en MusicBrainz | 18385 | 81 % |
-| Enlace para escuchar (Deezer, Bandcamp, Apple…) | 21032 | 93 % |
-| Subgénero | 18693 | 83 % |
+| Portada | 21687 | 96 % |
+| Sello | 20316 | 90 % |
+| Número de pistas | 21426 | 95 % |
+| Fecha exacta (día) | 21689 | 96 % |
+| Idioma verificado | 20093 | 89 % |
+| Identificado en MusicBrainz | 18383 | 81 % |
+| Enlace para escuchar (Deezer, Bandcamp, Apple…) | 21030 | 93 % |
+| Subgénero | 18691 | 83 % |
 | Al menos una reseña (todos, publicados o no) | 9931 | 44 % |
 
 ### Coherencia de la clasificación con fuentes especializadas
@@ -192,7 +192,7 @@ De los **4245** discos con subgénero que vienen de una fuente especializada en 
 
 ### Posibles duplicados para revisar
 
-Parejas del mismo artista con títulos muy parecidos que **no** se han unido: **843** (sobre 22608 discos). Pueden ser el mismo disco escrito de dos formas o discos distintos (p. ej. un directo y el de estudio):
+Parejas del mismo artista con títulos muy parecidos que **no** se han unido: **843** (sobre 22605 discos). Pueden ser el mismo disco escrito de dos formas o discos distintos (p. ej. un directo y el de estudio):
 
 - undersaken: *cope for lack of meaning - beat tape VIII* (2026-06-28) · *cope for lack of meaning - beat tape VII* (2026-06-12) — similitud 0.99
 - undersaken: *cope for lack of meaning - beat tape VII* (2026-06-12) · *cope for lack of meaning - beat tape VI* (2026-06-10) — similitud 0.99
@@ -307,11 +307,11 @@ Errores y su causa:
 | Prog | Rock progresivo | 650 |
 | — | *sin subgénero* | 313 |
 
-### Metal · 4211 discos
+### Metal · 4209 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
-| Clásico | Heavy y power metal | 786 |
+| Clásico | Heavy y power metal | 785 |
 | Clásico | Thrash y groove | 323 |
 | Clásico | Sinfónico, gótico y folk metal | 278 |
 | Extremo | Death metal | 1082 |
@@ -319,8 +319,8 @@ Errores y su causa:
 | Extremo | Doom, sludge y stoner metal | 757 |
 | Extremo | Grindcore | 188 |
 | Moderno | Metal progresivo | 401 |
-| Moderno | Metalcore y deathcore | 489 |
-| Moderno | Metal alternativo y nu metal | 436 |
+| Moderno | Metalcore y deathcore | 487 |
+| Moderno | Metal alternativo y nu metal | 435 |
 | Moderno | Post-metal | 153 |
 | — | *sin subgénero* | 74 |
 
@@ -335,14 +335,14 @@ Errores y su causa:
 | Rock | Art rock, noise rock y experimental | 1216 |
 | — | *sin subgénero* | 4 |
 
-### Punk y garage · 2305 discos
+### Punk y garage · 2304 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
 | Punk | Punk | 952 |
 | Punk | Hardcore | 378 |
-| Punk | Post-hardcore y emo | 468 |
-| Punk | Pop-punk | 263 |
+| Punk | Post-hardcore y emo | 467 |
+| Punk | Pop-punk | 262 |
 | Punk | Post-punk | 488 |
 | Garage | Garage y rock and roll | 487 |
 | — | *sin subgénero* | 0 |
@@ -392,7 +392,7 @@ Errores y su causa:
 | Loudwire – Hard Rock + Metal Release Calendar | ✅ funciona | 2 | 2122 | — | 1626 | 98 |
 | Louder (Classic Rock / Prog) – reseñas | ✅ funciona | 2 | 16 | 3 / 13 | 27 | 0 |
 | Pause & Play – On the CD Front | ✅ funciona | 77 | 3267 | — | 3063 | 69 |
-| Wikipedia – List of albums | ✅ funciona | 5 | 4151 | — | 3011 | 82 |
+| Wikipedia – List of albums | ✅ funciona | 5 | 4151 | — | 3011 | 81 |
 | Pitchfork – guía de próximos discos | ✅ funciona | 1 | 39 | — | 28 | 0 |
 | The Line of Best Fit – Album release schedule | ✅ funciona | 1 | 144 | — | 75 | 3 |
 | Any Decent Music – agregador de crítica | ✅ funciona | 3 | 48 | — | 15 | 0 |
@@ -415,9 +415,9 @@ Errores y su causa:
 | RocknLoad Magazine | ✅ funciona | 2 | 2 | — | 1 | 0 |
 | The Headbanging Moose (metal) | ✅ funciona | 30 | 28 | — | 27 | 2 |
 | DPRP (rock progresivo) | ✅ funciona | 147 | 775 | — | 593 | 282 |
-| Radar de artistas (MusicBrainz) | ✅ funciona | 0 | 404 | — | 14067 | 63 |
+| Radar de artistas (MusicBrainz) | ✅ funciona | 0 | 404 | — | 14065 | 62 |
 | Titulares de las revistas (con MusicBrainz) | ✅ funciona | 359852 | 1542 | — | 1301 | 216 |
-| Lanzamientos del mundo por semana (ListenBrainz) | ✅ funciona | 0 | 469 | — | 15011 | 700 |
+| Lanzamientos del mundo por semana (ListenBrainz) | ✅ funciona | 0 | 469 | — | 15009 | 700 |
 | Radar de artistas (Deezer) | ✅ funciona | 0 | 4500 | — | 11718 | 1647 |
 | New West Records – Recent Releases | ⚠️ leyó entradas y ninguna encaja | 0 | 0 | — | 29 | 5 |
 | Oh Boy Records – New Releases | ⚠️ leyó entradas y ninguna encaja | 0 | 0 | — | 7 | 1 |
@@ -450,13 +450,13 @@ Errores y su causa:
 
 MusicBrainz: 0 consultas. Bandcamp: 0 páginas. Peticiones totales: 0.
 
-Carga 52225113494-1 · rama main.
+Carga 52238021768-1 · rama main.
 
 ## Descartes
 
 | Motivo | Discos |
 |---|---:|
-| clasificación | 6692 |
+| clasificación | 6694 |
 | otro género | 2411 |
 | tipo excluido | 1686 |
 | no es un disco de un artista | 1269 |
