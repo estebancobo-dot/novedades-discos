@@ -164,6 +164,7 @@ class Recorrido {
     await p.waitForFunction(LISTA_LISTA, null, { timeout: 20000 });
     if (o.visita === 'segunda') {
       await this.espera(2500);
+      await this.apuntarCodigo?.();
       await p.goto(direccion, { waitUntil: 'commit' });
       await p.waitForFunction(LISTA_LISTA, null, { timeout: 20000 });
     }
@@ -192,10 +193,12 @@ class Recorrido {
   async correr({ cobertura = null } = {}) {
     try {
       await this.preparar();
-      if (cobertura) await this.pagina.coverage.startJSCoverage({ resetOnNavigation: false });
+      this.apuntarCodigo = await cobertura?.seguir(this.pagina);
       await this.hacer(await leerDatos(this.base, this.elegir));
     } catch (x) { this.falla('el recorrido no termina', x.message.split('\n')[0].slice(0, 200), 0); }
-    if (cobertura) cobertura.sumar(await this.pagina.coverage.stopJSCoverage().catch(() => []));
+    const sinDatos = await this.pagina?.evaluate(() => typeof FALLOS === 'undefined' ? [] : [...FALLOS]).catch(() => []) || [];
+    if (sinDatos.length) this.falla(`la web da por fallidos estos datos: ${sinDatos.join(', ')}`, sinDatos.length, 0);
+    await this.apuntarCodigo?.();
     await this.contexto?.close();
     return { fallos: this.fallos, medidas: this.medidas };
   }

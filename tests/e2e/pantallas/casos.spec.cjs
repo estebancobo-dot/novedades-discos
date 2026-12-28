@@ -22,6 +22,12 @@ test('C4 · descubrir por sello', async ({ page }) => {
   const sello = page.locator('#sellosLista .sello-ficha').first(), nombre = await sello.getAttribute('data-ir-sello'); await toca(sello);
   await expect(page.locator('#tituloPagina')).toHaveText(nombre); await toca(disco(page)); await enDisco(page); await expect(page.locator('#ficha')).toContainText(nombre); expect(toques()).toBeLessThanOrEqual(TOPE('C4'));
 });
+test('C4 · los géneros de un sello, aunque ocupen dos líneas: tocar uno abre ese y no el de al lado', async ({ page }) => {
+  for (const sello of ['Napalm Records', 'Season of Mist']) {
+    await page.goto('./?sello=' + encodeURIComponent(sello)); await page.waitForSelector('.p-texto [data-sub-pagina]');
+    expect(await page.evaluate(() => [...document.querySelectorAll('.p-texto [data-sub-pagina]')].filter(e => { const r = e.getBoundingClientRect(); return [.2, .5, .8].some(y => document.elementFromPoint(r.left + r.width / 2, r.top + r.height * y) !== e); }).map(e => e.innerText))).toEqual([]);
+  }
+});
 test('C14 · seguir a un sello', async ({ page, datos }) => {
   const d = datos.inicio.discos.find(x => x.sello && x.fecha <= datos.inicio.actualizado); await preparar(page); await page.goto('./#disco=' + d.id); await enDisco(page);
   await page.locator('#fichaSello').click(); await expect(page.locator('#tituloPagina')).toHaveText(d.sello);

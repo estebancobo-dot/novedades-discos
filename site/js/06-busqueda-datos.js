@@ -12,7 +12,7 @@ async function bajar(u, vacio, priority = "auto") {      // `vacio`: lo que vale
   if (!r.ok) throw Object.assign(new Error(r.status), { estado: r.status }); return r.json();
 }
 // `alLlegar`: qué se hace con ello una sola vez (lo que devuelva es lo que queda guardado); `leer`: otra manera de bajarlo
-const pedirDatos = (u, { vacio, alLlegar, leer = () => bajar(u, vacio) } = {}) => CLIENTE.query({ queryKey: [u], queryFn: async () => { const x = await leer(); if (!alLlegar) return x; const r = alLlegar(x) ?? true; await ceder(); return r; } });
+const pedirDatos = (u, { vacio, alLlegar, leer = () => bajar(u, vacio) } = {}) => CLIENTE.query({ queryKey: [u], queryFn: async () => { const x = await leer(); if (!alLlegar) return x ?? true; const r = alLlegar(x) ?? true; await ceder(); return r; } });
 // Mezclar miles de discos y pintar la pantalla iban seguidos, en una sola tarea de un tercio de segundo en un móvil modesto, sin atender al dedo: entre lo uno y lo otro se deja paso
 const ceder = () => window.scheduler?.yield ? scheduler.yield() : new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
 const tengo = u => CLIENTE.getQueryData([u]);
