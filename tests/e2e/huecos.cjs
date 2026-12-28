@@ -2,7 +2,7 @@
 // falta por pintar. Móvil de 412 px, procesador 3 veces más lento, 20 Mbit/s. Las fotos son las de verdad (portadas-AAAA, en GitHub Pages), con la red de verdad.
 // Uso:  node tests/e2e/huecos.cjs [carpeta=site | https://…] [--solo portada,sellos,seguido]      Topes: data/presupuesto_rendimiento.yaml, claves huecos_*. La pantalla que se pasa se repite una vez.
 const { chromium } = require('playwright');
-const { fotosLocales } = require('./fotos_locales.cjs');
+const { fotosLocales, loQueNoLlega } = require('./fotos_locales.cjs');
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const args = process.argv.slice(2), donde = args[0] && !args[0].startsWith('--') ? args[0] : path.join(__dirname, '../../site'), i = args.indexOf('--solo'), SOLO = i < 0 ? [] : args[i + 1].split(',');
 const yaml = fs.readFileSync(path.join(__dirname, '../../data/presupuesto_rendimiento.yaml'), 'utf8'), tope = k => +yaml.match(new RegExp(`^${k}:\\s*(\\d+)`, 'm'))[1];
@@ -26,8 +26,7 @@ function INSTRUMENTO() {
   // antes de publicar, las fotos las da esta máquina, con la espera de siempre de su sitio; ya publicada, su sitio de verdad
   const fotos = /^https?:/.test(donde) ? null : await fotosLocales({ espera: 40 }), b = await chromium.launch(fotos?.navegador);
   // 28-dic: la web publicada dejó de contestar 3 minutos a la máquina de la prueba y solo decía «tiempo agotado»: lo que no llega bien se cuenta y sale con el error
-  const mal_ = new Map(), abrirCtx = b.newContext.bind(b), queLlego = () => { const x = [...mal_].map(([k, n]) => `${k} ×${n}`).join(', '); mal_.clear(); return x ? ` · no llegó bien: ${x}` : ' · todo lo pedido contestó bien o sigue esperando'; };
-  b.newContext = async o => { const c = await abrirCtx(o), suma = (u, q) => { const k = `${new URL(u).host} ${q}`; mal_.set(k, (mal_.get(k) || 0) + 1); }; c.on('response', r => { if (r.status() >= 400) suma(r.url(), r.status()); }); c.on('requestfailed', r => { const e = r.failure()?.errorText || ''; if (!/ABORTED/.test(e)) suma(r.url(), e); }); return c; };
+  const queLlego = loQueNoLlega(b);
   async function medir(nombre, d) {
     const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, locale: 'es-ES', ignoreHTTPSErrors: true });
     try {

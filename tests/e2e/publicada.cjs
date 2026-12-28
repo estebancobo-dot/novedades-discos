@@ -123,12 +123,13 @@ const PARTES = {
   },
   async artista(b) {
     // el artista con más discos de los que tienen discografía larga, foto y Deezer: sale de los datos publicados
-    const p = await abrir(b); const ind = await (await p.request.get(U + 'data/artistas/indice.json')).json();
+    const p = await abrir(b); const { a: nombres } = await (await p.request.get(U + 'data/nombres.json')).json();
+    const clave = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     let ficha = null;
-    for (const x of [{ k: 'pretenders' }, ...ind.sort((a, c) => c.d - a.d).slice(0, 25)]) {
-      const r = await p.request.get(`${U}data/artistas/${x.k}.json`); if (!r.ok()) continue;
+    for (const k of ['pretenders', ...nombres.filter(Array.isArray).sort((a, c) => c[1] - a[1]).slice(0, 25).map(x => clave(x[0]))]) {
+      const r = await p.request.get(`${U}data/artistas/${k}.json`); if (!r.ok()) continue;
       const f = await r.json(), a = f.artistas.length === 1 && f.artistas[0];
-      if (a && a.dz && (a.discografia || []).length > 12) { ficha = { ...f, k: x.k }; break; }
+      if (a && a.dz && (a.discografia || []).length > 12) { ficha = { ...f, k }; break; }
     }
     if (!ficha) { di('artista', false, 'ningún artista publicado tiene foto y discografía larga'); return p.context().close(); }
     // 22-dic: Deezer respondió 403 a los ordenadores de GitHub y esta medida dio en rojo una web que se veía bien: si es Deezer quien no contesta, se dice y no cuenta

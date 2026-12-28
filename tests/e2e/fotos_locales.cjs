@@ -40,4 +40,12 @@ async function fotosLocales({ espera = 0 } = {}) {
   await new Promise(ok => s.listen(0, '127.0.0.1', () => px.listen(0, '127.0.0.1', ok)));
   return { cuenta, cerrar() { s.close(); px.close(); }, navegador: { proxy: { server: `http://127.0.0.1:${px.address().port}`, bypass: 'localhost' }, args: ['--ignore-certificate-errors'] } };
 }
-module.exports = { fotosLocales, certificado, peso, png };
+// Lo que no llega bien se cuenta desde que se abre cada ventana; la función que devuelve lo dice y empieza de cero
+function loQueNoLlega(b) {
+  const mal = new Map(), abrir = b.newContext.bind(b), suma = (u, q) => { const k = `${new URL(u).host} ${q}`; mal.set(k, (mal.get(k) || 0) + 1); };
+  b.newContext = async o => { const c = await abrir(o); c.on('response', r => { if (r.status() >= 400) suma(r.url(), r.status()); });
+    c.on('requestfailed', r => { const e = r.failure()?.errorText || ''; if (!/ABORTED/.test(e)) suma(r.url(), e); }); return c; };
+  return () => { const x = [...mal].map(([k, n]) => `${k} ×${n}`).join(', '); mal.clear(); return x ? ` · no llegó bien: ${x}` : ' · todo lo pedido contestó bien o sigue esperando'; };
+}
+
+module.exports = { fotosLocales, certificado, peso, png, loQueNoLlega };

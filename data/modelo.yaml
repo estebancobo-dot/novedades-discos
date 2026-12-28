@@ -716,17 +716,6 @@ ficheros_web:
     que: 'Canciones que tienen una palabra que empieza así: título, disco y artista.'
     en: ['site/data/canciones/*.json#*']
     esquema: {type: array, minItems: 3, maxItems: 3, items: {type: string}, sale_de: cancion.t}
-  indice_artistas:
-    que: Qué artistas tienen página y con cuántos discos. No lo lee ninguna pantalla; con él, la comprobación de la web publicada elige qué artistas abrir.
-    en: ['site/data/artistas/indice.json#*']
-    esquema:
-      type: object
-      additionalProperties: false
-      required: [k, n, d]
-      properties:
-        k: {<<: *t, sale_de: artista.nombre, calculado: su nombre en la dirección de su página}
-        n: {<<: *t, sale_de: artista.nombre}
-        d: {<<: *n, sale_de: disco.artista, calculado: cuántos discos suyos hay en la web}
   nombres:
     que: Artistas (`a`) y sellos (`s`) para el buscador y sus índices, con cuántos discos tienen si son más de uno.
     en: ['site/data/nombres.json']

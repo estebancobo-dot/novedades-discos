@@ -108,10 +108,6 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
         with escribir(os.path.join(carpeta, f"{k}.json")) as f:
             f.write(json.dumps({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"dz": g["dz"]} if g.get("dz") else {}), **({"parecidos": par[:6]} if par else {}),
                        **({"d": sorted(por_clave[k], key=lambda x: (x["fecha"], x["id"]), reverse=True)} if k in por_clave else {})}, ensure_ascii=False, separators=(",", ":")))
-    # Índice de artistas (site/data/artistas/indice.json): clave, nombre y número de discos de Cara A; lo usan el buscador y las páginas de artista
-    with escribir(os.path.join(carpeta, "indice.json")) as f:
-        f.write(json.dumps([{"k": k, "n": g["nombre"], "d": len(por_clave.get(k) or []) or len({i for a in g["artistas"].values() for i in a["discos"]})}
-                   for k, g in sorted(grupos.items())], ensure_ascii=False, separators=(",", ":")))
     if indice is not None:
         _paginas_artista_html(base, grupos, por_clave)
 
