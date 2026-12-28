@@ -1,12 +1,12 @@
 {
  "cuenta": {
-  "datos": 187,
+  "datos": 198,
   "fallo": 5,
-  "navegador": 44,
+  "navegador": 45,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 68
+  "pendiente": 56
  },
  "peticiones": [
   {
@@ -2532,10 +2532,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.104"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -2585,10 +2584,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.120"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -2612,10 +2610,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.120"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3090,10 +3087,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.503"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3131,11 +3127,10 @@
     "P10",
     "X150"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "X150 · web:X150: pasa en el navegador",
-    "faltan N9.503"
+    "X150 · web:X150: pasa en el navegador"
    ]
   },
   {
@@ -3185,10 +3180,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.503"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3199,10 +3193,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.503"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3213,10 +3206,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.503"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3227,10 +3219,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.503"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3254,10 +3245,9 @@
    "requisitos": [
     "P9"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)",
-    "faltan N9.503"
+    "P9 · peticiones_registradas: ok (datos)"
    ]
   },
   {
@@ -3415,10 +3405,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.503"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4857,7 +4846,7 @@
    "nivel": "pendiente",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.691, N9.693"
+    "faltan N9.691"
    ]
   },
   {
@@ -4956,10 +4945,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.700, N9.701, N9.702"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4973,7 +4961,7 @@
    "nivel": "pendiente",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.699, N9.700, N9.701, N9.702"
+    "faltan N9.699"
    ]
   }
  ]

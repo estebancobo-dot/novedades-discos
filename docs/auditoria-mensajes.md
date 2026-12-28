@@ -2,15 +2,15 @@
 
 Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/peticiones.yaml` con sus requisitos y con la evidencia real de la última validación (comprobaciones de datos y prueba en navegador). **Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); naranja = falta la prueba; rojo = falla.**
 
-**231 de 337 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
+**243 de 337 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
 
 | Evidencia | Peticiones |
 |---|---:|
-| 🟢 navegador | 44 |
-| 🟡 solo datos | 187 |
+| 🟢 navegador | 45 |
+| 🟡 solo datos | 198 |
 | ⚪ sin comprobar: solo cita un requisito general | 26 |
 | 🟠 sin prueba | 6 |
-| ⏳ pendiente de una tarea | 68 |
+| ⏳ pendiente de una tarea | 56 |
 | 🔴 falla | 5 |
 | ⛔ rechazada por una regla tuya | 1 |
 
@@ -209,13 +209,13 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q163 | 324 | Persistencia en ficheros de texto guardados en git en 2026 es absurda; los cambios explicados son cosméticos,  | ⏳ pendiente de una tarea | P10 |
 | Q164 | 325 | Replantear toda la arquitectura y cada fase y pipeline a fondo (no cambios pequeños ni cosméticos): auditar to | 🟡 solo datos | P10 |
 | Q165 | 333 | Revisar en profundidad toda la arquitectura general, cada fase y etapa de las pipelines, en todos los aspectos | ⚪ sin comprobar: solo cita un requisito general | P10 |
-| Q166 | 335 | La web nueva: ¿está terminada y en main? Siguen tardando las imágenes en listados, ficha (álbumes similares),  | ⏳ pendiente de una tarea | P10 |
+| Q166 | 335 | La web nueva: ¿está terminada y en main? Siguen tardando las imágenes en listados, ficha (álbumes similares),  | 🟡 solo datos | P10 |
 | Q167 | 339 | Revisar desde 0 y a fondo todo con el estado del arte actual: cómo catalogar géneros y subgéneros de un álbum  | 🟡 solo datos | P10 |
 | Q168 | 340 | Dejar «R&B» dentro de soul-blues y vaporwave dentro de synthwave; esperar al resultado de las tareas de anális | 🟡 solo datos | P10 |
 | Q169 | 360 | Diseño no monolítico: dividir la web (site/app.js 2.521 líneas, scraper/web.py 1.155) en módulos para poder de | 🟡 solo datos | P10 |
-| Q170 | 362 | En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes sim | ⏳ pendiente de una tarea | P10 |
+| Q170 | 362 | En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes sim | 🟡 solo datos | P10 |
 | Q171 | 368 | Saber cómo seguir en bloques con las ~600 tareas: agruparlas, ordenarlas y hacerlas en paralelo de la mejor ma | 🟡 solo datos | P10 |
-| Q172 | 374 | Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hech | ⏳ pendiente de una tarea | P10 |
+| Q172 | 374 | Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hech | 🟡 solo datos | P10 |
 | Q173 | 407 | Las portadas y el resto de imágenes se siguen cargando muy lento | 🟡 solo datos | P10 |
 | Q174 | 412 | Estudio del estado del arte de UX moderna y usable, completo y por pantalla (funcional, estilos, usabilidad, n | 🟡 solo datos | P10 |
 | Q175 | 418 | Parar la carga y relanzarla con el arreglo; saber por qué hay fallos tan grandes en producción desde hace 3 se | 🟡 solo datos | P10 |
@@ -251,19 +251,19 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q205 | 453 | No arreglar a medias ni improvisar: auditoría completa con causas, opciones y mejoras antes de tocar | 🟡 solo datos | P10 |
 | Q206 | 456 | Lanzar ayudantes en paralelo, acabar el análisis de todos los ficheros y documentos y dejar una lista de tarea | 🟡 solo datos | P10 |
 | Q207 | 459 | Fotos con soluciones conocidas y no código propio, y portadas grandes en listados y fichas y fotos grandes de  | 🟡 solo datos | P10 |
-| Q208 | 460 | Revisar los pantallazos y las webs accesibles y resolver el tema de las imágenes al completo, de una vez | ⏳ pendiente de una tarea | P10 |
+| Q208 | 460 | Revisar los pantallazos y las webs accesibles y resolver el tema de las imágenes al completo, de una vez | 🟡 solo datos | P10 |
 | Q209 | 461 | Listas con fotos grandes como las de Rate Your Music, como otra opción además de los cuadros y la lista pequeñ | 🟢 navegador | X150 |
 | Q210 | 463 | Analizar las formas de ver los discos de las otras webs y dar esas opciones | 🟢 navegador | X150 |
-| Q211 | 464 | Revisar código, pantallas propias, webs accesibles y pantallazos, mezclarlo todo y cerrar la carga de imágenes | ⏳ pendiente de una tarea | P10, X150 |
+| Q211 | 464 | Revisar código, pantallas propias, webs accesibles y pantallazos, mezclarlo todo y cerrar la carga de imágenes | 🟢 navegador | P10, X150 |
 | Q212 | 465 | Mirar todas las pantallas y no solo la principal, que además cambia según los filtros | 🟢 navegador | X150 |
 | Q213 | 466 | Que carguen bien las imágenes en la ficha del álbum, el artista, las listas del año, el calendario y los favor | 🟢 navegador | X150 |
 | Q214 | 467 | Saber si están todas las tareas, su orden y cómo hacerlas, y si se ha repasado también la auditoría anterior d | 🟡 solo datos | P9 |
-| Q215 | 469 | Nada a medias: si GitHub no puede guardar todos los ficheros al crecer, buscar otra solución | ⏳ pendiente de una tarea | P10 |
-| Q216 | 470 | Sí a los repositorios de portadas de 2025 y 2026; y saber si Deezer deja copiar sus portadas a una web sin áni | ⏳ pendiente de una tarea | P10 |
-| Q217 | 476 | Sí a la copia completa; qué queda para cerrar las imágenes, si se usa lo más moderno o algo hecho a mano, si s | ⏳ pendiente de una tarea | P10 |
-| Q218 | 477 | Lanzar en paralelo todas las tareas del bloque de imágenes, si se puede | ⏳ pendiente de una tarea | P10 |
+| Q215 | 469 | Nada a medias: si GitHub no puede guardar todos los ficheros al crecer, buscar otra solución | 🟡 solo datos | P10 |
+| Q216 | 470 | Sí a los repositorios de portadas de 2025 y 2026; y saber si Deezer deja copiar sus portadas a una web sin áni | 🟡 solo datos | P10 |
+| Q217 | 476 | Sí a la copia completa; qué queda para cerrar las imágenes, si se usa lo más moderno o algo hecho a mano, si s | 🟡 solo datos | P10 |
+| Q218 | 477 | Lanzar en paralelo todas las tareas del bloque de imágenes, si se puede | 🟡 solo datos | P10 |
 | Q219 | 478 | Que las funciones, el uso y la comodidad de nuestras pantallas frente a las mejores webs tengan su propio bloq | 🟡 solo datos | P9 |
-| Q220 | 479 | No trabajar en más años que los del catálogo: no lo ha pedido | ⏳ pendiente de una tarea | P9 |
+| Q220 | 479 | No trabajar en más años que los del catálogo: no lo ha pedido | 🟡 solo datos | P9 |
 | Q221 | 483 | Hacer las siete tareas de la web ya analizadas en una sola subida mientras se copian las portadas | 🟡 solo datos | P10 |
 | Q222 | 484 | Quitar la actualización diaria hasta que la aplicación esté completa y terminada | 🟡 solo datos | P10 |
 | Q223 | 486 | Hacer los cuatro arreglos en una sola subida (vista a mano, tema, notas con guion, medio repetido) y explicar  | 🟡 solo datos | P10 |
@@ -274,7 +274,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q228 | 496 (+497) | Lista de tareas pendientes de uso, navegación, funciones y comparación con otras webs; no subir cambios sin va | 🟡 solo datos | P10 |
 | Q229 | 498 (+500,501) | Usar herramientas de alto nivel ya existentes para analizar la web, no programas hechos a mano; no reinventar | 🟡 solo datos | P10 |
 | Q230 | 502 | Seguir encadenando tareas solo hasta acabar lo máximo posible; sí a comparar un framework en la pantalla de li | 🟡 solo datos | P10 |
-| Q231 | 505 | Que un año futuro (2027) avise pero no impida publicar la web; los años ya llegados siguen parando. Y saber po | ⏳ pendiente de una tarea | P10 |
+| Q231 | 505 | Que un año futuro (2027) avise pero no impida publicar la web; los años ya llegados siguen parando. Y saber po | 🟡 solo datos | P10 |
 | Q232 | 506 | Portadas vacías en el listado que la ficha sí tiene; recuadro al abrir un artista o un disco desde el buscador | ⏳ pendiente de una tarea | P9 |
 | Q233 | 507 | Cabecera más pequeña y con menos cosas; accesos directos; que la ficha del disco y la del artista sean iguales | 🟡 solo datos | P9 |
 | Q234 | 510 | Seguir en paralelo y avisar al publicar; saber si la revisión de datos, fases, workflows y cada fichero está h | 🟡 solo datos | P10 |
@@ -379,7 +379,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q333 | 696 (+697) | Quitar la fila fija de los listados y rehacer la cabecera con un uso moderno; que un disco se abra de una vez, | 🟢 navegador | X48 |
 | Q334 | 699 (+700,701,702) | Una prueba automática de toda la web, con todas sus combinaciones de opciones y aspectos, para que los fallos  | ⏳ pendiente de una tarea | P10 |
 | Q335 | 704 (+705,706,707,708,709) | Saber cuándo se acaban las tareas y qué queda; no parar entre una y otra | ⏳ pendiente de una tarea | P10 |
-| Q336 | 710 (+711,712,713,714,715) | Que al bajar o subir deprisa no se vea el fondo vacío; que el final y el principio de las listas no se queden  | ⏳ pendiente de una tarea | P10 |
+| Q336 | 710 (+711,712,713,714,715) | Que al bajar o subir deprisa no se vea el fondo vacío; que el final y el principio de las listas no se queden  | 🟡 solo datos | P10 |
 | Q337 | 716 | Hasta las 10:00, cerrar solo las tareas de fallos, mejoras y bloques; dar por buena una tarea únicamente con t | ⏳ pendiente de una tarea | P10 |
 
 ## Mensajes que no piden nada (376)
