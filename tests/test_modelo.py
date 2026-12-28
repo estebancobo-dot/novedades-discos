@@ -122,10 +122,10 @@ def test_los_caminos_llegan_a_cada_fila(tmp_path, monkeypatch):
     (tmp_path / "d").mkdir()
     for i in range(10):
         (tmp_path / "d" / f"{i}.json").write_text(json.dumps({"p": [{"id": i}, {"id": -i}], "v": None}))
-    lector = M.Lector([{**BIEN, "resenas": [{"fuente": "x"}, {"fuente": "y"}]}, {**BIEN, "id": "b"}], muestra=5)
+    lector = M.Lector([{**BIEN, "resenas": [{"fuente": "x"}, {"fuente": "y"}]}, {**BIEN, "id": "b"}])
     assert [k for k, _ in lector.filas("disco/*")] == ["disco/a", "disco/b"]
     assert [(k, x["fuente"]) for k, x in lector.filas("disco/*/resenas/*")] == [("disco/a/0", "x"), ("disco/a/1", "y")]
-    assert [x["id"] for _, x in lector.filas("d/*.json#p/*")] == [0, 0, 2, -2, 4, -4, 6, -6, 8, -8], "una muestra repartida, no los primeros"
+    assert [x["id"] for _, x in lector.filas("d/*.json#p/*")] == [x for i in range(10) for x in (i, -i)], "todos, no una muestra"
     assert list(lector.filas("d/*.json#v")) == [] and list(lector.filas("no_esta.json#*")) == [], "lo que falta no es una fila"
 
 

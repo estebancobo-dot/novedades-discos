@@ -60,14 +60,20 @@ const MIRAR = () => {
       await ctx.close(); }
     for (const [estilo, tema, vista] of [['revista', 'light', 'grande'], ['vinilo', 'dark', 'rejilla'], ['escenario', 'dark', 'lista'], ['fanzine', 'light', 'tabla']]) {
       const { ctx, p, c } = await nueva({ 'nd:estilo': estilo, 'nd:tema': tema, 'nd:vista': vista }); console.log(`country, todos los años, deprisa (${estilo}, ${tema}, ${vista})`);
+      // los discos de otro año llegan siempre con el dedo en marcha: con ellos entran los títulos de sus meses y la página cambiaba 1.100 px de golpe; sin forzarlo salía una vez de cada muchas (28-dic)
+      let soltar, pedidos = 0; const orden = new Promise(ok => { soltar = ok; }); await ctx.route(/data\/genero\/.*-20\d\d\.json/, async r => { pedidos++; await orden; await r.continue().catch(() => 0); });
       await p.goto(URL_BASE + '?familia=country&desde='); await lista(p); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 });
       for (let i = 0; i < 6; i++) { await dedo(c, 200, 700, 200, 150); await p.waitForTimeout(260); } await p.waitForTimeout(1500);
+      await p.evaluate(() => scrollTo({ top: scrollY + document.querySelector('#mas').getBoundingClientRect().top - 5000, behavior: 'instant' })); await p.waitForTimeout(1500);      // cerca de donde se piden
       await p.evaluate(() => { __saltos = 0; const d = document.scrollingElement; let antes = d.scrollHeight; window.__encoge = 0; window.__blanco = 0; window.__cuadros = 0; window.__sigue = true;
-        requestAnimationFrame(function f() { const h = d.scrollHeight; if (h < antes) __encoge++; antes = h; __cuadros++;
+        requestAnimationFrame(function f() { const h = d.scrollHeight; if (Math.abs(h - antes) > 1) __encoge++; antes = h; __cuadros++;
           // trozos a menos de tres pantallas que el navegador puede soltar: vuelve a dibujarlos cuando ya se ven y la pantalla se queda en blanco (hasta el 90 % de un fotograma, medido grabándola)
           if ([...document.querySelectorAll('.trozo')].some(x => { const r = x.getBoundingClientRect(); return r.bottom > -3 * innerHeight && r.top < 4 * innerHeight && getComputedStyle(x).contentVisibility === 'auto'; })) __blanco++;
           if (__sigue) requestAnimationFrame(f); }); });
-      for (let i = 0; i < 4; i++) { await dedo(c, 200, 150, 200, 750, 4); await p.waitForTimeout(200); } for (let i = 0; i < 4; i++) { await dedo(c, 200, 700, 200, 120, 4); await p.waitForTimeout(200); } await p.waitForTimeout(500);
+      const faltan = () => p.evaluate(() => +(document.querySelector('#mas')?.dataset.faltan || 0)), antes = await faltan(); soltar();
+      for (let i = 0; i < 4; i++) { await dedo(c, 200, 150, 200, 750, 4); await p.waitForTimeout(200); } for (let i = 0; i < 4; i++) { await dedo(c, 200, 700, 200, 120, 4); await p.waitForTimeout(200); }
+      for (let i = 0; i < 20 && await faltan() === antes; i++) { await dedo(c, 200, i % 2 ? 700 : 150, 200, i % 2 ? 150 : 700, 4); await p.waitForTimeout(700); } await p.waitForTimeout(500);
+      comprobar(pedidos > 0 && await faltan() < antes, `llegan discos de otro año mientras se mueve (faltaban ${antes}, ahora ${await faltan()})`);
       const r = await p.evaluate(() => { __sigue = false; return { encoge: __encoge, blanco: Math.round(100 * __blanco / __cuadros), saltos: __saltos, medidos: document.querySelectorAll('.trozo.medido').length }; });
       comprobar(r.encoge <= tope('gestos_encoge_max'), `la página no cambia de alto mientras se mueve (${r.encoge} veces)`); comprobar(r.blanco <= tope('gestos_blanco_pct_max'), `lo que se va a ver ya está dibujado (${r.blanco} % de los fotogramas con algo por dibujar cerca)`);
       comprobar(r.saltos <= tope('gestos_salto_scroll_max'), `los discos no saltan de sitio (${r.saltos.toFixed(3)})`); await ctx.close();

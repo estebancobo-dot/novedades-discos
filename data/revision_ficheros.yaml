@@ -15,7 +15,7 @@ bloques:
     scraper/fases.py: {leido: 2026-12-26, huella: "43460e4870", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: graphlib; guarda una segunda copia de la lista de fases por si falta fases.yaml", tareas: [N9.518]}
     scraper/ficheros.py: {leido: 2026-12-24, huella: "aa1e8188d9", veredicto: se_queda, alternativa: "La librería atomicwrites está archivada por su autor, que recomienda os.replace. Sustituye a siete copias de lo mismo", tareas: []}
     scraper/fusion.py: {leido: 2026-12-27, huella: "61505df8f9", veredicto: se_queda, alternativa: "Qué dato manda cuando un disco se vuelve a leer: reglas propias del catálogo (seguridad de la fecha, identificador); no hay librería que las sepa", tareas: [N9.586]}
-    scraper/origenes.py: {leido: 2026-12-27, huella: "caaf5445aa", veredicto: se_queda, alternativa: "Una marca por campo dentro del disco; W3C PROV es para historiales completos y aquí solo hace falta la última fuente", tareas: [N9.692]}
+    scraper/origenes.py: {leido: 2026-12-28, huella: "dc5cd3e5d7", veredicto: se_queda, alternativa: "Una marca por campo dentro del disco; W3C PROV es para historiales completos y aquí solo hace falta la última fuente", tareas: [N9.692]}
     scraper/humo.py: {leido: 2026-12-27, huella: "8c0ded0969", veredicto: se_queda, alternativa: "Prueba rápida de toda la carga con límites pequeños; propia, no hay producto que la dé hecha", tareas: []}
     scraper/repaso.py: {leido: 2026-12-23, huella: "227f0579b8", veredicto: se_queda, alternativa: "La huella es la de git; no se mira su historia porque en GitHub se baja sin ella", tareas: [N9.621]}
     scraper/pipeline.py: {leido: 2026-12-26, huella: "657c1c7a09", veredicto: se_queda, alternativa: "Orquestador propio que reanuda, guarda en git y mide; Prefect o Dagster necesitan un servidor encendido"}
@@ -48,18 +48,18 @@ bloques:
     scraper/recoger.py: {leido: 2026-12-27, huella: "2a4c4d6795", veredicto: se_queda, alternativa: "Las seis fases. Scrapy y Crawlee rastrean a gran escala; aquí se piden pocas páginas y despacio (docs/arquitectura.md)"}
     scraper/recogida/__init__.py: {leido: 2026-12-23, huella: "eb1d9f06d3", veredicto: se_queda, alternativa: "Vacío"}
     scraper/recogida/lecturas.py: {leido: 2026-12-27, huella: "d6faa2156b", veredicto: se_queda, alternativa: "Lecturas guardadas y salud de cada fuente: reglas de este catálogo"}
-    scraper/recogida/disco.py: {leido: 2026-12-27, huella: "5e0c0a56c3", veredicto: se_queda, alternativa: "Junta lo que dice cada fuente en una ficha: reglas de este catálogo"}
+    scraper/recogida/disco.py: {leido: 2026-12-28, huella: "20335f5720", veredicto: se_queda, alternativa: "Junta lo que dice cada fuente en una ficha: reglas de este catálogo"}
     scraper/recogida/menciones.py: {leido: 2026-12-24, huella: "265768141b", veredicto: se_queda, alternativa: "Titular con su disco: coincidencia exacta de palabras. Splink y dedupe se miraron para discos repetidos, no para titulares (docs/fuentes-y-generos.md)"}
   "3. Enriquecer e identificar":
     data/config.yaml: {leido: 2026-12-28, huella: "03cedfb17b", veredicto: se_queda, alternativa: "Fuera los comentarios de historia (23-dic, N9.625). Decía: 723 líneas; muchos comentarios cuentan la historia en vez de explicar el valor. Las caducidades están repartidas entre varias secciones", tareas: [N9.625]}
     scraper/config.py: {leido: 2026-12-27, huella: "68b8b797d1", veredicto: se_queda, alternativa: "PyYAML; 47 líneas", tareas: []}
-    scraper/enriquecer.py: {leido: 2026-12-27, huella: "fd9e2580cb", veredicto: se_queda, alternativa: "Solo el recorrido y sus pasos. beets y MusicMetaLinker miran canciones de archivos propios: no sirven aquí (docs/arquitectura.md)"}
+    scraper/enriquecer.py: {leido: 2026-12-28, huella: "55f34c01bd", veredicto: se_queda, alternativa: "Solo el recorrido y sus pasos. beets y MusicMetaLinker miran canciones de archivos propios: no sirven aquí (docs/arquitectura.md)"}
     scraper/portada_buscada.py: {leido: 2026-12-27, huella: "a8eab6726c", veredicto: se_queda, alternativa: "Portada de la reseña o de Bandcamp; no hay API que la dé"}
-    scraper/servicios/__init__.py: {leido: 2026-12-27, huella: "532eb852b1", veredicto: se_queda, alternativa: "Reúne los servicios"}
+    scraper/servicios/__init__.py: {leido: 2026-12-28, huella: "54d10f4d89", veredicto: se_queda, alternativa: "Reúne los servicios"}
     scraper/servicios/comun.py: {leido: 2026-12-27, huella: "3836c1e82c", veredicto: se_queda, alternativa: "Caché, contadores y peticiones comunes"}
     scraper/servicios/wikidata.py: {leido: 2026-12-27, huella: "55ce192ec4", veredicto: se_queda, alternativa: "API oficial, en lotes de 50"}
     scraper/servicios/discogs.py: {leido: 2026-12-27, huella: "e0a8f28108", veredicto: se_queda, alternativa: "API oficial"}
-    scraper/servicios/deezer.py: {leido: 2026-12-27, huella: "d5ff844e97", veredicto: se_queda, alternativa: "API oficial; emparejar con rapidfuzz"}
+    scraper/servicios/deezer.py: {leido: 2026-12-28, huella: "5f91f1157f", veredicto: se_queda, alternativa: "API oficial; emparejar con rapidfuzz"}
     scraper/servicios/tidal.py: {leido: 2026-12-23, huella: "a162a8f41b", veredicto: se_queda, alternativa: "Solo mira si el enlace vive"}
     scraper/servicios/theaudiodb.py: {leido: 2026-12-27, huella: "7a2cbafa99", veredicto: se_queda, alternativa: "API oficial con la clave pública de prueba"}
     scraper/musicbrainz.py: {leido: 2026-12-27, huella: "9ed59894ce", veredicto: se_queda, alternativa: "API oficial con caché e índice propio; existe musicbrainzngs, pero no usa el volcado. Corregido: la fecha de un disco encontrado no se actualizaba nunca", tareas: [N9.514]}
@@ -102,7 +102,7 @@ bloques:
     scraper/web/portadas.py: {leido: 2026-12-27, huella: "e873112406", veredicto: se_queda, alternativa: "Sin alternativa ya hecha: traduce direcciones a nuestras copias. Quitadas las ramas de los sistemas viejos", tareas: [N9.503]}
     scraper/web/semanas.py: {leido: 2026-12-27, huella: "0c2e65fff8", veredicto: se_queda, alternativa: "Seguir bajando los meses enteros (250 discos por semana para enseñar 12): medido, no llega a tiempo al bajar deprisa", tareas: [N9.702]}
     scraper/web/previa.py: {leido: 2026-12-27, huella: "65752a9d81", veredicto: se_queda, alternativa: "Medido el 23-dic (N9.623): Preact, idiomorph y Eleventy hacen lo mismo sin diferencia que se note; se queda lo propio. Decía: Repite en Python la tarjeta y el orden que ya hace la web; un generador de páginas (Astro, Eleventy) los hace con una sola plantilla", tareas: [N9.623]}
-    site/js/02-portadas.js: {leido: 2026-12-28, huella: "24d8aac4e9", veredicto: se_queda, alternativa: "Usa la carga perezosa del navegador, adelantada a 3.000 px (N9.111)", tareas: [N9.504, N9.111]}
+    site/js/02-portadas.js: {leido: 2026-12-28, huella: "cc60441f3f", veredicto: se_queda, alternativa: "Usa la carga perezosa del navegador, adelantada a 3.000 px (N9.111)", tareas: [N9.504, N9.111]}
     site/espera.css: {leido: 2026-12-23, huella: "1456ffcb15", veredicto: se_queda, alternativa: "View Transitions entre documentos no retiene la pantalla vieja en una recarga; blocking=render es del navegador", tareas: [N9.595]}
     site/sw.js: {leido: 2026-12-27, huella: "fd9030b5a5", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: Workbox trae hechas las tres estrategias que usa (caché primero, guardado y actualizar, tope de antigüedad); son 71 líneas y funcionan: solo se cambia si se toca", tareas: [N9.504]}
   "8. Almacén y cachés":
@@ -173,7 +173,7 @@ bloques:
     scraper/validar/clasificacion.py: {leido: 2026-12-26, huella: "9cf938d076", veredicto: se_queda, alternativa: "Géneros y muestra ciega. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
     scraper/validar/fuentes.py: {leido: 2026-12-27, huella: "3b76d9ee30", veredicto: se_queda, alternativa: "Estado y salud de las fuentes. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
     scraper/validar/discos.py: {leido: 2026-12-27, huella: "b3395bdfdb", veredicto: se_queda, alternativa: "Datos por disco. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
-    scraper/validar/modelo.py: {leido: 2026-12-27, huella: "2f22ea7e8e", veredicto: se_queda, alternativa: "Usa jsonschema (forma) y fastjsonschema (todos los datos); pandera y Pydantic obligarían a escribir el modelo dos veces", tareas: [N9.692]}
+    scraper/validar/modelo.py: {leido: 2026-12-28, huella: "2bbaacbf37", veredicto: se_queda, alternativa: "Usa jsonschema (forma) y fastjsonschema (todos los datos); pandera y Pydantic obligarían a escribir el modelo dos veces", tareas: [N9.692]}
     scraper/validar/artistas.py: {leido: 2026-12-27, huella: "bad7b5f480", veredicto: se_queda, alternativa: "Fichas de artista. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
     scraper/validar/web.py: {leido: 2026-12-27, huella: "e611c390fc", veredicto: se_queda, alternativa: "Web publicada. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
     scraper/validar/procesos.py: {leido: 2026-12-27, huella: "05ece39cc3", veredicto: se_queda, alternativa: "Secretos, pruebas y peticiones. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
@@ -206,7 +206,7 @@ bloques:
     docs/README.md: {leido: 2026-12-27, huella: "d4e56fb233", veredicto: se_queda, alternativa: "Rehecho el 22-dic: índice y cuándo leer cada documento", tareas: []}
     docs/arquitectura.md: {leido: 2026-12-27, huella: "4d7fec9d80", veredicto: se_queda, alternativa: "Rehecho el 22-dic (N9.495): 31 KB en vez de 847; el análisis viejo está en git", tareas: []}
     docs/estado-del-arte/README.md: {leido: 2026-12-22, huella: "079da1d9d5", veredicto: se_queda, alternativa: "Recortado el 22-dic a qué se copió de cada web", tareas: []}
-    docs/fuentes-y-generos.md: {leido: 2026-12-27, huella: "1460ce94f7", veredicto: se_queda, alternativa: "Rehecho el 22-dic (N9.495) con recogida, reseñas y géneros", tareas: []}
+    docs/fuentes-y-generos.md: {leido: 2026-12-28, huella: "4ba98d5b8a", veredicto: se_queda, alternativa: "Rehecho el 22-dic (N9.495) con recogida, reseñas y géneros", tareas: []}
     docs/progreso.md: {leido: 2026-12-24, huella: "f57e5cdc77", veredicto: se_queda, alternativa: "Rehecho el 22-dic: una página con el estado, las decisiones y las trampas", tareas: []}
     docs/referencias/allmusic/LEEME.md: {leido: 2026-12-22, huella: "bc6c746026", veredicto: se_queda, alternativa: "explica capturas del usuario", tareas: [N9.524]}
     docs/referencias/aoty/LEEME.md: {leido: 2026-12-22, huella: "8e6440d6bc", veredicto: se_queda, alternativa: "explica capturas del usuario", tareas: [N9.524]}
@@ -242,9 +242,9 @@ bloques:
     tests/e2e/pantallas/casos.spec.cjs: {leido: 2026-12-28, huella: "cd89547bca", veredicto: se_queda, alternativa: "Playwright Test: un camino por caso de uso de data/modelo.yaml", tareas: [N9.618]}
     tests/test_orden_interno.py: {leido: 2026-12-23, huella: "42725c627e", veredicto: se_queda, alternativa: "stylelint (no-duplicate-selectors) haría la parte de estilos, pero trae Node y su configuración por una sola regla", tareas: [N9.625]}
     tests/test_mutacion.py: {leido: 2026-12-23, huella: "1c135745e5", veredicto: se_queda, alternativa: "Prueba del reparto y de la tabla de scripts/mutacion.py", tareas: [N9.626]}
-    tests/test_modelo.py: {leido: 2026-12-27, huella: "9323aa390b", veredicto: se_queda, alternativa: "JSON Schema (jsonschema) para el modelo; pytest para las citas", tareas: [N9.618]}
-    tests/test_origenes.py: {leido: 2026-12-27, huella: "b4ada45e58", veredicto: se_queda, alternativa: "pytest", tareas: [N9.692]}
-    data/modelo.yaml: {leido: 2026-12-28, huella: "909673efda", veredicto: se_queda, alternativa: "JSON Schema, el estándar para describir datos en JSON", tareas: [N9.618]}
+    tests/test_modelo.py: {leido: 2026-12-28, huella: "4a4e41c122", veredicto: se_queda, alternativa: "JSON Schema (jsonschema) para el modelo; pytest para las citas", tareas: [N9.618]}
+    tests/test_origenes.py: {leido: 2026-12-28, huella: "3122c175f6", veredicto: se_queda, alternativa: "pytest", tareas: [N9.692]}
+    data/modelo.yaml: {leido: 2026-12-28, huella: "cd5e23a916", veredicto: se_queda, alternativa: "JSON Schema, el estándar para describir datos en JSON", tareas: [N9.618]}
     tests/e2e/pantallas/recorridos.spec.cjs: {leido: 2026-12-27, huella: "80f0fadb1d", veredicto: se_queda, alternativa: "Playwright Test: los caminos enteros tocando la pantalla", tareas: [N9.605]}
     tests/e2e/pantallas/funciones.spec.cjs: {leido: 2026-12-27, huella: "5880d8c0e6", veredicto: se_queda, alternativa: "Playwright Test; recoge lo útil de dos guiones que no lanzaba nadie", tareas: [N9.545]}
     tests/e2e/pantallas/accesible.spec.cjs: {leido: 2026-12-27, huella: "8f49025856", veredicto: se_queda, alternativa: "axe-core en cada pantalla; sustituye a la medida fija del 13-dic", tareas: [N9.545]}
@@ -300,7 +300,7 @@ bloques:
     tests/test_enriquecer_datos.py: {leido: 2026-12-27, huella: "49b530ca87", veredicto: se_queda, alternativa: "Cuenta peticiones: Wikidata en lotes de 50 y TheAudioDB con fecha y caducidad. Caza exceso de llamadas. Contiene un caso de formato antiguo de caché que se puede quitar cuando se mueva al almacén", tareas: [N9.103-2.15]}
     tests/test_enriquecer_n9307.py: {leido: 2026-12-27, huella: "59e1fc006f", veredicto: se_queda, alternativa: "Ejecuta la fase entera con un disco roto y comprueba que se aparta y que se guarda por bloques. No comprueba que la portada buscada en la página de la reseña se recuerde cuando no la hay (hoy se repite cada carga)", tareas: [N9.307]}
     tests/test_escalonado_y_contadores.py: {leido: 2026-12-27, huella: "4134d46d78", veredicto: se_queda, alternativa: "Reparto por días de lo que caduca y contadores por servicio; casos reales. requests-cache haría parte de la caché, no el reparto", tareas: []}
-    tests/test_extremo_a_extremo.py: {leido: 2026-12-27, huella: "c4e5df08b7", veredicto: se_queda, alternativa: "La mejor de este lote: ejecuta la cadena completa con respuestas guardadas y mira lo que sale", tareas: []}
+    tests/test_extremo_a_extremo.py: {leido: 2026-12-28, huella: "efd169a435", veredicto: se_queda, alternativa: "La mejor de este lote: ejecuta la cadena completa con respuestas guardadas y mira lo que sale", tareas: []}
     tests/test_fases_yaml.py: {leido: 2026-12-27, huella: "de9f1956e6", veredicto: se_queda, alternativa: "Comprueba orden, ciclos y una fase nueva solo por YAML con graphlib de la biblioteca estándar; no hace falta doit ni Snakemake. Mantiene dos listas iguales (YAML y FASES_POR_DEFECTO): si se quita la lista de repuesto, sobra media prueba. No ve que un módulo ausente se da por hecho (pipeline.py:487)", tareas: [N9.323]}
     tests/test_fichas_por_disco.py: {leido: 2026-12-27, huella: "e70c67f399", veredicto: se_queda, alternativa: "pytest. Comprueba de verdad que cada disco tiene su fichero, los parecidos y los del mismo artista. No mira que los ficheros de discos retirados desaparezcan ni que la portada sea de nuestra web", tareas: [N9.506]}
     tests/test_fluidez_webkit_imagenes.py: {leido: 2026-12-27, huella: "da2721cb75", veredicto: se_queda, alternativa: "Cómo se clasifica una foto borrosa"}
@@ -373,7 +373,7 @@ bloques:
     tests/test_vigilante.py: {leido: 2026-12-27, huella: "d7ab3ba6f2", veredicto: se_queda, alternativa: "Prueba la función pura con casos buenos y malos, incluida la carga en curso. Las tres que buscan palabras en vigilante.yml valen poco. healthchecks.io haría parte, pero pide cuenta externa", tareas: [N9.466]}
     tests/test_foto_artista.py: {leido: 2026-12-27, huella: "122e7e294c", veredicto: se_queda, alternativa: "La foto del artista se pide directa; quien no tiene, su inicial", tareas: [N9.531]}
     tests/test_discogs_artistas.py: {leido: 2026-12-27, huella: "8614dbe086", veredicto: se_queda, alternativa: "Comprueba que el texto sale limpio, en inglés y que Wikipedia manda", tareas: [N9.412]}
-    tests/test_detalles_mb.py: {leido: 2026-12-27, huella: "412307b648", veredicto: se_queda, alternativa: "Copia en miniatura con las columnas reales; comprueba que da lo mismo que la API", tareas: [N9.653]}
+    tests/test_detalles_mb.py: {leido: 2026-12-28, huella: "16e3bc37bf", veredicto: se_queda, alternativa: "Copia en miniatura con las columnas reales; comprueba que da lo mismo que la API", tareas: [N9.653]}
     tests/test_volcado_mb.py: {leido: 2026-12-24, huella: "ddd4344e86", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: La lectura en marcha, el corte a mitad y el índice antes que la red son valiosos. Cinco casos se apoyan en funciones o formatos que solo usan las pruebas (guardar_indice, cargar_indice, buscar_local, lista JSON): quitarlos con N9.518", tareas: [N9.518]}
     tests/test_web_artista.py: {leido: 2026-12-27, huella: "0392050da5", veredicto: se_queda, alternativa: "Comprueba lo que se escribe en site/data/artistas y las colaboraciones. No comprueba que se avise a la web de si la discografía está cortada, porque ese dato no se exporta", tareas: [N9.478]}
     tests/test_web_buscar.py: {leido: 2026-12-27, huella: "2093a2d402", veredicto: se_queda, alternativa: "Comprueba el reparto por principio de palabra. No mide peso ni tiempo con los datos reales (4.274 ficheros, 37 MB). Pagefind y MiniSearch no ganaron (docs/web.md)", tareas: [N9.507]}

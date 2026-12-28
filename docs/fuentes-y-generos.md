@@ -144,28 +144,25 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
 - **Guardado:** `data/cache/musicbrainz` (`arquitectura.md`): 69.078 fichas (nombre, identificador y artista).
 - **Trampa:** `_json` no distingue «no existe» de «fallo de red».
 
-### Enriquecer: auditoría por fichero (26-dic, N9.669). **La meta es el mejor resultado, no menos piezas** (mensaje 608): la columna «Idea» es lo que hay que probar, no lo decidido
-**Por qué confunde:** hace cinco trabajos (género, canciones, portadas, reseñas de AnyDecentMusic, enlaces de Tidal), guarda 15 tipos de respuesta en un JSON de 30 MB que se escribe entero, y hay 9 reglas distintas de cuándo volver a preguntar.
-| Fichero (líneas) | Qué aporta, medido | Idea |
-|---|---|---|
-| `enriquecer.py` (239) | 27.757 discos en unos 40 min, 0 con error | Solo género y ficha de Deezer |
-| `servicios/deezer.py` (210) | 16.466 fichas, canciones, sello de 4.632; 1.389 discos con género solo por él; acierto del género, 60 % | Una ficha por disco: ya trae las canciones si son 25 o menos (98 % de los discos; 28 de 28 iguales) |
-| `servicios/discogs.py` (62) | 618 solo por él; acierto, 83 % | Se queda |
-| `servicios/wikidata.py` (62) | 353 solo por él; 77 %; 27 peticiones | Se queda |
-| `servicios/theaudiodb.py` (41) | 364 solo por él; 60 %; unos 35 min de espera | **Fuera:** los géneros de artista de la copia semanal de MusicBrainz (90 %) |
-| `servicios/tidal.py` (34) | 4 % de enlaces muertos, y solo mira 982 de 5.764 | Fuera de esta fase: un repaso de enlaces para todos |
-| `servicios/comun.py` (110) | Contadores, guardado y «no existe» propios | Al almacén SQLite que ya usa MusicBrainz, con **una** regla de caducidad |
-| `portada_buscada.py` (46) | 151 portadas | A la fase de portadas |
-| `resenas.leer_agregador` | 15 discos; ninguno se queda sin reseñas al quitarlo | Fuera |
+### Enriquecer: qué se probó y qué se eligió (26 al 28-dic, N9.669 y N9.672)
+Género, fuente a fuente, sobre los mismos 365 discos con referencia (que favorece a las de hoy):
+| Alternativa | Discos que resuelve | Precisión | Si falla |
+|---|---:|---:|---|
+| **Las de hoy, juntas** | 98,4 % | 81,0 % | cada una aparte: se queda lo guardado |
+| MusicBrainz, género del artista | 71 % | 78,6 % | copia semanal en disco: no se pide nada |
+| Artistas parecidos | 63,6 % | 62,4 % | igual |
+| ListenBrainz del artista | 48,8 % | 80,7 % | lo de la carga anterior |
+| Wikidata | 45,8 % | 69,7 % | lo guardado, y avisa |
+| Clasificador entrenado con las reseñas | 38 % | 71,4 % | no pide nada |
+| TheAudioDB | 34 % | 59,6 % | lo guardado, y avisa |
+| Otros discos del artista / el sello | 26,6 / 19,2 % | 75 / 55,6 % | no pide nada |
+| Deezer | 24,1 % | 42,7 % | espera, repite y no lo apunta como «no está» |
+| Vectores de texto (bge-small) | 82 % | 27 % | — |
+| Modelo gratuito de 3.000 millones (Qwen2.5-3B) | 2,5 s por disco | 31,3 % | no cabe otro mayor en GitHub |
 
-Acierto = coincide en algún subgénero con las etiquetas de las revistas (muestras: MusicBrainz 4.008, Deezer 149, Discogs 100, Wikidata 64, TheAudioDB 35: esta, pequeña).
-**La sustitución, probada con todos los discos:** con subgénero hoy, 18.620 publicados y 1.452 sin publicar; sin TheAudioDB y con la copia **solo cuando no hay nada mejor**, 18.556 y 1.611 (95 más en total; los 64 no se pierden: lo guardado se conserva).
-Quitar también Wikidata resta 128 publicados: no compensa. Sumar la copia siempre, en vez de como reserva, empeora (57 menos).
-
-**Fallos que la propuesta tiene que cerrar** (N9.670 a N9.672): Deezer dice «vas demasiado deprisa» con un 200 y se guarda como «no existe» (`radar.py:320` ya lo hace bien); si un servicio cae, el aviso no lo lee ninguna comprobación;
-104 discos son más de un año anteriores según Deezer y nadie lo compara; lo vacío no caduca en Discogs (3.431 de 6.511) ni en Wikidata (644 de 2.305).
-**No es un fallo:** preguntar por los que no se publican (4.895 esperan justo un género, y las canciones dicen el idioma), ni no volver a buscar lo que «no está en Deezer» (0 de 120 al azar están).
-**Alternativas miradas:** beets, whatlastgenre y Moe preguntan a los mismos sitios y parten de ficheros de música.
+**Elegido: las de hoy.** A ciegas, con 240 discos: resuelve el 91 %, algo bien en el 83 %, precisión del 53 %; ningún otro orden ni mezcla lo mejora (50 a 52,7 %). Quitar Wikidata resta 128 discos publicados y TheAudioDB, 64.
+**Emparejar con Deezer, Discogs, Bandcamp y MusicBrainz**: una sola regla (mismos números de volumen y, a igualdad, mismas canciones): por disco, 2.469 bien y 14 mal frente a 2.442 y 18. Un álbum de Deezer es de un solo disco. Descartados: clasificador entrenado, jellyfish, recordlinkage, WRatio y código de barras (2 de 24).
+**Canciones**: de MusicBrainz (dominio público), 17.600 discos; las que faltan se piden a Deezer al abrir la ficha, sin guardarlas. beets, whatlastgenre y Moe preguntan a los mismos sitios y parten de ficheros de música.
 
 ### Críticas de Wikipedia (`scraper/criticas_wikipedia.py`, `referencia_wikipedia.py`), analizada entera el 26-dic (N9.669)
 - El artículo sale de las listas «List of AAAA albums» y, si no está, del identificador de MusicBrainz en Wikidata. Se leen de 50 en 50, nunca de uno en uno (13-dic).

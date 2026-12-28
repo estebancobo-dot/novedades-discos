@@ -111,7 +111,7 @@ function reservar() {
     let alto = 0, filas = 0, aire = 0, col = 1;
     for (const x of l.length ? l : todas) {
       const c = getComputedStyle(x), n = [...x.children].filter(h => !h.matches(".hueco")); if (!n.length) continue;
-      col = c.display === "grid" ? c.gridTemplateColumns.split(" ").length : 1; aire = parseFloat(c.rowGap) || 0;
+      col = c.display === "grid" ? c.gridTemplateColumns.split(" ").length : 1; aire = c.display === "grid" && parseFloat(c.rowGap) || 0;
       alto += n.at(-1).getBoundingClientRect().bottom - n[0].getBoundingClientRect().top + aire; filas += Math.ceil(n.length / col);
     }
     if (!alto) return; FILA = { alto: alto / filas, aire, col };
@@ -119,9 +119,15 @@ function reservar() {
   const mide = n => Math.max(0, Math.ceil(n / FILA.col) * FILA.alto - FILA.aire);
   for (const x of NUEVOS) x.style.containIntrinsicHeight ||= `${mide(x.childElementCount)}px`;
   for (const x of SIN_ESCRIBIR) if (!x.style.height) x.style.height = `${mide(deHueco(x)?.n || 0)}px`;
-  if (mas) mas.style.setProperty("--falta", `${Math.round(mide(+mas.dataset.faltan || 0) + FILA.aire)}px`);      // con la separación de la última fila escrita; el botón no añade la suya (la tabla encogía 20 px al llegar lo último)
+  if (mas) mas.style.setProperty("--falta", `${Math.max(0, mide(+mas.dataset.faltan || 0) + FILA.aire - (FILA.cedido || 0))}px`);      // con la separación de la última fila escrita; el botón no añade la suya (la tabla encogía 20 px al llegar lo último)
 }
 const primerHueco = (y, l = SIN_ESCRIBIR) => { let a = 0, b = l.length; while (a < b) { const m = (a + b) >> 1; if (l[m].getBoundingClientRect().bottom > y) b = m; else a = m + 1; } return a; };
+// Lo que no mide lo calculado se lo queda un hueco o, si no hay, lo que falta por bajar (`#mas`): la página no cambia de alto
+function cederAlto(vecino, dif) {
+  if (Math.abs(dif) <= .05) return;
+  if (vecino) vecino.style.height = `${Math.max(0, parseFloat(vecino.style.height) - dif)}px`;
+  else if (FILA && $("#mas")) { FILA.cedido = (FILA.cedido || 0) + dif; reservar(); }
+}
 // El hueco que absorbe la diferencia de alto: el de al lado o, en la portada, la semana que aún no ha llegado
 function vecinoDe(els, i, arriba) {      // `i`: el primero de `els` en SIN_ESCRIBIR. Si por su lado ya no queda ninguno (el final de la portada), el del otro: sin él la página encogía
   const de = arriba => {
@@ -135,7 +141,7 @@ function nodosDeHueco(el) { const h = deHueco(el), nuevo = h && plantilla(h.html
 function escribirHueco(i, arriba) {
   const el = SIN_ESCRIBIR[i], vecino = vecinoDe([el], i, arriba), antes = el.getBoundingClientRect().height, n = nodosDeHueco(el); el.replaceWith(...n);
   const dif = n.length ? n.at(-1).getBoundingClientRect().bottom - n[0].getBoundingClientRect().top - antes : -antes;
-  if (vecino && Math.abs(dif) > .5) vecino.style.height = `${Math.max(0, parseFloat(vecino.style.height) - dif)}px`;
+  cederAlto(vecino, dif);
 }
 // Varios huecos seguidos de una vez: se miden todos, se escriben todos y se mide el resultado una sola vez. De uno en uno, el navegador recalculaba la página cinco veces por trozo y bajando
 // deprisa cada imagen de la pantalla tardaba 67 ms en vez de 17: no llegaba y se veía el fondo (mensaje 710)
@@ -144,7 +150,7 @@ function escribirHuecos(els, arriba) {
   const i = primerHuecoDe(els[0]), vecino = vecinoDe(els, i, arriba), antes = els.at(-1).getBoundingClientRect().bottom - els[0].getBoundingClientRect().top, puestos = [];
   for (const el of els) { const n = nodosDeHueco(el); el.replaceWith(...n); puestos.push(...n); }
   const dif = puestos.length ? puestos.at(-1).getBoundingClientRect().bottom - puestos[0].getBoundingClientRect().top - antes : -antes;
-  if (vecino && Math.abs(dif) > .5) vecino.style.height = `${Math.max(0, parseFloat(vecino.style.height) - dif)}px`;
+  cederAlto(vecino, dif);
 }
 function rellenar() {      // lo que se ve, ya; lo que viene, con el móvil libre y empezando por lo más cercano
   const alto = innerHeight, deprisa = FOTOS.ritmo > DEPRISA, abajo = alto * (deprisa ? 4 : 1.5), quitar = [];
@@ -206,7 +212,7 @@ function listaLarga(orden, ordenar, anadir) {
   contar();
   VISTAS.lista = () => {
     const otra = aSalvo(ordenar(losQuePasan())); if (otra.length < puestos.length || puestos.some((d, i) => d !== otra[i])) return null;
-    ESCRITOS = Math.max(puestos.length, discosPorTanda()); const mas = otra.slice(puestos.length); if (!mas.length && aMedias()) return null;
+    ESCRITOS = Math.max(puestos.length, discosPorTanda()); const mas = otra.slice(puestos.length); if (!mas.length && aMedias()) return true;      // ya se añadieron en el aviso anterior: antes se repintaba la lista entera con el dedo encima (28-dic)
     if (mas.length) anadir(mas); puestos = otra; contar(); const m = $("#mas"); if (m) m.dataset.faltan = Math.max(0, (totalPerezoso() ?? puestos.length) - puestos.length);
     return aMedias();
   };
@@ -229,9 +235,13 @@ addEventListener("resize", () => {      // girar el móvil cambia el alto de tod
 });
 for (const m of [ANCHA, ESTRECHA]) m.addEventListener("change", () => { if (DATOS && $("#contenido .trozo")) pintar(); });      // otras columnas: otros trozos
 function pintarMas() {
-  const a = VISTAS.actual, quedan = a?.lista && a.ver === VISTAS.ver ? a.lista() : null;
+  const a = VISTAS.actual, main = $("#contenido"), alto = () => main.getBoundingClientRect().height, antes = alto(), quedan = a?.lista && a.ver === VISTAS.ver ? a.lista() : null;
   if (quedan === null) { NAV.sitio = sitioActual(); pintar(); return; }
-  a.tandas = estado.tandas; if (quedan) conectarMas(); else { observadorMas?.disconnect(); $("#mas")?.remove(); reservar(); rellenar(); alVagar(medirTrozos); }
+  const sinBajar = +$("#mas")?.dataset.faltan;      // un año que no se pudo bajar: su sitio sobra
+  a.tandas = estado.tandas; if (!quedan) { observadorMas?.disconnect(); $("#mas")?.remove(); }
+  // con los discos de otro año entran los títulos de sus meses, que lo reservado no cuenta: country cambiaba 1.100 px de golpe con el dedo puesto (28-dic)
+  reservar(); if (quedan || !sinBajar) cederAlto(quedan ? null : SIN_ESCRIBIR[SIN_ESCRIBIR.length - 1], alto() - antes);
+  if (quedan) conectarMas(); else { rellenar(); alVagar(medirTrozos); }
 }
 // lo que se añade al final de una pantalla (el resto de la portada, tras las primeras tarjetas) reutiliza igual las imágenes
 function anadirHTML(main, html) { main.append(plantilla(html)); }
