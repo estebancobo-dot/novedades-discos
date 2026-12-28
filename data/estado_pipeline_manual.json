@@ -2607,6 +2607,12 @@
    "fin": "2026-12-28T06:46:25+00:00",
    "pasadas": 1,
    "desviacion_pct": -98.5
+  },
+  "informe": {
+   "estado": "en_curso",
+   "inicio": "2026-12-28T06:46:28+00:00",
+   "segundos": 0,
+   "estimado_seg": 3
   }
  },
  "ejecucion": {
