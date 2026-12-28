@@ -79,6 +79,10 @@ class Enriquecedor:
         self.poner_agregadores(d)
         if self.usar_deezer:                          # a todos: enlace, tipo, reproductor y portada
             self.poner_de_deezer(d)
+        if self.bc and "/album/" in (u := (d.get("enlaces") or {}).get("bandcamp") or ""):
+            with self.candado_bc:
+                if not self.bc.vive(d["titulo"], u):
+                    del d["enlaces"]["bandcamp"]
         self.buscar_portada(d)
         if self.tiene_genero(d) and not self.cfg.get("todos"):
             return 0, 0
