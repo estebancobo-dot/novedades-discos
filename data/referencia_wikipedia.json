@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-27",
+"fecha": "2026-12-28",
 "discos": [
 {
 "artista": "Edward Skeletrix",
@@ -13957,6 +13957,15 @@
 "articulo": "With Every Breath I Take",
 "fecha": "2026-06-26",
 "genero": "Jazz",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Chanel Beads",
+"titulo": "Your Day Will Come",
+"articulo": "Your Day Will Come (album)",
+"fecha": "2026-06-26",
+"genero": null,
 "nuestro": false,
 "ep": false
 },
