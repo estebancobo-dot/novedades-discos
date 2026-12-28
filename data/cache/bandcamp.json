@@ -342,8 +342,44 @@
 "titulo": "Big Blue",
 "url": "https://20701.bandcamp.com/album/big-blue"
 },
-"https://20buckspin.bandcamp.com/album/abditum": {},
-"https://20buckspin.bandcamp.com/album/andros-insidium": {},
+"https://20buckspin.bandcamp.com/album/abditum": {
+"artista": "VoidCeremony",
+"etiquetas": [
+"Metal",
+"black metal",
+"death metal",
+"doom metal",
+"heavy metal",
+"Pittsburgh"
+],
+"fecha": "14 Nov 2025 00:00:00 GMT",
+"pistas": 9,
+"portada": "https://f4.bcbits.com/img/a2471908727_10.jpg",
+"sello": "20 Buck Spin",
+"titulo": "Abditum",
+"url": "https://20buckspin.bandcamp.com/album/abditum"
+},
+"https://20buckspin.bandcamp.com/album/andros-insidium": {
+"artista": "Leila Abdul-Rauf",
+"etiquetas": [
+"Metal",
+"black metal",
+"dark ambient",
+"death metal",
+"doom metal",
+"experimental electronic",
+"goth",
+"heavy metal",
+"ritual folk",
+"Pittsburgh"
+],
+"fecha": "17 Apr 2026 00:00:00 GMT",
+"pistas": 8,
+"portada": "https://f4.bcbits.com/img/a1154276957_10.jpg",
+"sello": "20 Buck Spin",
+"titulo": "Andros Insidium",
+"url": "https://20buckspin.bandcamp.com/album/andros-insidium"
+},
 "https://20buckspin.bandcamp.com/album/artifice-dissolves": {
 "artista": "Dissimulator",
 "etiquetas": [
@@ -361,17 +397,193 @@
 "titulo": "Artifice Dissolves",
 "url": "https://20buckspin.bandcamp.com/album/artifice-dissolves"
 },
-"https://20buckspin.bandcamp.com/album/bleed": {},
-"https://20buckspin.bandcamp.com/album/certain-uncertainties": {},
-"https://20buckspin.bandcamp.com/album/corpus-offal": {},
-"https://20buckspin.bandcamp.com/album/in-penitence-and-ruin": {},
-"https://20buckspin.bandcamp.com/album/in-the-wide-vale-of-uncreated-night": {},
-"https://20buckspin.bandcamp.com/album/infinite-illumination": {},
-"https://20buckspin.bandcamp.com/album/infinitudes-passage": {},
-"https://20buckspin.bandcamp.com/album/it-echoes-in-the-wild": {},
-"https://20buckspin.bandcamp.com/album/paradox-of-the-arrow": {},
-"https://20buckspin.bandcamp.com/album/uncrossing-the-keys": {},
-"https://20buckspin.bandcamp.com/album/verbolgen": {},
+"https://20buckspin.bandcamp.com/album/bleed": {
+"artista": "Bleed",
+"etiquetas": [
+"Metal",
+"black metal",
+"death metal",
+"doom metal",
+"heavy metal",
+"Pittsburgh"
+],
+"fecha": "02 May 2025 00:00:00 GMT",
+"pistas": 10,
+"portada": "https://f4.bcbits.com/img/a2763223070_10.jpg",
+"sello": "20 Buck Spin",
+"titulo": "Bleed",
+"url": "https://20buckspin.bandcamp.com/album/bleed"
+},
+"https://20buckspin.bandcamp.com/album/certain-uncertainties": {
+"artista": "Dream Unending",
+"etiquetas": [
+"Metal",
+"black metal",
+"death metal",
+"doom metal",
+"heavy metal",
+"Pittsburgh"
+],
+"fecha": "30 Oct 2026 00:00:00 GMT",
+"pistas": 6,
+"portada": "https://f4.bcbits.com/img/a3202484949_10.jpg",
+"sello": "20 Buck Spin",
+"titulo": "Certain Uncertainties",
+"url": "https://20buckspin.bandcamp.com/album/certain-uncertainties"
+},
+"https://20buckspin.bandcamp.com/album/corpus-offal": {
+"artista": "Corpus Offal",
+"etiquetas": [
+"Metal",
+"black metal",
+"death metal",
+"doom metal",
+"heavy metal",
+"Pittsburgh"
+],
+"fecha": "21 Mar 2025 00:00:00 GMT",
+"pistas": 7,
+"portada": "https://f4.bcbits.com/img/a2464907455_10.jpg",
+"sello": "20 Buck Spin",
+"titulo": "Corpus Offal",
+"url": "https://20buckspin.bandcamp.com/album/corpus-offal"
+},
+"https://20buckspin.bandcamp.com/album/in-penitence-and-ruin": {
+"artista": "Tribunal",
+"etiquetas": [
+"Metal",
+"black metal",
+"death metal",
+"doom metal",
+"heavy metal",
+"Pittsburgh"
+],
+"fecha": "18 Apr 2025 00:00:00 GMT",
+"pistas": 9,
+"portada": "https://f4.bcbits.com/img/a0955607607_10.jpg",
+"sello": "20 Buck Spin",
+"titulo": "In Penitence and Ruin",
+"url": "https://20buckspin.bandcamp.com/album/in-penitence-and-ruin"
+},
+"https://20buckspin.bandcamp.com/album/in-the-wide-vale-of-uncreated-night": {
+"artista": "Lugubrious Garment",
+"etiquetas": [
+"Metal",
+"black metal",
+"death metal",
+"doom metal",
+"heavy metal",
+"Pittsburgh"
+],
+"fecha": "16 Oct 2026 00:00:00 GMT",
+"pistas": 7,
+"portada": "https://f4.bcbits.com/img/a1152936593_10.jpg",
+"sello": "20 Buck Spin",
+"titulo": "In The Wide Vale Of Uncreated Night",
+"url": "https://20buckspin.bandcamp.com/album/in-the-wide-vale-of-uncreated-night"
+},
+"https://20buckspin.bandcamp.com/album/infinite-illumination": {
+"artista": "Spirit Adrift",
+"etiquetas": [
+"Metal",
+"black metal",
+"death metal",
+"doom metal",
+"heavy metal",
+"Pittsburgh"
+],
+"fecha": "10 Apr 2026 00:00:00 GMT",
+"pistas": 8,
+"portada": "https://f4.bcbits.com/img/a2242448802_10.jpg",
+"sello": "20 Buck Spin",
+"titulo": "Infinite Illumination",
+"url": "https://20buckspin.bandcamp.com/album/infinite-illumination"
+},
+"https://20buckspin.bandcamp.com/album/infinitudes-passage": {
+"artista": "Ænigmatum",
+"etiquetas": [
+"Metal",
+"black metal",
+"death metal",
+"doom metal",
+"heavy metal",
+"Pittsburgh"
+],
+"fecha": "31 Jul 2026 00:00:00 GMT",
+"pistas": 6,
+"portada": "https://f4.bcbits.com/img/a2452834201_10.jpg",
+"sello": "20 Buck Spin",
+"titulo": "Infinitude's Passage",
+"url": "https://20buckspin.bandcamp.com/album/infinitudes-passage"
+},
+"https://20buckspin.bandcamp.com/album/it-echoes-in-the-wild": {
+"artista": "Egregore",
+"etiquetas": [
+"Metal",
+"black metal",
+"death metal",
+"doom metal",
+"heavy metal",
+"Pittsburgh"
+],
+"fecha": "20 Mar 2026 00:00:00 GMT",
+"pistas": 10,
+"portada": "https://f4.bcbits.com/img/a1691434190_10.jpg",
+"sello": "20 Buck Spin",
+"titulo": "It Echoes In The Wild",
+"url": "https://20buckspin.bandcamp.com/album/it-echoes-in-the-wild"
+},
+"https://20buckspin.bandcamp.com/album/paradox-of-the-arrow": {
+"artista": "Assumption",
+"etiquetas": [
+"Metal",
+"black metal",
+"death metal",
+"doom metal",
+"heavy metal",
+"Pittsburgh"
+],
+"fecha": "13 Nov 2026 00:00:00 GMT",
+"pistas": 6,
+"portada": "https://f4.bcbits.com/img/a2199157096_10.jpg",
+"sello": "20 Buck Spin",
+"titulo": "Paradox Of The Arrow",
+"url": "https://20buckspin.bandcamp.com/album/paradox-of-the-arrow"
+},
+"https://20buckspin.bandcamp.com/album/uncrossing-the-keys": {
+"artista": "Wode",
+"etiquetas": [
+"Metal",
+"black metal",
+"death metal",
+"doom metal",
+"heavy metal",
+"Pittsburgh"
+],
+"fecha": "03 Oct 2025 00:00:00 GMT",
+"pistas": 9,
+"portada": "https://f4.bcbits.com/img/a3546366112_10.jpg",
+"sello": "20 Buck Spin",
+"titulo": "Uncrossing The Keys",
+"url": "https://20buckspin.bandcamp.com/album/uncrossing-the-keys"
+},
+"https://20buckspin.bandcamp.com/album/verbolgen": {
+"artista": "Hulder",
+"etiquetas": [
+"Metal",
+"black metal",
+"death metal",
+"doom metal",
+"heavy metal",
+"Pittsburgh"
+],
+"fecha": "07 Aug 2026 00:00:00 GMT",
+"pistas": 9,
+"portada": "https://f4.bcbits.com/img/a3933092573_10.jpg",
+"sello": "20 Buck Spin",
+"titulo": "Verbolgen",
+"url": "https://20buckspin.bandcamp.com/album/verbolgen"
+},
 "https://21stcenturyarchetype.bandcamp.com/album/we-have-what-we-have": {
 "artista": "21st Century Archetype",
 "etiquetas": [
@@ -912,7 +1124,9 @@
 "titulo": "Fakin' Jax",
 "url": "https://909worldwide.bandcamp.com/album/fakin-jax"
 },
-"https://911sus.bandcamp.com/album/the-last-gpgasm": {},
+"https://911sus.bandcamp.com/album/the-last-gpgasm": {
+"_no_existe": "2026-12-28"
+},
 "https://9amygdalae.bandcamp.com/album/a-demonstration-a-metamorphosis": {
 "artista": "9amygdalae",
 "etiquetas": [
@@ -1426,7 +1640,9 @@
 "titulo": "The Illusion of Our Choices In A World of No Options",
 "url": "https://abruptdecayab.bandcamp.com/album/the-illusion-of-our-choices-in-a-world-of-no-options"
 },
-"https://abscence.bandcamp.com/album/enigma-2": {},
+"https://abscence.bandcamp.com/album/enigma-2": {
+"_no_existe": "2026-12-28"
+},
 "https://absinthegreen.bandcamp.com/|Of Love and Pain": {
 "artista": "Absinthe Green",
 "etiquetas": [
@@ -2566,7 +2782,9 @@
 "titulo": "Sippin' on Chaos Juice",
 "url": "https://adammajdeckijanicki.bandcamp.com/album/sippin-on-chaos-juice"
 },
-"https://adammajdeckijanicki.bandcamp.com/album/sufi": {},
+"https://adammajdeckijanicki.bandcamp.com/album/sufi": {
+"_no_existe": "2026-12-28"
+},
 "https://adammajdeckijanicki.bandcamp.com/album/tales-of-the-mighty-river": {
 "artista": "Adam Majdecki-Janicki",
 "etiquetas": [
@@ -3567,9 +3785,15 @@
 "titulo": "Solas",
 "url": "https://adwaithmusic.bandcamp.com/album/solas"
 },
-"https://aegelis.bandcamp.com/album/dawn-of-the-ancestors": {},
-"https://aegelis.bandcamp.com/album/song-science-lab": {},
-"https://aegelis.bandcamp.com/album/warrior-of-work": {},
+"https://aegelis.bandcamp.com/album/dawn-of-the-ancestors": {
+"_no_existe": "2026-12-28"
+},
+"https://aegelis.bandcamp.com/album/song-science-lab": {
+"_no_existe": "2026-12-28"
+},
+"https://aegelis.bandcamp.com/album/warrior-of-work": {
+"_no_existe": "2026-12-28"
+},
 "https://ael-fierlen.bandcamp.com/album/all-is-far-away": {
 "artista": "Æl-Fierlen",
 "etiquetas": [
@@ -5141,7 +5365,24 @@
 "titulo": "Cover To Cover",
 "url": "https://ajleebluesummit.bandcamp.com/album/cover-to-cover"
 },
-"https://ajsuede.bandcamp.com/album/atomic-justice": {},
+"https://ajsuede.bandcamp.com/album/atomic-justice": {
+"artista": "AJ Suede",
+"etiquetas": [
+"Hip-Hop",
+"Hip-Hop/Rap",
+"Rap",
+"Underground Hip Hop",
+"art rap",
+"independent hip-hop",
+"Seattle"
+],
+"fecha": "14 Jul 2026 00:00:00 GMT",
+"pistas": 12,
+"portada": "https://f4.bcbits.com/img/a1719279866_10.jpg",
+"sello": "AJ Suede",
+"titulo": "Atomic Justice",
+"url": "https://ajsuede.bandcamp.com/album/atomic-justice"
+},
 "https://akaisolo.bandcamp.com/|No Control, No Glory": {
 "artista": "AKAI SOLO",
 "etiquetas": [
@@ -5160,12 +5401,20 @@
 "titulo": "No Control, No Glory",
 "url": "https://akaisolo.bandcamp.com/album/no-control-no-glory-4"
 },
-"https://akarmicgraymusic.bandcamp.com/album/bleak-or-righteous": {},
-"https://akarmicgraymusic.bandcamp.com/album/grieving-in-the-coldest-part-of-hell": {},
-"https://akarmicgraymusic.bandcamp.com/album/illicit-chronicles": {},
+"https://akarmicgraymusic.bandcamp.com/album/bleak-or-righteous": {
+"_no_existe": "2026-12-28"
+},
+"https://akarmicgraymusic.bandcamp.com/album/grieving-in-the-coldest-part-of-hell": {
+"_no_existe": "2026-12-28"
+},
+"https://akarmicgraymusic.bandcamp.com/album/illicit-chronicles": {
+"_no_existe": "2026-12-28"
+},
 "https://akarmicgraymusic.bandcamp.com/album/im-brandon": {},
 "https://akarmicgraymusic.bandcamp.com/album/revere": {},
-"https://akarmicgraymusic.bandcamp.com/album/the-ode-alone": {},
+"https://akarmicgraymusic.bandcamp.com/album/the-ode-alone": {
+"_no_existe": "2026-12-28"
+},
 "https://akenathon.bandcamp.com/album/cr-nicas-intrascendentes": {
 "artista": "Akenathon",
 "etiquetas": [
@@ -7387,7 +7636,9 @@
 "titulo": "Get Over It, Underdog",
 "url": "https://altobviously.bandcamp.com/album/get-over-it-underdog"
 },
-"https://alvalanker.bandcamp.com/album/alvalanker": {},
+"https://alvalanker.bandcamp.com/album/alvalanker": {
+"_no_existe": "2026-12-28"
+},
 "https://alvalanker.bandcamp.com/album/jasmine": {
 "artista": "Alvalanker",
 "etiquetas": [
@@ -8408,7 +8659,9 @@
 "titulo": "Bestiarium Sombre",
 "url": "https://anastasiakristensen.bandcamp.com/album/bestiarium-sombre"
 },
-"https://anchoress-official.bandcamp.com/album/cockdust": {},
+"https://anchoress-official.bandcamp.com/album/cockdust": {
+"_no_existe": "2026-12-28"
+},
 "https://ancient-death.bandcamp.com/album/ego-dissolution": {
 "artista": "ANCIENT DEATH",
 "etiquetas": [
@@ -13368,7 +13621,9 @@
 "titulo": "Old Gods Awaken",
 "url": "https://atavistia.bandcamp.com/album/old-gods-awaken"
 },
-"https://atcofficial.bandcamp.com/album/till-death-back": {},
+"https://atcofficial.bandcamp.com/album/till-death-back": {
+"_no_existe": "2026-12-28"
+},
 "https://aterre.bandcamp.com/album/embrasser-la-nuit": {
 "artista": "À TERRE",
 "etiquetas": [
@@ -14875,7 +15130,9 @@
 "titulo": "How many angels can dance on the head of a pin?",
 "url": "https://awning-band.bandcamp.com/album/how-many-angels-can-dance-on-the-head-of-a-pin"
 },
-"https://awning24.bandcamp.com/album/awning": {},
+"https://awning24.bandcamp.com/album/awning": {
+"_no_existe": "2026-12-28"
+},
 "https://axelrudipell.bandcamp.com/|Ghost Town": {
 "artista": "Axel Rudi Pell",
 "etiquetas": [
@@ -16726,7 +16983,9 @@
 "url": "https://bardomartinez.bandcamp.com/album/transformation-time"
 },
 "https://barendtromp.bandcamp.com/|Odd Time Concepts": {},
-"https://barkantwerp.bandcamp.com/album/the-time-has-come": {},
+"https://barkantwerp.bandcamp.com/album/the-time-has-come": {
+"_no_existe": "2026-12-28"
+},
 "https://barkingbabies.bandcamp.com/album/edge-of-the-darkness": {
 "artista": "Barking Babies",
 "etiquetas": [
@@ -18820,7 +19079,9 @@
 "url": "https://besotten.bandcamp.com/album/eye-of-the-monolithicrypt"
 },
 "https://bess-music.bandcamp.com/|A MILLION STARS": {},
-"https://bestbluesmusic.bandcamp.com/album/the-speed-of-life": {},
+"https://bestbluesmusic.bandcamp.com/album/the-speed-of-life": {
+"_no_existe": "2026-12-28"
+},
 "https://bestexnj.bandcamp.com/album/good-girl": {
 "artista": "Best Ex",
 "etiquetas": [
@@ -19647,7 +19908,24 @@
 "titulo": "What a Night!",
 "url": "https://billcallahan.bandcamp.com/album/what-a-night"
 },
-"https://billlaswell.bandcamp.com/album/switzerland-i-24-bit": {},
+"https://billlaswell.bandcamp.com/album/switzerland-i-24-bit": {
+"artista": "Praxis",
+"etiquetas": [
+"Alternative",
+"Electronic",
+"ambient",
+"dub",
+"jazz",
+"world",
+"New York"
+],
+"fecha": "04 Dec 2026 22:00:12 GMT",
+"pistas": 4,
+"portada": "https://f4.bcbits.com/img/a2646420349_10.jpg",
+"sello": "Bill Laswell",
+"titulo": "Switzerland I (24 bit)",
+"url": "https://billlaswell.bandcamp.com/album/switzerland-i-24-bit"
+},
 "https://billorcutt.bandcamp.com/album/another-perfect-day": {
 "artista": "Bill Orcutt",
 "etiquetas": [
@@ -21453,7 +21731,24 @@
 "titulo": "epitaph.",
 "url": "https://blankspaceaudio.bandcamp.com/album/epitaph"
 },
-"https://blankspaceaudio.bandcamp.com/album/hundred-days": {},
+"https://blankspaceaudio.bandcamp.com/album/hundred-days": {
+"artista": "w u s o 命",
+"etiquetas": [
+"Electronic",
+"ambient",
+"downtempo",
+"dream",
+"dreampunk",
+"experimental",
+"post-rock"
+],
+"fecha": "02 Dec 2026 00:00:00 GMT",
+"pistas": 9,
+"portada": "https://f4.bcbits.com/img/a3818052103_10.jpg",
+"sello": "Blankspace",
+"titulo": "Hundred Days",
+"url": "https://blankspaceaudio.bandcamp.com/album/hundred-days"
+},
 "https://blarf.bandcamp.com/album/film-scores-for-films-that-don-t-exist": {
 "artista": "BLARF",
 "etiquetas": [
@@ -21804,7 +22099,9 @@
 "titulo": "Boastcard",
 "url": "https://blokeacola.bandcamp.com/album/boastcard"
 },
-"https://blokkontroll.bandcamp.com/album/process-nomer-nol": {},
+"https://blokkontroll.bandcamp.com/album/process-nomer-nol": {
+"_no_existe": "2026-12-28"
+},
 "https://blokkontroll.bandcamp.com/|Odin Na Odin": {},
 "https://blondincar.bandcamp.com/|GLIDER": {},
 "https://blondshell.bandcamp.com/album/another-picture": {
@@ -23321,7 +23618,9 @@
 "titulo": "From Ashes",
 "url": "https://bogwife.bandcamp.com/album/from-ashes"
 },
-"https://bohj.bandcamp.com/album/scorched-jerusalem": {},
+"https://bohj.bandcamp.com/album/scorched-jerusalem": {
+"_no_existe": "2026-12-28"
+},
 "https://boiledinlead.bandcamp.com/album/king-of-the-dogwoods": {
 "artista": "Boiled In Lead",
 "etiquetas": [
@@ -23632,7 +23931,9 @@
 "url": "https://bootleggizzard.bandcamp.com/album/live-in-new-york-city-26"
 },
 "https://bootleggizzard.bandcamp.com/|Entropy": {},
-"https://bootleglizard.bandcamp.com/album/synth-gizzard-europe-25": {},
+"https://bootleglizard.bandcamp.com/album/synth-gizzard-europe-25": {
+"_no_existe": "2026-12-28"
+},
 "https://bootliquorrecords.bandcamp.com/album/miss-you-baby": {
 "artista": "Blush",
 "etiquetas": [
@@ -23766,7 +24067,9 @@
 "titulo": "\"Fangsanalsatan Vol.24\" Boris Live at Fever 20241125",
 "url": "https://boris.bandcamp.com/album/fangsanalsatan-vol-24-boris-live-at-fever-20241125"
 },
-"https://boris.bandcamp.com/album/live-at-fever-20181229": {},
+"https://boris.bandcamp.com/album/live-at-fever-20181229": {
+"_no_existe": "2026-12-28"
+},
 "https://boris.bandcamp.com/album/live-noise-alive-live-at-daikanyama-unit": {
 "artista": "Boris",
 "etiquetas": [
@@ -26939,7 +27242,9 @@
 "url": "https://camelpowerclub.bandcamp.com/album/all-i-do-is-dreaming"
 },
 "https://camelpowerclub.bandcamp.com/|Can I Tell You a Secret": {},
-"https://cameramenband.bandcamp.com/album/felix": {},
+"https://cameramenband.bandcamp.com/album/felix": {
+"_no_existe": "2026-12-28"
+},
 "https://cameronbalaban.bandcamp.com/album/shadows-of-tomorrow": {
 "artista": "Cameron Balaban",
 "etiquetas": [
@@ -29690,7 +29995,9 @@
 "titulo": "With Every Breath I Take",
 "url": "https://cecilemclorinsalvant.bandcamp.com/album/with-every-breath-i-take"
 },
-"https://celadonplaza.bandcamp.com/album/marvellus": {},
+"https://celadonplaza.bandcamp.com/album/marvellus": {
+"_no_existe": "2026-12-28"
+},
 "https://celadonplaza.bandcamp.com/album/night-watch": {
 "artista": "GODSPEED 音",
 "etiquetas": [
@@ -29714,7 +30021,9 @@
 "titulo": "Night Watch",
 "url": "https://celadonplaza.bandcamp.com/album/night-watch"
 },
-"https://celadonplaza.bandcamp.com/album/v2-2": {},
+"https://celadonplaza.bandcamp.com/album/v2-2": {
+"_no_existe": "2026-12-28"
+},
 "https://celadonplaza.bandcamp.com/album/virtual-reality": {
 "artista": "midnight première",
 "etiquetas": [
@@ -31624,7 +31933,9 @@
 "titulo": "Become Nothing",
 "url": "https://chop7times.bandcamp.com/album/become-nothing"
 },
-"https://chordorchard.bandcamp.com/album/the-book-of-lies": {},
+"https://chordorchard.bandcamp.com/album/the-book-of-lies": {
+"_no_existe": "2026-12-28"
+},
 "https://chosessauvages.bandcamp.com/album/choses-sauvages": {
 "artista": "Choses Sauvages",
 "etiquetas": [
@@ -33334,7 +33645,9 @@
 "titulo": "epiphany.ひらめき",
 "url": "https://cloakedwanderer.bandcamp.com/album/epiphany"
 },
-"https://cloakedwanderer.bandcamp.com/album/voracity": {},
+"https://cloakedwanderer.bandcamp.com/album/voracity": {
+"_no_existe": "2026-12-28"
+},
 "https://cloakroom.bandcamp.com/album/last-leg-of-the-human-table": {
 "artista": "Cloakroom",
 "etiquetas": [
@@ -34749,7 +35062,22 @@
 "titulo": "Wounds",
 "url": "https://coldinberlin.bandcamp.com/album/wounds"
 },
-"https://coldnightforalligators.bandcamp.com/album/with-all-thats-left": {},
+"https://coldnightforalligators.bandcamp.com/album/with-all-thats-left": {
+"artista": "Cold Night For Alligators",
+"etiquetas": [
+"Metal",
+"alternative metal",
+"experimental",
+"progressive metal",
+"Copenhagen"
+],
+"fecha": "12 Jan 2026 00:00:00 GMT",
+"pistas": 10,
+"portada": "https://f4.bcbits.com/img/a2735252352_10.jpg",
+"sello": "Cold Night For Alligators",
+"titulo": "With All That's Left",
+"url": "https://coldnightforalligators.bandcamp.com/album/with-all-thats-left"
+},
 "https://coldrain-jp.bandcamp.com/|Optimize = Optdemise": {},
 "https://coldsector.bandcamp.com/album/cold-sector": {
 "artista": "Cold Sector",
@@ -35078,7 +35406,23 @@
 "titulo": "Necromancer",
 "url": "https://colorsquadrecords.bandcamp.com/album/necromancer"
 },
-"https://colossusmetal.bandcamp.com/album/watch-out": {},
+"https://colossusmetal.bandcamp.com/album/watch-out": {
+"artista": "MEGA COLOSSUS",
+"etiquetas": [
+"Adventure Metal",
+"Metal",
+"NWOBHM",
+"NWOTHM",
+"Traditional Metal",
+"Raleigh"
+],
+"fecha": "06 Mar 2026 00:00:00 GMT",
+"pistas": 7,
+"portada": "https://f4.bcbits.com/img/a0426938311_10.jpg",
+"sello": "MEGA COLOSSUS",
+"titulo": "Watch Out!",
+"url": "https://colossusmetal.bandcamp.com/album/watch-out"
+},
 "https://colouredtears.bandcamp.com/album/in-any-soil": {
 "artista": "Coloured Tears",
 "etiquetas": [
@@ -35098,10 +35442,18 @@
 "url": "https://colouredtears.bandcamp.com/album/in-any-soil"
 },
 "https://colouredtears.bandcamp.com/album/it-ll-end-in-tears-again-2": {},
-"https://colouredtears.bandcamp.com/album/no-signal": {},
-"https://colouredtears.bandcamp.com/album/on-the-words-you-want-to-hear": {},
-"https://colouredtears.bandcamp.com/album/there-you-will-see-me": {},
-"https://colouredtears.bandcamp.com/album/this-is-life": {},
+"https://colouredtears.bandcamp.com/album/no-signal": {
+"_no_existe": "2026-12-28"
+},
+"https://colouredtears.bandcamp.com/album/on-the-words-you-want-to-hear": {
+"_no_existe": "2026-12-28"
+},
+"https://colouredtears.bandcamp.com/album/there-you-will-see-me": {
+"_no_existe": "2026-12-28"
+},
+"https://colouredtears.bandcamp.com/album/this-is-life": {
+"_no_existe": "2026-12-28"
+},
 "https://coltsblood.bandcamp.com/album/obscured-into-nebulous-dusk": {
 "artista": "Coltsblood",
 "etiquetas": [
@@ -35491,7 +35843,9 @@
 "titulo": "The Venom In The Mouth Of God",
 "url": "https://combichrist.bandcamp.com/album/the-venom-in-the-mouth-of-god"
 },
-"https://comeatienirerspextchacotumelesch.bandcamp.com/album/math-angel-2": {},
+"https://comeatienirerspextchacotumelesch.bandcamp.com/album/math-angel-2": {
+"_no_existe": "2026-12-28"
+},
 "https://comebackkid-hc.bandcamp.com/album/chosen-hell": {
 "artista": "Comeback Kid",
 "etiquetas": [
@@ -37288,7 +37642,9 @@
 "titulo": "Prosthetic Memories",
 "url": "https://coyoteman.bandcamp.com/album/prosthetic-memories"
 },
-"https://cpnpc.bandcamp.com/album/florida-water-blues": {},
+"https://cpnpc.bandcamp.com/album/florida-water-blues": {
+"_no_existe": "2026-12-28"
+},
 "https://crackcloud.bandcamp.com/album/beyond-the-red-mile": {
 "artista": "Crack Cloud",
 "etiquetas": [
@@ -39887,7 +40243,9 @@
 "url": "https://cultofoccult.bandcamp.com/album/i-have-no-name-2"
 },
 "https://cults.bandcamp.com/|To the Ghosts": {},
-"https://culturewarsmusic.bandcamp.com/album/dont-speak": {},
+"https://culturewarsmusic.bandcamp.com/album/dont-speak": {
+"_no_existe": "2026-12-28"
+},
 "https://cultuscopy.bandcamp.com/album/childhood-trauma": {
 "artista": "Lost Ambitions",
 "etiquetas": [
@@ -44441,7 +44799,9 @@
 "titulo": "MASSACRE 音楽",
 "url": "https://deathdevoir.bandcamp.com/album/massacre"
 },
-"https://deathdevoir.bandcamp.com/album/spyxdevoir": {},
+"https://deathdevoir.bandcamp.com/album/spyxdevoir": {
+"_no_existe": "2026-12-28"
+},
 "https://deathdotgov.bandcamp.com/album/deathdotcom": {
 "artista": "deathdotgov",
 "etiquetas": [
@@ -44580,7 +44940,9 @@
 "titulo": "MALWARE",
 "url": "https://deathmeta.bandcamp.com/album/malware"
 },
-"https://deathobvious.bandcamp.com/album/death-obvious": {},
+"https://deathobvious.bandcamp.com/album/death-obvious": {
+"_no_existe": "2026-12-28"
+},
 "https://deathpillgrrrlz.bandcamp.com/|Sologamy": {
 "artista": "Death Pill",
 "etiquetas": [
@@ -44599,7 +44961,9 @@
 "titulo": "Sologamy",
 "url": "https://deathpillgrrrlz.bandcamp.com/album/sologamy"
 },
-"https://deathrockradiorecords.bandcamp.com/album/war-dance": {},
+"https://deathrockradiorecords.bandcamp.com/album/war-dance": {
+"_no_existe": "2026-12-28"
+},
 "https://deathvalleygirls.bandcamp.com/album/welcome-to-earth": {
 "artista": "Death Valley Girls",
 "etiquetas": [
@@ -44726,8 +45090,12 @@
 "titulo": "Hymns of Time",
 "url": "https://deciduousforest.bandcamp.com/album/hymns-of-time-2"
 },
-"https://decisionsandfictions.bandcamp.com/album/burnt-crown-of-flowers": {},
-"https://decisionsandfictions.bandcamp.com/album/secrets-untold": {},
+"https://decisionsandfictions.bandcamp.com/album/burnt-crown-of-flowers": {
+"_no_existe": "2026-12-28"
+},
+"https://decisionsandfictions.bandcamp.com/album/secrets-untold": {
+"_no_existe": "2026-12-28"
+},
 "https://decoherence.bandcamp.com/album/yokers": {
 "artista": "Flesh Narc",
 "etiquetas": [
@@ -47247,7 +47615,9 @@
 "titulo": "Life Of The Party",
 "url": "https://dilettantesongs.bandcamp.com/album/life-of-the-party"
 },
-"https://dimafoxpaws.bandcamp.com/album/orchid-or-how-to-bloom-in-total-darkness": {},
+"https://dimafoxpaws.bandcamp.com/album/orchid-or-how-to-bloom-in-total-darkness": {
+"_no_existe": "2026-12-28"
+},
 "https://dimhav.bandcamp.com/album/ondine": {
 "artista": "Dimhav",
 "etiquetas": [
@@ -47809,7 +48179,9 @@
 "titulo": "In Horror, Reborn",
 "url": "https://disfuneral-fr.bandcamp.com/album/in-horror-reborn"
 },
-"https://disgustingsistersband.bandcamp.com/album/skin-blisters": {},
+"https://disgustingsistersband.bandcamp.com/album/skin-blisters": {
+"_no_existe": "2026-12-28"
+},
 "https://dislocationdance.bandcamp.com/|Road to Happiness": {},
 "https://dismantled.bandcamp.com/album/endless": {
 "artista": "Dismantled",
@@ -48277,7 +48649,9 @@
 "titulo": "Doveland",
 "url": "https://djangodjango.bandcamp.com/album/doveland"
 },
-"https://djdancealone.bandcamp.com/album/acceptance": {},
+"https://djdancealone.bandcamp.com/album/acceptance": {
+"_no_existe": "2026-12-28"
+},
 "https://djelmoe.bandcamp.com/album/battle-zone": {
 "artista": "Elmoe",
 "etiquetas": [
@@ -48554,7 +48928,9 @@
 "titulo": "Future City",
 "url": "https://djsyn.bandcamp.com/album/future-city"
 },
-"https://djsyn.bandcamp.com/album/waiting-for-the-rain": {},
+"https://djsyn.bandcamp.com/album/waiting-for-the-rain": {
+"_no_existe": "2026-12-28"
+},
 "https://dkharrell.bandcamp.com/album/talkin-heavy": {
 "artista": "D.K. Harrell",
 "etiquetas": [
@@ -50323,7 +50699,9 @@
 "titulo": "Zonked ／／ FL-615",
 "url": "https://dmttapes.bandcamp.com/album/zonked-fl-615"
 },
-"https://dodie1.bandcamp.com/album/not-for-lack-of-trying": {},
+"https://dodie1.bandcamp.com/album/not-for-lack-of-trying": {
+"_no_existe": "2026-12-28"
+},
 "https://doepaoro.bandcamp.com/|Living Through Collapse": {
 "artista": "Doe Paoro",
 "etiquetas": [
@@ -50462,7 +50840,9 @@
 "titulo": "DATENIGHT",
 "url": "https://dokidokibeats.bandcamp.com/album/datenight"
 },
-"https://dollardreams.bandcamp.com/album/alive": {},
+"https://dollardreams.bandcamp.com/album/alive": {
+"_no_existe": "2026-12-28"
+},
 "https://dollarsignquib.bandcamp.com/album/erring-3": {
 "artista": "$quib",
 "etiquetas": [
@@ -50742,7 +51122,9 @@
 "titulo": "Welcome Home My Dearie",
 "url": "https://donaldwglindsay.bandcamp.com/album/welcome-home-my-dearie"
 },
-"https://donatodozzy.bandcamp.com/album/astro": {},
+"https://donatodozzy.bandcamp.com/album/astro": {
+"_no_existe": "2026-12-28"
+},
 "https://donbroco.bandcamp.com/album/nightmare-tripping": {
 "artista": "Don Broco",
 "etiquetas": [
@@ -50856,7 +51238,9 @@
 "titulo": "The Change Is Me",
 "url": "https://doodseskader.bandcamp.com/album/the-change-is-me"
 },
-"https://doodswensband.bandcamp.com/album/doodswens-2": {},
+"https://doodswensband.bandcamp.com/album/doodswens-2": {
+"_no_existe": "2026-12-28"
+},
 "https://doomcult1.bandcamp.com/|Sacrifice All Life": {
 "artista": "doomcult",
 "etiquetas": [
@@ -53645,7 +54029,9 @@
 "titulo": "Withering Tides",
 "url": "https://dyingvictimsproductions.bandcamp.com/album/withering-tides"
 },
-"https://dyingwishband.bandcamp.com/album/flesh-stays-together": {},
+"https://dyingwishband.bandcamp.com/album/flesh-stays-together": {
+"_no_existe": "2026-12-28"
+},
 "https://dylanearl.bandcamp.com/|Level-Headed Even Smile": {
 "artista": "Dylan Earl",
 "etiquetas": [
@@ -56432,7 +56818,20 @@
 "titulo": "Mysteriorum Libri Quinque",
 "url": "https://electronicdeathblackdogs.bandcamp.com/album/mysteriorum-libri-quinque"
 },
-"https://eleine.bandcamp.com/album/the-water-taste-of-blood": {},
+"https://eleine.bandcamp.com/album/the-water-taste-of-blood": {
+"artista": "ELEINE",
+"etiquetas": [
+"Metal",
+"heavy metal",
+"Landskrona"
+],
+"fecha": "04 Dec 2026 00:00:00 GMT",
+"pistas": 12,
+"portada": "https://f4.bcbits.com/img/a2764053890_10.jpg",
+"sello": "ELEINE",
+"titulo": "The Water Taste Of Blood",
+"url": "https://eleine.bandcamp.com/album/the-water-taste-of-blood"
+},
 "https://elektroguzzi.bandcamp.com/album/liquid-center": {
 "artista": "Elektro Guzzi",
 "etiquetas": [
@@ -57221,7 +57620,9 @@
 "titulo": "A Fatal Conceit",
 "url": "https://elysianvoid.bandcamp.com/album/a-fatal-conceit"
 },
-"https://elysonofficial.bandcamp.com/album/identity": {},
+"https://elysonofficial.bandcamp.com/album/identity": {
+"_no_existe": "2026-12-28"
+},
 "https://elyvilon.bandcamp.com/album/tales-from-the-path-vol-ii": {
 "artista": "Elyvilon",
 "etiquetas": [
@@ -60061,8 +60462,12 @@
 "titulo": "Shells",
 "url": "https://everonprog.bandcamp.com/album/shells"
 },
-"https://eversex.bandcamp.com/album/life-is-a-journey-to-find-you": {},
-"https://eversex.bandcamp.com/album/relinquished": {},
+"https://eversex.bandcamp.com/album/life-is-a-journey-to-find-you": {
+"_no_existe": "2026-12-28"
+},
+"https://eversex.bandcamp.com/album/relinquished": {
+"_no_existe": "2026-12-28"
+},
 "https://everythingdecays.bandcamp.com/album/requiem-ii-we-will-slaughter-the-lambs": {
 "artista": "Everything Decays",
 "etiquetas": [
@@ -61663,7 +62068,23 @@
 "titulo": "Nightmare",
 "url": "https://farbodbiglari.bandcamp.com/album/nightmare"
 },
-"https://farcaspian.bandcamp.com/album/autofiction": {},
+"https://farcaspian.bandcamp.com/album/autofiction": {
+"artista": "Far Caspian",
+"etiquetas": [
+"Alternative",
+"dream pop",
+"indie",
+"lo-fi bedroom",
+"lo-fi bedroom pop",
+"Leeds"
+],
+"fecha": "25 Jul 2025 00:00:00 GMT",
+"pistas": 11,
+"portada": "https://f4.bcbits.com/img/a1865018398_10.jpg",
+"sello": "Far Caspian",
+"titulo": "Autofiction",
+"url": "https://farcaspian.bandcamp.com/album/autofiction"
+},
 "https://farewellbeats.bandcamp.com/album/sessions-vol-1": {
 "artista": "farewell",
 "etiquetas": [
@@ -63277,9 +63698,57 @@
 "titulo": "Tolerance",
 "url": "https://fightmaster1.bandcamp.com/album/tolerance"
 },
-"https://fikarecordings.bandcamp.com/album/after-the-rain-strange-seeds": {},
-"https://fikarecordings.bandcamp.com/album/bring-on-the-apathy": {},
-"https://fikarecordings.bandcamp.com/album/looking-for-love": {},
+"https://fikarecordings.bandcamp.com/album/after-the-rain-strange-seeds": {
+"artista": "The Leaf Library",
+"etiquetas": [
+"Alternative",
+"Folk",
+"Indie",
+"Indiepop",
+"United Kingdom"
+],
+"fecha": "20 Mar 2026 00:00:00 GMT",
+"pistas": 9,
+"portada": "https://f4.bcbits.com/img/a3956166261_10.jpg",
+"sello": "Fika Recordings",
+"titulo": "After The Rain, Strange Seeds",
+"url": "https://fikarecordings.bandcamp.com/album/after-the-rain-strange-seeds"
+},
+"https://fikarecordings.bandcamp.com/album/bring-on-the-apathy": {
+"artista": "Adam Ross",
+"etiquetas": [
+"Alternative",
+"Folk",
+"Indie",
+"Indiepop",
+"United Kingdom"
+],
+"fecha": "15 May 2026 00:00:00 GMT",
+"pistas": 10,
+"portada": "https://f4.bcbits.com/img/a1145270712_10.jpg",
+"sello": "Fika Recordings",
+"titulo": "Bring On The Apathy",
+"url": "https://fikarecordings.bandcamp.com/album/bring-on-the-apathy"
+},
+"https://fikarecordings.bandcamp.com/album/looking-for-love": {
+"artista": "Arborist",
+"etiquetas": [
+"Alternative",
+"Americana",
+"Folk",
+"Indie",
+"Indiepop",
+"belfast",
+"northern ireland",
+"United Kingdom"
+],
+"fecha": "16 Oct 2026 00:00:00 GMT",
+"pistas": 11,
+"portada": "https://f4.bcbits.com/img/a0880804745_10.jpg",
+"sello": "Fika Recordings",
+"titulo": "Looking For Love",
+"url": "https://fikarecordings.bandcamp.com/album/looking-for-love"
+},
 "https://filiinigrantiuminfernalium.bandcamp.com/album/p-rfida-contrac-o-do-a-o": {
 "artista": "Filii Nigrantium Infernalium",
 "etiquetas": [
@@ -63739,7 +64208,23 @@
 "titulo": "Memories of Fire",
 "url": "https://firemagic.bandcamp.com/album/memories-of-fire-2"
 },
-"https://firesinthedistance.bandcamp.com/album/circadian-promise": {},
+"https://firesinthedistance.bandcamp.com/album/circadian-promise": {
+"artista": "Fires in the Distance",
+"etiquetas": [
+"Death Metal",
+"Doom Metal",
+"Heavy Metal",
+"Metal",
+"melodic death metal",
+"Connecticut"
+],
+"fecha": "12 Jun 2026 00:00:00 GMT",
+"pistas": 6,
+"portada": "https://f4.bcbits.com/img/a0317507940_10.jpg",
+"sello": "Fires in the Distance",
+"titulo": "Circadian Promise",
+"url": "https://firesinthedistance.bandcamp.com/album/circadian-promise"
+},
 "https://firestations.bandcamp.com/album/international-dust": {
 "artista": "firestations",
 "etiquetas": [
@@ -64591,7 +65076,9 @@
 "titulo": "Cosmos",
 "url": "https://flordeloto.bandcamp.com/album/cosmos"
 },
-"https://floridarains.bandcamp.com/album/--2": {},
+"https://floridarains.bandcamp.com/album/--2": {
+"_no_existe": "2026-12-28"
+},
 "https://floridarains.bandcamp.com/album/executive-views": {
 "artista": "midnight première & Florida Rains",
 "etiquetas": [
@@ -64644,7 +65131,9 @@
 "titulo": "Holiday Countdown: Volume III",
 "url": "https://floridarains.bandcamp.com/album/holiday-countdown-volume-iii"
 },
-"https://floridarains.bandcamp.com/album/mooncity": {},
+"https://floridarains.bandcamp.com/album/mooncity": {
+"_no_existe": "2026-12-28"
+},
 "https://floridarains.bandcamp.com/album/shelter-in-place": {
 "artista": "Florida Rains & 2000MC",
 "etiquetas": [
@@ -64695,7 +65184,9 @@
 "titulo": "Tampa ⇄ Clearwater",
 "url": "https://floridarains.bandcamp.com/album/tampa-clearwater"
 },
-"https://floridarains.bandcamp.com/album/the-florida-aquarium": {},
+"https://floridarains.bandcamp.com/album/the-florida-aquarium": {
+"_no_existe": "2026-12-28"
+},
 "https://florist.bandcamp.com/album/jellywish": {
 "artista": "Florist",
 "etiquetas": [
@@ -65342,7 +65833,9 @@
 "titulo": "Plunge",
 "url": "https://flurflur.bandcamp.com/album/plunge"
 },
-"https://flutteringdragon.bandcamp.com/album/nimh-nine-years-of-decadence": {},
+"https://flutteringdragon.bandcamp.com/album/nimh-nine-years-of-decadence": {
+"_no_existe": "2026-12-28"
+},
 "https://flutteringdragon.bandcamp.com/album/nimh-onasander-unveiled-lights": {
 "artista": "Fluttering Dragon Records",
 "etiquetas": [
@@ -66821,7 +67314,9 @@
 "titulo": "Northlands",
 "url": "https://fracturedfortress.bandcamp.com/album/northlands"
 },
-"https://fragileangers.bandcamp.com/album/big-big-smile": {},
+"https://fragileangers.bandcamp.com/album/big-big-smile": {
+"_no_existe": "2026-12-28"
+},
 "https://fragment2023.bandcamp.com/album/nothing-will-ever-be-the-same-2016": {
 "artista": "fragment.",
 "etiquetas": [
@@ -67354,7 +67849,9 @@
 "url": "https://freedomtospend.bandcamp.com/album/ways-away"
 },
 "https://freehumanzoo1.bandcamp.com/|Live in Paris": {},
-"https://freekg.bandcamp.com/album/le-regne-la-puissance-et-la-gloire": {},
+"https://freekg.bandcamp.com/album/le-regne-la-puissance-et-la-gloire": {
+"_no_existe": "2026-12-28"
+},
 "https://freerange.bandcamp.com/album/lost-found": {
 "artista": "Free Range",
 "etiquetas": [
@@ -69800,7 +70297,9 @@
 "titulo": "REDSTAR WU & THE WORLDWIDE SCOURGE",
 "url": "https://genesisowusu.bandcamp.com/album/redstar-wu-the-worldwide-scourge"
 },
-"https://genetictrance.bandcamp.com/album/sf-karaoke-box-gaijikore-hit-parade-1": {},
+"https://genetictrance.bandcamp.com/album/sf-karaoke-box-gaijikore-hit-parade-1": {
+"_no_existe": "2026-12-28"
+},
 "https://genghistron.bandcamp.com/album/signal-fire": {
 "artista": "Genghis Tron",
 "etiquetas": [
@@ -72529,7 +73028,26 @@
 "titulo": "\"Spike\"",
 "url": "https://gobnation.bandcamp.com/album/spike"
 },
-"https://god-is-an-astronaut.bandcamp.com/album/live-hellfest": {},
+"https://god-is-an-astronaut.bandcamp.com/album/live-hellfest": {
+"artista": "GOD IS AN ASTRONAUT",
+"etiquetas": [
+"Ambient",
+"Electronic",
+"Rock",
+"ambient",
+"atmospheric",
+"doom",
+"post-rock",
+"space rock",
+"Glen Of The Downs"
+],
+"fecha": "10 Jul 2026 00:00:00 GMT",
+"pistas": 6,
+"portada": "https://f4.bcbits.com/img/a2140858644_10.jpg",
+"sello": "GOD IS AN ASTRONAUT",
+"titulo": "Live @ Hellfest",
+"url": "https://god-is-an-astronaut.bandcamp.com/album/live-hellfest"
+},
 "https://godalone.bandcamp.com/album/the-beep-test": {
 "artista": "God Alone.",
 "etiquetas": [
@@ -72688,7 +73206,9 @@
 "titulo": "Genesis Stigmata",
 "url": "https://godspaineternal.bandcamp.com/album/genesis-stigmata-3"
 },
-"https://godspeedi.bandcamp.com/album/emerald-nights": {},
+"https://godspeedi.bandcamp.com/album/emerald-nights": {
+"_no_existe": "2026-12-28"
+},
 "https://godspeedsound.bandcamp.com/album/--24": {
 "artista": "GODSPEED 音",
 "etiquetas": [
@@ -72906,7 +73426,9 @@
 "titulo": "Projections",
 "url": "https://godthrymmdoom.bandcamp.com/album/projections"
 },
-"https://godunknownrecords.bandcamp.com/album/god-unknown-mystery-vinyl-box": {},
+"https://godunknownrecords.bandcamp.com/album/god-unknown-mystery-vinyl-box": {
+"_no_existe": "2026-12-28"
+},
 "https://godzillawastoodrunktodestroytokyo.bandcamp.com/album/sideral-voivod": {
 "artista": "Godzilla was too drunk to destroy Tokyo",
 "etiquetas": [
@@ -73409,7 +73931,9 @@
 "titulo": "The Most Negative Day Of The Year",
 "url": "https://goodtigerofficial.bandcamp.com/album/the-most-negative-day-of-the-year"
 },
-"https://goontangclan.bandcamp.com/album/reciprocity": {},
+"https://goontangclan.bandcamp.com/album/reciprocity": {
+"_no_existe": "2026-12-28"
+},
 "https://gooon.bandcamp.com/album/dream-3": {
 "artista": "GOON [Garden of Our Neighbor]",
 "etiquetas": [
@@ -73558,7 +74082,20 @@
 "titulo": "Turmoil",
 "url": "https://gorgatron.bandcamp.com/album/turmoil"
 },
-"https://gorge-in.bandcamp.com/album/a-perfect-sky": {},
+"https://gorge-in.bandcamp.com/album/a-perfect-sky": {
+"artista": "Various Gorge Bootists",
+"etiquetas": [
+"Experimental",
+"gorge",
+"Japan"
+],
+"fecha": "10 Feb 2026 00:00:00 GMT",
+"pistas": 22,
+"portada": "https://f4.bcbits.com/img/a2246155923_10.jpg",
+"sello": "GORGE.IN",
+"titulo": "晴れの日/A Perfect Sky",
+"url": "https://gorge-in.bandcamp.com/album/a-perfect-sky"
+},
 "https://gorgeouslights.bandcamp.com/album/--20": {
 "artista": "SkyTwoHigh",
 "etiquetas": [
@@ -75444,10 +75981,18 @@
 "titulo": "Five Prayers",
 "url": "https://guidrybassoon.bandcamp.com/album/five-prayers"
 },
-"https://guildarchive.bandcamp.com/album/gaul": {},
-"https://guildarchive.bandcamp.com/album/grace-humility": {},
-"https://guildarchive.bandcamp.com/album/the-red-march-tapes-vol-i": {},
-"https://guildmerchant.bandcamp.com/album/--8": {},
+"https://guildarchive.bandcamp.com/album/gaul": {
+"_no_existe": "2026-12-28"
+},
+"https://guildarchive.bandcamp.com/album/grace-humility": {
+"_no_existe": "2026-12-28"
+},
+"https://guildarchive.bandcamp.com/album/the-red-march-tapes-vol-i": {
+"_no_existe": "2026-12-28"
+},
+"https://guildmerchant.bandcamp.com/album/--8": {
+"_no_existe": "2026-12-28"
+},
 "https://guiltless.bandcamp.com/album/teeth-to-sky": {
 "artista": "Guiltless",
 "etiquetas": [
@@ -76920,7 +77465,24 @@
 "titulo": "A Moonrise Was the Second Coming",
 "url": "https://hammock.bandcamp.com/album/a-moonrise-was-the-second-coming"
 },
-"https://hammock.bandcamp.com/album/nevertheless": {},
+"https://hammock.bandcamp.com/album/nevertheless": {
+"artista": "Hammock",
+"etiquetas": [
+"Ambient",
+"atmospheric",
+"electronic",
+"modern classical",
+"post-rock",
+"soundscape",
+"Nashville"
+],
+"fecha": "11 Jul 2025 00:00:00 GMT",
+"pistas": 11,
+"portada": "https://f4.bcbits.com/img/a3428090171_10.jpg",
+"sello": "Hammock",
+"titulo": "Nevertheless",
+"url": "https://hammock.bandcamp.com/album/nevertheless"
+},
 "https://hammokband.bandcamp.com/album/when-does-this-place-become-our-scene": {
 "artista": "Hammok",
 "etiquetas": [
@@ -83207,7 +83769,9 @@
 "titulo": "So Far",
 "url": "https://honeysmugglers.bandcamp.com/album/so-far"
 },
-"https://honningbarnaband.bandcamp.com/album/soft-spot": {},
+"https://honningbarnaband.bandcamp.com/album/soft-spot": {
+"_no_existe": "2026-12-28"
+},
 "https://honshuwolves.bandcamp.com/album/b-b-brave": {
 "artista": "Honshu Wolves",
 "etiquetas": [
@@ -83814,7 +84378,9 @@
 "titulo": "Restless Idealist (2025)",
 "url": "https://houseabovethesun.bandcamp.com/album/restless-idealist-2025"
 },
-"https://houseofall.bandcamp.com/album/house-of-all-souls": {},
+"https://houseofall.bandcamp.com/album/house-of-all-souls": {
+"_no_existe": "2026-12-28"
+},
 "https://houseofharm.bandcamp.com/|Away Above": {},
 "https://hovvdy.bandcamp.com/album/big-world": {
 "artista": "Hovvdy",
@@ -84601,7 +85167,23 @@
 "titulo": "Seeking Darkness",
 "url": "https://huremic.bandcamp.com/album/seeking-darkness"
 },
-"https://hurry.bandcamp.com/album/zoned-out": {},
+"https://hurry.bandcamp.com/album/zoned-out": {
+"artista": "Hurry",
+"etiquetas": [
+"Alternative",
+"indie",
+"pop",
+"power pop",
+"rock",
+"Philadelphia"
+],
+"fecha": "10 Jul 2026 00:00:00 GMT",
+"pistas": 10,
+"portada": "https://f4.bcbits.com/img/a3125907235_10.jpg",
+"sello": "Hurry",
+"titulo": "Zoned Out",
+"url": "https://hurry.bandcamp.com/album/zoned-out"
+},
 "https://hushbisyo.bandcamp.com/album/roman-ruins": {
 "artista": "Hush Bisyo",
 "etiquetas": [
@@ -85035,7 +85617,26 @@
 "titulo": "Hyldon JID023",
 "url": "https://hyldon.bandcamp.com/album/hyldon-jid023"
 },
-"https://hypaethralrecords.bandcamp.com/album/enter-the-woodland-realm": {},
+"https://hypaethralrecords.bandcamp.com/album/enter-the-woodland-realm": {
+"artista": "Eveale",
+"etiquetas": [
+"Atmospheric Black Metal",
+"Black Metal",
+"Cascadian Black Metal",
+"Doom",
+"Melodic Black Metal",
+"Metal",
+"Sludge Metal",
+"second wave black metal",
+"Toronto"
+],
+"fecha": "01 May 2026 00:00:00 GMT",
+"pistas": 9,
+"portada": "https://f4.bcbits.com/img/a0858079839_10.jpg",
+"sello": "Hypaethral Records",
+"titulo": "Enter the Woodland Realm",
+"url": "https://hypaethralrecords.bandcamp.com/album/enter-the-woodland-realm"
+},
 "https://hypaethralrecords.bandcamp.com/album/incendiary-sanctum": {
 "artista": "A Flock Named Murder",
 "etiquetas": [
@@ -85059,7 +85660,31 @@
 "titulo": "Incendiary Sanctum",
 "url": "https://hypaethralrecords.bandcamp.com/album/incendiary-sanctum"
 },
-"https://hypaethralrecords.bandcamp.com/album/the-darkness-the-dread-the-suffering": {},
+"https://hypaethralrecords.bandcamp.com/album/the-darkness-the-dread-the-suffering": {
+"artista": "Spread the Disease",
+"etiquetas": [
+"Black Metal",
+"Blackened Death Metal",
+"Blackened Deathcore",
+"Blackened Grindcore",
+"Death Metal",
+"Deathcore",
+"Doom",
+"Metal",
+"Metalcore",
+"Sludge Metal",
+"blackend hardcore",
+"blackened metalcore",
+"grindcore",
+"Toronto"
+],
+"fecha": "10 Jul 2026 00:00:00 GMT",
+"pistas": 8,
+"portada": "https://f4.bcbits.com/img/a3303118789_10.jpg",
+"sello": "Hypaethral Records",
+"titulo": "The Darkness. The Dread. The Suffering.",
+"url": "https://hypaethralrecords.bandcamp.com/album/the-darkness-the-dread-the-suffering"
+},
 "https://hypaethralrecords.bandcamp.com/album/the-sinking-isle": {
 "artista": "Oromet",
 "etiquetas": [
@@ -85084,7 +85709,25 @@
 "titulo": "The Sinking Isle",
 "url": "https://hypaethralrecords.bandcamp.com/album/the-sinking-isle"
 },
-"https://hypaethralrecords.bandcamp.com/album/yun": {},
+"https://hypaethralrecords.bandcamp.com/album/yun": {
+"artista": "Pyres",
+"etiquetas": [
+"Black Metal",
+"Doom",
+"Metal",
+"Sludge Metal",
+"progressive metal",
+"sludge",
+"stoner metal",
+"Toronto"
+],
+"fecha": "07 Mar 2025 00:00:00 GMT",
+"pistas": 7,
+"portada": "https://f4.bcbits.com/img/a0740976815_10.jpg",
+"sello": "Hypaethral Records",
+"titulo": "YUN",
+"url": "https://hypaethralrecords.bandcamp.com/album/yun"
+},
 "https://hypergal.bandcamp.com/album/our-hyper": {
 "artista": "HYPER GAL",
 "etiquetas": [
@@ -85939,9 +86582,15 @@
 "titulo": "THE FOURTH HORSEMAN",
 "url": "https://iamtrevor.bandcamp.com/album/the-fourth-horseman"
 },
-"https://iamtrevor.bandcamp.com/album/untitled-mixtape": {},
-"https://iamtrevor.bandcamp.com/album/you-are-my-universe": {},
-"https://iamtrevor.bandcamp.com/album/you-are-my-universe-ii": {},
+"https://iamtrevor.bandcamp.com/album/untitled-mixtape": {
+"_no_existe": "2026-12-28"
+},
+"https://iamtrevor.bandcamp.com/album/you-are-my-universe": {
+"_no_existe": "2026-12-28"
+},
+"https://iamtrevor.bandcamp.com/album/you-are-my-universe-ii": {
+"_no_existe": "2026-12-28"
+},
 "https://iamtrevor.bandcamp.com/|Oneirology": {},
 "https://iamtrevor.bandcamp.com/|Someday, When I No Longer Walk This Earth": {},
 "https://iamtrevor.bandcamp.com/|Songs For The Spa": {},
@@ -87124,7 +87773,23 @@
 "titulo": "Hell Is Right In Front of Us",
 "url": "https://immortaldisfigurement.bandcamp.com/album/hell-is-right-in-front-of-us"
 },
-"https://immortalfrostproductions1.bandcamp.com/album/circle-of-the-moon": {},
+"https://immortalfrostproductions1.bandcamp.com/album/circle-of-the-moon": {
+"artista": "Bloedmaan",
+"etiquetas": [
+"Black Metal",
+"Melodic Black Metal",
+"Metal",
+"Old School Black Metal",
+"vampyric black metal",
+"Belgium"
+],
+"fecha": "30 Oct 2026 00:00:00 GMT",
+"pistas": 8,
+"portada": "https://f4.bcbits.com/img/a3682150863_10.jpg",
+"sello": "Immortal Frost Productions",
+"titulo": "Circle of the Moon",
+"url": "https://immortalfrostproductions1.bandcamp.com/album/circle-of-the-moon"
+},
 "https://imogenclark.bandcamp.com/album/choking-on-fuel": {
 "artista": "Imogen Clark",
 "etiquetas": [
@@ -88476,8 +89141,12 @@
 "titulo": "Pain Effulgence",
 "url": "https://innumerableforms.bandcamp.com/album/pain-effulgence"
 },
-"https://input-error.bandcamp.com/album/annihilation-devices": {},
-"https://input-error.bandcamp.com/album/annihilation-devices-part-2": {},
+"https://input-error.bandcamp.com/album/annihilation-devices": {
+"_no_existe": "2026-12-28"
+},
+"https://input-error.bandcamp.com/album/annihilation-devices-part-2": {
+"_no_existe": "2026-12-28"
+},
 "https://inruins13.bandcamp.com/album/we-are-all-to-perish": {
 "artista": "In Ruins",
 "etiquetas": [
@@ -88966,7 +89635,9 @@
 "titulo": "Zero-Sum Equation",
 "url": "https://interfaceny.bandcamp.com/album/zero-sum-equation"
 },
-"https://interloperecords.bandcamp.com/album/lp-3": {},
+"https://interloperecords.bandcamp.com/album/lp-3": {
+"_no_existe": "2026-12-28"
+},
 "https://international-karate.bandcamp.com/album/lifetime-as-a-beginner-4": {
 "artista": "International Karate",
 "etiquetas": [
@@ -89080,9 +89751,15 @@
 "titulo": "A Crack in Everything",
 "url": "https://inthecompanyofserpentsdoom.bandcamp.com/album/a-crack-in-everything"
 },
-"https://inthemeantime3.bandcamp.com/album/black-crown": {},
-"https://inthemeantime3.bandcamp.com/album/black-tears-vol-2": {},
-"https://inthemeantime3.bandcamp.com/album/bleakness-gothic-doom-metal": {},
+"https://inthemeantime3.bandcamp.com/album/black-crown": {
+"_no_existe": "2026-12-28"
+},
+"https://inthemeantime3.bandcamp.com/album/black-tears-vol-2": {
+"_no_existe": "2026-12-28"
+},
+"https://inthemeantime3.bandcamp.com/album/bleakness-gothic-doom-metal": {
+"_no_existe": "2026-12-28"
+},
 "https://inthepinesmusic.bandcamp.com/album/sunbeam-dream": {
 "artista": "In The Pines",
 "etiquetas": [
@@ -92523,8 +93200,12 @@
 "titulo": "Slow Magic, 1977-1978",
 "url": "https://jeffbridges.bandcamp.com/album/slow-magic-1977-1978"
 },
-"https://jeffburgess.bandcamp.com/album/catboy-breakfast": {},
-"https://jeffburgess.bandcamp.com/album/the-moo-d": {},
+"https://jeffburgess.bandcamp.com/album/catboy-breakfast": {
+"_no_existe": "2026-12-28"
+},
+"https://jeffburgess.bandcamp.com/album/the-moo-d": {
+"_no_existe": "2026-12-28"
+},
 "https://jeffreyalexander.bandcamp.com/album/synchronous-orbit": {
 "artista": "Jeffrey Alexander + The Heavy Lidders",
 "etiquetas": [
@@ -94294,7 +94975,9 @@
 "titulo": "CHIME OBLIVION",
 "url": "https://johndwyer.bandcamp.com/album/chime-oblivion"
 },
-"https://johnfckingmichel.bandcamp.com/album/egotrip": {},
+"https://johnfckingmichel.bandcamp.com/album/egotrip": {
+"_no_existe": "2026-12-28"
+},
 "https://johnfoxx.bandcamp.com/|Wherever You Are": {
 "artista": "John Foxx",
 "etiquetas": [
@@ -94687,7 +95370,9 @@
 "titulo": "Imposter Syndrome",
 "url": "https://johnwilkinson1.bandcamp.com/album/imposter-syndrome"
 },
-"https://jojimusic.bandcamp.com/album/piss-in-the-wind": {},
+"https://jojimusic.bandcamp.com/album/piss-in-the-wind": {
+"_no_existe": "2026-12-28"
+},
 "https://jojohnson.bandcamp.com/album/flow-and-fracture-meds101": {
 "artista": "Jo Johnson",
 "etiquetas": [
@@ -95751,7 +96436,9 @@
 "titulo": "TELL",
 "url": "https://jtr1pp.bandcamp.com/album/tell"
 },
-"https://jttheplasticgardenband.bandcamp.com/album/creek-smoke-confessional": {},
+"https://jttheplasticgardenband.bandcamp.com/album/creek-smoke-confessional": {
+"_no_existe": "2026-12-28"
+},
 "https://juanamolina.bandcamp.com/album/doga": {
 "artista": "Juana Molina",
 "etiquetas": [
@@ -96026,7 +96713,9 @@
 "titulo": "Anthology Vol. 2",
 "url": "https://juliantaylor.bandcamp.com/album/anthology-vol-2"
 },
-"https://juliawolf.bandcamp.com/album/pressure": {},
+"https://juliawolf.bandcamp.com/album/pressure": {
+"_no_existe": "2026-12-28"
+},
 "https://julienbaker.bandcamp.com/album/this-world-or-the-next": {
 "artista": "Julien Baker",
 "etiquetas": [
@@ -97407,7 +98096,9 @@
 "titulo": "Diamond morning",
 "url": "https://karmanjakah.bandcamp.com/album/diamond-morning"
 },
-"https://karrahbooo.bandcamp.com/album/not-da-2": {},
+"https://karrahbooo.bandcamp.com/album/not-da-2": {
+"_no_existe": "2026-12-28"
+},
 "https://karriem-riggins.bandcamp.com/album/the-pleasure-is-yours": {
 "artista": "GENA",
 "etiquetas": [
@@ -98088,7 +98779,9 @@
 "titulo": "Scalping Gods For Their Neglect",
 "url": "https://kavarimusic.bandcamp.com/album/scalping-gods-for-their-neglect"
 },
-"https://kavarimusic.bandcamp.com/album/unreleased-archive-2018-2021": {},
+"https://kavarimusic.bandcamp.com/album/unreleased-archive-2018-2021": {
+"_no_existe": "2026-12-28"
+},
 "https://kavustorabi.bandcamp.com/album/october-by-name": {
 "artista": "Kavus Torabi",
 "etiquetas": [
@@ -100013,7 +100706,9 @@
 "titulo": "Blowin' Up",
 "url": "https://kiwijr.bandcamp.com/album/blowin-up"
 },
-"https://kkaydes.bandcamp.com/album/could-never-forget": {},
+"https://kkaydes.bandcamp.com/album/could-never-forget": {
+"_no_existe": "2026-12-28"
+},
 "https://klamp.bandcamp.com/|TOTAAL TECHNIEK": {
 "artista": "KLAMP",
 "etiquetas": [
@@ -100951,7 +101646,9 @@
 "titulo": "Sic Semper Tyrannis",
 "url": "https://kommissionz80.bandcamp.com/album/sic-semper-tyrannis"
 },
-"https://konah.bandcamp.com/album/butterfly-wings": {},
+"https://konah.bandcamp.com/album/butterfly-wings": {
+"_no_existe": "2026-12-28"
+},
 "https://kongh.bandcamp.com/album/dissolved-in-time": {
 "artista": "Kongh",
 "etiquetas": [
@@ -101325,7 +102022,9 @@
 "titulo": "Scour Order",
 "url": "https://krallice.bandcamp.com/album/scour-order"
 },
-"https://kramer.bandcamp.com/album/and-the-crimson-moon-whispers-goodbye": {},
+"https://kramer.bandcamp.com/album/and-the-crimson-moon-whispers-goodbye": {
+"_no_existe": "2026-12-28"
+},
 "https://kratzen.bandcamp.com/album/iii": {
 "artista": "Kratzen",
 "etiquetas": [
@@ -101473,7 +102172,9 @@
 "titulo": "Ａｍ Ｅｎｄｅ Ｔｅｘｔ",
 "url": "https://kratzwerk.bandcamp.com/album/--140"
 },
-"https://kratzwerk.bandcamp.com/album/breakfasst-weathher-neews": {},
+"https://kratzwerk.bandcamp.com/album/breakfasst-weathher-neews": {
+"_no_existe": "2026-12-28"
+},
 "https://kreator.bandcamp.com/album/krushers-of-the-world": {
 "artista": "Kreator",
 "etiquetas": [
@@ -102277,8 +102978,12 @@
 "titulo": "FKA raúl",
 "url": "https://kyrieseiko.bandcamp.com/album/fka-ra-l"
 },
-"https://kyrieseiko.bandcamp.com/album/futura-disk": {},
-"https://kyrieseiko.bandcamp.com/album/l-artiste": {},
+"https://kyrieseiko.bandcamp.com/album/futura-disk": {
+"_no_existe": "2026-12-28"
+},
+"https://kyrieseiko.bandcamp.com/album/l-artiste": {
+"_no_existe": "2026-12-28"
+},
 "https://kyrieseiko.bandcamp.com/album/mirrorbreaker": {
 "artista": "KYRIE SEIKO",
 "etiquetas": [
@@ -103594,7 +104299,9 @@
 "titulo": "Marine Life",
 "url": "https://largetheband.bandcamp.com/album/marine-life"
 },
-"https://larkinpoeband.bandcamp.com/album/bloom": {},
+"https://larkinpoeband.bandcamp.com/album/bloom": {
+"_no_existe": "2026-12-28"
+},
 "https://larouxuk.bandcamp.com/|Old Flames": {},
 "https://larsfredrikfroislie.bandcamp.com/|Gamle mester": {
 "artista": "Lars Fredrik Frøislie",
@@ -104489,8 +105196,12 @@
 "url": "https://laviniablackwall.bandcamp.com/album/the-making"
 },
 "https://lawfulchaotic.bandcamp.com/album/--2": {},
-"https://lawfulchaotic.bandcamp.com/album/the-courage-tapes-vol-2": {},
-"https://lawfulchaotic.bandcamp.com/album/the-courage-tapes-vol-3": {},
+"https://lawfulchaotic.bandcamp.com/album/the-courage-tapes-vol-2": {
+"_no_existe": "2026-12-28"
+},
+"https://lawfulchaotic.bandcamp.com/album/the-courage-tapes-vol-3": {
+"_no_existe": "2026-12-28"
+},
 "https://lawitches.bandcamp.com/album/doggod": {
 "artista": "L.A. WITCH",
 "etiquetas": [
@@ -106331,7 +107042,9 @@
 "titulo": "La Belleza",
 "url": "https://lidopimienta.bandcamp.com/album/la-belleza"
 },
-"https://lievenmartens.bandcamp.com/album/archipelago-of-shadows-2": {},
+"https://lievenmartens.bandcamp.com/album/archipelago-of-shadows-2": {
+"_no_existe": "2026-12-28"
+},
 "https://life9.bandcamp.com/album/drifting-in-the-moonlight-it-became-even-louder-than-before": {
 "artista": "life",
 "etiquetas": [
@@ -107601,7 +108314,9 @@
 "titulo": "Farlands",
 "url": "https://littleslaughter.bandcamp.com/album/farlands-2"
 },
-"https://littleslaughter.bandcamp.com/album/year-zero-countdown-to-the-end": {},
+"https://littleslaughter.bandcamp.com/album/year-zero-countdown-to-the-end": {
+"_no_existe": "2026-12-28"
+},
 "https://liveatrobertjohnson.bandcamp.com/album/never-look-back": {
 "artista": "James Din A4",
 "etiquetas": [
@@ -108891,7 +109606,9 @@
 "titulo": "Los Palms",
 "url": "https://lospalms.bandcamp.com/album/los-palms-3"
 },
-"https://losretros.bandcamp.com/album/odisea": {},
+"https://losretros.bandcamp.com/album/odisea": {
+"_no_existe": "2026-12-28"
+},
 "https://losstraitjackets.bandcamp.com/album/somos-los-straitjackets": {
 "artista": "Los Straitjackets",
 "etiquetas": [
@@ -109407,10 +110124,18 @@
 "titulo": "Everything You Ever Wanted",
 "url": "https://lovewell.bandcamp.com/album/everything-you-ever-wanted"
 },
-"https://low-cost-programming.bandcamp.com/album/low-cost-programming": {},
-"https://low-cost-programming.bandcamp.com/album/night-ride": {},
-"https://low-cost-programming.bandcamp.com/album/no-signal": {},
-"https://low-cost-programming.bandcamp.com/album/tracking-failed": {},
+"https://low-cost-programming.bandcamp.com/album/low-cost-programming": {
+"_no_existe": "2026-12-28"
+},
+"https://low-cost-programming.bandcamp.com/album/night-ride": {
+"_no_existe": "2026-12-28"
+},
+"https://low-cost-programming.bandcamp.com/album/no-signal": {
+"_no_existe": "2026-12-28"
+},
+"https://low-cost-programming.bandcamp.com/album/tracking-failed": {
+"_no_existe": "2026-12-28"
+},
 "https://lowave.bandcamp.com/album/lowave": {
 "artista": "Lowave",
 "etiquetas": [
@@ -110218,7 +110943,9 @@
 "titulo": "Einsemda",
 "url": "https://lumsk.bandcamp.com/album/einsemda"
 },
-"https://lunakillsband.bandcamp.com/album/deathmatch": {},
+"https://lunakillsband.bandcamp.com/album/deathmatch": {
+"_no_existe": "2026-12-28"
+},
 "https://lunali.bandcamp.com/album/when-a-thought-grows-wings-reimagined": {
 "artista": "Luna Li",
 "etiquetas": [
@@ -111924,7 +112651,9 @@
 "titulo": "Hello Abyss",
 "url": "https://majestic12.bandcamp.com/album/hello-abyss"
 },
-"https://majestica1.bandcamp.com/album/rise-from-ruin": {},
+"https://majestica1.bandcamp.com/album/rise-from-ruin": {
+"_no_existe": "2026-12-28"
+},
 "https://majoranticlimax.bandcamp.com/album/archenfield": {
 "artista": "U",
 "etiquetas": [
@@ -111958,7 +112687,9 @@
 "titulo": "Valesa – Chapter II: Viva the Apocalypse!",
 "url": "https://majorparkinson.bandcamp.com/album/valesa-chapter-ii-viva-the-apocalypse"
 },
-"https://make-me-happy.bandcamp.com/album/yellow-red-my-little-words": {},
+"https://make-me-happy.bandcamp.com/album/yellow-red-my-little-words": {
+"_no_existe": "2026-12-28"
+},
 "https://makinout.bandcamp.com/album/living-in-a-glass-house": {
 "artista": "Makin' Out",
 "etiquetas": [
@@ -113857,7 +114588,9 @@
 "titulo": "Melting Pillars of Snow",
 "url": "https://mariawhorn.bandcamp.com/album/melting-pillars-of-snow"
 },
-"https://mariazo.bandcamp.com/album/never-enough": {},
+"https://mariazo.bandcamp.com/album/never-enough": {
+"_no_existe": "2026-12-28"
+},
 "https://mariboustate.bandcamp.com/album/hallucinating-love": {
 "artista": "Maribou State",
 "etiquetas": [
@@ -114488,7 +115221,9 @@
 "titulo": "Malevolent",
 "url": "https://martyrium2.bandcamp.com/album/malevolent"
 },
-"https://marujamusic.bandcamp.com/album/pain-to-power": {},
+"https://marujamusic.bandcamp.com/album/pain-to-power": {
+"_no_existe": "2026-12-28"
+},
 "https://marujaofficial.bandcamp.com/|The Holy Inadequate": {},
 "https://marvin-tate.bandcamp.com/album/controlled-burn": {
 "artista": "Marvin Tate",
@@ -116139,7 +116874,9 @@
 "titulo": "Nervous System",
 "url": "https://mechamaiko.bandcamp.com/album/nervous-system"
 },
-"https://mechanicalghost.bandcamp.com/album/hot-lead-gospels": {},
+"https://mechanicalghost.bandcamp.com/album/hot-lead-gospels": {
+"_no_existe": "2026-12-28"
+},
 "https://mechatok.bandcamp.com/album/wide-awake": {
 "artista": "Mechatok",
 "etiquetas": [
@@ -116744,7 +117481,29 @@
 "titulo": "Pathways",
 "url": "https://meltt.bandcamp.com/album/pathways"
 },
-"https://melvin-gibbs.bandcamp.com/album/amasia-anamibia-sessions-2": {},
+"https://melvin-gibbs.bandcamp.com/album/amasia-anamibia-sessions-2": {
+"artista": "Melvin Gibbs",
+"etiquetas": [
+"Experimental",
+"Jazz",
+"alternative hip-hop",
+"avant-garde",
+"collage",
+"fusion",
+"instrumental",
+"jazz fusion",
+"modern composition",
+"progressive electronics",
+"sound art",
+"Brooklyn"
+],
+"fecha": "14 Oct 2025 00:00:00 GMT",
+"pistas": 6,
+"portada": "https://f4.bcbits.com/img/a2536107809_10.jpg",
+"sello": "Melvin Gibbs",
+"titulo": "Amasia: Anamibia Sessions 2",
+"url": "https://melvin-gibbs.bandcamp.com/album/amasia-anamibia-sessions-2"
+},
 "https://melvinsofficial.bandcamp.com/album/savage-imperial-death-march": {
 "artista": "Melvins, Napalm Death",
 "etiquetas": [
@@ -117082,7 +117841,9 @@
 "titulo": "‧₊˚ .:*・☁︎˚˙⊹⁺. genom drömmar och regn ☂‧₊˚♪ 𝄞 夢₊˚⊹୭",
 "url": "https://memorykeeper7.bandcamp.com/album/genom-dr-mmar-och-regn"
 },
-"https://memorykeeper7.bandcamp.com/album/solen-skiner": {},
+"https://memorykeeper7.bandcamp.com/album/solen-skiner": {
+"_no_existe": "2026-12-28"
+},
 "https://memorykeeper7.bandcamp.com/album/t-o-b-e-l-i-e-v-e-i-n-m-y-p-a-i-n": {
 "artista": "memorykeeper7",
 "etiquetas": [
@@ -117233,7 +117994,24 @@
 "titulo": "Echoes of a Forlorn Land (24-bit HD audio)",
 "url": "https://mentalcruelty.bandcamp.com/album/echoes-of-a-forlorn-land-24-bit-hd-audio"
 },
-"https://mentalgroove.bandcamp.com/album/maps": {},
+"https://mentalgroove.bandcamp.com/album/maps": {
+"artista": "Sonic Boom & SINNER DC",
+"etiquetas": [
+"Electronic",
+"ambient",
+"experimental",
+"house",
+"rave",
+"techno",
+"Switzerland"
+],
+"fecha": "07 Feb 2025 00:00:00 GMT",
+"pistas": 6,
+"portada": "https://f4.bcbits.com/img/a2953726425_10.jpg",
+"sello": "Mental Groove Records / Musique Pour La Danse",
+"titulo": "MAPS",
+"url": "https://mentalgroove.bandcamp.com/album/maps"
+},
 "https://meredithmoon.bandcamp.com/|From Here to the Sea": {
 "artista": "Meredith Moon",
 "etiquetas": [
@@ -118624,7 +119402,9 @@
 "titulo": "Not That Far Away",
 "url": "https://midheaventheband.bandcamp.com/album/not-that-far-away"
 },
-"https://midibunny.bandcamp.com/album/hell-and-back": {},
+"https://midibunny.bandcamp.com/album/hell-and-back": {
+"_no_existe": "2026-12-28"
+},
 "https://midibunny.bandcamp.com/album/midi-bunny-420-live-only-not": {
 "artista": "MIDI Bunny",
 "etiquetas": [
@@ -118743,7 +119523,9 @@
 "titulo": "The Descent of Mortals Past",
 "url": "https://midnightodyssey.bandcamp.com/album/the-descent-of-mortals-past"
 },
-"https://midnightofficial.bandcamp.com/album/mitternacht-ist-meine-zuflucht": {},
+"https://midnightofficial.bandcamp.com/album/mitternacht-ist-meine-zuflucht": {
+"_no_existe": "2026-12-28"
+},
 "https://midnightpremiere.bandcamp.com/album/arrangements": {
 "artista": "midnight première",
 "etiquetas": [
@@ -118913,7 +119695,9 @@
 "titulo": "Enemies Within",
 "url": "https://midrats.bandcamp.com/album/enemies-within"
 },
-"https://midriftband.bandcamp.com/album/silhouette": {},
+"https://midriftband.bandcamp.com/album/silhouette": {
+"_no_existe": "2026-12-28"
+},
 "https://midwesternmrs.bandcamp.com/album/im-still-here-3": {
 "artista": "Midwestern Mrs",
 "etiquetas": [
@@ -120428,7 +121212,9 @@
 "titulo": "Nothing's About to Happen to Me",
 "url": "https://mitski.bandcamp.com/album/nothings-about-to-happen-to-me"
 },
-"https://mitski.bandcamp.com/album/the-land-the-live-album": {},
+"https://mitski.bandcamp.com/album/the-land-the-live-album": {
+"_no_existe": "2026-12-28"
+},
 "https://mivonahnofficial.bandcamp.com/album/delta-veins": {
 "artista": "Mi von Ahn",
 "etiquetas": [
@@ -126468,7 +127254,9 @@
 "titulo": "Beacons",
 "url": "https://nefeshmountain.bandcamp.com/album/beacons"
 },
-"https://negative13.bandcamp.com/album/recover-what-you-can": {},
+"https://negative13.bandcamp.com/album/recover-what-you-can": {
+"_no_existe": "2026-12-28"
+},
 "https://negativeblast.bandcamp.com/|Destroy Myself For Fun": {
 "artista": "NEGATIVE BLAST",
 "etiquetas": [
@@ -126665,7 +127453,9 @@
 "titulo": "SAILORWAVE COMPLETE",
 "url": "https://neoncityrecords.bandcamp.com/album/sailorwave-complete"
 },
-"https://neonretrorecords.bandcamp.com/album/a-new-euphoria": {},
+"https://neonretrorecords.bandcamp.com/album/a-new-euphoria": {
+"_no_existe": "2026-12-28"
+},
 "https://neonretrorecords.bandcamp.com/album/best-of-crypt-voice": {
 "artista": "Crypt Voice",
 "etiquetas": [
@@ -126720,7 +127510,9 @@
 "titulo": "Brutalizer",
 "url": "https://neonretrorecords.bandcamp.com/album/brutalizer"
 },
-"https://neonretrorecords.bandcamp.com/album/exiles": {},
+"https://neonretrorecords.bandcamp.com/album/exiles": {
+"_no_existe": "2026-12-28"
+},
 "https://neonretrorecords.bandcamp.com/album/radiance": {
 "artista": "Digital Infinity",
 "etiquetas": [
@@ -126756,7 +127548,9 @@
 "titulo": "Starborn",
 "url": "https://neonretrorecords.bandcamp.com/album/starborn"
 },
-"https://neonretrorecords.bandcamp.com/album/the-best-of-carlights-vol-4": {},
+"https://neonretrorecords.bandcamp.com/album/the-best-of-carlights-vol-4": {
+"_no_existe": "2026-12-28"
+},
 "https://neontasterecords.bandcamp.com/album/on-a-frolic-of-our-own": {
 "artista": "Spec Realists",
 "etiquetas": [
@@ -127407,7 +128201,9 @@
 "titulo": "new flowers",
 "url": "https://newlifeultraluxe.bandcamp.com/album/new-flowers"
 },
-"https://newlifeultraluxe.bandcamp.com/album/periodically0x80010135": {},
+"https://newlifeultraluxe.bandcamp.com/album/periodically0x80010135": {
+"_no_existe": "2026-12-28"
+},
 "https://newlifeultraluxe.bandcamp.com/album/witchy-friday": {
 "artista": "new life ultraluxe",
 "etiquetas": [
@@ -127431,7 +128227,9 @@
 "titulo": "witchy week, pt 1",
 "url": "https://newlifeultraluxe.bandcamp.com/album/witchy-week-pt-1"
 },
-"https://newlifeultraluxe.bandcamp.com/album/witchy-thursday": {},
+"https://newlifeultraluxe.bandcamp.com/album/witchy-thursday": {
+"_no_existe": "2026-12-28"
+},
 "https://newmexicandoomcult.bandcamp.com/album/ziggurat": {
 "artista": "New Mexican Doom Cult",
 "etiquetas": [
@@ -128307,7 +129105,9 @@
 "titulo": "Project Since I Left You",
 "url": "https://nickster19.bandcamp.com/album/project-since-i-left-you"
 },
-"https://nicolasrixon.bandcamp.com/album/the-ravishing-of-nicholas-rixon": {},
+"https://nicolasrixon.bandcamp.com/album/the-ravishing-of-nicholas-rixon": {
+"_no_existe": "2026-12-28"
+},
 "https://nicole-mccabe.bandcamp.com/|Color Theory": {},
 "https://nicoleatkins.bandcamp.com/album/drama": {
 "artista": "Nicole Atkins",
@@ -128566,7 +129366,26 @@
 "titulo": "Double Life",
 "url": "https://nightmoves.bandcamp.com/album/double-life"
 },
-"https://nightnail.bandcamp.com/album/infinite-fountain": {},
+"https://nightnail.bandcamp.com/album/infinite-fountain": {
+"artista": "Night Nail",
+"etiquetas": [
+"Alternative",
+"Punk",
+"darkwave",
+"deathrock",
+"goth",
+"post-jazz",
+"post-punk",
+"underground",
+"Berlin"
+],
+"fecha": "06 Nov 2026 00:00:00 GMT",
+"pistas": 10,
+"portada": "https://f4.bcbits.com/img/a1373329361_10.jpg",
+"sello": "NIGHT NAIL",
+"titulo": "Infinite Fountain",
+"url": "https://nightnail.bandcamp.com/album/infinite-fountain"
+},
 "https://nightofthevampire.bandcamp.com/album/the-enchanting-winds-of-the-dreamweaving-masquerade": {
 "artista": "NIGHT OF THE VAMPIRE",
 "etiquetas": [
@@ -129458,7 +130277,9 @@
 "titulo": "Hot Plex",
 "url": "https://nofansrecords.bandcamp.com/album/hot-plex"
 },
-"https://nofansrecords.bandcamp.com/album/say": {},
+"https://nofansrecords.bandcamp.com/album/say": {
+"_no_existe": "2026-12-28"
+},
 "https://nofansrecords.bandcamp.com/album/time-drive": {
 "artista": "Richard Youngs",
 "etiquetas": [
@@ -129825,7 +130646,9 @@
 "titulo": "Nondi...",
 "url": "https://nondi.bandcamp.com/album/nondi"
 },
-"https://noneednamerecords.bandcamp.com/album/catchy-2": {},
+"https://noneednamerecords.bandcamp.com/album/catchy-2": {
+"_no_existe": "2026-12-28"
+},
 "https://nonpoint.bandcamp.com/|The Last Word": {},
 "https://nontypicalent.bandcamp.com/|Jiggy Buckaroo": {},
 "https://noothgrush.bandcamp.com/album/violations-of-consensual-reality": {
@@ -130265,7 +131088,9 @@
 "titulo": "Node: Reloaded",
 "url": "https://northlane.bandcamp.com/album/node-reloaded"
 },
-"https://nosabesmusic.bandcamp.com/album/maanta-raay": {},
+"https://nosabesmusic.bandcamp.com/album/maanta-raay": {
+"_no_existe": "2026-12-28"
+},
 "https://noshelter.bandcamp.com/album/remission-resolve": {
 "artista": "No Shelter.",
 "etiquetas": [
@@ -130403,7 +131228,9 @@
 "titulo": "NEUROSIS",
 "url": "https://notepcstudio.bandcamp.com/album/neurosis"
 },
-"https://notepcstudio.bandcamp.com/album/sleep": {},
+"https://notepcstudio.bandcamp.com/album/sleep": {
+"_no_existe": "2026-12-28"
+},
 "https://notepcstudio.bandcamp.com/album/ten": {
 "artista": "TEN",
 "etiquetas": [
@@ -131111,7 +131938,9 @@
 "titulo": "Shapes of Longing",
 "url": "https://nus3star.bandcamp.com/album/shapes-of-longing"
 },
-"https://nxdia.bandcamp.com/album/i-promise-no-ones-watching": {},
+"https://nxdia.bandcamp.com/album/i-promise-no-ones-watching": {
+"_no_existe": "2026-12-28"
+},
 "https://nyahhrecords.bandcamp.com/album/e-the-artist-six": {
 "artista": "Nyahh Records",
 "etiquetas": [
@@ -131362,7 +132191,9 @@
 "titulo": "Nyron Higor",
 "url": "https://nyronhigor.bandcamp.com/album/nyron-higor"
 },
-"https://nyttland.bandcamp.com/album/aba-khan": {},
+"https://nyttland.bandcamp.com/album/aba-khan": {
+"_no_existe": "2026-12-28"
+},
 "https://nyttland.bandcamp.com/album/songs-of-the-shaman": {
 "artista": "Nytt Land",
 "etiquetas": [
@@ -131891,7 +132722,9 @@
 "titulo": "X - Vol. III",
 "url": "https://occamslaser.bandcamp.com/album/x-vol-iii"
 },
-"https://occasionallytapes.bandcamp.com/album/corporate-ai-hellscape-pt-1": {},
+"https://occasionallytapes.bandcamp.com/album/corporate-ai-hellscape-pt-1": {
+"_no_existe": "2026-12-28"
+},
 "https://occulthandorder.bandcamp.com/album/meaningless-monuments": {
 "artista": "Occult Hand Order",
 "etiquetas": [
@@ -132402,7 +133235,9 @@
 "titulo": "new york fall, 1977",
 "url": "https://officialauthks.bandcamp.com/album/new-york-fall-1977"
 },
-"https://officialauthks.bandcamp.com/album/southside-trapped": {},
+"https://officialauthks.bandcamp.com/album/southside-trapped": {
+"_no_existe": "2026-12-28"
+},
 "https://officialauthks.bandcamp.com/album/westside-trapped-3": {
 "artista": "heavensouls",
 "etiquetas": [
@@ -132473,7 +133308,9 @@
 "titulo": "Dispirited (Album)",
 "url": "https://officialdeadlife.bandcamp.com/album/dispirited-album"
 },
-"https://officialdovecameron.bandcamp.com/album/final-girl-explicit": {},
+"https://officialdovecameron.bandcamp.com/album/final-girl-explicit": {
+"_no_existe": "2026-12-28"
+},
 "https://officialflea.bandcamp.com/album/honora": {
 "artista": "Flea",
 "etiquetas": [
@@ -132489,7 +133326,9 @@
 "titulo": "Honora",
 "url": "https://officialflea.bandcamp.com/album/honora"
 },
-"https://officialhastetheday.bandcamp.com/album/dissenter": {},
+"https://officialhastetheday.bandcamp.com/album/dissenter": {
+"_no_existe": "2026-12-28"
+},
 "https://officialjackwhite.bandcamp.com/album/frozen-charlotte": {
 "artista": "Jack White",
 "etiquetas": [
@@ -132506,7 +133345,9 @@
 "titulo": "Frozen Charlotte",
 "url": "https://officialjackwhite.bandcamp.com/album/frozen-charlotte"
 },
-"https://officialjoestump.bandcamp.com/album/lord-of-the-strings": {},
+"https://officialjoestump.bandcamp.com/album/lord-of-the-strings": {
+"_no_existe": "2026-12-28"
+},
 "https://officialmegadeth.bandcamp.com/|Hidden Treasures": {},
 "https://officialmegadeth.bandcamp.com/|Megadeth": {},
 "https://officialmotionlessinwhite.bandcamp.com/album/decades": {
@@ -132556,8 +133397,12 @@
 "titulo": "Breaking Through",
 "url": "https://officialsaliva.bandcamp.com/album/breaking-through"
 },
-"https://officialsenna.bandcamp.com/album/stranger-to-love": {},
-"https://officialsleepingwithsirens.bandcamp.com/album/an-ending-in-itself": {},
+"https://officialsenna.bandcamp.com/album/stranger-to-love": {
+"_no_existe": "2026-12-28"
+},
+"https://officialsleepingwithsirens.bandcamp.com/album/an-ending-in-itself": {
+"_no_existe": "2026-12-28"
+},
 "https://officialthrice.bandcamp.com/album/horizons-west": {
 "artista": "Thrice",
 "etiquetas": [
@@ -133194,7 +134039,9 @@
 "titulo": "Cowboy Lie Detector Machine",
 "url": "https://olekirkeng.bandcamp.com/album/cowboy-lie-detector-machine"
 },
-"https://olethe.bandcamp.com/album/frozen-star": {},
+"https://olethe.bandcamp.com/album/frozen-star": {
+"_no_existe": "2026-12-28"
+},
 "https://olhava.bandcamp.com/album/memorial": {
 "artista": "Olhava",
 "etiquetas": [
@@ -133364,7 +134211,9 @@
 "titulo": "Do It Myself",
 "url": "https://oliviaellenlloyd.bandcamp.com/album/do-it-myself"
 },
-"https://oliviarodrigosongs.bandcamp.com/album/you-seem-pretty-sad-for-a-girl-so-in-love": {},
+"https://oliviarodrigosongs.bandcamp.com/album/you-seem-pretty-sad-for-a-girl-so-in-love": {
+"_no_existe": "2026-12-28"
+},
 "https://oliviatremorcontrol.bandcamp.com/album/the-same-place": {
 "artista": "The Olivia Tremor Control",
 "etiquetas": [
@@ -137168,7 +138017,9 @@
 "titulo": "Mountains on the Moon",
 "url": "https://paperwingsduo.bandcamp.com/album/mountains-on-the-moon"
 },
-"https://par66.bandcamp.com/album/shareware-songs-cloud-cover": {},
+"https://par66.bandcamp.com/album/shareware-songs-cloud-cover": {
+"_no_existe": "2026-12-28"
+},
 "https://paradiselostofficial.bandcamp.com/album/ascension": {
 "artista": "Paradise Lost",
 "etiquetas": [
@@ -138521,7 +139372,9 @@
 "titulo": "Taurus",
 "url": "https://peeldreammagazine.bandcamp.com/album/taurus"
 },
-"https://peelingfleshmusics.bandcamp.com/album/peelingflesh": {},
+"https://peelingfleshmusics.bandcamp.com/album/peelingflesh": {
+"_no_existe": "2026-12-28"
+},
 "https://peelingfleshok.bandcamp.com/|PeelingFlesh": {},
 "https://peerecords.bandcamp.com/album/pest-from-the-west": {
 "artista": "RATSALAD.",
@@ -139472,7 +140325,9 @@
 "titulo": "Art, Religion and Chocolate Biscuits",
 "url": "https://petebenthamandthedinnerladies.bandcamp.com/album/art-religion-and-chocolate-biscuits"
 },
-"https://peter-criss-flatiron.bandcamp.com/album/peter-criss": {},
+"https://peter-criss-flatiron.bandcamp.com/album/peter-criss": {
+"_no_existe": "2026-12-28"
+},
 "https://peter-holsapple.bandcamp.com/album/the-face-of-68": {
 "artista": "Peter Holsapple",
 "etiquetas": [
@@ -140729,7 +141584,9 @@
 "titulo": "Air, Land & Sea (Speciesnoise War Split)",
 "url": "https://phyllomedusa.bandcamp.com/album/air-land-sea-speciesnoise-war-split"
 },
-"https://phyllomedusa.bandcamp.com/album/autumn-champion": {},
+"https://phyllomedusa.bandcamp.com/album/autumn-champion": {
+"_no_existe": "2026-12-28"
+},
 "https://phyllomedusa.bandcamp.com/album/d-a-r-k-n-e-s-s": {
 "artista": "Phyllomedusa",
 "etiquetas": [
@@ -141396,7 +142253,9 @@
 },
 "https://pinkpantheress.bandcamp.com/|Fancy Some More?": {},
 "https://pinkpantheress.bandcamp.com/|Fancy That": {},
-"https://pinkpantherprojectthecirclemusicfamily.bandcamp.com/album/clinics-and-models": {},
+"https://pinkpantherprojectthecirclemusicfamily.bandcamp.com/album/clinics-and-models": {
+"_no_existe": "2026-12-28"
+},
 "https://pinkshift.bandcamp.com/album/earthkeeper": {
 "artista": "Pinkshift",
 "etiquetas": [
@@ -143300,7 +144159,9 @@
 "titulo": "Silent Way",
 "url": "https://plasticandsounds.bandcamp.com/album/silent-way"
 },
-"https://plasticmilk.bandcamp.com/album/echoes-with-teeth": {},
+"https://plasticmilk.bandcamp.com/album/echoes-with-teeth": {
+"_no_existe": "2026-12-28"
+},
 "https://platonic-sex.bandcamp.com/album/face-to-the-flywire": {
 "artista": "Platonic Sex",
 "etiquetas": [
@@ -143526,7 +144387,9 @@
 "url": "https://plumegirl.bandcamp.com/album/unnameable-glory"
 },
 "https://plumemuc.bandcamp.com/|Saferooms & Healing Frequencies": {},
-"https://pmtalkradio.bandcamp.com/album/hey-you-made-it": {},
+"https://pmtalkradio.bandcamp.com/album/hey-you-made-it": {
+"_no_existe": "2026-12-28"
+},
 "https://pnlrecords.bandcamp.com/album/winter-boogie": {
 "artista": "Alexander von Schlippenbach / Paal Nilssen-Love",
 "etiquetas": [
@@ -145812,7 +146675,9 @@
 "titulo": "Talk To Me About Love",
 "url": "https://projectparasol.bandcamp.com/album/talk-to-me-about-love"
 },
-"https://projektrecords.bandcamp.com/album/escape-from-the-real-world": {},
+"https://projektrecords.bandcamp.com/album/escape-from-the-real-world": {
+"_no_existe": "2026-12-28"
+},
 "https://projektrecords.bandcamp.com/album/origination": {
 "artista": "Morris Kolontyrsky",
 "etiquetas": [
@@ -147890,17 +148755,39 @@
 "titulo": "Suck It",
 "url": "https://pythiesband.bandcamp.com/album/suck-it"
 },
-"https://pza420.bandcamp.com/album/alakazaam": {},
-"https://pza420.bandcamp.com/album/b-l-o-o-d-m-o-o-n": {},
-"https://pza420.bandcamp.com/album/crescent": {},
-"https://pza420.bandcamp.com/album/dead-cloud-server-v1-o": {},
-"https://pza420.bandcamp.com/album/ghoul-school": {},
-"https://pza420.bandcamp.com/album/im-going-to-silent-hill": {},
-"https://pza420.bandcamp.com/album/in-the-evolving-skies": {},
-"https://pza420.bandcamp.com/album/midnight-madness": {},
-"https://pza420.bandcamp.com/album/r-e-d-e-y-e-s-black-dragon": {},
-"https://pza420.bandcamp.com/album/soft-motion": {},
-"https://pza420.bandcamp.com/album/vivid-voltage": {},
+"https://pza420.bandcamp.com/album/alakazaam": {
+"_no_existe": "2026-12-28"
+},
+"https://pza420.bandcamp.com/album/b-l-o-o-d-m-o-o-n": {
+"_no_existe": "2026-12-28"
+},
+"https://pza420.bandcamp.com/album/crescent": {
+"_no_existe": "2026-12-28"
+},
+"https://pza420.bandcamp.com/album/dead-cloud-server-v1-o": {
+"_no_existe": "2026-12-28"
+},
+"https://pza420.bandcamp.com/album/ghoul-school": {
+"_no_existe": "2026-12-28"
+},
+"https://pza420.bandcamp.com/album/im-going-to-silent-hill": {
+"_no_existe": "2026-12-28"
+},
+"https://pza420.bandcamp.com/album/in-the-evolving-skies": {
+"_no_existe": "2026-12-28"
+},
+"https://pza420.bandcamp.com/album/midnight-madness": {
+"_no_existe": "2026-12-28"
+},
+"https://pza420.bandcamp.com/album/r-e-d-e-y-e-s-black-dragon": {
+"_no_existe": "2026-12-28"
+},
+"https://pza420.bandcamp.com/album/soft-motion": {
+"_no_existe": "2026-12-28"
+},
+"https://pza420.bandcamp.com/album/vivid-voltage": {
+"_no_existe": "2026-12-28"
+},
 "https://qaher.bandcamp.com/album/qaher-extension": {
 "artista": "qaher",
 "etiquetas": [
@@ -149723,7 +150610,9 @@
 "titulo": "RR007 - INTRODUCTION DEMONSTRATION 1",
 "url": "https://recklessrelease.bandcamp.com/album/rr007-introduction-demonstration-1"
 },
-"https://reclusiverecords.bandcamp.com/album/cybersmut-msds": {},
+"https://reclusiverecords.bandcamp.com/album/cybersmut-msds": {
+"_no_existe": "2026-12-28"
+},
 "https://reclusiverecords.bandcamp.com/album/immortal": {
 "artista": "Bright Ideas",
 "etiquetas": [
@@ -153138,7 +154027,9 @@
 "titulo": "OurHome",
 "url": "https://rodrigoygabriela.bandcamp.com/album/ourhome"
 },
-"https://rogecorp.bandcamp.com/album/compilation-of-the-isles-vol-2": {},
+"https://rogecorp.bandcamp.com/album/compilation-of-the-isles-vol-2": {
+"_no_existe": "2026-12-28"
+},
 "https://rogerwaters.bandcamp.com/|This Is Not a Drill: Live From Prague": {},
 "https://roismusicroismusic.bandcamp.com/album/mo-l-an": {
 "artista": "RÓIS",
@@ -153399,7 +154290,9 @@
 "titulo": "Respect The Hustle, I Won’t Be Your Dog Forever",
 "url": "https://ronker.bandcamp.com/album/respect-the-hustle-i-won-t-be-your-dog-forever"
 },
-"https://ronnieromero.bandcamp.com/album/backbone": {},
+"https://ronnieromero.bandcamp.com/album/backbone": {
+"_no_existe": "2026-12-28"
+},
 "https://room40.bandcamp.com/album/a-distracted-god": {
 "artista": "Beatriz Ferreyra",
 "etiquetas": [
@@ -155998,9 +156891,15 @@
 "url": "https://sailorhoneymoon.bandcamp.com/album/the-worst-of-sailor-honeymoon"
 },
 "https://sailorsentai.bandcamp.com/album/armored-amour": {},
-"https://sailorsentai.bandcamp.com/album/bubble-tea-grand-prix-2009-2012": {},
-"https://sailorsentai.bandcamp.com/album/not-your-babygurl": {},
-"https://sailorsentai.bandcamp.com/album/what-i-want-cannot-have": {},
+"https://sailorsentai.bandcamp.com/album/bubble-tea-grand-prix-2009-2012": {
+"_no_existe": "2026-12-28"
+},
+"https://sailorsentai.bandcamp.com/album/not-your-babygurl": {
+"_no_existe": "2026-12-28"
+},
+"https://sailorsentai.bandcamp.com/album/what-i-want-cannot-have": {
+"_no_existe": "2026-12-28"
+},
 "https://saintabdullah.bandcamp.com/album/wiretaps-for-oral": {
 "artista": "Saint Abdullah & Jason Nazary",
 "etiquetas": [
@@ -158810,7 +159709,9 @@
 "titulo": "Cars, Buses, Bedsits and Shops",
 "url": "https://scottlavene.bandcamp.com/album/cars-buses-bedsits-and-shops"
 },
-"https://scourofficial.bandcamp.com/album/gold-2": {},
+"https://scourofficial.bandcamp.com/album/gold-2": {
+"_no_existe": "2026-12-28"
+},
 "https://scowl831.bandcamp.com/album/are-we-all-angels": {
 "artista": "Scowl",
 "etiquetas": [
@@ -159460,7 +160361,29 @@
 "titulo": "Dystopolis",
 "url": "https://seid.bandcamp.com/album/dystopolis"
 },
-"https://seims.bandcamp.com/album/v": {},
+"https://seims.bandcamp.com/album/v": {
+"artista": "SEIMS",
+"etiquetas": [
+"Alternative",
+"Australia",
+"cinematic",
+"epic",
+"instrumental",
+"math rock",
+"orchestral",
+"orchestral rock",
+"post rock",
+"post-rock",
+"sydney",
+"Sydney"
+],
+"fecha": "14 Nov 2025 00:00:00 GMT",
+"pistas": 9,
+"portada": "https://f4.bcbits.com/img/a3048268120_10.jpg",
+"sello": "SEIMS",
+"titulo": "V",
+"url": "https://seims.bandcamp.com/album/v"
+},
 "https://sejostaeipuhuta.bandcamp.com/album/syvyyden-portit-on-saatava-auki": {
 "artista": "Se, Josta Ei Puhuta",
 "etiquetas": [
@@ -161001,7 +161924,9 @@
 "titulo": "Take the Case of a Rose",
 "url": "https://shainahayes.bandcamp.com/album/take-the-case-of-a-rose"
 },
-"https://shakeygraves.bandcamp.com/album/mooch-2": {},
+"https://shakeygraves.bandcamp.com/album/mooch-2": {
+"_no_existe": "2026-12-28"
+},
 "https://shakeygraves.bandcamp.com/|Fondness, Etc.": {
 "artista": "Shakey Graves",
 "etiquetas": [
@@ -162795,7 +163720,9 @@
 "titulo": "ボリウスBORRIUS¹",
 "url": "https://silphskyline.bandcamp.com/album/borrius"
 },
-"https://silphskyline.bandcamp.com/album/my-story-my-adventure": {},
+"https://silphskyline.bandcamp.com/album/my-story-my-adventure": {
+"_no_existe": "2026-12-28"
+},
 "https://siltbreeze.bandcamp.com/album/puppet-wipes-live-inside": {
 "artista": "Siltbreeze Records",
 "etiquetas": [
@@ -163310,7 +164237,9 @@
 "titulo": "Believer",
 "url": "https://sisterray780.bandcamp.com/album/believer"
 },
-"https://sistersadie.bandcamp.com/album/all-will-be-well": {},
+"https://sistersadie.bandcamp.com/album/all-will-be-well": {
+"_no_existe": "2026-12-28"
+},
 "https://sisterwifesexstrike.bandcamp.com/album/sister-wives-under-the-covers-vol-1": {
 "artista": "Sister Wife Sex Strike",
 "etiquetas": [
@@ -164212,8 +165141,12 @@
 "titulo": "Hulders Ritual",
 "url": "https://slagmaur-no.bandcamp.com/album/hulders-ritual"
 },
-"https://slandre.bandcamp.com/album/--4": {},
-"https://slandre.bandcamp.com/album/manic-cardiophobic-disorder": {},
+"https://slandre.bandcamp.com/album/--4": {
+"_no_existe": "2026-12-28"
+},
+"https://slandre.bandcamp.com/album/manic-cardiophobic-disorder": {
+"_no_existe": "2026-12-28"
+},
 "https://slandre.bandcamp.com/|(=ዋωዋ=)": {},
 "https://slashneed.bandcamp.com/album/sit-grin": {
 "artista": "Slash Need",
@@ -165814,7 +166747,9 @@
 "titulo": "Gravity Is Just A Way To Fall",
 "url": "https://smugbrothers.bandcamp.com/album/gravity-is-just-a-way-to-fall"
 },
-"https://smushcore.bandcamp.com/album/ill-always-wish-2": {},
+"https://smushcore.bandcamp.com/album/ill-always-wish-2": {
+"_no_existe": "2026-12-28"
+},
 "https://smutonline.bandcamp.com/album/tomorrow-comes-crashing": {
 "artista": "smut",
 "etiquetas": [
@@ -165899,7 +166834,22 @@
 "titulo": "Dancing In Transit: Live 2025",
 "url": "https://snappedankles.bandcamp.com/album/dancing-in-transit-live-2025"
 },
-"https://snappedankles.bandcamp.com/album/hard-times-furious-dancing": {},
+"https://snappedankles.bandcamp.com/album/hard-times-furious-dancing": {
+"artista": "Snapped Ankles",
+"etiquetas": [
+"Alternative",
+"Fence post punk",
+"Motorik Dance",
+"Wood Wave",
+"London"
+],
+"fecha": "28 Mar 2025 00:00:00 GMT",
+"pistas": 9,
+"portada": "https://f4.bcbits.com/img/a2730930393_10.jpg",
+"sello": "Snapped Ankles",
+"titulo": "Hard Times Furious Dancing",
+"url": "https://snappedankles.bandcamp.com/album/hard-times-furious-dancing"
+},
 "https://sneakersocialclub.bandcamp.com/album/iphone-grime": {
 "artista": "LP",
 "etiquetas": [
@@ -166013,7 +166963,9 @@
 "titulo": "Club DJs Dropping the Worst Mashups: Volume 3",
 "url": "https://snowdreamdigital.bandcamp.com/album/club-djs-dropping-the-worst-mashups-volume-3"
 },
-"https://snowdreamdigital.bandcamp.com/album/spring-break-forever": {},
+"https://snowdreamdigital.bandcamp.com/album/spring-break-forever": {
+"_no_existe": "2026-12-28"
+},
 "https://snowraker.bandcamp.com/album/irrational-exuberance": {
 "artista": "Snowraker",
 "etiquetas": [
@@ -166849,7 +167801,9 @@
 "titulo": "Take Only What You Need To Survive",
 "url": "https://somersetthrower.bandcamp.com/album/take-only-what-you-need-to-survive"
 },
-"https://somethingsomethingmystic.bandcamp.com/album/city-pop": {},
+"https://somethingsomethingmystic.bandcamp.com/album/city-pop": {
+"_no_existe": "2026-12-28"
+},
 "https://somethingtellsme.bandcamp.com/album/something-tells-me-everything-will-be-alright": {
 "artista": "Amy Melissen and Lee Stivers",
 "etiquetas": [
@@ -172642,7 +173596,9 @@
 "url": "https://stv-iwicshf.bandcamp.com/album/085"
 },
 "https://stvincent.bandcamp.com/|LIVE IN LONDON! (BBC Proms at the Royal Albert Hall)": {},
-"https://stygian-official.bandcamp.com/album/dreadlands": {},
+"https://stygian-official.bandcamp.com/album/dreadlands": {
+"_no_existe": "2026-12-28"
+},
 "https://stygianpath.bandcamp.com/album/the-lorekeeper": {
 "artista": "Stygian Path",
 "etiquetas": [
@@ -176306,8 +177262,37 @@
 "titulo": "Reasons To Stay",
 "url": "https://tanikacharles.bandcamp.com/album/reasons-to-stay"
 },
-"https://tankcrimes.bandcamp.com/album/hell-is-evil": {},
-"https://tankcrimes.bandcamp.com/album/lost-within-the-astral-crypts": {},
+"https://tankcrimes.bandcamp.com/album/hell-is-evil": {
+"artista": "Deathgrave",
+"etiquetas": [
+"Death Metal",
+"Punk",
+"grindcore",
+"metal",
+"Oakland"
+],
+"fecha": "21 Aug 2026 00:00:00 GMT",
+"pistas": 10,
+"portada": "https://f4.bcbits.com/img/a1422461235_10.jpg",
+"sello": "Tankcrimes",
+"titulo": "Hell is Evil",
+"url": "https://tankcrimes.bandcamp.com/album/hell-is-evil"
+},
+"https://tankcrimes.bandcamp.com/album/lost-within-the-astral-crypts": {
+"artista": "Morbikon",
+"etiquetas": [
+"Black Metal",
+"Punk",
+"metal",
+"Oakland"
+],
+"fecha": "21 Nov 2025 00:00:00 GMT",
+"pistas": 8,
+"portada": "https://f4.bcbits.com/img/a2036093883_10.jpg",
+"sello": "Tankcrimes",
+"titulo": "Lost Within the Astral Crypts",
+"url": "https://tankcrimes.bandcamp.com/album/lost-within-the-astral-crypts"
+},
 "https://tankerlow.bandcamp.com/album/slagroom": {
 "artista": "tankerlow",
 "etiquetas": [
@@ -177888,7 +178873,9 @@
 "titulo": "PESTIS",
 "url": "https://terminalfutureindustries.bandcamp.com/album/pestis-2"
 },
-"https://terraglitch.bandcamp.com/album/american-psycho": {},
+"https://terraglitch.bandcamp.com/album/american-psycho": {
+"_no_existe": "2026-12-28"
+},
 "https://terraplana.bandcamp.com/|natural": {
 "artista": "terraplana",
 "etiquetas": [
@@ -178315,7 +179302,9 @@
 "titulo": "Coco Okayo",
 "url": "https://thandii.bandcamp.com/album/coco-okayo"
 },
-"https://thaoandthegetdownstaydown.bandcamp.com/album/show-me": {},
+"https://thaoandthegetdownstaydown.bandcamp.com/album/show-me": {
+"_no_existe": "2026-12-28"
+},
 "https://thatgirlsedona.bandcamp.com/|Getting Into Heaven": {
 "artista": "Sedona",
 "etiquetas": [
@@ -178602,7 +179591,24 @@
 "titulo": "Ambient Lofi",
 "url": "https://theamericandollar.bandcamp.com/album/ambient-lofi"
 },
-"https://theanaesthete.bandcamp.com/album/temporal-lapse-3": {},
+"https://theanaesthete.bandcamp.com/album/temporal-lapse-3": {
+"artista": "Rosetta",
+"etiquetas": [
+"Hardcore",
+"Metal",
+"Progressive Rock",
+"drone",
+"post-metal",
+"post-rock",
+"Philadelphia"
+],
+"fecha": "27 Nov 2026 00:00:00 GMT",
+"pistas": 7,
+"portada": "https://f4.bcbits.com/img/a0819380105_10.jpg",
+"sello": "Rosetta",
+"titulo": "Temporal Lapse",
+"url": "https://theanaesthete.bandcamp.com/album/temporal-lapse-3"
+},
 "https://theantlers.bandcamp.com/album/blight-2": {
 "artista": "The Antlers",
 "etiquetas": [
@@ -179056,9 +180062,43 @@
 "titulo": "Decrypting Dreams Of Weird Animals And Strange Objects",
 "url": "https://theblackcatseye.bandcamp.com/album/decrypting-dreams-of-weird-animals-and-strange-objects"
 },
-"https://theblackdog.bandcamp.com/album/feral-grace": {},
+"https://theblackdog.bandcamp.com/album/feral-grace": {
+"artista": "The Black Dog",
+"etiquetas": [
+"Electronic",
+"IDM",
+"ambient",
+"ambient electronic",
+"ambient techno",
+"down-tempo",
+"electronica",
+"experimental"
+],
+"fecha": "03 Jul 2026 00:00:00 GMT",
+"pistas": 7,
+"portada": "https://f4.bcbits.com/img/a0366741633_10.jpg",
+"sello": "The Black Dog",
+"titulo": "Feral Grace",
+"url": "https://theblackdog.bandcamp.com/album/feral-grace"
+},
 "https://theblackdog.bandcamp.com/album/in-the-north": {},
-"https://theblackdog.bandcamp.com/album/loud-ambient-2": {},
+"https://theblackdog.bandcamp.com/album/loud-ambient-2": {
+"artista": "The Black Dog",
+"etiquetas": [
+"Electronic",
+"IDM",
+"ambient techno",
+"electro",
+"electronica",
+"techno"
+],
+"fecha": "03 Apr 2026 00:00:00 GMT",
+"pistas": 10,
+"portada": "https://f4.bcbits.com/img/a0500246130_10.jpg",
+"sello": "The Black Dog",
+"titulo": "Loud Ambient 2",
+"url": "https://theblackdog.bandcamp.com/album/loud-ambient-2"
+},
 "https://theblackdog.bandcamp.com/album/my-brutal-life-2": {
 "artista": "The Black Dog",
 "etiquetas": [
@@ -179082,7 +180122,24 @@
 "titulo": "My Brutal Life 2",
 "url": "https://theblackdog.bandcamp.com/album/my-brutal-life-2"
 },
-"https://theblackdog.bandcamp.com/album/psychick-youth": {},
+"https://theblackdog.bandcamp.com/album/psychick-youth": {
+"artista": "The Black Dog",
+"etiquetas": [
+"Electronic",
+"IDM",
+"ambient",
+"ambient electronic",
+"ambient techno",
+"downtempo",
+"electronica"
+],
+"fecha": "11 Sep 2026 00:00:00 GMT",
+"pistas": 9,
+"portada": "https://f4.bcbits.com/img/a2482459321_10.jpg",
+"sello": "The Black Dog",
+"titulo": "Psychick Youth",
+"url": "https://theblackdog.bandcamp.com/album/psychick-youth"
+},
 "https://theblackheartorchestra1.bandcamp.com/album/december": {
 "artista": "The Blackheart Orchestra",
 "etiquetas": [
@@ -179270,7 +180327,9 @@
 "titulo": "Don't Let Them See You Cry",
 "url": "https://theboondocksnz.bandcamp.com/album/dont-let-them-see-you-cry"
 },
-"https://thebopperbrothers.bandcamp.com/album/cosmic-country": {},
+"https://thebopperbrothers.bandcamp.com/album/cosmic-country": {
+"_no_existe": "2026-12-28"
+},
 "https://thebopperbrothers.bandcamp.com/album/no-way-to-go": {
 "artista": "The Bopper Brothers",
 "etiquetas": [
@@ -179826,7 +180885,9 @@
 "titulo": "Gravest Gravy",
 "url": "https://thecramps.bandcamp.com/album/gravest-gravy"
 },
-"https://thecrazyrat.bandcamp.com/album/drumaquariuscheetahwaterfall": {},
+"https://thecrazyrat.bandcamp.com/album/drumaquariuscheetahwaterfall": {
+"_no_existe": "2026-12-28"
+},
 "https://thecribs.bandcamp.com/|Selling a Vibe": {
 "artista": "The Cribs",
 "etiquetas": [
@@ -179913,7 +180974,23 @@
 "url": "https://thedalithunderingconcept.bandcamp.com/album/empathy"
 },
 "https://thedamntruth.bandcamp.com/|The Damn Truth": {},
-"https://thedandywarholsofficial.bandcamp.com/album/pin-ups": {},
+"https://thedandywarholsofficial.bandcamp.com/album/pin-ups": {
+"artista": "The Dandy Warhols",
+"etiquetas": [
+"Alternative",
+"alternative rock",
+"art rock",
+"indie",
+"rock",
+"Portland"
+],
+"fecha": "20 Mar 2026 00:00:00 GMT",
+"pistas": 17,
+"portada": "https://f4.bcbits.com/img/a1312882671_10.jpg",
+"sello": "The Dandy Warhols",
+"titulo": "Pin Ups",
+"url": "https://thedandywarholsofficial.bandcamp.com/album/pin-ups"
+},
 "https://thedarlingbuds.bandcamp.com/album/same-sun-same-sky": {
 "artista": "The Darling Buds",
 "etiquetas": [
@@ -181935,7 +183012,9 @@
 "titulo": "Take Me To Your Leader",
 "url": "https://thejohnirvineband.bandcamp.com/album/take-me-to-your-leader"
 },
-"https://thejohnmckay.bandcamp.com/album/sixes-and-sevens": {},
+"https://thejohnmckay.bandcamp.com/album/sixes-and-sevens": {
+"_no_existe": "2026-12-28"
+},
 "https://thejoythieves.bandcamp.com/album/apocalypse-pending": {
 "artista": "The Joy Thieves",
 "etiquetas": [
@@ -185221,7 +186300,21 @@
 },
 "https://theteskeybrothers.bandcamp.com/|Live at the Hammersmith Apollo": {},
 "https://thetexasgentlemen.bandcamp.com/|They Call Us the Lucky Ones": {},
-"https://thethermals.bandcamp.com/album/under-crushing-rain": {},
+"https://thethermals.bandcamp.com/album/under-crushing-rain": {
+"artista": "The Thermals",
+"etiquetas": [
+"Alternative",
+"Punk",
+"indie rock",
+"Portland"
+],
+"fecha": "04 Sep 2026 00:00:00 GMT",
+"pistas": 10,
+"portada": "https://f4.bcbits.com/img/a4126519709_10.jpg",
+"sello": "The Thermals",
+"titulo": "Under Crushing Rain",
+"url": "https://thethermals.bandcamp.com/album/under-crushing-rain"
+},
 "https://thethirdmind.bandcamp.com/album/right-now": {
 "artista": "The Third Mind",
 "etiquetas": [
@@ -189298,7 +190391,9 @@
 "titulo": "They Are Born Under Rules of the Darkness",
 "url": "https://torchia.bandcamp.com/album/they-are-born-under-rules-of-the-darkness"
 },
-"https://toriamos.bandcamp.com/album/in-times-of-dragons": {},
+"https://toriamos.bandcamp.com/album/in-times-of-dragons": {
+"_no_existe": "2026-12-28"
+},
 "https://torianlegion.bandcamp.com/|The Lost Legion Rising": {
 "artista": "Torian",
 "etiquetas": [
@@ -189559,7 +190654,9 @@
 "titulo": "Life Splice",
 "url": "https://totality666.bandcamp.com/album/life-splice"
 },
-"https://totality666.bandcamp.com/album/terminal-with-benefits": {},
+"https://totality666.bandcamp.com/album/terminal-with-benefits": {
+"_no_existe": "2026-12-28"
+},
 "https://totalmaniac.bandcamp.com/|Love Overdrive": {
 "artista": "Total Maniac",
 "etiquetas": [
@@ -191379,7 +192476,9 @@
 "titulo": "病的 SELECTION",
 "url": "https://turnundead.bandcamp.com/album/selection"
 },
-"https://turquoisedeath.bandcamp.com/album/--2": {},
+"https://turquoisedeath.bandcamp.com/album/--2": {
+"_no_existe": "2026-12-28"
+},
 "https://turquoisedeath.bandcamp.com/album/sacred-sky": {
 "artista": "18 DAYS",
 "etiquetas": [
@@ -191867,7 +192966,9 @@
 "titulo": "IIcons",
 "url": "https://twoshell.bandcamp.com/album/iicons"
 },
-"https://twoshell.bandcamp.com/album/new-two-shell-24hrs": {},
+"https://twoshell.bandcamp.com/album/new-two-shell-24hrs": {
+"_no_existe": "2026-12-28"
+},
 "https://twoshell.bandcamp.com/|Infinite Now": {},
 "https://twrp.bandcamp.com/album/the-longest-weekend": {
 "artista": "TWRP",
@@ -192610,7 +193711,33 @@
 "url": "https://ultraaanirecords.bandcamp.com/album/phardah-humans-and-beings"
 },
 "https://ultrabomb.bandcamp.com/|The Bridges That We Burn": {},
-"https://ultraklystron.bandcamp.com/album/lost-languid-muddle": {},
+"https://ultraklystron.bandcamp.com/album/lost-languid-muddle": {
+"artista": "Ultraklystron",
+"etiquetas": [
+"Dance",
+"Drum & Bass",
+"Electronic",
+"Nerdcore Hip-hop",
+"Trap",
+"Vaporwave",
+"anime",
+"blog rap",
+"corecore",
+"drill rap",
+"emo rap",
+"industrial rap",
+"noise rap",
+"otakucore",
+"phonk",
+"Victoria"
+],
+"fecha": "24 Apr 2024 00:00:00 GMT",
+"pistas": 12,
+"portada": "https://f4.bcbits.com/img/a2773020019_10.jpg",
+"sello": "Ultraklystron",
+"titulo": "Lost Languid Muddle",
+"url": "https://ultraklystron.bandcamp.com/album/lost-languid-muddle"
+},
 "https://ultraraptor.bandcamp.com/album/fossilized": {
 "artista": "Ültra Raptör, Fighter Records",
 "etiquetas": [
@@ -192906,49 +194033,129 @@
 "titulo": "The Place After This One",
 "url": "https://underoath.bandcamp.com/album/the-place-after-this-one"
 },
-"https://undersaken.bandcamp.com/album/--27": {},
-"https://undersaken.bandcamp.com/album/--30": {},
-"https://undersaken.bandcamp.com/album/--31": {},
-"https://undersaken.bandcamp.com/album/--42": {},
-"https://undersaken.bandcamp.com/album/adoration": {},
-"https://undersaken.bandcamp.com/album/after-ultima": {},
-"https://undersaken.bandcamp.com/album/birds-dont-fly-they-just-stop-themselves-from-falling": {},
-"https://undersaken.bandcamp.com/album/boreal-itinerary-issue-98": {},
-"https://undersaken.bandcamp.com/album/by-thy-doors-of-ash": {},
-"https://undersaken.bandcamp.com/album/cn-railroad": {},
-"https://undersaken.bandcamp.com/album/deadwifi-album-1643": {},
-"https://undersaken.bandcamp.com/album/defiant-life": {},
-"https://undersaken.bandcamp.com/album/disparu": {},
-"https://undersaken.bandcamp.com/album/disparu-vol-2": {},
-"https://undersaken.bandcamp.com/album/disparu-vol-3": {},
-"https://undersaken.bandcamp.com/album/fleeting-visitant": {},
-"https://undersaken.bandcamp.com/album/heavens-emissary": {},
-"https://undersaken.bandcamp.com/album/hypernebula": {},
-"https://undersaken.bandcamp.com/album/i-care-because-you-do": {},
-"https://undersaken.bandcamp.com/album/idk-some-random-vgms-i-like": {},
-"https://undersaken.bandcamp.com/album/imagine-me-falling": {},
-"https://undersaken.bandcamp.com/album/jezebel": {},
-"https://undersaken.bandcamp.com/album/life-in-a-diorama": {},
+"https://undersaken.bandcamp.com/album/--27": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/--30": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/--31": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/--42": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/adoration": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/after-ultima": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/birds-dont-fly-they-just-stop-themselves-from-falling": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/boreal-itinerary-issue-98": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/by-thy-doors-of-ash": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/cn-railroad": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/deadwifi-album-1643": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/defiant-life": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/disparu": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/disparu-vol-2": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/disparu-vol-3": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/fleeting-visitant": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/heavens-emissary": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/hypernebula": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/i-care-because-you-do": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/idk-some-random-vgms-i-like": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/imagine-me-falling": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/jezebel": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/life-in-a-diorama": {
+"_no_existe": "2026-12-28"
+},
 "https://undersaken.bandcamp.com/album/lostfoundmp3player2005-2011-disc1": {},
 "https://undersaken.bandcamp.com/album/lostfoundmp3player2005-2011-disc2": {},
 "https://undersaken.bandcamp.com/album/magnum-luminaire": {},
-"https://undersaken.bandcamp.com/album/mmxxv-harbinger": {},
-"https://undersaken.bandcamp.com/album/my-downfall-official-soundtrack": {},
-"https://undersaken.bandcamp.com/album/my-hall-of-masks": {},
-"https://undersaken.bandcamp.com/album/no-more-fateful-days": {},
-"https://undersaken.bandcamp.com/album/nothing-remains-to-abandon": {},
-"https://undersaken.bandcamp.com/album/nova-depresija": {},
-"https://undersaken.bandcamp.com/album/panacea": {},
-"https://undersaken.bandcamp.com/album/paths-of-sunday": {},
-"https://undersaken.bandcamp.com/album/purgatory": {},
-"https://undersaken.bandcamp.com/album/send-me-an-angel": {},
-"https://undersaken.bandcamp.com/album/subterranean-winters": {},
-"https://undersaken.bandcamp.com/album/sustain-the-fa-ade": {},
-"https://undersaken.bandcamp.com/album/transcendant": {},
-"https://undersaken.bandcamp.com/album/trust-is-a-lie-nobody-knows-anymore": {},
-"https://undersaken.bandcamp.com/album/undersaken-4": {},
-"https://undersaken.bandcamp.com/album/we-all-see-the-same-sun": {},
-"https://undersaken.bandcamp.com/album/within-the-sun-i-am-as-one": {},
+"https://undersaken.bandcamp.com/album/mmxxv-harbinger": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/my-downfall-official-soundtrack": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/my-hall-of-masks": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/no-more-fateful-days": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/nothing-remains-to-abandon": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/nova-depresija": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/panacea": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/paths-of-sunday": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/purgatory": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/send-me-an-angel": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/subterranean-winters": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/sustain-the-fa-ade": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/transcendant": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/trust-is-a-lie-nobody-knows-anymore": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/undersaken-4": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/we-all-see-the-same-sun": {
+"_no_existe": "2026-12-28"
+},
+"https://undersaken.bandcamp.com/album/within-the-sun-i-am-as-one": {
+"_no_existe": "2026-12-28"
+},
 "https://undersave-label.bandcamp.com/album/merged-in-abstract-perdition": {
 "artista": "UNDERSAVE",
 "etiquetas": [
@@ -195603,7 +196810,9 @@
 "titulo": "All That & Then Some",
 "url": "https://vcrnightwaves.bandcamp.com/album/all-that-then-some"
 },
-"https://vectorindexrecords.bandcamp.com/album/before": {},
+"https://vectorindexrecords.bandcamp.com/album/before": {
+"_no_existe": "2026-12-28"
+},
 "https://vegaswatertaxi.bandcamp.com/album/long-time-caller-first-time-listener-lp": {
 "artista": "vegas water taxi",
 "etiquetas": [
@@ -196005,7 +197214,9 @@
 "titulo": "The Purest Light",
 "url": "https://vertexmetal.bandcamp.com/album/the-purest-light"
 },
-"https://vesperado.bandcamp.com/album/counterpart": {},
+"https://vesperado.bandcamp.com/album/counterpart": {
+"_no_existe": "2026-12-28"
+},
 "https://vespero.bandcamp.com/album/lost-stories-of-kilgore-trout": {
 "artista": "Vespero",
 "etiquetas": [
@@ -196076,7 +197287,9 @@
 "titulo": "शोर से दूर",
 "url": "https://vespervapor.bandcamp.com/album/--2"
 },
-"https://vespervapor.bandcamp.com/album/a-moment-cannot-last-forever": {},
+"https://vespervapor.bandcamp.com/album/a-moment-cannot-last-forever": {
+"_no_existe": "2026-12-28"
+},
 "https://vexagon.bandcamp.com/album/children-without-a-god": {
 "artista": "VEXAGON",
 "etiquetas": [
@@ -196422,7 +197635,9 @@
 "titulo": "Mad Flowers",
 "url": "https://victorjones.bandcamp.com/album/mad-flowers"
 },
-"https://victoryland.bandcamp.com/album/my-heart-is-a-room-with-no-cameras-in-it": {},
+"https://victoryland.bandcamp.com/album/my-heart-is-a-room-with-no-cameras-in-it": {
+"_no_existe": "2026-12-28"
+},
 "https://videoblue.bandcamp.com/|Eyes On Sticks": {
 "artista": "VIDEO BLUE",
 "etiquetas": [
@@ -201818,7 +203033,9 @@
 "titulo": "Only Slightly Expanded",
 "url": "https://whitereaper.bandcamp.com/album/only-slightly-expanded"
 },
-"https://whitering.bandcamp.com/album/fate": {},
+"https://whitering.bandcamp.com/album/fate": {
+"_no_existe": "2026-12-28"
+},
 "https://whiterussianrecords.bandcamp.com/album/thirteen-call-it-offs-version": {
 "artista": "Call It Off",
 "etiquetas": [
@@ -202319,7 +203536,9 @@
 "titulo": "Diamond City",
 "url": "https://willjohnson.bandcamp.com/album/diamond-city"
 },
-"https://willowsmithmusic.bandcamp.com/album/the-thread": {},
+"https://willowsmithmusic.bandcamp.com/album/the-thread": {
+"_no_existe": "2026-12-28"
+},
 "https://willpaquin.bandcamp.com/album/hahaha": {
 "artista": "Will Paquin",
 "etiquetas": [
@@ -205415,7 +206634,9 @@
 "titulo": "Forged in Hatred",
 "url": "https://xtreemmusic.bandcamp.com/album/forged-in-hatred"
 },
-"https://xtreemmusic.bandcamp.com/album/something-is-rotten-in-humanity": {},
+"https://xtreemmusic.bandcamp.com/album/something-is-rotten-in-humanity": {
+"_no_existe": "2026-12-28"
+},
 "https://xtreemmusic.bandcamp.com/album/the-same": {
 "artista": "VERTEBRA",
 "etiquetas": [
@@ -206096,7 +207317,9 @@
 "titulo": "All Tied Together",
 "url": "https://yevagabonds.bandcamp.com/album/all-tied-together"
 },
-"https://yeyzy.bandcamp.com/album/bully": {},
+"https://yeyzy.bandcamp.com/album/bully": {
+"_no_existe": "2026-12-28"
+},
 "https://yeyzy.bandcamp.com/|Donda": {},
 "https://yeyzy.bandcamp.com/|VULTURES": {},
 "https://yeyzy.bandcamp.com/|YE-VANGELION": {},
@@ -206708,7 +207931,9 @@
 "titulo": "For You",
 "url": "https://yukimi.bandcamp.com/album/for-you"
 },
-"https://yukinoisewall.bandcamp.com/album/mylittlecumshrine": {},
+"https://yukinoisewall.bandcamp.com/album/mylittlecumshrine": {
+"_no_existe": "2026-12-28"
+},
 "https://yumizouma.bandcamp.com/album/no-love-lost-to-kindness": {
 "artista": "Yumi Zouma",
 "etiquetas": [
@@ -207309,9 +208534,15 @@
 "url": "https://zigzags.bandcamp.com/album/deadbeat-at-dawn"
 },
 "https://zinedane.bandcamp.com/album/spock": {},
-"https://zippy-kid.bandcamp.com/album/1-2": {},
-"https://zippy-kid.bandcamp.com/album/great-song-about-kwakuz": {},
-"https://zippy-kid.bandcamp.com/album/what-comes-next": {},
+"https://zippy-kid.bandcamp.com/album/1-2": {
+"_no_existe": "2026-12-28"
+},
+"https://zippy-kid.bandcamp.com/album/great-song-about-kwakuz": {
+"_no_existe": "2026-12-28"
+},
+"https://zippy-kid.bandcamp.com/album/what-comes-next": {
+"_no_existe": "2026-12-28"
+},
 "https://zippykidkinguz.bandcamp.com/album/1st": {
 "artista": "Merzbow",
 "etiquetas": [
