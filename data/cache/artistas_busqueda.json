@@ -280,6 +280,11 @@
 "n": "Alan Jackson",
 "score": 100
 },
+"alan williams": {
+"f": "2026-12-28",
+"m": null,
+"n": "Alan Williams"
+},
 "albert rigoni michael manring and stuart hamm": {
 "f": "2026-12-25",
 "m": null,
@@ -4600,6 +4605,11 @@
 "m": "b5175110-5b27-4e87-abea-b7be1f685d29",
 "n": "Duncan Park",
 "score": 100
+},
+"dust": {
+"f": "2026-12-28",
+"m": null,
+"n": "Dust"
 },
 "dusted angel": {
 "confianza": 0.95,
@@ -11556,6 +11566,11 @@
 "m": null,
 "n": "Nitai Hershkovitz"
 },
+"niva": {
+"f": "2026-12-28",
+"m": null,
+"n": "Niva"
+},
 "no binoculars before the maze": {
 "f": "2026-12-26",
 "m": null,
@@ -15595,6 +15610,12 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Tony Poole"
+},
+"tony rice": {
+"confianza": 0.95,
+"f": "2026-12-28",
+"m": "ca90a5b0-cb18-4f94-9c14-116826fcc422",
+"n": "Tony Rice"
 },
 "too bad jims": {
 "f": "2026-12-23",

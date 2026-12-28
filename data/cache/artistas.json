@@ -223637,6 +223637,7 @@
 "wd_visto": 4
 },
 "16d690c1-5bc3-4f49-8861-c7f94cbad675": {
+"copia_discografia": "20261226-001001",
 "discografia": [
 {
 "a": "2025",
@@ -223711,8 +223712,8 @@
 "tipo": "EP"
 }
 ],
-"fecha_discografia": "2026-12-23",
-"fecha_ficha": "2026-12-27",
+"fecha_discografia": "2026-12-28",
+"fecha_ficha": "2026-12-28",
 "fuente_discografia": "volcado",
 "fuente_ficha": "volcado",
 "nombre": "If I Were You",
@@ -223731,9 +223732,9 @@
 "pais": "US",
 "tipo": "Group"
 },
-"rg_leidos": 33,
-"rg_total": 33,
-"wd_visto": 3
+"rg_leidos": 12,
+"rg_total": 12,
+"wd_visto": 4
 },
 "16dabc02-90ab-4edf-a6aa-23c3bed096ba": {
 "copia_discografia": "20261226-001001",
@@ -825310,6 +825311,7 @@
 "wd_visto": 4
 },
 "56685d90-981e-4768-a9e9-488de5ecef9c": {
+"copia_discografia": "20261226-001001",
 "discografia": [
 {
 "a": "2008",
@@ -825387,8 +825389,9 @@
 "tipo": "EP"
 }
 ],
-"fecha_discografia": "2026-12-26",
-"fecha_ficha": "2026-12-27",
+"fecha_discografia": "2026-12-28",
+"fecha_ficha": "2026-12-28",
+"fuente_discografia": "volcado",
 "fuente_ficha": "volcado",
 "nombre": "The Mooney Suzuki",
 "origen": {
@@ -825424,9 +825427,9 @@
 "tipo": "Group",
 "wikidata": "Q466141"
 },
-"rg_leidos": 18,
-"rg_total": 18,
-"wd_visto": 3
+"rg_leidos": 12,
+"rg_total": 12,
+"wd_visto": 4
 },
 "566a6880-c750-4c30-860f-cffc8741f543": {
 "copia_discografia": "20261226-001001",
@@ -940099,6 +940102,7 @@
 "wd_visto": 4
 },
 "65022c24-5356-4d43-95a3-634ab8b7a5a1": {
+"copia_discografia": "20261226-001001",
 "discografia": [
 {
 "a": "1982",
@@ -940155,8 +940159,8 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-26",
-"fecha_ficha": "2026-12-27",
+"fecha_discografia": "2026-12-28",
+"fecha_ficha": "2026-12-28",
 "fuente_discografia": "volcado",
 "fuente_ficha": "volcado",
 "nombre": "The Kentucky Gentlemen",
@@ -940187,7 +940191,7 @@
 },
 "rg_leidos": 9,
 "rg_total": 9,
-"wd_visto": 3
+"wd_visto": 4
 },
 "650cc0bf-a72e-4543-9363-1120b4df30bd": {
 "copia_discografia": "20261226-001001",
@@ -1091180,9 +1091184,357 @@
 "wd_visto": 4
 },
 "712d70d2-5136-42ec-905b-2cffc282b1cb": {
-"discografia": [],
-"fecha_discografia": "2026-12-26",
-"fecha_ficha": "2026-12-27",
+"copia_discografia": "20261226-001001",
+"discografia": [
+{
+"rg": "1d31f328-1091-4952-85fc-3949d4631a5f",
+"t": "The String Quartets",
+"tipo": "Album"
+},
+{
+"rg": "02d4228e-a2a6-48a5-981a-f10682855459",
+"t": "The Rubinstein Collection, Volume 74: Brahms: Piano Quartet / Fauré: Piano Quartet",
+"tipo": "Album"
+},
+{
+"rg": "f540e427-b0e5-4245-ad37-0efa8eafb82b",
+"sec": [
+"Compilation"
+],
+"t": "The Rubinstein Collection, Volume 66: Dvorak: Piano Quartet / Schumann: Piano Quintett",
+"tipo": "Album"
+},
+{
+"rg": "69d7c775-478f-49bf-9c6c-818e9bf60af8",
+"sec": [
+"Compilation"
+],
+"t": "The Middle String Quartets, op. 59, op. 74, op. 95",
+"tipo": "Album"
+},
+{
+"rg": "3560f2f2-b64e-34ae-8864-bdb4fffbfac3",
+"t": "String Quartet no. 3 in D major, op. 44 no. 1 / Octet in E-flat major for strings, op. 20",
+"tipo": "Album"
+},
+{
+"rg": "378882ca-211a-4f13-a6c8-541ea3436e7e",
+"t": "Schubert: String Quintet; Quartettsatz",
+"tipo": "Album"
+},
+{
+"rg": "c47c3abf-3ede-36f8-b0f7-65bb3020e788",
+"t": "Piano Quintet no. 2 / String Quartet no. 12 \"American\"",
+"tipo": "Album"
+},
+{
+"rg": "b25ba856-2923-4953-a6c3-9a4c5f2caf05",
+"t": "Franz Schubert: String Quintet D956 / Guarneri Quartet, Bernard Greenhouse",
+"tipo": "Album"
+},
+{
+"rg": "bf674c4a-9796-329a-a43a-2ceb105c4f65",
+"t": "Complete Viola Quintets, Volume 3",
+"tipo": "Album"
+},
+{
+"rg": "f5a983c0-7408-3913-8765-3947ace1c741",
+"t": "Complete Viola Quintets, Volume 2",
+"tipo": "Album"
+},
+{
+"rg": "575070d5-9c49-313e-b06b-da4d63d6fb40",
+"t": "Complete Viola Quintets, Volume 1",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "6f9294eb-ccbc-439b-91dc-8768a1dc0b35",
+"t": "Borodin: String Quartet no. 2 in D major / Dohnányi: String Quartet, op. 15",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "0b8a6f4b-4dde-46b4-a5dd-df09f8f7d9e1",
+"sec": [
+"Compilation"
+],
+"t": "The Guarneri Quartet Plays Mozart: 6 String Quartets Dedicated to Haydn / The String Quintets",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "d9b34cde-bf81-47bc-9c0c-84d09a0f3561",
+"t": "The Hungarian Album",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "e6a8c8f9-4fac-4bd5-89f9-6a5845cab841",
+"t": "String Quintets",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "498db67f-e886-4eae-b39b-04e41d7bc2ef",
+"t": "String Quartets",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "415857e9-c621-4932-a644-9e5807f0a552",
+"t": "Schubert: String Quartets",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "8c431a94-e59d-40c7-af8c-8a03bca4dd8b",
+"t": "Mendelssohn: String Quartet in A minor, op. 13 / String Quintet in B-flat, op. 87 / Schumann: The Complete String Quartets",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "a5bdbd37-247a-46ff-b098-8b7102d08f4a",
+"t": "Italian Album",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "d3c3c596-f266-4a7c-be35-48aca9e5a2cd",
+"t": "Dvorak: String Quartets & Terzetto",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "5e687eb9-78fa-446d-a28d-df13bcdbbd26",
+"t": "Brahms: String Quartets & Quintets",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "38ccc249-26cc-439b-958f-8b1894fa3131",
+"t": "Bartok: The String Quartets",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "6f7e4531-922b-46c9-8a2b-58ecc90b3b52",
+"sec": [
+"Compilation"
+],
+"t": "Die Streichquartette",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "98e54d88-6194-4c93-9161-c7781f19aa7c",
+"sec": [
+"Compilation"
+],
+"t": "The String Quartets / Grosse Fuge",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "c0e15b9e-296e-4af0-ac37-78895c93ab49",
+"sec": [
+"Compilation"
+],
+"t": "Six Quartets Dedicated to Haydn",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "6e3cb341-6fe1-4f9c-8df6-e7c584ece65f",
+"t": "The Rubinstein Collection, Volume 66: Brahms: Piano Quintet / Dvorak: Piano Quintet",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "92ff3c57-9bd6-4e56-9004-d692919d1413",
+"t": "Ravel / Debussy / Fauré",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "c5f27a5f-5e76-4368-867b-bde697ca6142",
+"t": "The Rubinstein Collection, Volume 65: Brahms: Piano Quartets Nos. 1 & 3",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "cb9fbf43-5f02-3eff-8e00-c87056c37a99",
+"t": "Piano Quintets",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "5b2873eb-adac-3207-98f6-c21a75ec8dc6",
+"t": "String Quartets",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "7de406b9-6566-3cc2-95cd-23b28d817d27",
+"t": "String Quartets: No. 13 in A minor / No. 14 in D minor \"Death and the Maiden\"",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "2d2787da-129b-4164-9383-de8593202f5e",
+"t": "String Quartets Op. 59",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "20887a39-ee86-304e-9764-3f770c990993",
+"t": "String Quartets KV 428 & KV 458 \"Jagd-Quartett\"",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "b003fdbe-f40d-4845-acbb-c3cc8145636b",
+"t": "String Quartets K. 464 & 465",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "16609acb-abc0-4d91-a4ee-dcf621da41e7",
+"t": "String Quartets / Clair de lune",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "17812c52-7435-49d6-9887-741c4a0032ed",
+"sec": [
+"Compilation"
+],
+"t": "Concerto Per Pianoforte E Orchestra Op. 54 - Quintetto Op. 44",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "1012836c-d1ca-4d4b-8002-da6935dfd42b",
+"t": "String Quartets: Op. 56 “Voces intimae” / Op. 27",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "6a729c4c-f75d-30f1-9480-7f2a8d1d8b75",
+"sec": [
+"Compilation"
+],
+"t": "The Early String Quartets, op. 18",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "6a41cb44-8813-410d-bb6d-d38f92028f0a",
+"t": "String Quartets op. 95 & op. 132",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "6e315086-5a70-4681-a826-30b7c7698b36",
+"t": "String Quartets KV 387 & KV 412",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "eab85030-8963-409e-9b78-976290491605",
+"t": "String Quartets",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "4666eb73-306e-3353-a3d5-b241bb8df1f5",
+"t": "String Quartet Op. 59 No. 2 \"Razumovskij\" / String Quartet Op. 74 \"Delle arpe\"",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "609e4c3e-d6ce-38b0-bf46-8878d1723b59",
+"sec": [
+"Compilation"
+],
+"t": "Late String Quartets",
+"tipo": "Album"
+},
+{
+"a": "1989",
+"rg": "64f88b16-530b-43ae-8340-c2672207826d",
+"t": "Schubert: Piano Quintet in A major \"Trout\" / Mozart: Eine kleine Nachtmusik",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "ef524939-aa00-4914-bc62-90be91eaedf4",
+"t": "String Quartets Op. 130 & 133",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "32101eb6-1422-4341-938c-0637e9d0ce3a",
+"t": "Piano Quartets op. 25 and 60",
+"tipo": "Album"
+},
+{
+"a": "1987",
+"rg": "43b2fa65-6c97-4ec6-8048-2f18a9516e3d",
+"t": "The Rubinstein Collection: Brahms and Schumann Piano Quintets",
+"tipo": "Album"
+},
+{
+"a": "1987",
+"rg": "ae2b42ab-5672-42cc-a6d1-33df9102aceb",
+"t": "String Quartets opp. 127 & 135",
+"tipo": "Album"
+},
+{
+"a": "1979",
+"rg": "61a693ce-dd60-40f0-83f4-f28a8e35fec0",
+"t": "Les Quatuors avec piano K. 478 & 493",
+"tipo": "Album"
+},
+{
+"a": "1978",
+"rg": "59a55ad6-3240-30cc-b725-068b0b775d4f",
+"t": "Piano Quartets",
+"tipo": "Album"
+},
+{
+"a": "1975",
+"rg": "12e63e58-bde6-4502-a260-41c764d8feb0",
+"t": "Six Quartets Dedicated to Haydn, Vol. 3",
+"tipo": "Album"
+},
+{
+"a": "1974",
+"rg": "0177ad25-9ad0-4156-9f3a-f6b04b2c7983",
+"t": "Six Quartets Dedicated to Haydn, Vol. 2",
+"tipo": "Album"
+},
+{
+"a": "1974",
+"rg": "08c385f4-c524-4b50-b1ec-4f1a276af03c",
+"t": "Six Quartets Dedicated to Haydn, Vol. 1",
+"tipo": "Album"
+},
+{
+"a": "1974",
+"rg": "a8e5cd04-0400-4557-8123-bee0df93ad88",
+"t": "Quartets",
+"tipo": "Album"
+},
+{
+"a": "1970",
+"rg": "8b827839-d2a6-395d-852b-c6c06ff2f0b8",
+"t": "Early and Middle String Quartets",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-28",
+"fecha_ficha": "2026-12-28",
 "fuente_discografia": "volcado",
 "fuente_ficha": "volcado",
 "nombre": "Guarneri Quartet",
@@ -1091230,9 +1091582,9 @@
 "tipo": "Group",
 "wikidata": "Q1413878"
 },
-"rg_leidos": 0,
-"rg_total": 0,
-"wd_visto": 3
+"rg_leidos": 55,
+"rg_total": 55,
+"wd_visto": 4
 },
 "712e576e-e2d3-44d7-947a-28947be685e1": {
 "copia_discografia": "20261226-001001",
@@ -1294059,6 +1294411,7 @@
 "wd_visto": 4
 },
 "86871dd7-f50c-40bb-a298-a144775b64ae": {
+"copia_discografia": "20261226-001001",
 "discografia": [
 {
 "a": "2025",
@@ -1294339,8 +1294692,9 @@
 "tipo": "EP"
 }
 ],
-"fecha_discografia": "2026-12-26",
-"fecha_ficha": "2026-12-27",
+"fecha_discografia": "2026-12-28",
+"fecha_ficha": "2026-12-28",
+"fuente_discografia": "volcado",
 "fuente_ficha": "volcado",
 "nombre": "Poison Idea",
 "origen": {
@@ -1294527,9 +1294881,9 @@
 "tipo": "Group",
 "wikidata": "Q2092773"
 },
-"rg_leidos": 48,
-"rg_total": 48,
-"wd_visto": 3
+"rg_leidos": 36,
+"rg_total": 36,
+"wd_visto": 4
 },
 "868bf8f7-f63a-4791-9fba-c439071ab491": {
 "copia_discografia": "20261226-001001",
@@ -1298455,6 +1298809,7 @@
 "wd_visto": 4
 },
 "8711cb0b-54f4-4347-b95f-67b28b309180": {
+"copia_discografia": "20261226-001001",
 "discografia": [
 {
 "a": "2025",
@@ -1298560,8 +1298915,8 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-23",
-"fecha_ficha": "2026-12-27",
+"fecha_discografia": "2026-12-28",
+"fecha_ficha": "2026-12-28",
 "fuente_discografia": "volcado",
 "fuente_ficha": "volcado",
 "nombre": "Laura Fares",
@@ -1298581,9 +1298936,9 @@
 "tipo": "Person",
 "wikidata": "Q100203917"
 },
-"rg_leidos": 47,
-"rg_total": 47,
-"wd_visto": 3
+"rg_leidos": 14,
+"rg_total": 14,
+"wd_visto": 4
 },
 "8720de1d-91bb-4d57-b8d9-91c7579bdd98": {
 "copia_discografia": "20261226-001001",
@@ -1344308,9 +1344663,50 @@
 "wd_visto": 4
 },
 "8d3f8b43-0d28-4500-900e-a6d92136636f": {
-"discografia": [],
-"fecha_discografia": "2026-12-25",
-"fecha_ficha": "2026-12-27",
+"copia_discografia": "20261226-001001",
+"discografia": [
+{
+"a": "1994",
+"rg": "920dafbf-3f6b-4d6a-a1e3-0706f9f943bb",
+"sec": [
+"Soundtrack"
+],
+"t": "Walking Happy",
+"tipo": "Album"
+},
+{
+"a": "1966",
+"rg": "a89bb95b-da10-4a6e-9b7d-6b457ab94c8c",
+"t": "Jimmy Van Heusen Plays Jimmy Van Heusen",
+"tipo": "Album"
+},
+{
+"a": "1965",
+"rg": "78a08b12-e763-46a1-b7c1-3f1f5c415234",
+"sec": [
+"Soundtrack"
+],
+"t": "Skyscraper: The New Musical Comedy",
+"tipo": "Album"
+},
+{
+"a": "1962",
+"rg": "3301e8ec-62ca-416b-8fd0-fda1ebdc3d71",
+"sec": [
+"Soundtrack"
+],
+"t": "The Road to Hong Kong",
+"tipo": "Album"
+},
+{
+"a": "1959",
+"rg": "e64b9a3f-cd76-43f6-bd12-84fb59069112",
+"t": "Say One for Me",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-28",
+"fecha_ficha": "2026-12-28",
 "fuente_discografia": "volcado",
 "fuente_ficha": "volcado",
 "nombre": "Jimmy Van Heusen",
@@ -1344326,9 +1344722,9 @@
 "tipo": "Person",
 "wikidata": "Q33124"
 },
-"rg_leidos": 0,
-"rg_total": 0,
-"wd_visto": 3
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 4
 },
 "8d4189f1-635b-4945-8249-984dbdb19ba5": {
 "copia_discografia": "20261226-001001",
@@ -1957103,6 +1957499,356 @@
 "rg_total": 1,
 "wd_visto": 4
 },
+"ca90a5b0-cb18-4f94-9c14-116826fcc422": {
+"copia_discografia": "20261226-001001",
+"discografia": [
+{
+"rg": "4fad216d-3e1c-4f34-a123-3590b0b9bec7",
+"sec": [
+"Live"
+],
+"t": "Tony Rice & Norman Blake Suwannee Springfest, Live Oak FL",
+"tipo": "Album"
+},
+{
+"rg": "b6a62ec5-58dd-3165-8735-0c0a5d261503",
+"sec": [
+"Live"
+],
+"t": "Festival for the Eno River",
+"tipo": "Album"
+},
+{
+"rg": "af7da0c7-cde9-3c6d-a1ac-d879fc7a7996",
+"sec": [
+"Live"
+],
+"t": "1999-02-21: Mystic Theatre, Petaluma, CA, USA",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "afa0bf71-e65a-41b0-9743-9afaa2c8d2e9",
+"sec": [
+"Compilation"
+],
+"t": "The Chronogical Classics: Tony Rice 1993, Vol. 2",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "72c36938-b9ca-477d-bc3f-3e828ff19ff0",
+"sec": [
+"Compilation"
+],
+"t": "The Chronogical Classics: Tony Rice 1993, Vol. 1",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "1655db0d-60ef-4468-a31a-f053cdfdd227",
+"sec": [
+"Compilation"
+],
+"t": "The Chronogical Classics: Tony Rice 1989",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "e9b4ade5-fb3c-4cda-9edd-0e97a97bf8cb",
+"sec": [
+"Compilation"
+],
+"t": "The Chronogical Classics: Tony Rice 1987",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "f0c5f66b-4c95-40f7-b6cb-f0799e007af5",
+"sec": [
+"Compilation"
+],
+"t": "The Chronogical Classics: Tony Rice 1983-1986",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "b686459f-2967-4592-a780-a28b9bdee4a4",
+"sec": [
+"Live"
+],
+"t": "Tony Rice & John Carlini",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "a9b7fd4d-3bd4-4603-adf4-49d997865882",
+"sec": [
+"Compilation"
+],
+"t": "The Chronogical Classics: Tony Rice 1982-1983",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "1604d79a-1020-4f7e-9b1e-80f9af78a51b",
+"sec": [
+"Compilation"
+],
+"t": "The Chronogical Classics: Tony Rice 1980-1981",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "267b77ab-5ea2-44a8-b550-74db668f7d64",
+"sec": [
+"Compilation"
+],
+"t": "The Chronogical Classics: Tony Rice 1979-1980",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "70d08bc2-141f-4771-b889-d9e752deb029",
+"sec": [
+"Compilation"
+],
+"t": "The Chronogical Classics: Tony Rice 1976-1978",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "dbc54b56-8ce3-43be-ade6-629b9612bc2a",
+"sec": [
+"Compilation"
+],
+"t": "The Chronogical Classics: Tony Rice 1972-1974",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "7727b5df-cd3f-4142-aaee-9b6b1661e55f",
+"sec": [
+"Compilation"
+],
+"t": "The Bill Monroe Collection",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "89ffb950-9ecc-4267-9d66-958fa3365671",
+"t": "Hartford, Rice & Clements",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "51c5b77c-5763-4359-894f-8a268c9904a9",
+"sec": [
+"Compilation"
+],
+"t": "Night Flyer",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "01113f32-ec2b-3e70-b689-4a1ba3fe7542",
+"t": "Quartet",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "91b5f148-2cf5-4cc4-b38c-0b6ba107b60a",
+"sec": [
+"Live"
+],
+"t": "Vassar Clements, Tony Rice and the Low Country All-Star Band",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "095af42d-1086-31a3-97eb-43a9e717c5ba",
+"t": "You Were There for Me",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "9aef26d8-96b9-3687-b969-30c4f02798bb",
+"sec": [
+"Compilation"
+],
+"t": "58957: The Bluegrass Guitar Collection",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "1d0e909f-c764-3696-9002-946f5b0f14da",
+"t": "The Pizza Tapes",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "3699b97d-0cd7-3ca9-b74e-1e21eb4e22d1",
+"sec": [
+"Compilation"
+],
+"t": "Sings Gordon Lightfoot",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "8ca07ae7-075f-37e5-a1c6-9554c959dfa1",
+"t": "River Suite for Two Guitars",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "b2cdd318-499f-35f9-9ed1-a4ce6b1073c0",
+"t": "Crossings",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "73e6512f-00b3-373a-9780-043e2f9fcec0",
+"t": "Tone Poems",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "4a508e0a-9c11-3741-8cc0-9f54dcfff021",
+"t": "Plays and Sings Bluegrass",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "1454f7ca-ebcf-3109-9cc0-f93146a84edc",
+"t": "2",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "c2f3ced0-1e4a-3946-aa9f-4acbf79b4d6e",
+"t": "Native American",
+"tipo": "Album"
+},
+{
+"a": "1987",
+"rg": "5e1979d9-4d2f-3349-8e56-9647b44dabe9",
+"t": "Blake & Rice",
+"tipo": "Album"
+},
+{
+"a": "1986",
+"rg": "a53e9d87-2431-3549-b355-c202d0d9a348",
+"t": "Me & My Guitar",
+"tipo": "Album"
+},
+{
+"a": "1984",
+"rg": "57b96fb3-9606-343b-bcc2-e2fc1927feae",
+"t": "Cold on the Shoulder",
+"tipo": "Album"
+},
+{
+"a": "1983",
+"rg": "ab66b890-dc3b-3acb-b137-86f61b802c99",
+"t": "Church Street Blues",
+"tipo": "Album"
+},
+{
+"a": "1981",
+"rg": "df23a14e-ecba-4dd5-b572-1a6bde6df116",
+"t": "1968 Session",
+"tipo": "Album"
+},
+{
+"a": "1980",
+"rg": "effa4547-ab6c-31bb-9ed8-f7a9e5b83d9c",
+"t": "Skaggs & Rice",
+"tipo": "Album"
+},
+{
+"a": "1977",
+"rg": "ba7606a8-1615-45da-b083-215af2f83e30",
+"t": "Tony Rice",
+"tipo": "Album"
+},
+{
+"a": "1975",
+"rg": "37a49df2-7ad4-3ffe-bcb7-73de1ba7cd84",
+"t": "California Autumn",
+"tipo": "Album"
+},
+{
+"a": "1973",
+"rg": "f8a0db41-1bd8-4d36-8117-1f1401bb1910",
+"t": "Guitar",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-28",
+"fecha_ficha": "2026-12-28",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
+"nombre": "Tony Rice",
+"origen": {
+"ciudad": "Danville",
+"colaboraciones": [
+{
+"m": "0827aaf1-8743-4a6e-9c6f-216dcad410f5",
+"n": "Rice, Rice, Hillman & Pedersen"
+}
+],
+"enlaces": {
+"apple": "https://music.apple.com/us/artist/2499892",
+"facebook": "https://www.facebook.com/tony.rice.3344",
+"spotify": "https://open.spotify.com/artist/6N9hyojoLChEhlsS8vYnyr",
+"tidal": "https://tidal.com/artist/3662983",
+"web": "http://www.tonyrice.com/"
+},
+"fin": "2020",
+"genero": [
+"bluegrass",
+"contemporary-folk"
+],
+"inicio": "1951",
+"miembro_de": [
+{
+"m": "3b75dd21-2f53-4a85-a98e-0847572f35a7",
+"n": "Acoustic All-stars"
+},
+{
+"m": "e8138ebd-1d53-4411-a7a7-6b324bfba7bd",
+"n": "David Grisman & Tony Rice"
+},
+{
+"m": "94b4c279-db2f-43db-99a3-e3272ec38c9e",
+"n": "J.D. Crowe and the New South"
+},
+{
+"m": "86cc3d2c-5081-41a6-819b-a496e93f2bed",
+"n": "The Bluegrass Album Band"
+},
+{
+"m": "408c9ce8-f9c4-4151-b1b7-39ddd2391982",
+"n": "The David Grisman Quintet"
+},
+{
+"m": "f3ee5dd1-8765-4aa0-a093-c80b07909930",
+"n": "The Rice Brothers"
+},
+{
+"m": "93c644e5-53ba-47b6-85d6-801cba1886c2",
+"n": "The Tony Rice Unit"
+}
+],
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q1390373"
+},
+"rg_leidos": 38,
+"rg_total": 38,
+"wd_visto": 4
+},
 "ca94623c-0eb9-485e-8ee5-c7f3c2b1d82e": {
 "copia_discografia": "20261226-001001",
 "discografia": [
@@ -2080976,6 +2081722,7 @@
 "wd_visto": 4
 },
 "dad5fe72-3eda-4cb6-8b04-09b4f8fdeaae": {
+"copia_discografia": "20261226-001001",
 "discografia": [
 {
 "a": "2026",
@@ -2081014,8 +2081761,8 @@
 "tipo": "EP"
 }
 ],
-"fecha_discografia": "2026-12-23",
-"fecha_ficha": "2026-12-27",
+"fecha_discografia": "2026-12-28",
+"fecha_ficha": "2026-12-28",
 "fuente_discografia": "volcado",
 "fuente_ficha": "volcado",
 "nombre": "Pale Jay",
@@ -2081028,9 +2081775,9 @@
 "pais": "DE",
 "tipo": "Person"
 },
-"rg_leidos": 14,
-"rg_total": 14,
-"wd_visto": 3
+"rg_leidos": 6,
+"rg_total": 6,
+"wd_visto": 4
 },
 "dadc5b49-8fda-4b80-babf-3692d6b948ec": {
 "copia_discografia": "20261226-001001",
@@ -2189947,9 +2190694,92 @@
 "wd_visto": 4
 },
 "e9f61efc-8ce5-4d31-89ef-721034a8d6db": {
-"discografia": [],
-"fecha_discografia": "2026-12-26",
-"fecha_ficha": "2026-12-27",
+"copia_discografia": "20261226-001001",
+"discografia": [
+{
+"a": "2024",
+"rg": "eb1e4af2-0634-448d-bec6-7c860a8c2652",
+"sec": [
+"Live"
+],
+"t": "Does a Painter C'est What?",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "457e3a56-aba3-46a5-9461-41b1ac867192",
+"sec": [
+"Compilation"
+],
+"t": "Where We Are Today (15th Anniversary Deluxe Edition)",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "07d29ea4-b664-48a9-bc95-9ed7210cc8c9",
+"sec": [
+"Compilation"
+],
+"t": "Can You Hear Me? (15th Anniversary Deluxe Edition)",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "3ded1a75-5db3-431a-b1a7-6c472961af96",
+"sec": [
+"Compilation"
+],
+"t": "Set The Children Free: The Lost Demos 2011-2018",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "5927352c-6145-40f0-b784-f66e329c4feb",
+"sec": [
+"Soundtrack"
+],
+"t": "Chapter 11: Original Score From The Film 11:11",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "250f835f-571f-4120-8a75-fcbbde8c2482",
+"sec": [
+"Live"
+],
+"t": "(disPLAY)",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "cfc3b9ee-2652-433f-8993-bc7dc00a3f0b",
+"sec": [
+"Soundtrack"
+],
+"t": "Based on Truth and Lies",
+"tipo": "EP"
+},
+{
+"a": "2011",
+"rg": "dbea20d8-bf0d-453b-9a4b-3013ef6b6f61",
+"t": "Where We Are Today",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "f8c9f931-804d-44bf-90b7-d8b66855a29e",
+"t": "Can You Hear Me?",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "98679d07-3033-41ce-94de-a20eb2791ec9",
+"t": "Urban Folk Tales",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-28",
+"fecha_ficha": "2026-12-28",
 "fuente_discografia": "volcado",
 "fuente_ficha": "volcado",
 "nombre": "Paint",
@@ -2189971,9 +2190801,9 @@
 "tipo": "Group",
 "wikidata": "Q15053644"
 },
-"rg_leidos": 0,
-"rg_total": 0,
-"wd_visto": 3
+"rg_leidos": 10,
+"rg_total": 10,
+"wd_visto": 4
 },
 "e9fbafc1-2045-4e3f-b4cd-b5cee889bd98": {
 "copia_discografia": "20261226-001001",
@@ -2280238,9 +2281068,17 @@
 "wd_visto": 4
 },
 "f5215951-b4b8-4e3f-82ac-e499454321e7": {
-"discografia": [],
-"fecha_discografia": "2026-12-26",
-"fecha_ficha": "2026-12-27",
+"copia_discografia": "20261226-001001",
+"discografia": [
+{
+"a": "2009",
+"rg": "aa293b7f-8834-4dda-ae3b-6d04adb6b37a",
+"t": "Wingdings II: Zarathustra’s Puzzle",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-28",
+"fecha_ficha": "2026-12-28",
 "fuente_discografia": "volcado",
 "fuente_ficha": "volcado",
 "nombre": "Wingdings",
@@ -2280251,9 +2281089,9 @@
 "pais": "US",
 "tipo": "Person"
 },
-"rg_leidos": 0,
-"rg_total": 0,
-"wd_visto": 3
+"rg_leidos": 1,
+"rg_total": 1,
+"wd_visto": 4
 },
 "f527233e-782a-4091-acaf-678866dca913": {
 "copia_discografia": "20261226-001001",

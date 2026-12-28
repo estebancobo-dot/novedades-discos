@@ -2184,6 +2184,117 @@
      "por_web": {}
     }
    }
+  },
+  {
+   "inicio": "2026-12-28T03:06:32+00:00",
+   "trabajos": {
+    "parecidos": {
+     "segundos": 2.38,
+     "peticiones": 0,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 0,
+     "por_web": {}
+    },
+    "popularidad": {
+     "segundos": 3.46,
+     "peticiones": 2,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 57693,
+     "por_web": {
+      "api.listenbrainz.org": {
+       "bytes": 57693,
+       "ms": 2181,
+       "red": 2,
+       "hallados": 2
+      }
+     },
+     "ms_por_peticion": 1090,
+     "ms_p90": 1328,
+     "5xx": 0
+    },
+    "fama_listenbrainz": {
+     "segundos": 0.04,
+     "peticiones": 0,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 0,
+     "por_web": {}
+    },
+    "resolver_nombres": {
+     "segundos": 57.48,
+     "peticiones": 8,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 8682,
+     "por_web": {
+      "musicbrainz.org": {
+       "intentos_503_global": 3,
+       "bytes": 8682,
+       "5xx": 5,
+       "ms": 1871,
+       "red": 8,
+       "hallados": 3,
+       "intentos_503_search": 2
+      }
+     },
+     "ms_por_peticion": 234,
+     "ms_p90": 765,
+     "5xx": 5
+    },
+    "fama_deezer": {
+     "segundos": 154.24,
+     "peticiones": 619,
+     "cache": 8,
+     "errores": 0,
+     "bytes": 5322945,
+     "por_web": {
+      "api.deezer.com": {
+       "bytes": 5322945,
+       "ms": 124939,
+       "red": 619,
+       "cache": 8,
+       "hallados": 619
+      }
+     },
+     "ms_por_peticion": 202,
+     "ms_p90": 325,
+     "5xx": 0
+    },
+    "fichas_y_discografias": {
+     "segundos": 223.88,
+     "peticiones": 0,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 0,
+     "por_web": {}
+    },
+    "biografias": {
+     "segundos": 0.87,
+     "peticiones": 2,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 1319,
+     "por_web": {
+      "query.wikidata.org": {
+       "bytes": 320,
+       "ms": 82,
+       "red": 1,
+       "hallados": 1
+      },
+      "en.wikipedia.org": {
+       "bytes": 999,
+       "ms": 56,
+       "red": 1,
+       "hallados": 1
+      }
+     },
+     "ms_por_peticion": 69,
+     "ms_p90": 82,
+     "5xx": 0
+    }
+   }
   }
  ]
 }
