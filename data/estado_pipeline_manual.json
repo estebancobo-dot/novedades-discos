@@ -57,6 +57,12 @@
     }
    },
    "peticiones": 2
+  },
+  "enriquecer": {
+   "estado": "en_curso",
+   "inicio": "2026-12-28T03:33:02+00:00",
+   "segundos": 0,
+   "estimado_seg": 1703
   }
  },
  "ejecucion": {
