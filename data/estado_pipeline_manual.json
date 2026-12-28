@@ -835,10 +835,27 @@
    "desviacion_pct": 0.0
   },
   "portadas": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-28T03:19:19+00:00",
-   "segundos": 0,
-   "estimado_seg": 2
+   "segundos": 2,
+   "estimado_seg": 2,
+   "fin": "2026-12-28T03:19:24+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 0.0,
+   "servicios": {
+    "estebancobo-dot.github.io": {
+     "red": 7,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 466,
+     "no_hallados": 1,
+     "hallados": 6,
+     "bytes": 1851876
+    }
+   },
+   "peticiones": 7
   }
  },
  "ejecucion": {
@@ -1119,7 +1136,18 @@
    "ms": 158,
    "otros": 1,
    "hallados": 3
+  },
+  "estebancobo-dot.github.io": {
+   "red": 7,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 466,
+   "no_hallados": 1,
+   "hallados": 6,
+   "bytes": 1851876
   }
  },
- "renovada": "2026-12-28T03:19:16+00:00"
+ "renovada": "2026-12-28T03:19:24+00:00"
 }
