@@ -75,6 +75,9 @@ function INSTRUMENTO() {
   const fallos = [];
   for (const k of Object.keys(PANTALLAS)) { let r = res[k]; if (!r) continue; if (mal(r)) r = await una(k);      // un pico de la máquina no se repite; un fallo de verdad, sí
     console.log(k.padEnd(17), r.error || `fotos al abrir ${String(r.abrir).padStart(4)} ms · sin pintar al bajar: ${r.pct.map((x, i) => `${x} % a ${VELOCIDADES[i]} px/s`).join(' · ')}`); if (mal(r)) { fallos.push(k); (r.tarde || []).forEach(x => console.log('    tarde:', x)); } }
+  // La potencia de la máquina, con la misma cuenta que hace Lighthouse (unir textos durante medio segundo): con el mismo código las cuatro listas largas dieron de 19 a 51 fotogramas/s
+  // según la que tocó (27 y 28-dic). Solo se escribe, para saber si un rojo es de la web o de la máquina; no cambia ningún tope
+  if (!SOLO.length || SOLO.includes('larga')) { const p = await b.newPage(); console.log('potencia de la máquina', await p.evaluate(() => { const t = performance.now(); let n = 0; while (performance.now() - t < 500) { let s = ''; for (let i = 0; i < 1e4; i++) s += 'a'; n += s.length === 1 ? 0 : 1; } return Math.round(n / ((performance.now() - t) / 1000)); })); await p.close(); }
   if (!SOLO.length || SOLO.includes('larga')) for (const [vista, ancho] of [['rejilla', 412], ['tabla', 412], ['rejilla', 1280], ['tabla', 1280]]) {
     const una = async () => { try { return await larga(vista, ancho); } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) }; } }, mal = r => r.error || r.fps < tope('lista_larga_fps_min') || r.volver > tope('lista_larga_volver_ms_max') || r.salto > 4;
     // hasta tres veces: aquí dos tercios del tiempo son dibujar sin tarjeta gráfica, y la máquina que toca cada noche va un cuarto más deprisa o más despacio (28 y 38 con la misma web; 27-dic). El mínimo no cambia

@@ -117,3 +117,11 @@ test('un disco abierto sin foto que enseñar pide primero la mediana y, cuando l
   // y de verdad, tocando un disco: acaba con la grande puesta
   await page.locator('#contenido [data-id]').first().click(); await page.waitForFunction(() => { const f = document.querySelector('#ficha'); return f.open && f.getAttribute('aria-busy') !== 'true' && !f.querySelector('.f-portada img[data-src]'); });
 });
+test('con mala conexión, los datos que nadie ha pedido no quitan sitio a las fotos; al filtrar, llegan', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { configurable: true, value: { effectiveType: '4g', downlink: 1.6, rtt: 150, saveData: false, addEventListener() {} } }));
+  let resto = 0; page.on('request', r => { if (r.url().includes('/data/inicio_resto.json')) resto++; });
+  await preparar(page); await page.goto('./'); await lista(page); await expect(page.locator('html')).toHaveClass(/red-lenta/);
+  await page.evaluate(async () => { for (let i = 0; i < 90; i++) { scrollBy(0, 40); await new Promise(requestAnimationFrame); } });
+  await page.waitForFunction(() => scrollY > 2000 && !FOTOS.enCurso.size, null, { timeout: 15000 }); expect(resto, 'al bajar por la portada').toBe(0);
+  await page.goto('./?familia=metal'); await lista(page); await page.evaluate(() => cargarInicio()); expect(await page.evaluate(() => RESTO_PENDIENTE)).toBe(false); expect(resto, 'cuando hace falta').toBeGreaterThan(0);
+});
