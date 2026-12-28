@@ -200,3 +200,17 @@ def test_los_generos_grandes_solo_se_escriben_si_no_se_saben_por_los_subgeneros(
     ds = [{"id": 1, "subgeneros": ["surf"], "familias": ["rock"]}, {"id": 2, "subgeneros": ["rock-sureno"], "familias": ["country", "rock"]},
           {"id": 3, "subgeneros": ["rock-sureno"], "familias": ["country"]}, {"id": 4, "subgeneros": [], "familias": ["rock"]}]
     assert [d.get("familias") for d in sin_familias(ds, fam)] == [None, None, ["country"], ["rock"]] and ds[0]["familias"] == ["rock"]
+
+
+@pytest.mark.parametrize("cambio, sale", [
+    ({}, "2027-12-31"),                                                    # solo se sabe el año y no ha acabado: no se da por salido el 1 de enero
+    ({"fecha": "2025-01-01"}, "2025-01-01"),                               # ya acabó
+    ({"fecha_exacta": True}, "2027-01-01"),                                # salió de verdad ese día
+    ({"fecha_origen": "lista"}, "2027-01-01"), ({"listas_anuales": ["x"]}, "2027-01-01"), ({"resenas": [{}]}, "2027-01-01"),      # alguien lo ha escuchado ya
+    ({"fecha": "2027-03-01"}, "2027-03-01"),                               # se sabe el mes
+])
+def test_un_disco_del_que_solo_se_sabe_el_anio_no_sale_el_1_de_enero(cambio, sale):
+    d = {"fecha": "2027-01-01", "fecha_exacta": False, "fecha_origen": "musicbrainz", "resenas": [], **cambio}
+    assert principal.no_se_da_por_salido(d, "2027-01-01")["fecha"] == sale
+    assert principal.no_se_da_por_salido(d, "2026-12-28")["fecha"] == sale and principal.no_se_da_por_salido(d, "2027-10-31")["fecha"] == sale
+    assert principal.no_se_da_por_salido(d, "2027-11-01") == d, "el 31 de diciembre no puede entrar en «Esta semana»"

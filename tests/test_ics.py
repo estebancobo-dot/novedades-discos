@@ -7,6 +7,7 @@ DISCOS = [
     {"id": "a", "fecha": "2099-01-01", "artista": "Artista, Uno; Dos", "titulo": "Un título muy largo " * 6, "familias": ["country"], "sello": "Sello"},
     {"id": "b", "fecha": "2099-02-01", "artista": "Otro", "titulo": "T", "familias": ["rock"], "sello": None},
     {"id": "c", "fecha": "2000-01-01", "artista": "Pasado", "titulo": "P", "familias": ["rock"], "sello": None},
+    {"id": "d", "fecha": "2099-12-31", "fecha_exacta": False, "artista": "Sin Día", "titulo": "S", "familias": ["rock"], "sello": None},
 ]
 FAM = {"country": {"nombre": "C"}, "rock": {"nombre": "R"}}
 
@@ -47,7 +48,8 @@ def test_lineas_plegadas_a_75_octetos(tmp_path):
 def test_ics_por_artista_solo_con_proximo(tmp_path):
     cal = _generar(tmp_path)
     nombres = sorted(p.name for p in (cal / "a").iterdir())
-    assert nombres == [web.clave_archivo("Artista, Uno; Dos") + ".ics", "otro.ics"]      # «Pasado» no tiene próximo
+    assert nombres == [web.clave_archivo("Artista, Uno; Dos") + ".ics", "otro.ics"]      # «Pasado» no tiene próximo; de «Sin Día» solo se sabe el año (N9.704)
+    assert "Sin Día" not in _desplegar((cal / "todo.ics").read_bytes().decode("utf-8")) and "Otro – T" in (cal / "todo.ics").read_bytes().decode("utf-8")
     ls = _desplegar((cal / "a" / "otro.ics").read_bytes().decode("utf-8"))
     assert ls.count("BEGIN:VEVENT") == 1 and "X-WR-CALNAME:Próximos discos · Otro" in ls
     assert "REFRESH-INTERVAL;VALUE=DURATION:PT6H" in ls

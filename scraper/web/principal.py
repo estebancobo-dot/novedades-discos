@@ -112,6 +112,15 @@ def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maxi
     return n
 
 
+def no_se_da_por_salido(d: dict, hoy: str) -> dict:
+    """N9.704: un disco que MusicBrainz anuncia solo como «2027» se guarda como 1 de enero y ese día la web lo daba por publicado. Mientras no acabe el año y nadie lo
+    haya reseñado ni puesto en una lista, sale «a más tardar» el 31 de diciembre; se sigue enseñando solo el año.
+    En noviembre y diciembre ya no: el 31 caería en «Esta semana» sin saberse que salió esos días."""
+    solo_anio = d.get("fecha_exacta") is False and d.get("fecha_origen") == "musicbrainz" and d["fecha"].endswith("-01-01")
+    fin = d["fecha"][:4] + "-12-31"
+    return {**d, "fecha": fin} if solo_anio and hoy < fin[:4] + "-11" and not d.get("resenas") and not d.get("listas_anuales") else d
+
+
 def main():
     if "--publicada" in sys.argv:
         return print("web publicada:", marcar_publicada())
@@ -122,6 +131,7 @@ def main():
     discos = candidatos_io.leer(comun.ruta(config["rutas"]["discos"]))
     if not discos:                                     # N9.106-B4: con cero discos la web anterior se queda como está
         raise SystemExit("Web: data/discos.json no tiene ningún disco; no se toca la web")
+    discos = [no_se_da_por_salido(d, dt.date.today().isoformat()) for d in discos]
     discos.sort(key=lambda d: (d["fecha"], d["id"]))      # N9.658: el mismo resultado venga el fichero en el orden que venga
     comun._ATOMICO = True
     comun._PENDIENTES.clear()

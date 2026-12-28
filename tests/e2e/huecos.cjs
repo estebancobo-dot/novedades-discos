@@ -72,7 +72,7 @@ function INSTRUMENTO() {
   const datos = { semana: mas(lunes, 0), fin: mas(lunes, 6), mes: pasado.toISOString().slice(0, 7), discos: ini.discos.filter(d => d.portada).slice(0, 30) };
   const limite = [tope('huecos_despacio_pct_max'), tope('huecos_normal_pct_max'), tope('huecos_deprisa_pct_max')], abrirMax = tope('huecos_fotos_al_abrir_ms_max'), res = {};
   const mal = r => r.error || r.abrir > abrirMax || r.pct.some((x, i) => x > limite[i]), una = async k => { try { return await medir(k, datos); } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) + queLlego() }; } };
-  const cola = Object.keys(PANTALLAS).filter(k => !SOLO.length || SOLO.includes(k)), trabajar = async () => { for (let k; (k = cola.shift());) res[k] = await una(k); };
+  const cola = Object.keys(PANTALLAS).filter(k => !SOLO.length || SOLO.includes('pantallas') || SOLO.includes(k)), trabajar = async () => { for (let k; (k = cola.shift());) res[k] = await una(k); };
   await Promise.all([trabajar(), trabajar()]);      // dos a la vez: con más, el procesador falsea la medida
   const fallos = [];
   for (const k of Object.keys(PANTALLAS)) { let r = res[k]; if (!r) continue; if (mal(r)) r = await una(k);      // un pico de la máquina no se repite; un fallo de verdad, sí

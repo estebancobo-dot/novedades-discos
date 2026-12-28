@@ -41,7 +41,7 @@ from .recogida.disco import (
 )
 from .recogida.lecturas import (
     _escribir, _huella, _iso, aportacion_por_fuente, bloqueadas_nuevas, caidas_para_parcial, cargar_lectura, cuenta_en_historial, evaluar_aportacion,
-    evaluar_caida, guardar_lectura, leer_desde, leida_bien, lo_mas_nuevo, log, semanas_cortas, ventana_huella,
+    evaluar_caida, guardar_lectura, leer_desde, leida_bien, lo_mas_nuevo, log, sellos_de_lo_leido, semanas_cortas, ventana_huella,
 )
 from .recogida.menciones import emparejar_mencion, indexar_discos
 from .recogida.disco import _slug, claves_candidato, claves_item, huella_contrato  # noqa: F401  (las usan otros módulos y las pruebas desde aquí)
@@ -597,6 +597,7 @@ def fase_escribir(c):
         log("  de la copia de MusicBrainz, sin preguntar: " + " · ".join(f"{n} {k}" for k, n in nuevos.items()))
         if getattr(mb, "local", None):
             log(f"  fechas corregidas por MusicBrainz en discos que hoy no se han leído: {fechas_de_la_copia(salida, mb.local, c.hoy, int((config.get('recogida') or {}).get('dias_relectura_incremental', 21)))}")
+        log(f"  sellos que resultan ser de una fuente ya leída: {sellos_de_lo_leido(salida, ruta(config['rutas'].get('cache_lecturas', 'data/cache/lecturas')))}")
         estado["copia_musicbrainz"] = {"volcado": copia.volcado, "discos": copia.discos, "completados": nuevos}
     # listas de fin de año: se guardan aparte y se marcan en los discos que las tienen
     p_listas = ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
