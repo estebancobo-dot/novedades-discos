@@ -2641,10 +2641,13 @@
    "peticiones": 7
   },
   "web": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-28T06:46:46+00:00",
-   "segundos": 0,
-   "estimado_seg": 36
+   "segundos": 38,
+   "estimado_seg": 36,
+   "fin": "2026-12-28T06:47:28+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 5.6
   }
  },
  "ejecucion": {
@@ -4692,5 +4695,5 @@
    "bytes": 1851876
   }
  },
- "renovada": "2026-12-28T06:46:43+00:00"
+ "renovada": "2026-12-28T06:47:28+00:00"
 }
