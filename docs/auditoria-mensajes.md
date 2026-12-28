@@ -2,15 +2,15 @@
 
 Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/peticiones.yaml` con sus requisitos y con la evidencia real de la última validación (comprobaciones de datos y prueba en navegador). **Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); naranja = falta la prueba; rojo = falla.**
 
-**243 de 337 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
+**262 de 337 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
 
 | Evidencia | Peticiones |
 |---|---:|
-| 🟢 navegador | 45 |
-| 🟡 solo datos | 198 |
+| 🟢 navegador | 47 |
+| 🟡 solo datos | 215 |
 | ⚪ sin comprobar: solo cita un requisito general | 26 |
 | 🟠 sin prueba | 6 |
-| ⏳ pendiente de una tarea | 56 |
+| ⏳ pendiente de una tarea | 37 |
 | 🔴 falla | 5 |
 | ⛔ rechazada por una regla tuya | 1 |
 
@@ -290,8 +290,8 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q244 | 523 | Mirar también webs de referencia de otros negocios, no solo de música, para saber cómo resolver de forma óptim | 🟡 solo datos | P10 |
 | Q245 | 524 | Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales,  | 🔴 falla | P18 |
 | Q246 | 526 | Que la revisión de cada línea de código, pruebas y sus variantes, configuración, infraestructura, CI y workflo | 🟡 solo datos | P10 |
-| Q247 | 527 | Cómo saber que en las 600 tareas y los 300 ficheros no hay nada inventado: ni la solución, ni la validación, n | ⏳ pendiente de una tarea | P10 |
-| Q248 | 528 | Acabar las tareas pendientes y cerrar esta fase completa, con pruebas unitarias, de integración, de aceptación | ⏳ pendiente de una tarea | P10 |
+| Q247 | 527 | Cómo saber que en las 600 tareas y los 300 ficheros no hay nada inventado: ni la solución, ni la validación, n | 🟡 solo datos | P10 |
+| Q248 | 528 | Acabar las tareas pendientes y cerrar esta fase completa, con pruebas unitarias, de integración, de aceptación | 🟡 solo datos | P10 |
 | Q249 | 530 | No acepta el rediseño: se ve casi igual que antes (estilos, distribución, pestañas y cabecera). Pide elegir en | ⏳ pendiente de una tarea | P9, P10 |
 | Q250 | 531 | Que el rediseño salga de una comparativa completa de cada pantalla: uso, temas, colores, letras, funciones, na | 🟡 solo datos | P9, P10 |
 | Q251 | 534 | Que la web vaya rápida y suave como las conocidas: datos ya listos al navegar, bajar despacio o deprisa sin hu | ⏳ pendiente de una tarea | X132, X136 |
@@ -303,7 +303,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q257 | 544 | Usar frameworks que ya existen en lugar de código propio, y hacerlo todo de cero si hace falta; y que se le co | ⏳ pendiente de una tarea | X132, X136 |
 | Q258 | 545 | El rediseño aún tiene muchos fallos: Tidal como servicio principal, desplegables raros que se quedan marcados, | 🟢 navegador | X137, X42, X43, X270 |
 | Q259 | 546 | Navegación a varios niveles, vertical (álbum, artista) y horizontal (vistas y menú de abajo), y que bajando si | 🟢 navegador | X137, X270, X136 |
-| Q260 | 547 | Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos op | ⏳ pendiente de una tarea | X62, X24, X31, X82, D3 |
+| Q260 | 547 | Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos op | 🟢 navegador | X62, X24, X31, X82, D3 |
 | Q261 | 550 (+548) | No quiere discos antiguos: solo los años configurados (2025, 2026 y 2027); los demás los pedirá él por el fluj | ⚪ sin comprobar: solo cita un requisito general | P10 |
 | Q262 | 552 | En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin c | ⏳ pendiente de una tarea | X304, X24 |
 | Q263 | 553 | Revisar letra, tamaño y color de cada dato, en los 4 estilos y en claro y oscuro: que nada sea blanco o negro  | 🟢 navegador | I2, X310, X130 |
@@ -331,35 +331,35 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q285 | 602 | Cuánto queda para cerrar la recogida, y hacer la auditoría de la etapa siguiente en paralelo | 🟡 solo datos | P10 |
 | Q286 | 603 | Análisis completo desde cero, sin implementarlo, de la fase siguiente de la pipeline (enriquecer): cada ficher | 🟡 solo datos | P10 |
 | Q287 | 605 | Auditar a fondo cada fichero de la fase enriquecer, con mejoras y alternativas; la pipeline es confusa, comple | 🟡 solo datos | P10 |
-| Q288 | 608 | Que enriquecer funcione lo mejor posible, no que se simplifique: probar de verdad todas las alternativas (fram | ⏳ pendiente de una tarea | P10 |
-| Q289 | 608 | La pipeline general es compleja por tanta pieza hecha a medida: compararla con lo estándar | ⏳ pendiente de una tarea | P10 |
+| Q288 | 608 | Que enriquecer funcione lo mejor posible, no que se simplifique: probar de verdad todas las alternativas (fram | 🟡 solo datos | P10 |
+| Q289 | 608 | La pipeline general es compleja por tanta pieza hecha a medida: compararla con lo estándar | 🟡 solo datos | P10 |
 | Q290 | 609 | Cuando toque la fase de géneros, revisar la taxonomía entera, que se definió a mano, con todo lo que hay hoy e | 🟡 solo datos | P10 |
 | Q291 | 610 | Sí, quitar los discos que son otra versión de uno que ya existía (ediciones especiales, sin voz y sesiones de  | 🔴 falla | R41 |
-| Q292 | 614 | Menos reglas a mano y condiciones sueltas en el código; que sea automático y con un patrón mejor (y cuántos if | ⏳ pendiente de una tarea | P10 |
-| Q293 | 616 | Saber qué se ha revisado línea a línea en cada fichero de enriquecer y de la pipeline (código, pruebas, config | ⏳ pendiente de una tarea | P10 |
+| Q292 | 614 | Menos reglas a mano y condiciones sueltas en el código; que sea automático y con un patrón mejor (y cuántos if | 🟡 solo datos | P10 |
+| Q293 | 616 | Saber qué se ha revisado línea a línea en cada fichero de enriquecer y de la pipeline (código, pruebas, config | 🟡 solo datos | P10 |
 | Q294 | 617 | Saber qué hay en marcha en los workflows y a qué se espera; y si se han leído enteros los registros de las eje | 🟡 solo datos | P10 |
 | Q295 | 618 | La lista de géneros la escribió Claude a mano y el mensaje sobre ello se dejó de lado: que cambie | 🟡 solo datos | P10 |
-| Q296 | 619 | Los géneros, como todo: revisar línea a línea cada fichero de su fase (código, pruebas, configuración, infraes | ⏳ pendiente de una tarea | P10 |
-| Q297 | 621 | Seguir en automático sin que mire el móvil, sin importar la hora de las 11, y acabar enteros los seis bloques  | ⏳ pendiente de una tarea | P10 |
+| Q296 | 619 | Los géneros, como todo: revisar línea a línea cada fichero de su fase (código, pruebas, configuración, infraes | 🟡 solo datos | P10 |
+| Q297 | 621 | Seguir en automático sin que mire el móvil, sin importar la hora de las 11, y acabar enteros los seis bloques  | 🟡 solo datos | P10 |
 | Q298 | 625 | Los géneros son un punto de dolor de la web: muchos discos no tienen el suyo y hay familias que se repiten; ar | 🟡 solo datos | P10 |
 | Q299 | 626 | De dónde sale el género de Ella Langley – Dandelion (Country y también Hard rock); no va a dar más ejemplos: l | 🟡 solo datos | P10 |
 | Q300 | 627 | No ve válido un sistema de reglas a mano: buscar otra solución y revisar todo el estado del arte | 🟡 solo datos | P10 |
-| Q301 | 631 | Alternativas a las canciones de Deezer: otras API, copias descargables o pedirlas solo al abrir o pulsar algo | ⏳ pendiente de una tarea | P10 |
+| Q301 | 631 | Alternativas a las canciones de Deezer: otras API, copias descargables o pedirlas solo al abrir o pulsar algo | 🟡 solo datos | P10 |
 | Q302 | 631 | En las listas de lo mejor del año entran también los discos en otros idiomas y las mixtapes | 🟡 solo datos | P10 |
-| Q303 | 632 | Sí a quitar las canciones guardadas de Deezer y poner las de MusicBrainz, pidiendo a Deezer las que falten al  | ⏳ pendiente de una tarea | P10 |
-| Q304 | 634 | Sin el reproductor de Deezer y sin que la web vaya más lenta: lo suyo, en segundo plano y solo si no cambia la | ⏳ pendiente de una tarea | P10 |
-| Q305 | 635 | Qué alternativas hay a Deezer y probarlas todas | ⏳ pendiente de una tarea | P10 |
-| Q306 | 636 | Que el estudio de las alternativas a Deezer se haga desde cero y no con lo de días anteriores | ⏳ pendiente de una tarea | P10 |
-| Q307 | 640 | Que las copias nuevas, los horarios de los workflows, el guardado y los modos (semana, meses y años pasados, p | ⏳ pendiente de una tarea | P10 |
-| Q308 | 641 | Que lo que se guarda en disco se rote o se reparta para no pasar los topes de tamaño del repositorio ni de cad | ⏳ pendiente de una tarea | P10 |
+| Q303 | 632 | Sí a quitar las canciones guardadas de Deezer y poner las de MusicBrainz, pidiendo a Deezer las que falten al  | 🟡 solo datos | P10 |
+| Q304 | 634 | Sin el reproductor de Deezer y sin que la web vaya más lenta: lo suyo, en segundo plano y solo si no cambia la | 🟡 solo datos | P10 |
+| Q305 | 635 | Qué alternativas hay a Deezer y probarlas todas | 🟡 solo datos | P10 |
+| Q306 | 636 | Que el estudio de las alternativas a Deezer se haga desde cero y no con lo de días anteriores | 🟡 solo datos | P10 |
+| Q307 | 640 | Que las copias nuevas, los horarios de los workflows, el guardado y los modos (semana, meses y años pasados, p | 🟡 solo datos | P10 |
+| Q308 | 641 | Que lo que se guarda en disco se rote o se reparta para no pasar los topes de tamaño del repositorio ni de cad | 🟡 solo datos | P10 |
 | Q309 | 642 | Saber en qué fase va y cómo funciona la descarga de portadas en alta calidad; revisarla desde cero y rediseñar | ⏳ pendiente de una tarea | P10 |
 | Q310 | 651 | Que las portadas e imágenes se vean a calidad completa, sin perder nada, y tan rápido o más que en la web de a | ⏳ pendiente de una tarea | P10 |
-| Q311 | 653 | Implementar y acabar todas las tareas de los bloques; no entiende qué se le pide de Deezer (contestado: nada;  | ⏳ pendiente de una tarea | P10 |
+| Q311 | 653 | Implementar y acabar todas las tareas de los bloques; no entiende qué se le pide de Deezer (contestado: nada;  | 🟡 solo datos | P10 |
 | Q312 | 658 | La lista de géneros se queda como está (no se juntan vecinos); el rediseño de géneros le decepciona: no ha cam | 🟡 solo datos | P10 |
 | Q313 | 659 | Resolver los géneros y no parar | 🟡 solo datos | P10 |
-| Q314 | 667 | Acabar las tareas de los seis bloques; al bajar y subir muy rápido la pantalla parpadea (probarlo con todos lo | ⏳ pendiente de una tarea | P10, X132 |
+| Q314 | 667 | Acabar las tareas de los seis bloques; al bajar y subir muy rápido la pantalla parpadea (probarlo con todos lo | 🟢 navegador | P10, X132 |
 | Q315 | 668 | Las imágenes tardan mucho en salir en todas las vistas, mucho peor que antes | 🟢 navegador | X132, X136 |
-| Q316 | 669 | Faltan muchos artistas sin foto | ⏳ pendiente de una tarea | P10 |
+| Q316 | 669 | Faltan muchos artistas sin foto | 🟡 solo datos | P10 |
 | Q317 | 670 | La página tarda en cargar, no es suave y al entrar se carga a cachos | 🟢 navegador | X132, X133 |
 | Q318 | 671 | La tira horizontal de imágenes tiene un movimiento muy raro | 🟢 navegador | X132 |
 | Q319 | 672 | Fanzine con 2 discos por fila y no 3; las listas y la tabla sin botón de «ver más»; listas con márgenes y port | 🟢 navegador | P10, X132 |
