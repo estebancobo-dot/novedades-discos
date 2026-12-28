@@ -306,7 +306,8 @@ function irLista(k, anio = estado.anio) {
   Object.assign(estado, IR.lista(k, anio)); mostrar();
 }
 const caraLista = l => l.f?.length ? mosaico(l.f.map(p => ({ portada: imagenPermitida(expandirPortada(p)) })), "(min-width: 900px) 100px, 80px") : `<span class="mosaico m0">${logoMedio(l.c || l.m)}</span>`;
-const fichaLista = l => `<button class="sello-ficha" data-ir-lista="${esc(l.k)}">${caraLista(l)}<b${LE()}>${esc(l.c || l.m)}</b><span class="l-titulo"${LE()}>${esc(l.t)}</span><small>${[t("discos.n", { n: l.n }), l.c && l.m, l.g && nombreFamilia(l.g)].filter(Boolean).map(esc).join(" · ")}</small></button>`;
+// con su año: al cambiar de año, la pantalla de antes sigue puesta hasta que llega la nueva, y lo que se toca en ella es del suyo
+const fichaLista = (l, anio) => `<button class="sello-ficha" data-ir-lista="${esc(l.k)}" data-anio="${esc(anio)}">${caraLista(l)}<b${LE()}>${esc(l.c || l.m)}</b><span class="l-titulo"${LE()}>${esc(l.t)}</span><small>${[t("discos.n", { n: l.n }), l.c && l.m, l.g && nombreFamilia(l.g)].filter(Boolean).map(esc).join(" · ")}</small></button>`;
 // los discos de una lista que no están en la web, uno por línea, con dónde escucharlos
 const filasLista = ds => `<ul class="lista-fuera">${ds.map(([a, ti, , n]) => `<li><span${LE()}><b>${esc(ti)}</b> ${esc(a)}</span>${n ? `<small>${t("mejores.en_listas", { n })}</small>` : ""}<a href="${esc(urlTidalBusqueda({}, enc(`${a} ${ti}`)))}" target="_blank" rel="noopener" aria-label="${esc(t("listas.escuchar", { nombre: `${a} – ${ti}` }))}">Tidal ${ICO_BUSCAR}</a></li>`).join("")}</ul>`;
 const huecosDisco = n => `<div class="tarjeta" aria-hidden="true"><div class="t-img"><div class="portada"><div class="vacia"></div></div></div><div class="t-texto"><div class="t-titulo">&nbsp;</div><div class="t-artista">&nbsp;</div><div class="t-meta">&nbsp;</div></div></div>`.repeat(n);
@@ -317,17 +318,17 @@ function pintarListas(main) {
   const cab = `<section class="semana" data-seccion="listas"><h2 class="barra-lista"><span>${t("listas.titulo", { anio })}</span></h2>${barraPeriodos()}`;
   if (!ind) { main.innerHTML = cab + (hay ? FALLOS.has("listas-" + anio) ? htmlFallo() : `<p class="estado">${t("estado.cargando")}</p>` : `<p class="estado">${t("listas.sin", { anio })}</p>`) + "</section>"; conectarPeriodos(main); return; }
   const deClase = c => ind.l.filter(l => claseLista(l) === c), clases = CLASES_LISTA.filter(c => deClase(c).length), clase = fam === "todas" && clases.includes(estado.listaClase) ? estado.listaClase : "", suma = !clase && ind.s.includes(fam) ? pedirLista(`${anio}-${claveSuma()}`) : null;
-  const rejilla = ls => `<div class="listas-rejilla">${ls.map(fichaLista).join("")}</div>`, bloque = (clave, titulo, ls, todo) => !ls.length ? "" : `<section class="bloque" data-seccion="listas-${clave}"><h2><span>${esc(titulo)}</span>${todo}</h2>`;
+  const rejilla = ls => `<div class="listas-rejilla">${ls.map(l => fichaLista(l, anio)).join("")}</div>`, bloque = (clave, titulo, ls, todo) => !ls.length ? "" : `<section class="bloque" data-seccion="listas-${clave}"><h2><span>${esc(titulo)}</span>${todo}</h2>`;
   const boton = (c, txt, n) => `<button class="chip${clase === c ? " activo" : ""}" data-lista-clase="${c}" aria-pressed="${clase === c}">${esc(txt)} <span class="d-cuenta">${n}</span></button>`;
   let html = cab + `<p class="aviso">${t(fam === "todas" ? "listas.que_son" : "listas.que_son_familia", { n: ind.l.length, familia: nombreFamilia(fam) })}</p></section>`;
   if (fam === "todas") html += `<div class="chips listas-clases" role="group" aria-label="${esc(t("listas.clases"))}">${boton("", t("cab.todo"), ind.l.length)}${clases.map(c => boton(c, t("listas.clase." + c), deClase(c).length)).join("")}</div>`;
   if (!clase && ind.s.includes(fam)) {
     const con = suma ? suma.d.filter(d => d[2] && POR_ID[d[2]]) : [];
-    html += `<section class="semana" data-seccion="listas-suma"><h2><span>${t("listas.suma")}</span>${verTodo({ periodo: "listas", lista: claveSuma() })}</h2>${!suma ? `<div class="rejilla carril">${huecosDisco(6)}</div>` : con.length >= 4 ? carril(con.slice(0, 12).map(d => tarjeta(POR_ID[d[2]], TAMANOS, enCuantas(d[3])))) : filasLista(suma.d.slice(0, 10))}</section>`;
+    html += `<section class="semana" data-seccion="listas-suma"><h2><span>${t("listas.suma")}</span>${verTodo({ periodo: "listas", anio, lista: claveSuma() })}</h2>${!suma ? `<div class="rejilla carril">${huecosDisco(6)}</div>` : con.length >= 4 ? carril(con.slice(0, 12).map(d => tarjeta(POR_ID[d[2]], TAMANOS, enCuantas(d[3])))) : filasLista(suma.d.slice(0, 10))}</section>`;
   }
   if (fam !== "todas") { const ls = ind.l.filter(l => l.g === fam); html += ls.length ? bloque("genero", t("listas.solo_de", { familia: nombreFamilia(fam) }), ls, "") + rejilla(ls) + "</section>" : `<p class="aviso">${t("listas.sin_genero", { familia: nombreFamilia(fam), anio })}</p>`; }
   else if (clase) html += bloque(clase, t("listas.clase." + clase), deClase(clase), "") + rejilla(deClase(clase)) + "</section>";
-  else for (const c of clases) { const ls = deClase(c); html += bloque(c, t("listas.clase." + c), ls, ls.length > 6 ? verTodo({ periodo: "listas", listaClase: c }, t("listas.ver", { n: ls.length })) : "") + carril(ls.slice(0, 12).map(fichaLista), "carril sellos-carril") + "</section>"; }
+  else for (const c of clases) { const ls = deClase(c); html += bloque(c, t("listas.clase." + c), ls, ls.length > 6 ? verTodo({ periodo: "listas", listaClase: c }, t("listas.ver", { n: ls.length })) : "") + carril(ls.slice(0, 12).map(l => fichaLista(l, anio)), "carril sellos-carril") + "</section>"; }
   main.innerHTML = html; conectarPeriodos(main);
   main.querySelector(".listas-clases")?.addEventListener("click", e => { const b = e.target.closest("[data-lista-clase]"); if (b) { pasoFiltro(); estado.listaClase = b.dataset.listaClase; mostrar(); } });
 }

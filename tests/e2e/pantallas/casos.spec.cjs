@@ -42,6 +42,14 @@ test('C10 · tocar una lista y, mientras llega, cambiar de año: se ven las list
   await page.waitForFunction(() => !!listaDe('2026') && !document.querySelector('#contenido .estado')); soltar(); await expect(page.locator('#anio')).toHaveValue('2026');
   expect(await page.evaluate(() => [estado.lista, ...FALLOS])).toEqual(['']);
 });
+test('C10 · cambiar de año y, antes de que lleguen sus listas, tocar una de las que aún se ven: se abre esa', async ({ page }) => {
+  await page.goto('./?orden=mejor&periodo=listas&anio=2025'); await page.locator('[data-ir-lista]').first().waitFor();
+  let soltar; const orden = new Promise(ok => { soltar = ok; }); await page.route(/data\/listas\/2026\.json/, async r => { await orden; await r.continue().catch(() => 0); });
+  await page.locator('#anio').selectOption('2026');
+  const k = await page.evaluate(async () => { for (const b of document.querySelectorAll('[data-ir-lista], .ver-todo[data-ver*=suma]')) await preparar(b); const b = document.querySelector('[data-ir-lista]'); b.click(); return b.dataset.irLista; });
+  await expect(page.locator('[data-seccion="lista"]')).toBeVisible(); soltar();
+  expect(await page.evaluate(() => [estado.lista, estado.anio, ...FALLOS])).toEqual([k, '2025']);
+});
 test('C14 · seguir a un sello', async ({ page, datos }) => {
   const d = datos.inicio.discos.find(x => x.sello && x.fecha <= datos.inicio.actualizado); await preparar(page); await page.goto('./#disco=' + d.id); await enDisco(page);
   await page.locator('#fichaSello').click(); await expect(page.locator('#tituloPagina')).toHaveText(d.sello);
