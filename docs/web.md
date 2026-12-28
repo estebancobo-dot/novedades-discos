@@ -27,7 +27,7 @@ Los 11 ficheros son scripts normales con `defer` y comparten variables globales:
 ### Datos que pide (22-dic: 18.362 discos)
 - `data/inicio.json`: 1.497 discos, 133 KB comprimido (tope 150, X160). `inicio_resto.json`: el resto de los primeros meses.
 - `data/anio/<año>.json`, en un proceso aparte (Worker) y por trozos de 250 para no parar la pantalla. Solo se pide al llegar bajando o con un filtro que lo necesita.
-- `data/top/<año>-<familia>.json` (Lo mejor), `data/buscar/<trozo>.json`, `data/genero/<género>-<año>.json`, `data/listas/<año>.json` (índice), `data/listas/<año>-<lista>.json` y `<año>-suma[-<familia>].json`.
+- `data/top/<año>-<familia>.json` (Lo mejor), `data/buscar/<trozo>.json`, `data/genero/<género>-<año>.json` y `<género>-reciente.json` (sus últimos meses: lo primero que se baja), `data/listas/<año>.json` (índice), `data/listas/<año>-<lista>.json` y `<año>-suma[-<familia>].json`.
 - `data/d/<id>.json`, unos 2 KB: la ficha entera con «Parecidos».
 - `data/artistas/<clave>.json` + `data/base.json`: abrir un artista directo no pide el índice (antes 1.956 KB, ahora unos 145).
 - También se publican `d/<id>.html` y `a/<clave>.html` (para compartir y buscadores), `sitemap.xml`, RSS y calendarios `.ics`.

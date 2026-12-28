@@ -293,7 +293,7 @@ def main():
     logos = ficheros_sellos(base, json.load(open(p_si, encoding="utf-8")) if os.path.exists(p_si) else {}, sellos, finales_de(cfg_sellos))      # N9.644
     fichero_sellos(base, indice, int(cfg_web.get("sellos_con_fotos", 300)), logos)
     buscador["canciones"] = ficheros_canciones(base, salida, buscador["letras"], int((cfg_web.get("buscar") or {}).get("canciones_max", 400)))          # N9.563
-    cuentas = ficheros_genero(base, indice)
+    cuentas = ficheros_genero(base, indice, actualizado, ponderacion={"media": round(media_global, 2), "peso": peso_prior}, **(cfg_web.get("genero_reciente") or {}))
     ficheros_top(base, indice, familias, [a for a, i in mejores.items() if i["tipo"] == "discos"], int((cfg_web.get("ranking_max") or {}).get("anio") or 100))
     # X28: las listas de fin de año completas, cada una en su fichero, y la suma de todas (N9.643)
     dir_listas = _carpeta_nueva(base, "data/listas")

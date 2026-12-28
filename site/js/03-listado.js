@@ -12,6 +12,9 @@ function centrar(nav, b) {
   nav.elegido = b; nav.irA = x;
   nav.scrollTo({ left: x, behavior: !nav.tocada || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });      // se desliza solo si se ha tocado: al abrir ya sale en su sitio
 }
+// se mide al ir a dibujar, con todo ya escrito: medir en medio obligaba al navegador a colocar la página entera dos veces más en cada toque
+let CENTRAR = 0;
+const centrarPestana = () => { CENTRAR ||= requestAnimationFrame(() => { CENTRAR = 0; const nav = $("#familias"); centrar(nav, nav.querySelector('[aria-selected="true"]')); nav.onscroll?.(); }); };
 function pintarFamilias() {
   const nav = $("#familias");
   const opciones = [["todas", t("cab.todo")], ...Object.entries(DATOS.familias).map(([k, f]) => [k, tx(f, "corto") || tx(f, "nombre")])], texto = JSON.stringify(opciones);
@@ -29,9 +32,8 @@ function pintarFamilias() {
     const mas = [nav.scrollLeft > 4 ? "izq" : "", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4 ? "der" : ""].filter(Boolean).join(" ");
     if (nav.dataset.mas !== mas) nav.dataset.mas = mas;
   };
-  centrar(nav, nav.querySelector('[aria-selected="true"]'));
-  nav.onscroll = avisar; avisar();
-  document.fonts?.ready.then(() => centrar(nav, nav.querySelector('[aria-selected="true"]')));      // con la letra propia los nombres miden otra cosa
+  nav.onscroll = avisar; centrarPestana();
+  document.fonts?.ready.then(centrarPestana);      // con la letra propia los nombres miden otra cosa
 }
 
 // Nota en cuadro de color, como Metacritic: verde ≥ 8, amarillo 6–7,9, rojo < 6.
@@ -134,7 +136,7 @@ function ponerMandos() {
 function ponerCuenta() {
   const n = $("#contenido .barra-lista > .b-n")?.textContent.match(/\d[\d.,\s]*\+?/)?.[0].trim();
   for (const b of $("#familias").children) { if (n && b.getAttribute("aria-selected") === "true") b.dataset.n = n; else delete b.dataset.n; }
-  centrar($("#familias"), $('#familias [aria-selected="true"]'));      // con el número y los mandos puestos, la fila ya mide lo que mide
+  centrarPestana();      // con el número y los mandos puestos, la fila ya mide lo que mide
 }
 function ponerVista(v) {
   const dentro = document.activeElement?.closest?.("#contenido [data-vista], :is(#contenido, #mandos) [data-vista-sel]:focus-visible");

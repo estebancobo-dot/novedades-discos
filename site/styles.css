@@ -354,6 +354,7 @@ button.cal-dia { cursor: pointer; }
 /* La portada siempre encima del marcador (antes el marcador, con position:absolute, tapaba la imagen
    aunque hubiera cargado: "la web no tiene carátulas"). */
 .portada img, .f-portada img { position: relative; }   /* posicionada y después del marcador: queda encima de él, no de los botones */
+.abriendo #contenido > :not(.previa) img[loading="lazy"] { display: none; }      /* N9.633: con mala conexión, al abrir solo se bajan las fotos que se ven (soloLoQueSeVe, 02-portadas.js) */
 /* Marca: Cara A (logo de etiqueta de disco) */
 
 .marca .logo { width: 30px; height: 30px; flex: none; }

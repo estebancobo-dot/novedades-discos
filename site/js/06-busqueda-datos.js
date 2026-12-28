@@ -12,7 +12,9 @@ async function bajar(u, vacio, priority = "auto") {      // `vacio`: lo que vale
   if (!r.ok) throw Object.assign(new Error(r.status), { estado: r.status }); return r.json();
 }
 // `alLlegar`: qué se hace con ello una sola vez (lo que devuelva es lo que queda guardado); `leer`: otra manera de bajarlo
-const pedirDatos = (u, { vacio, alLlegar = x => x, leer = () => bajar(u, vacio) } = {}) => CLIENTE.query({ queryKey: [u], queryFn: async () => alLlegar(await leer()) ?? true });
+const pedirDatos = (u, { vacio, alLlegar, leer = () => bajar(u, vacio) } = {}) => CLIENTE.query({ queryKey: [u], queryFn: async () => { const x = await leer(); if (!alLlegar) return x; const r = alLlegar(x) ?? true; await ceder(); return r; } });
+// Mezclar miles de discos y pintar la pantalla iban seguidos, en una sola tarea de un tercio de segundo en un móvil modesto, sin atender al dedo: entre lo uno y lo otro se deja paso
+const ceder = () => window.scheduler?.yield ? scheduler.yield() : new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
 const tengo = u => CLIENTE.getQueryData([u]);
 
 // ------------------------------------------------------------ estado <-> URL
@@ -318,10 +320,13 @@ function pintarSuscribir() {
   $("#suscribir").innerHTML = sus;
 }
 let PANEL_PIDE = "";
+// El panel abierto se pone al día en su propia tarea, detrás de la lista, y una sola vez aunque lo pidan varios a la vez
+let PANEL_PRONTO = false;
+const repasarPanel = () => { if (PANEL_PRONTO) return; PANEL_PRONTO = true; ceder().then(() => { PANEL_PRONTO = false; if (!$("#panel").hidden) pintarPanel(); }); };
 function pintarPanel() {
   // mensaje 672: con parte de los años sin bajar, el panel contaba solo lo que había («Ver 723 discos» de 2.530) y ahí se quedaba. Ahora no da un número hasta tenerlos todos
   const falta = estado.orden !== "mejor" && !enPortada() && necesitaCompleto(), pide = [urlEstado(), DATOS.discos.length].join("|");
-  if (falta && PANEL_PIDE !== pide) { PANEL_PIDE = pide; Promise.all([sobraInicio() ? null : cargarInicio(), cargarNecesario()]).then(() => { if (!$("#panel").hidden) pintarPanel(); }); }
+  if (falta && PANEL_PIDE !== pide) { PANEL_PIDE = pide; Promise.all([sobraInicio() ? null : cargarInicio(), cargarNecesario()]).then(repasarPanel); }
   const contando = falta && PANEL_PIDE === pide;
   const portada = !COMPLETO && !!DATOS.cuentas && enPortada();      // N9.685: sin nada elegido, los números son los del catálogo, que ya vienen hechos
   const sinDiscos = !COMPLETO && (portada || soloSubs()) && cuentasGenero();      // N9.488: con solo subgéneros elegidos, las cuentas ya vienen hechas
@@ -504,7 +509,12 @@ const cargarBusqueda = () => { const q = estado.q; return Promise.all([cargarBus
 const urlGenero = (k, a) => `data/genero/${k}-${a}.json`; let GENERO_FALLA = false;
 // Los recuentos vienen hechos con todo lo que hay en los ficheros (`cuentas`, `anios`, `meses`: por ellos se sabe qué bajar); lo que se enseña es sin lo anunciado (mensaje 694).
 // Lo anunciado está entero en inicio.json; sin él, base.json trae `futuros`: { fecha: { clave de género o "": cuántos } }
+let ANUNCIADOS = { de: null };      // se cuenta una vez mientras no cambien los datos: cada toque lo pedía tres veces
 function anunciados() {
+  const de = [HOY, DATOS, DATOS.futuros, DATOS.futuros ? 0 : DATOS.discos.length]; if (!ANUNCIADOS.de?.every((x, i) => x === de[i])) ANUNCIADOS = { de, r: contarAnunciados() };
+  return ANUNCIADOS.r;
+}
+function contarAnunciados() {
   const r = {}, pon = (c, k, n) => { (r[c] ||= {})[k] = (r[c][k] || 0) + n; };
   const de = (f, cs) => { if (f > HOY) for (const [c, n] of cs) { pon(c, f.slice(0, 4), n); if (!c) pon("meses", f.slice(0, 7), n); } };
   if (DATOS.futuros) for (const [f, cs] of Object.entries(DATOS.futuros)) de(f, Object.entries(cs));
@@ -523,7 +533,10 @@ function clavesGenero() {          // de qué ficheros salen los discos de lo qu
   if (estado.subs.size && ($("#panel").hidden || soloSubs())) return [...estado.subs].map(s => "s-" + s);      // (el panel cuenta los demás subgéneros: necesita toda la familia)
   return estado.familia !== "todas" ? ["f-" + estado.familia] : [];
 }
-const generoListo = (k, a) => !DATOS.cuentas[k]?.[a] || !!tengo(urlGenero(k, a));
+// N9.633: lo primero, sus últimos meses (<clave>-reciente.json, unos 90 discos): { desde, discos }. Con mala conexión el año entero hacía esperar más de un segundo a las fotos
+const recienteDe = k => tengo(urlGenero(k, "reciente"))?.desde || "9999-12-31"; let RECIENTE_FALLA = false;
+const cargarReciente = k => pedirDatos(urlGenero(k, "reciente"), { alLlegar: x => { mezclarDiscos(x.discos, true); return { desde: x.desde }; } }).catch(() => { RECIENTE_FALLA = true; });      // sin él, el año
+const generoListo = (k, a) => !DATOS.cuentas[k]?.[a] || !!tengo(urlGenero(k, a)) || recienteDe(k) <= a + "-01-01";
 const anioListo = a => FALLOS.has(a) || anioTraido(a);
 function anioTraido(a) { if (anioCargado(a)) return true; if (porMeses() && (mesesTramo() || Object.keys(DATOS.meses)).every(m => m.slice(0, 4) !== a || mesListo(m))) return true; const ks = clavesGenero(); return ks.length > 0 && ks.every(k => generoListo(k, a)); }
 function cargarGenero(anios) {
@@ -591,6 +604,7 @@ function cargarResto(ya) {
 // ¿lo que se abre necesita el resto de la ventana de inicio? La portada y las listas que ya caen dentro de la primera parte, no (el resto llega después y en silencio)
 function pideResto() {
   if (estado.artista || estado.orden === "mejor") return false;
+  if (estado.orden === "calendario" && !estado.q) return !!estado.mesCal && estado.mesCal + "-01" < DATOS.desde_primera;      // lo anunciado va en la primera parte: Próximos esperaba 370 KB que no usa (N9.635)
   if (estado.desde && estado.desde >= DATOS.desde_primera) return false;
   return !!(estado.generos || estado.milista || estado.orden !== "fecha" || hayBusqueda());
 }
@@ -657,6 +671,7 @@ function coberturaDesde() {
   for (const y of todosLosAnios().reverse()) {
     const ini = y + "-01-01"; if (ini >= cov || (ini > HOY && !conFuturos())) continue;
     if (anioListo(y)) { cov = ini; continue; }
+    const ks = clavesGenero(), de = ks.map(recienteDe).sort().at(-1); if (de < cov) cov = de;
     if (porMeses()) for (let m = 12; m; m--) { const k = `${y}-${String(m).padStart(2, "0")}`; if (k + "-01" >= cov) continue; if (!mesListo(k)) break; cov = k + "-01"; }
     break;
   }
@@ -741,6 +756,7 @@ function pasoPerezosa(mas = 1) {          // lo siguiente que hace falta para un
   if (!necesitaCompleto() || listaParcialValida(estado.tandas + mas)) return null;
   if ((INICIO_PENDIENTE || RESTO_PENDIENTE) && !sobraInicio()) return cargarInicio();
   const m = mesQueFalta(); if (m) return cargarMes(m);
+  const [k] = clavesGenero(); if (k && !RECIENTE_FALLA && !tengo(urlGenero(k, "reciente")) && (!estado.hasta || estado.hasta >= HOY)) return cargarReciente(k);
   const faltan = aniosNecesarios().filter(a => !anioListo(a)).reverse(), hoy = HOY.slice(0, 4);
   const reciente = faltan.find(a => a <= hoy) || faltan[0];
   return cargarNecesario(sobraInicio() ? faltan.filter(a => a >= reciente) : [reciente]);      // sin el índice de inicio, con lo anunciado (~10 KB): si no, la lista no se podía pintar hasta tener también los años viejos
@@ -793,7 +809,7 @@ function actualizar() {
     const carga = Promise.all([sobraInicio() ? null : cargarInicio(), perezosaPosible() ? avanzarPerezosa(0) : cargarNecesario()]);
     if (listaParcialValida()) {      // N9.124: «Todas», un año…: lo primero que se ve ya está cargado (lo reciente); los años viejos llegan detrás y no mueven nada
       escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
-      if (!$("#panel").hidden) pintarPanel();
+      repasarPanel();
       completarParcial(carga);
       return;
     }
@@ -808,5 +824,5 @@ function actualizar() {
     return;
   }
   escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
-  if (!$("#panel").hidden) pintarPanel();
+  repasarPanel();
 }

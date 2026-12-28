@@ -66,6 +66,7 @@ function loPrimero(n) {
   if (enPortada()) { const s = lista.filter(d => d.fecha <= HOY), k = s.reduce((x, d) => d.fecha > x ? d.fecha : x, ""); return k ? rejillaFama(ordenFama(s.filter(d => d.fecha >= lunes(k))), MIN_ESTA_SEMANA, true) : ""; }
   return cabeceraActual() + ordenDeLista()(lista).slice(0, n).map(d => tarjeta(d)).join("");
 }
+const PESTANAS_DE_IR = "[data-destino], [data-periodo], [data-indice], [data-vista-prox], #familias [data-f]";
 const PREPARADOS = new Set();      // lo que ya se ha preparado no se vuelve a mirar
 async function preparar(donde, visto = false) {
   const a = destinoDe(donde); if (!a || !DATOS || !navigator.onLine) return;
@@ -73,9 +74,10 @@ async function preparar(donde, visto = false) {
   PREPARADOS.add(k); if (a.disco) return adelantarFicha(a.disco, visto);
   for (let i = 0, p; i < 6 && (p = comoSi(a, loQueFalta)); i++) await p;
   await new Promise(alVagar);
-  const n = EN_MOVIL.matches ? 6 : 12, l = fotosDe(comoSi(a, () => loPrimero(n)));
+  const n = EN_MOVIL.matches ? 6 : 12, l = fotosDe(comoSi(a, () => loPrimero(n)), n / 2);
   // quieta, solo lo que se vería al abrir (ocho, y las de menos de 120 px cuentan la cuarta parte): con 48 por página, la de sellos bajaba 8 MB de fotos sin tocar nada (27-dic)
-  let caben = visto ? 8 : 8 * n; l.splice(l.findIndex(f => (caben -= parseInt(f.sizes) < 120 && f.sizes.endsWith("px") ? .25 : 1) < 0) >>> 0);
+  // Las pestañas del menú y las de arriba son pocas y es lo que más se toca: todo lo que se verá (el calendario de Próximos son 30 miniaturas y sus dos primeros discos)
+  let caben = !visto ? 8 * n : donde.closest(PESTANAS_DE_IR) ? 12 : 8; l.splice(l.findIndex(f => (caben -= parseInt(f.sizes) < 120 && f.sizes.endsWith("px") ? .25 : 1) < 0) >>> 0);
   // la foto de un artista o de una discográfica es grande: a la cola de dos en dos. De ocho en ocho, las de la lista esperaban detrás al bajar
   if (visto && l.length && comoSi(a, () => estado.artista || estado.sello)) { FOTOS.grandes.push({ ...l.shift(), k }); pedirGrandes(); }
   if (visto) { FOTOS.previas.push(...l.map(f => ({ ...f, k }))); revisarFotos(); } else l.forEach(prepararFoto);

@@ -67,9 +67,9 @@ function eventosPanel() {
   const abrir = () => { if (!panel.hidden) return; abrirCapa(() => cerrar(true)); panel.hidden = false; document.documentElement.classList.add("con-panel");
     detras().forEach(n => n.inert = true);
     $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel();
-    if (estado.orden === "mejor" && !anioCargado(String(estado.anio))) cargarAnios([String(estado.anio)]).then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.482: el ranking solo trae sus 100
+    if (estado.orden === "mejor" && !anioCargado(String(estado.anio))) cargarAnios([String(estado.anio)]).then(repasarPanel);      // N9.482: el ranking solo trae sus 100
     // lo que falte lo pide pintarPanel()      // N9.488: la lista puede estar a medias (se baja según se avanza)
-    if (INICIO_PENDIENTE || RESTO_PENDIENTE) cargarInicio().then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.95: las cuentas del panel necesitan el inicio
+    if (INICIO_PENDIENTE || RESTO_PENDIENTE) cargarInicio().then(repasarPanel);      // N9.95: las cuentas del panel necesitan el inicio
     $("#cerrarFiltros").focus({ preventScroll: true });
   };
   const cerrar = deAtras => { const abierto = !panel.hidden; if (abierto && deAtras !== true) dejarCapa(); panel.hidden = true; document.documentElement.classList.remove("con-panel");
@@ -128,7 +128,7 @@ function eventosFiltros() {
   $("#conResenas").onchange = e => { estado.conResenas = e.target.checked; mostrar(); };
   $("#misArtistas").onchange = e => { estado.misArtistas = e.target.checked; mostrar(); };
   // N9.685: al abrir «País» o «Reseñado por» desde la portada se bajan los demás años (al elegir uno harían falta igual) y salen todas las opciones con su número
-  for (const x of document.querySelectorAll("#panel [data-linea=pais], #panel [data-linea=medio]")) x.addEventListener("toggle", () => { if (x.open && !COMPLETO && enPortada()) cargarCompleto().then(() => { if (!$("#panel").hidden) pintarPanel(); }); });
+  for (const x of document.querySelectorAll("#panel [data-linea=pais], #panel [data-linea=medio]")) x.addEventListener("toggle", () => { if (x.open && !COMPLETO && enPortada()) cargarCompleto().then(repasarPanel); });
   $("#fPais").onchange = e => { estado.pais = e.target.value; mostrar(); };
   $("#fMedio").onchange = e => { estado.medio = e.target.value; mostrar(); };
   // U2: quitar un filtro activo desde su etiqueta
