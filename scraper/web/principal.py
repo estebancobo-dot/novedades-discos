@@ -32,7 +32,7 @@ from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
 from .portadas import _portadas, compactar, compactar_portada, con_tono, es_nuestra, portada_nitida, portada_permitida
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, marcar_publicada, regenerar_previa
 from ..resenas import cargar_medios, deduplicar_medios
-from .listas import apuntar_en_discos, ficheros_listas, quitar_repetidas, titulos_propios
+from .listas import apuntar_en_discos, ficheros_listas, listas_de_otro_anio, quitar_repetidas, titulos_propios
 from .semanas import ficheros_semanas
 from .resenas import cita, es_destacado, etiquetas_visibles, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
 
@@ -271,14 +271,15 @@ def main():
     medios = medios_filtro(discos, salida, cfg_fuentes, int((cfg_web.get("filtro_medios") or {}).get("minimo_discos", 200)))     # N9.62
     # Las listas de fin de año van en el índice como números de `nombres_listas`: escritas con su nombre ocupaban 193 KB solo en 2025 (la web las pone al leer)
     nombres_indice = [n for n, _ in Counter(n for d in salida for n in d["listas"]).most_common()]
-    numero = {n: i for i, n in enumerate(nombres_indice)}
+    numero, otro_anio = {n: i for i, n in enumerate(nombres_indice)}, listas_de_otro_anio(listas, salida)
     for d in salida:
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
         if det.get("portada_alt"):
             det["portada_alt"] = compactar_portada(det["portada_alt"])
         fichas[d["id"]] = det
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
-        indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"]), "listas": [numero[n] for n in d["listas"]]}))
+        indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"]), "listas": [numero[n] for n in d["listas"]],
+                                 **({"listas_anio": otro_anio[d["id"]]} if d["id"] in otro_anio else {})}))
     p_ad = comun.ruta(config["rutas"].get("artistas_discos", "data/artistas_discos.json"))
     artistas_discos = json.load(open(p_ad, encoding="utf-8")) if os.path.exists(p_ad) else None      # N9.103-5.6: sin el fichero, páginas como hasta ahora
     _paginas_artista(base, discos, salida, artistas, parecidos, fama_art, indice, artistas_discos,

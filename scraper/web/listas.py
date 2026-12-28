@@ -147,6 +147,22 @@ def apuntar_en_discos(listas: dict, discos: list[dict]) -> int:
     return len(ganan)
 
 
+def listas_de_otro_anio(listas: dict, indice: list[dict]) -> dict[str, dict[str, str]]:
+    """{disco: {posición en sus `listas`: año}}: los de fines de 2025 salen en listas de 2026, y sin el año de la lista su enlace llevaba a una que no existe (63 de 10.563, 28-dic).
+    `indice`: discos con sus listas por su nombre."""
+    anios: dict[str, set[str]] = {}
+    for anio, entradas in listas.items():
+        for e in entradas.values():
+            for n in e.get("listas") or []:
+                anios.setdefault(n, set()).add(anio)
+    otras = {}
+    for d in indice:
+        suyo = d["fecha"][:4]
+        if fuera := {str(i): min(a, key=lambda x: (abs(int(x) - int(suyo)), x)) for i, n in enumerate(d["listas"]) if (a := anios.get(n)) and suyo not in a}:
+            otras[d["id"]] = fuera
+    return otras
+
+
 def _escribir_lista(dir_listas: str, nombre: str, ficha: dict, discos: list, suyos: list) -> None:
     """`d`: sus discos ([artista, título, id si está en la web, en cuántas listas (solo en la suma)]); `x`: los que están, como en el índice, para pintar sus tarjetas sin pedir nada más."""
     d = [[a, t, x["id"] if x else "", *resto] if x or resto else [a, t] for (a, t, *resto), x in zip(discos, suyos)]

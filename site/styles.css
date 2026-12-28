@@ -1377,8 +1377,8 @@ main:not(.lista):not(.grande):not(.tabla) .rejilla .t-meta { flex-wrap: nowrap; 
 .pag-cab .a-nombre { margin: 0; font-size: clamp(26px, 7.4vw, 60px); overflow-wrap: anywhere; }
 .p-mas { grid-column: 1 / -1; }
 /* Los géneros de un sello, en dos líneas: cada zona de tocar llega justo hasta la siguiente (con 11 px, tocar el de arriba abría el de abajo) */
-.p-texto:has(.enlace-filtro) { line-height: 32px; margin-block: -5px 3px; }
-.p-texto .enlace-filtro { min-height: 0; line-height: 22px; padding-block: 5px; margin-block: -5px; }
+.p-texto:has(.enlace-filtro) { line-height: 28px; margin-block: -4px 3px; }
+.p-texto .enlace-filtro { min-height: 0; line-height: 22px; padding-block: 3px; margin-block: -3px; }
 button.ver-todo { background: none; border: 0; cursor: pointer; }
 
 .cal-dia.pasado img { opacity: .5; }

@@ -226,10 +226,10 @@ const OTRAS_WEBS = [["AllMusic", q => `https://www.allmusic.com/search/artists/$
 const otrasWebs = (nombre, dz) => `<details class="a-otras" data-seccion="a-otras"><summary>${t("artista.otras_webs")}</summary><p class="aviso">${t("artista.otras_tip")}</p>
   <p class="a-enlaces">${dz && dz.id ? `<a class="a-enl" data-enlace="deezer" href="https://www.deezer.com/artist/${enc(dz.id)}" target="_blank" rel="noopener">${t("artista.en_deezer")}</a>` : ""}${OTRAS_WEBS.map(([n, f]) => `<a class="a-enl a-busca" data-enlace="${esc(n)}" href="${esc(f(nombre))}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</p></details>`;
 // La foto de un artista, con el mismo tamaño que tendrá en su página: se pide en cuanto se sabe cuál es, sin esperar a pintarla (mensaje 696)
+// la foto de su página o, si varios se llaman así (135 artistas), la de cada uno, como salen en ella
+const fotosArtista = (x, nombre, discos) => x.homonimos.length < 2 ? fotoArtista(x, nombre, discos) : x.homonimos.map(a => fotoArtista(a, nombre, discos.filter(d => a.discos.includes(d.id)))).join("");
 function pedirFotoArtista(nombre, discos = [], tocado = false) {
-  const x = quienEs(nombre, artistaDe(nombre));
-  if (x.homonimos.length > 1) return null;
-  const [foto] = fotosDe(fotoArtista(x, nombre, discos));
+  const [foto] = fotosDe(fotosArtista(quienEs(nombre, artistaDe(nombre)), nombre, discos));
   if (!foto) return null;
   if (tocado) dejarPaso(claveFoto(foto));
   prepararFoto(foto);

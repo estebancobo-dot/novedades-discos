@@ -99,3 +99,9 @@ test('con mala conexión, al abrir solo se bajan las fotos que se ven; las demá
   await expect.poll(async () => { const { abajo } = await de(); return pide.filter(u => abajo.includes(u)).length; }, 'y luego llegan').toBeGreaterThan(5);
   await expect(page.locator('html')).not.toHaveClass(/abriendo/);
 });
+test('si varios artistas se llaman igual, sus fotos también están preparadas al mirar el disco', async ({ page }) => {
+  const fotos = new Set(); page.on('request', r => { if (r.resourceType() === 'image') fotos.add(r.url()); });
+  await preparar(page); await page.goto('./#disco=king-gizzard-and-the-lizard-wizard-live-in-new-york-city-26'); await page.locator('#fichaArtista').waitFor(); await page.waitForFunction(() => LISTO_LO_VISTO && !FOTOS.grandes.length && !FOTOS.enCurso.size, null, { timeout: 15000 });
+  const antes = new Set(fotos); await page.locator('#fichaArtista').click(); const foto = page.locator('.homonimo img').first(); await foto.waitFor();
+  expect(await page.locator('.homonimo').count()).toBeGreaterThan(1); expect(antes.has(await foto.evaluate(i => i.currentSrc || i.src))).toBe(true);
+});
