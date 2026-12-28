@@ -578,6 +578,7 @@ ficheros_web:
         n_resenas: {<<: *n, sale_de: resena.nombre, calculado: cuántas críticas tiene}
         medios: {type: array, items: *n, sale_de: resena.medio_id, calculado: posición de cada medio en `general.medios`}
         listas: {type: array, items: *n, sale_de: disco.listas_anuales, calculado: posición de cada lista en `general.nombres_listas`}
+        listas_anio: {type: object, additionalProperties: {type: string, pattern: '^20\d\d$'}, sale_de: disco.listas_anuales, calculado: 'el año de las listas que no son del año del disco, por su posición en `listas`'}
         destacado: {<<: *si, sale_de: disco.listas_anuales, calculado: lo destacan varias listas o críticas}
         cita: {type: [object, 'null'], additionalProperties: false, required: [f, m], properties: {f: *t, m: *t, n: {type: number}}, sale_de: resena.frase, calculado: la mejor frase}
         puntos: {type: number, sale_de: disco.fuentes, calculado: 'orden de «Lo mejor»: críticas, notas y listas'}

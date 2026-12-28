@@ -12,6 +12,9 @@ function centrar(nav, b) {
   nav.elegido = b; nav.irA = x;
   nav.scrollTo({ left: x, behavior: !nav.tocada || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });      // se desliza solo si se ha tocado: al abrir ya sale en su sitio
 }
+// se mide al ir a dibujar, con todo ya escrito: medir en medio obligaba al navegador a colocar la página entera dos veces más en cada toque
+let CENTRAR = 0;
+const centrarPestana = () => { CENTRAR ||= requestAnimationFrame(() => { CENTRAR = 0; const nav = $("#familias"); centrar(nav, nav.querySelector('[aria-selected="true"]')); nav.onscroll?.(); }); };
 function pintarFamilias() {
   const nav = $("#familias");
   const opciones = [["todas", t("cab.todo")], ...Object.entries(DATOS.familias).map(([k, f]) => [k, tx(f, "corto") || tx(f, "nombre")])], texto = JSON.stringify(opciones);
@@ -29,9 +32,8 @@ function pintarFamilias() {
     const mas = [nav.scrollLeft > 4 ? "izq" : "", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4 ? "der" : ""].filter(Boolean).join(" ");
     if (nav.dataset.mas !== mas) nav.dataset.mas = mas;
   };
-  centrar(nav, nav.querySelector('[aria-selected="true"]'));
-  nav.onscroll = avisar; avisar();
-  document.fonts?.ready.then(() => centrar(nav, nav.querySelector('[aria-selected="true"]')));      // con la letra propia los nombres miden otra cosa
+  nav.onscroll = avisar; centrarPestana();
+  document.fonts?.ready.then(centrarPestana);      // con la letra propia los nombres miden otra cosa
 }
 
 // Nota en cuadro de color, como Metacritic: verde ≥ 8, amarillo 6–7,9, rojo < 6.
@@ -134,7 +136,7 @@ function ponerMandos() {
 function ponerCuenta() {
   const n = $("#contenido .barra-lista > .b-n")?.textContent.match(/\d[\d.,\s]*\+?/)?.[0].trim();
   for (const b of $("#familias").children) { if (n && b.getAttribute("aria-selected") === "true") b.dataset.n = n; else delete b.dataset.n; }
-  centrar($("#familias"), $('#familias [aria-selected="true"]'));      // con el número y los mandos puestos, la fila ya mide lo que mide
+  centrarPestana();      // con el número y los mandos puestos, la fila ya mide lo que mide
 }
 function ponerVista(v) {
   const dentro = document.activeElement?.closest?.("#contenido [data-vista], :is(#contenido, #mandos) [data-vista-sel]:focus-visible");
@@ -428,7 +430,7 @@ function ordenDeLista(porMes = new Map()) {      // `porMes`: ahí quedan los di
     return ds => porClave([...ds], clave, (x, y, a, b) => y - x || desempate(a, b)); }
   if (!porMeses) return ds => primeroLoExacto(ordenFama([...ds]), estado.q);
   return ds => {      // N9.494: dentro de cada mes el orden se decide con TODOS sus discos, no con los pintados: si no, cada tanda recolocaba las tarjetas que ya se estaban viendo
-    porMes.clear(); for (const d of [...ds].sort((a, b) => ((a.fecha > HOY) - (b.fecha > HOY)) || (a.fecha > HOY ? a.fecha.localeCompare(b.fecha) : b.fecha.localeCompare(a.fecha)))) { const m = mesDe(d); if (!porMes.has(m)) porMes.set(m, []); porMes.get(m).push(d); }
+    porMes.clear(); for (const d of [...ds].sort((a, b) => ((a.fecha > HOY) - (b.fecha > HOY)) || (a.fecha > HOY ? a.fecha.localeCompare(b.fecha) : 0) || desempate(a, b))) { const m = mesDe(d); if (!porMes.has(m)) porMes.set(m, []); porMes.get(m).push(d); }
     return [...porMes.values()].flatMap(ds => deSello ? ds : ordenFama(ds)); };
 }
 // Una semana de la portada. La que aún no ha llegado, o queda lejos, es su título y un sitio con su alto (pedirSemanas, 02-portadas.js)
@@ -496,7 +498,7 @@ function pintarVista() {
   if (estado.milista) cola = seccionSiguiendo() + cola;
   if (estado.milista && estado.orden === "fecha") {     // Mi lista: para escuchar, favoritos y escuchados
     for (const st of ESTADOS) {
-      const ds = lista.filter(d => MI_LISTA[d.id]?.e?.[st]).sort((a, b) => b.fecha.localeCompare(a.fecha));
+      const ds = lista.filter(d => MI_LISTA[d.id]?.e?.[st]).sort(desempate);
       if (ds.length) html += `<section class="semana" data-seccion="lista-${st}"><h2><span>${t("lista.sec_" + st)}</span><span>${ds.length}</span></h2>
         <div class="rejilla">${ds.map(d => tarjeta(d)).join("")}</div></section>`;
     }

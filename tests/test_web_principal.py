@@ -60,7 +60,7 @@ DISCOS = lambda: [
     d("e", "2024-01-15", "Zeta", ["rock"], [], notas=("4/10",))]
 LISTAS = {"2023": {"k": {"artista": "X", "titulo": "Y", "listas": ["NME"]}, "z": {"artista": "a", "titulo": "Z", "listas": ["NME"]}, "l": {"artista": "Z", "titulo": "Dos listas", "listas": ["NME", "Uncut"]}}, "2022": {}}
 FICHA_A = {"id": "a", "artista": "Ruby Hollow", "titulo": "T a", "fecha": "2026-12-20", "fecha_exacta": False, "sello": "Sello", "familias": ["country"], "subgeneros": ["honky-tonk"], "portada": "https://ok.test/a2.jpg",
-           "tipo": "Album", "pais": "US", "nota": 8.5, "n_notas": 2, "destacado": True, "listas": [0, 1], "n_resenas": 3,
+           "tipo": "Album", "pais": "US", "nota": 8.5, "n_notas": 2, "destacado": True, "listas": [0, 1], "listas_anio": {"0": "2023", "1": "2023"}, "n_resenas": 3,
            "puntos": 12.85}      # (8 + 9 + 2 de peso × 7 de media de todas las notas) / 4 = 7,75 · 2 listas × 1,5 · 3 reseñas × 0,3 · 1 fuente × 0,2 · destacado 1
 
 

@@ -354,6 +354,7 @@ button.cal-dia { cursor: pointer; }
 /* La portada siempre encima del marcador (antes el marcador, con position:absolute, tapaba la imagen
    aunque hubiera cargado: "la web no tiene carátulas"). */
 .portada img, .f-portada img { position: relative; }   /* posicionada y después del marcador: queda encima de él, no de los botones */
+.abriendo #contenido > :not(.previa) img[loading="lazy"] { display: none; }      /* N9.633: con mala conexión, al abrir solo se bajan las fotos que se ven (soloLoQueSeVe, 02-portadas.js) */
 /* Marca: Cara A (logo de etiqueta de disco) */
 
 .marca .logo { width: 30px; height: 30px; flex: none; }
@@ -1375,7 +1376,9 @@ main:not(.lista):not(.grande):not(.tabla) .rejilla .t-meta { flex-wrap: nowrap; 
 .p-tipo { margin: 0 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-suave); }
 .pag-cab .a-nombre { margin: 0; font-size: clamp(26px, 7.4vw, 60px); overflow-wrap: anywhere; }
 .p-mas { grid-column: 1 / -1; }
-.p-texto .enlace-filtro { min-height: 0; padding-block: 11px; margin-block: -11px; }
+/* Los géneros de un sello, en dos líneas: cada zona de tocar llega justo hasta la siguiente (con 11 px, tocar el de arriba abría el de abajo) */
+.p-texto:has(.enlace-filtro) { line-height: 28px; margin-block: -4px 3px; }
+.p-texto .enlace-filtro { min-height: 0; line-height: 22px; padding-block: 3px; margin-block: -3px; }
 button.ver-todo { background: none; border: 0; cursor: pointer; }
 
 .cal-dia.pasado img { opacity: .5; }

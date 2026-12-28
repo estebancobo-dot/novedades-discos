@@ -72,3 +72,48 @@ test('lo que se baja por si acaso deja sitio a lo que se toca', async ({ page })
   });
   expect(r.aLaVez).toBeLessThanOrEqual(2); expect(r.siguen).toEqual(['./img/no-llega.png?0']); expect(r.vuelven).toBe(true); expect(r.sinPedir).toBe(5);
 });
+
+// N9.633: con mala conexión, un género tardaba 4 s en enseñar sus primeras fotos: esperaba al año entero (1.148 discos en indie rock) y a las fotos de tres pantallas más abajo
+const masGrande = base => Object.keys(base.cuentas).filter(k => k.startsWith('s-') && k !== 's-_sin').sort((a, b) => Object.values(base.cuentas[b]).reduce((x, y) => x + y) - Object.values(base.cuentas[a]).reduce((x, y) => x + y))[0];
+test('un género se abre con sus últimos meses; el año llega al bajar y no cambia nada de lo que ya se veía', async ({ page, datos }) => {
+  const k = masGrande(datos.base), pide = []; page.on('request', r => { const m = /data\/genero\/(.*)\.json/.exec(r.url()); if (m) pide.push(m[1]); });
+  await preparar(page); await page.goto('./?sub=' + k.slice(2)); await lista(page); await siguio(page);
+  expect([...new Set(pide)]).toEqual([k + '-reciente']);
+  const ve = () => page.evaluate(() => ({ mejores: [...document.querySelectorAll('[data-seccion=lo-mejor-de] [data-id]')].map(x => x.dataset.id), lista: [...document.querySelectorAll('[data-seccion=resultados] [data-id]')].slice(0, 30).map(x => x.dataset.id), n: document.querySelector('.barra-lista > .b-n')?.textContent }));
+  const antes = await ve(); expect(antes.lista.length).toBe(30);
+  await page.evaluate(async k => { for (let i = 0; i < 60 && !Object.keys(DATOS.cuentas[k]).some(a => tengo(urlGenero(k, a))); i++) { scrollBy(0, 1500); await new Promise(r => setTimeout(r, 50)); } }, k);
+  expect(await page.evaluate(k => Object.keys(DATOS.cuentas[k]).some(a => tengo(urlGenero(k, a))), k), 'al bajar llega el año').toBe(true);
+  // la pantalla hecha de nuevo con todo lo bajado es la misma
+  await page.evaluate(() => { scrollTo(0, 0); VISTAS.guardadas.clear(); if (VISTAS.actual) VISTAS.actual.ok = false; pintar(); });
+  expect(await ve()).toEqual(antes);
+});
+test('con mala conexión, al abrir solo se bajan las fotos que se ven; las demás, después', async ({ page, datos }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { configurable: true, value: { effectiveType: '3g', downlink: 1.5, saveData: false, addEventListener() {} } }));
+  const pide = [], espera = []; let suelta = false;
+  await page.route(u => /^https:/.test(u.href) && /\.(avif|webp|jpe?g|png)(\?|$)/.test(u.pathname), r => { pide.push(r.request().url()); if (suelta) return r.fallback(); espera.push(r); });
+  await preparar(page); await page.goto('./?sub=' + masGrande(datos.base).slice(2), { waitUntil: 'commit' }); await lista(page); await expect.poll(() => pide.length).toBeGreaterThan(2);
+  const de = () => page.evaluate(() => { const l = [...document.querySelectorAll('#contenido img')], ve = i => { const r = i.parentNode.getBoundingClientRect(); return r.top < innerHeight && r.left < innerWidth; }; return { ven: l.filter(ve).map(i => i.currentSrc || i.src), abajo: l.filter(i => !ve(i)).map(i => i.currentSrc || i.src) }; });
+  const { ven, abajo } = await de(); expect(ven.length).toBeGreaterThan(2); expect(abajo.length).toBeGreaterThan(10);
+  expect(pide.filter(u => abajo.includes(u) && !ven.includes(u)), 'ninguna de más abajo mientras faltan las que se ven').toEqual([]);
+  suelta = true; for (const r of espera) await r.fallback();
+  await expect.poll(async () => { const { abajo } = await de(); return pide.filter(u => abajo.includes(u)).length; }, 'y luego llegan').toBeGreaterThan(5);
+  await expect(page.locator('html')).not.toHaveClass(/abriendo/);
+});
+test('si varios artistas se llaman igual, sus fotos también están preparadas al mirar el disco', async ({ page }) => {
+  const fotos = new Set(); page.on('request', r => { if (r.resourceType() === 'image') fotos.add(r.url()); });
+  await preparar(page); await page.goto('./#disco=king-gizzard-and-the-lizard-wizard-live-in-new-york-city-26'); await page.locator('#fichaArtista').waitFor(); await page.waitForFunction(() => LISTO_LO_VISTO && !FOTOS.grandes.length && !FOTOS.enCurso.size, null, { timeout: 15000 });
+  const antes = new Set(fotos); await page.locator('#fichaArtista').click(); const foto = page.locator('.homonimo img').first(); await foto.waitFor();
+  expect(await page.locator('.homonimo').count()).toBeGreaterThan(1); expect(antes.has(await foto.evaluate(i => i.currentSrc || i.src))).toBe(true);
+});
+test('un disco abierto sin foto que enseñar pide primero la mediana y, cuando llega, la grande', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('nd:vista', JSON.stringify('tabla'))); await preparar(page); await page.goto('./?familia=metal'); await lista(page);
+  const r = await page.evaluate(async () => {
+    let d; for (const x of DATOS.discos.filter(d => d.portada && !document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"]`)).slice(0, 20)) { const y = x._detalle ? x : await cargarDetalle(x); if (y?.portada_grande && y.portada_grande !== y.portada) { d = y; break; } }
+    if (!d) return null;
+    const caja = document.createElement('div'); caja.innerHTML = portadaHTML(d, true); const base = caja.querySelector('img.base'), g = caja.querySelector('img.grande');
+    if (!base || !g) return null; const antes = g.getAttribute('src'), espera = g.dataset.src; trasLaBase(base); return { antes, espera, luego: g.getAttribute('src'), queda: g.dataset.src };
+  });
+  test.skip(!r, 'ningún disco con dos tamaños de foto'); expect(r.antes).toBeNull(); expect(r.espera).toBeTruthy(); expect(r.luego).toBe(r.espera); expect(r.queda).toBeUndefined();
+  // y de verdad, tocando un disco: acaba con la grande puesta
+  await page.locator('#contenido [data-id]').first().click(); await page.waitForFunction(() => { const f = document.querySelector('#ficha'); return f.open && f.getAttribute('aria-busy') !== 'true' && !f.querySelector('.f-portada img[data-src]'); });
+});

@@ -1,6 +1,7 @@
 """N9.644: la ficha de un sello sale del sello que MusicBrainz dice de nuestros propios discos, nunca de otro con el mismo nombre."""
 import json
 import types
+import urllib.parse
 
 from scraper import sellos as S
 from scraper.web.sellos import clave_sello
@@ -218,3 +219,14 @@ def test_la_web_reparte_las_fichas_y_solo_las_de_nuestros_sellos(tmp_path):
     todas = {k: v for p in carpeta.iterdir() for k, v in json.loads(p.read_text()).items()}
     assert set(todas) == {"atlas", "beta"} and todas["atlas"] == {"p": "US", "D": "Beta", "s": ["Mini"], "l": f"img/sellos/{A}.png", "c": "A.png", "id": A} and todas["beta"] == {"id": B}
     assert json.loads((carpeta / f"{trozo_sello('atlas')}.json").read_text())["atlas"]["p"] == "US"
+
+
+def test_el_dueno_es_una_empresa_y_no_una_persona():
+    pedido = []
+
+    class Nav:
+        def post_json(self, url, cuerpo, **k):
+            pedido.append(urllib.parse.unquote(cuerpo.decode()))
+            return types.SimpleNamespace(estado=200, texto='{"results": {"bindings": [{"m": {"value": "%s"}, "n": {"value": "Exceleration Music"}}]}}' % A)
+    assert S.duenos_wikidata(Nav(), [A]) == {A: ["Exceleration Music"]}
+    assert "FILTER NOT EXISTS { ?d wdt:P31 wd:Q5 }" in pedido[0]

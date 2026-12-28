@@ -22,7 +22,7 @@ const CASOS = [
 ].filter(c => !SOLO.length || SOLO.includes(c[0]));
 const mediana = l => { const s = l.filter(x => x != null).sort((a, b) => a - b); return s.length ? s[s.length >> 1] : null; };
 async function uno(b, [nombre, ruta, preparar, sel], n) {
-  const ctx = await b.newContext({ viewport: { width: 412, height: 839 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2.625, locale: 'es-ES' });
+  const ctx = await b.newContext({ ignoreHTTPSErrors: true, viewport: { width: 412, height: 839 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2.625, locale: 'es-ES' });
   try {
     const p = await ctx.newPage(), s = await ctx.newCDPSession(p);
     if (DEEZER) await ctx.route(/dzcdn\.net/, async r => { await new Promise(ok => setTimeout(ok, DEEZER)); await r.continue().catch(() => {}); });

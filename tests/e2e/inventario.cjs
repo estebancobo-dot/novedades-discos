@@ -35,6 +35,7 @@ class Pantalla {
 
   // La pantalla recién abierta y, dentro de ella, los toques que llevan hasta donde está lo que se prueba
   async llegar(camino) {
+    await this.apuntarCodigo?.();
     await this.pagina.goto('about:blank');
     await this.pagina.goto(this.direccion, { waitUntil: 'commit' });
     await this.pagina.waitForFunction(LISTA_LISTA, null, { timeout: 20000 });
@@ -75,6 +76,8 @@ class Pantalla {
       const vuelve = await p.waitForFunction(([u, c]) => { const e = __estado(); return e.url === u && e.capa === c && !e.vacia; }, [antes[1].url, antes[1].capa], { timeout: 5000 }).catch(() => null);
       if (!vuelve) this.falla(clase, camino, `«atrás» no vuelve: ${JSON.stringify(await p.evaluate(() => __estado())).slice(0, 160)}`);
     }
+    const sinDatos = await p.evaluate(() => typeof FALLOS === 'undefined' ? '' : [...FALLOS].join(', '));
+    if (sinDatos) this.falla(clase, camino, `la web da por fallidos estos datos: ${sinDatos}`);
     for (const x of new Set(this.errores)) this.falla(clase, camino, `error de la página: ${x}`);
     // sigue en la misma pantalla con algo más abierto: lo que haya dentro también se prueba
     return luego.url.split('?')[1] === antes[1].url.split('?')[1] || luego.capa !== 'pagina' ? nuevos : null;
@@ -94,13 +97,13 @@ class Pantalla {
 
   async correr(cobertura) {
     await this.preparar();
-    if (cobertura) await this.pagina.coverage.startJSCoverage({ resetOnNavigation: false });
+    this.apuntarCodigo = await cobertura?.seguir(this.pagina);
     const cola = []; await this.llegar([]); this.apuntar(await this.pagina.evaluate(() => __tocables()), [], cola);
     for (let x; (x = cola.shift());) {
       const nuevos = await this.probar(x).catch(e => { this.falla(x.clase, x.camino, `no termina: ${e.message.split('\n')[0].slice(0, 160)}`); return null; });
       if (nuevos) this.apuntar(nuevos, [...x.camino, x.clase], cola);
     }
-    if (cobertura) cobertura.sumar(await this.pagina.coverage.stopJSCoverage().catch(() => []));
+    await this.apuntarCodigo?.();
     await this.contexto.close();
     return this;
   }

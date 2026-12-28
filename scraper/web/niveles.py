@@ -1,7 +1,7 @@
 """N9.327: nivel de detalle por antigüedad (`web.niveles` en data/config.yaml).
 
 Cada nivel dice, para los discos de hasta N meses de antigüedad, qué se publica de ellos:
-`portada_propia` (copia de la portada en img/p), `pagina_d` (página para compartir d/<id>.html) y `ficha_json` (data/d/<id>.json).
+`portada_propia` (la copia nuestra de la portada), `pagina_d` (página para compartir d/<id>.html) y `ficha_json` (data/d/<id>.json).
 El último nivel (`hasta_meses: null`) vale para todo lo más antiguo. Los discos siguen estando todos en el índice (enlace directo y datos mínimos);
 solo se recorta lo que pesa por disco. Sin configurar, un único nivel lo publica todo (comportamiento de siempre)."""
 from __future__ import annotations

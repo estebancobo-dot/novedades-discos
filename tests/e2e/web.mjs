@@ -1315,23 +1315,19 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(r.tarjetas > 0 && r.cabecera.includes(String(r.total)), `la cabecera dice cuántos hay (${r.cabecera}) y salen tarjetas (${r.tarjetas} de ${r.total})`, 'X21');
   await ctx.close();
 }
-// X22: las portadas lentas de Cover Art Archive se sirven desde la propia web (img/caa/…) y cargan
+// X22 (y N9.503): las portadas salen de nuestras copias; de fuera, solo las que no se pueden copiar (Deezer, Bandcamp) o las que esperan su copia de esta noche
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
-  const p = await ctx.newPage();
-  const externas = [];
-  p.on('request', r => { if (/coverartarchive\.org/.test(r.url())) externas.push(r.url()); });
+  const p = await ctx.newPage(), externas = [];
+  p.on('request', r => { if (/coverartarchive\.org|archive\.org/.test(r.url())) externas.push(r.url()); });
   await p.goto(BASE, { waitUntil: 'networkidle' });
   await p.waitForSelector('.tarjeta');
-  await p.evaluate(() => { estado.familia = 'todas'; estado.orden = 'fecha'; });
-  const r = await p.evaluate(async () => {
-    const propias = DATOS.discos.filter(d => (d.portada || '').startsWith('img/'));
-    const alCaa = DATOS.discos.filter(d => /coverartarchive/.test(d.portada || '') && !(d.deezer_id)).length;
-    const probar = await Promise.all(propias.slice(0, 5).map(d => new Promise(res => { const i = new Image(); i.onload = () => res(i.naturalWidth); i.onerror = () => res(0); i.src = d.portada; })));
-    return { propias: propias.length, alCaa, probar };
+  const r = await p.evaluate(() => {
+    const de = {}; for (const d of DATOS.discos) if (d.portada) { const o = deImagen(d.portada)?.origen || new URL(d.portada, location.href).hostname; de[o] = (de[o] || 0) + 1; }
+    return { de, todas: Object.values(de).reduce((a, b) => a + b, 0), raras: Object.keys(de).filter(o => !['propia', 'deezer', 'cover_art_archive', 'bandcamp'].includes(o)) };
   });
-  comprobar(r.propias === 0 ? r.alCaa >= 0 : r.probar.every(w => w >= 100), `portadas de Cover Art Archive copiadas a la web: ${r.propias} (las ${r.probar.length} probadas cargan: ${r.probar.join(', ')})`, 'X22');
-  comprobar(r.propias === 0 || externas.length < Math.max(20, 0.5 * (r.propias + r.alCaa)), `la portada no pide a coverartarchive.org lo que ya tiene copiado (${externas.length} peticiones externas)`, 'X22');
+  comprobar(r.raras.length === 0 && (r.de.propia || 0) > 0.6 * r.todas, `de dónde sale cada portada: ${JSON.stringify(r.de)}`, 'X22');
+  comprobar(externas.length <= 2 * (r.de.cover_art_archive || 0), `la portada no pide a coverartarchive.org lo que ya tiene copiado (${externas.length} peticiones externas)`, 'X22');
   await ctx.close();
 }
 // X23: un filtro de fechas (rango largo, «Este año», «Todas las fechas») termina en una lista plana con el número del botón «Ver N»

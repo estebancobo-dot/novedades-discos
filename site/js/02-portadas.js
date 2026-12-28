@@ -70,7 +70,13 @@ function restaurarVista(k) {
 function ponerHTML(main, html) {
   html = CABECERA + html; CABECERA = ""; const saltos = () => estado.sello && saltosSello(main);
   if (!guardarVista(main)) guardarImagenes(main);
-  main.replaceChildren(plantilla(html)); saltos();
+  main.replaceChildren(plantilla(html)); saltos(); soloLoQueSeVe(main);
+}
+// N9.633: con mala conexión, al abrir solo se bajan las fotos que se ven (styles.css, `.abriendo`); las demás, cuando ya están o en cuanto se baja. El navegador pedía a la vez
+// tres pantallas y las de la primera tardaban un segundo más
+function soloLoQueSeVe(main) {
+  if (!document.documentElement.classList.contains("abriendo")) return;
+  for (const i of main.getElementsByTagName("img")) { const r = i.parentNode.getBoundingClientRect(); if (r.top >= innerHeight) return; if (r.left < innerWidth) i.loading = "eager"; }
 }
 // N9.635: una lista larga va en trozos de filas enteras. En cuanto un trozo se ha colocado una vez se apunta su alto y el navegador deja de colocarlo y pintarlo mientras está lejos
 // (content-visibility, styles.css; sigue en la página: «buscar en la página» lo encuentra). Con 3.000 discos recorridos bajaba a 14 fotogramas por segundo y volver a la pestaña tardaba 1,6 s.
@@ -114,14 +120,17 @@ function reservar() {
 }
 const primerHueco = (y, l = SIN_ESCRIBIR) => { let a = 0, b = l.length; while (a < b) { const m = (a + b) >> 1; if (l[m].getBoundingClientRect().bottom > y) b = m; else a = m + 1; } return a; };
 // El hueco que absorbe la diferencia de alto: el de al lado o, en la portada, la semana que aún no ha llegado
-function vecinoDe(el, i, arriba) {
-  let v = SIN_ESCRIBIR[i]; if (v || !el.dataset.semana) return v;
-  for (v = el; (v = arriba ? v.previousElementSibling : v.nextElementSibling);) if (v.matches(".semana-falta")) return v;
+function vecinoDe(els, i, arriba) {      // `i`: el primero de `els` en SIN_ESCRIBIR. Si por su lado ya no queda ninguno (el final de la portada), el del otro: sin él la página encogía
+  const de = arriba => {
+    let v = SIN_ESCRIBIR[arriba ? i - 1 : i + els.length]; const el = arriba ? els[0] : els.at(-1); if (v || !el.dataset.semana) return v;
+    for (v = el; (v = arriba ? v.previousElementSibling : v.nextElementSibling);) if (v.matches(".semana-falta")) return v;
+  };
+  return de(arriba) || de(!arriba);
 }
 const primerHuecoDe = el => { const y = el.getBoundingClientRect().bottom; let i = primerHueco(y - .5); while (SIN_ESCRIBIR[i] && SIN_ESCRIBIR[i] !== el) i++; return i; };
 function nodosDeHueco(el) { const h = deHueco(el), nuevo = h && plantilla(h.html()); HUECOS.delete(+el.dataset.hueco); return nuevo ? [...nuevo.children] : []; }
 function escribirHueco(i, arriba) {
-  const el = SIN_ESCRIBIR[i], vecino = vecinoDe(el, arriba ? i - 1 : i + 1, arriba), antes = el.getBoundingClientRect().height, n = nodosDeHueco(el); el.replaceWith(...n);
+  const el = SIN_ESCRIBIR[i], vecino = vecinoDe([el], i, arriba), antes = el.getBoundingClientRect().height, n = nodosDeHueco(el); el.replaceWith(...n);
   const dif = n.length ? n.at(-1).getBoundingClientRect().bottom - n[0].getBoundingClientRect().top - antes : -antes;
   if (vecino && Math.abs(dif) > .5) vecino.style.height = `${Math.max(0, parseFloat(vecino.style.height) - dif)}px`;
 }
@@ -129,7 +138,7 @@ function escribirHueco(i, arriba) {
 // deprisa cada imagen de la pantalla tardaba 67 ms en vez de 17: no llegaba y se veía el fondo (mensaje 710)
 function escribirHuecos(els, arriba) {
   if (els.length === 1) return escribirHueco(primerHuecoDe(els[0]), arriba);
-  const i = primerHuecoDe(els[0]), vecino = vecinoDe(els[arriba ? 0 : els.length - 1], arriba ? i - 1 : i + els.length, arriba), antes = els.at(-1).getBoundingClientRect().bottom - els[0].getBoundingClientRect().top, puestos = [];
+  const i = primerHuecoDe(els[0]), vecino = vecinoDe(els, i, arriba), antes = els.at(-1).getBoundingClientRect().bottom - els[0].getBoundingClientRect().top, puestos = [];
   for (const el of els) { const n = nodosDeHueco(el); el.replaceWith(...n); puestos.push(...n); }
   const dif = puestos.length ? puestos.at(-1).getBoundingClientRect().bottom - puestos[0].getBoundingClientRect().top - antes : -antes;
   if (vecino && Math.abs(dif) > .5) vecino.style.height = `${Math.max(0, parseFloat(vecino.style.height) - dif)}px`;
@@ -290,10 +299,11 @@ function dejarPaso(clave) {
 }
 // Las fotos que se verán primero en la pantalla que viene se piden antes de pintarla. No se las espera: la pantalla cambia ya (mensaje 714)
 const fotosAntes = pares => { for (const [d, tamanos] of pares) if (d?.portada) prepararFoto(fotosDe(portadaHTML(d, false, tamanos))[0]); };
-const fotosDe = html => { const x = document.createElement("template"); x.innerHTML = html; return [...x.content.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset") || "", sizes: i.sizes })); };
+const fotosDe = (html, enTira = 1e3) => { const x = document.createElement("template"); x.innerHTML = html; for (const e of x.content.querySelectorAll(`.carril > :nth-child(n + ${enTira + 1})`)) e.remove(); return [...x.content.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset") || "", sizes: i.sizes })); };
 function pedirFotos() {
   if (document.hidden || typeof DATOS === "undefined" || !DATOS || !ABIERTA || performance.now() < FOTOS.pausa) return;      // mientras la página se abre, solo las fotos que se ven: las demás alargaban la carga (mensaje 668)
-  const ficha = $("#ficha"), caja = ficha?.open ? ficha : $("#contenido"), imgs = caja.getElementsByTagName("img"), lenta = redLenta();
+  const ficha = $("#ficha"), caja = ficha?.open ? ficha : $("#contenido"), imgs = caja.getElementsByTagName("img"), lenta = redLenta(), raiz = document.documentElement.classList;
+  if (raiz.contains("abriendo")) { if (!imgs.length || [...imgs].some(i => i.loading === "eager" && !i.complete)) return; raiz.remove("abriendo"); }      // las que se ven, primero (soloLoQueSeVe)
   let a = 0, b = imgs.length;      // la primera que se ve (van en orden de arriba abajo)
   while (a < b) { const m = (a + b) >> 1; if (imgs[m].getBoundingClientRect().bottom > 0) b = m; else a = m + 1; }
   if (!FOTOS.movida) for (let i = a; i < imgs.length; i++) { const r = imgs[i].getBoundingClientRect(); if (r.top > innerHeight) break; if (!imgs[i].complete && r.left < innerWidth && r.right > 0) return; }      // al abrir no se compite con lo que se ve
@@ -329,8 +339,8 @@ function mirarFrenada() {
   FRENADA = requestAnimationFrame(mirar);
 }
 let PASO = [0, 0];      // para saber a qué paso se baja (px por ms)
-addEventListener("scroll", () => { FOTOS.movida = true; const t = performance.now(), dt = t - PASO[0]; if (dt > 30) { FOTOS.ritmo = dt < 500 ? Math.abs(scrollY - PASO[1]) / dt : 0; PASO = [t, scrollY]; } rellenar(); if (FOTOS.ritmo > DEPRISA) mirarFrenada(); revisarFotos(); }, { passive: true, capture: true });
-document.addEventListener("visibilitychange", revisarFotos); { const ya = () => { ABIERTA = true; revisarFotos(); }; addEventListener("load", ya); setTimeout(ya, 2500); }      // con tope: una sola foto lenta de otra web retenía el «load» más de 9 s
+addEventListener("scroll", () => { FOTOS.movida = true; document.documentElement.classList.remove("abriendo"); const t = performance.now(), dt = t - PASO[0]; if (dt > 30) { FOTOS.ritmo = dt < 500 ? Math.abs(scrollY - PASO[1]) / dt : 0; PASO = [t, scrollY]; } rellenar(); if (FOTOS.ritmo > DEPRISA) mirarFrenada(); revisarFotos(); }, { passive: true, capture: true });
+document.addEventListener("visibilitychange", revisarFotos); { const ya = () => { ABIERTA = true; revisarFotos(); }; addEventListener("load", ya); setTimeout(() => { document.documentElement.classList.remove("abriendo"); ya(); }, 2500); }      // con tope: una sola foto lenta de otra web retenía el «load» más de 9 s
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") revisarFotos(); }, true);      // (en `document`: el «load» de una foto no llega a `window`)
 for (const d of [$("#contenido"), $("#ficha")]) new MutationObserver(revisarFotos).observe(d, { childList: true, subtree: true });
 function toast(texto) {
