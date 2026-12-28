@@ -207,7 +207,7 @@ const IR = {
   sub: s => ({ ...sinFiltros(), milista: false, orden: "fecha", subs: new Set([s]) }),
   lista: (lista, anio = estado.anio) => ({ ...sinFiltros(), milista: false, orden: "mejor", periodo: "listas", anio: String(anio), lista }),
   familia: familia => ({ familia, generos: false, subs: familia === "todas" ? estado.subs : new Set([...estado.subs].filter(s => s === SIN_SUB || SUB[s]?.familias?.includes(familia))) }),
-  periodo: periodo => ({ ...(periodo === "listas" ? { ...sinFiltros(), familia: estado.familia } : {}), periodo }),      // los demás filtros son de discos, no de listas
+  periodo: periodo => ({ ...(periodo === "listas" ? { ...sinFiltros(), familia: estado.familia } : {}), lista: "", periodo }),      // los demás filtros son de discos, no de listas
   fechas: (desde, hasta) => ({ desde, hasta, tandas: 1, orden: estado.orden === "mejor" ? "fecha" : estado.orden }),      // en «Lo mejor» manda el año, no las fechas
   rapido: r => { const [, desde, hasta] = rangosRapidos().find(x => x[0] === r); return { ...IR.fechas(desde, hasta), destacados: false }; },      // también si ya era ese: «Todas» es todo
 };

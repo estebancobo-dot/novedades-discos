@@ -34,7 +34,7 @@ const MIRAR = () => {
   const PUNTO = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
   const nueva = async (ls = {}, idioma = 'es-ES', sinFotos = false) => {
     const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true, locale: idioma, ignoreHTTPSErrors: true, ...(sinFotos ? { serviceWorkers: 'block' } : {}) });
-    // el final de las listas no mira las fotos: 16 veces 2.500 discos eran miles de peticiones, y GitHub Pages dejaba de contestar (27-dic)
+    // estos recorridos no miran las fotos (las mira huecos.cjs): eran miles de peticiones y GitHub Pages dejaba de contestar a la máquina (429; 27 y 28-dic)
     if (sinFotos) await ctx.route('**/*', r => r.request().resourceType() === 'image' ? r.fulfill({ body: PUNTO, contentType: 'image/png' }) : r.fallback());
     await ctx.addInitScript(MIRAR); await ctx.addInitScript(o => { for (const [k, v] of Object.entries(o)) localStorage.setItem(k, JSON.stringify(v)); }, ls);
     const p = await ctx.newPage(); return { ctx, p, c: await ctx.newCDPSession(p) };
@@ -61,7 +61,7 @@ const MIRAR = () => {
       }
       await ctx.close(); }
     for (const [estilo, tema, vista] of [['revista', 'light', 'grande'], ['vinilo', 'dark', 'rejilla'], ['escenario', 'dark', 'lista'], ['fanzine', 'light', 'tabla']]) {
-      const { ctx, p, c } = await nueva({ 'nd:estilo': estilo, 'nd:tema': tema, 'nd:vista': vista }); console.log(`country, todos los años, deprisa (${estilo}, ${tema}, ${vista})`);
+      const { ctx, p, c } = await nueva({ 'nd:estilo': estilo, 'nd:tema': tema, 'nd:vista': vista }, 'es-ES', estilo !== 'revista'); console.log(`country, todos los años, deprisa (${estilo}, ${tema}, ${vista})`);
       // los discos de otro año llegan siempre con el dedo en marcha: con ellos entran los títulos de sus meses y la página cambiaba 1.100 px de golpe; sin forzarlo salía una vez de cada muchas (28-dic)
       let soltar, pedidos = 0; const orden = new Promise(ok => { soltar = ok; }); await ctx.route(/data\/genero\/.*-20\d\d\.json/, async r => { pedidos++; await orden; await r.continue().catch(() => 0); });
       await p.goto(URL_BASE + '?familia=country&desde='); await lista(p); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 });

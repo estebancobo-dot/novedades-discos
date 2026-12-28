@@ -26,11 +26,21 @@ def test_cada_mes_en_su_fichero_y_el_anio_es_la_suma(tmp_path):
     assert sorted(meses) == ["2025-01", "2025-12", "2026-01"] and sorted(anios) == ["2025", "2026"]
 
 
+def test_los_datos_cortos_no_llevan_lo_que_la_web_calcula(tmp_path):
+    """N9.668: ni el identificador ni el año de la portada, si salen del propio disco; lo demás, igual. Que la web los reponga bien lo mira tests/vectores_web.json."""
+    d = {"id": "band-night", "artista": "The Band", "titulo": "A Night", "fecha": "2025-03-04", "subgeneros": [], "familias": ["rock"], "portada": "pa:2025/abc"}
+    indice = [d, {**d, "id": "band-night-2", "portada": "pa:2026/abc"}]
+    leer = lambda: json.loads((tmp_path / "data/anio/2025.json").read_text(encoding="utf-8"))["discos"]
+    ficheros_por_fecha(str(tmp_path), indice, {})
+    assert leer() == indice          # antes de `web.datos_cortos_desde`, enteros
+    ficheros_por_fecha(str(tmp_path), indice, {}, corto=True)
+    assert leer() == [{**{k: v for k, v in d.items() if k != "id"}, "portada": "/abc"}, indice[1]]
+
+
 def test_cada_genero_tiene_una_portada_distinta():
     """N9.556: la del disco con más puntos; sin repetir la de otro género ni usar discos sin foto."""
     d = lambda i, p, subs, foto: {"id": i, "puntos": p, "subgeneros": subs, "portada": foto}
     assert caras_genero([d("a", 9, ["punk"], None), d("b", 8, ["punk", "metal"], "dz:1"), d("c", 5, ["metal"], "dz:2")]) == {"punk": "dz:1", "metal": "dz:2"}
-
 
 
 def test_un_anio_recien_empezado_es_corto_hasta_llenar_su_lista():

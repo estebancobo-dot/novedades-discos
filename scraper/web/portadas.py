@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import unicodedata
 
 from .. import imagenes
 from ..imagenes import corta as compactar_portada, expandir as expandir_portada, juego as srcset_portada  # noqa: F401
@@ -84,6 +85,23 @@ def compactar(d: dict) -> dict:
     for k in ("portada", "portada_alt"):
         if x.get(k):
             x[k] = compactar_portada(x[k])
+    return x
+
+
+def id_calculado(artista: str, titulo: str) -> str:
+    """El mismo que `idDe` de site/js/06-busqueda-datos.js; tests/vectores_web.json comprueba que dan lo mismo. Es el del 98,5 % de los discos."""
+    def clave(s: str) -> str:
+        s = re.sub("[\u0300-\u036f]", "", unicodedata.normalize("NFD", s or ""))
+        s = re.sub("['`\u2019]", "", re.sub("[&+]", " and ", s.lower()))
+        return re.sub("^(the|a|an) ", "", re.sub("[^a-z0-9]+", " ", s).strip()).strip()
+    return f"{clave(artista)}-{clave(titulo)}".replace(" ", "-")
+
+
+def sin_lo_que_se_calcula(d: dict) -> dict:
+    """N9.668: un disco en los ficheros que se bajan por cientos (año, mes, buscador), sin lo que la web sabe calcular (`completar`, site/js/06-busqueda-datos.js)."""
+    x = {k: v for k, v in d.items() if not (k == "id" and v == id_calculado(d["artista"], d["titulo"])) and not (k == "portada" and v is None)}
+    if (x.get("portada") or "").startswith(f"pa:{d['fecha'][:4]}/"):
+        x["portada"] = x["portada"][7:]
     return x
 
 

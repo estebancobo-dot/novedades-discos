@@ -150,9 +150,9 @@ const PARTES = {
     p.datos.length = 0; await p.goto(`${U}?artista=Zzzz%20Nadie%20Existe`); await p.waitForSelector('[data-seccion="artista-no-encontrado"]', { timeout: 25000 });
     di('N9.96', kb(p) <= MAX.artistaKB, `un artista que no existe pide ${kb(p)} KB`);
     // N9.478: nadie con identificador de MusicBrainz sale como desconocido
-    const pend = [], paso = Math.max(1, Math.floor(ind.length / 200)), muestra = ind.filter((_, i) => i % paso === 0);       // repartidos por todo el índice, de 20 en 20, hasta dar con uno
-    for (let i = 0; i < muestra.length && !pend.length; i += 20) await Promise.all(muestra.slice(i, i + 20).map(async x => {
-      const r = await p.request.get(`${U}data/artistas/${x.k}.json`); if (r.ok() && (await r.json()).artistas.some(a => a.pendiente)) pend.push(x.n); }));
+    const pend = [], paso = Math.max(1, Math.floor(nombres.length / 200)), muestra = nombres.filter((_, i) => i % paso === 0).map(x => [x].flat()[0]);       // repartidos por todo el índice, de 20 en 20, hasta dar con uno
+    for (let i = 0; i < muestra.length && !pend.length; i += 20) await Promise.all(muestra.slice(i, i + 20).map(async n => {
+      const r = await p.request.get(`${U}data/artistas/${clave(n)}.json`); if (r.ok() && (await r.json()).artistas.some(a => a.pendiente)) pend.push(n); }));
     if (!pend.length) console.log(`– N9.478: sin comprobar, ningún artista sin ficha recogida entre ${muestra.length} mirados`);
     if (pend.length) { await p.goto(`${U}?artista=${encodeURIComponent(pend[0])}`); await p.waitForSelector('#aCompartir'); await p.waitForTimeout(2500);
       di('N9.478', await p.evaluate(() => !document.querySelector('.a-sin-mb') && !!document.querySelector('[data-seccion=a-sin-disc]')), `«${pend[0]}», sin ficha recogida: el aviso es cierto`); }
