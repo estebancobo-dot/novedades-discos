@@ -112,11 +112,13 @@ const PARTES = {
     // como lo hace la persona: elegirlo en la lista del panel, con el procesador frenado (móvil modesto)
     await p.evaluate(() => [...document.querySelectorAll('button')].find(x => /^Filtros/.test(x.textContent.trim())).click()); await p.waitForTimeout(800);
     const cdp = await p.context().newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-    const larga = await p.evaluate(async id => { window.__lt.length = 0; const s = document.querySelector('#fMedio'); s.value = id; s.dispatchEvent(new Event('change', { bubbles: true })); await new Promise(r => setTimeout(r, 2500)); return Math.max(0, ...window.__lt); }, medio?.id);
+    // tres revistas y la de en medio: una sola vez daba de 119 a 185 ms en la misma máquina con el mismo código. La última que se elige es la de `medio`
+    const veces = await p.evaluate(async ids => { const l = []; for (const id of ids) { window.__lt.length = 0; const s = document.querySelector('#fMedio'); s.value = id; s.dispatchEvent(new Event('change', { bubbles: true })); await new Promise(r => setTimeout(r, 2500)); l.push(Math.max(0, ...window.__lt)); } return l; }, await p.evaluate(() => (DATOS.medios || []).slice(0, 3).map(m => m.id).reverse()));
+    const larga = [...veces].sort((x, y) => x - y)[1] ?? veces[0];
     const m = await p.evaluate(() => ({ n: document.querySelectorAll('.tarjeta').length, t: [...document.querySelectorAll('button')].map(x => x.textContent.trim()).find(x => /^Filtros/.test(x)) || '' }));
     di('N9.62', !!medio && m.n > 0 && p.url().includes('medio=' + medio.id), `filtrar por el medio que reseñó (${medio?.n}) da ${m.n} tarjetas`);
     di('N9.98', /\d/.test(m.t), `el botón de filtros lleva la cuenta («${m.t}»)`);
-    di('N9.76 (filtro)', larga <= MAX.tareaLarga, `cambiar un filtro con el procesador ×4 más lento: tarea más larga ${larga} ms`);
+    di('N9.76 (filtro)', larga <= MAX.tareaLarga, `cambiar un filtro con el procesador ×4 más lento: tarea más larga ${larga} ms (${veces.join(', ')})`);
     await p.context().close();
   },
   async artista(b) {
