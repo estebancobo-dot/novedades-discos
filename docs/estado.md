@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-28 03:22 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-27T21:12:35+00:00.
+Escrito solo el 2026-12-28 03:23 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-28T03:23:00+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 349 de 361 en verde (**97 %**) · 🟡 aviso 6 · 🔴 fallo 1 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 222 de 333 cumplidas (**67 %**); 85 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Requisitos**: 348 de 361 en verde (**96 %**) · 🟡 aviso 6 · 🔴 fallo 2 · ⚫ sin comprobar 5
+- **Tus peticiones del chat**: 231 de 336 cumplidas (**69 %**); 79 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 716 hechas · 676 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
@@ -37,7 +37,8 @@ Escrito solo el 2026-12-28 03:22 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 59 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 60 validaciones seguidas en rojo)
+- 🔴 P18: Hay un modelo escrito de la aplicación (data/modelo): entidades, campos obligatorios y opcionales, relaciones y casos de uso; los datos de cada carga lo cumplen y cada caso de uso tiene su prueba — **sin tarea que lo arregle**
 
 ## Fuentes de artistas
 
@@ -67,10 +68,9 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q170 (mensaje 362): En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes similares salen tarde, lentos y pequeños; la foto redonda del artista y la discografía salen muy pequeñas; hay parpadeo y la navegación no es fluida — falta N9.120
 - Q172 (mensaje 374): Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hecho ya está subido — falta N9.120
 - Q190 (mensaje 436): Que aguante años de artistas, álbumes e información y entidades nuevas, en velocidad, búsqueda y cargas — falta N9.324, N9.327
-- Q191 (mensaje 437): Con 20 años de discos: filtrar 2014 por género y ordenarlo, un listado de sellos y una búsqueda como la de Spotify o Tidal — falta N9.492
 - Q208 (mensaje 460): Revisar los pantallazos y las webs accesibles y resolver el tema de las imágenes al completo, de una vez — falta N9.503
 - Q211 (mensaje 464): Revisar código, pantallas propias, webs accesibles y pantallazos, mezclarlo todo y cerrar la carga de imágenes. Su móvil: Google Pixel 9a, Chrome o Brave, 5G o WiFi — falta N9.503
-- Q215 (mensaje 469): Nada a medias: si GitHub no puede guardar todos los ficheros al crecer, buscar otra solución — falta N9.503, N9.492
+- Q215 (mensaje 469): Nada a medias: si GitHub no puede guardar todos los ficheros al crecer, buscar otra solución — falta N9.503
 - Q216 (mensaje 470): Sí a los repositorios de portadas de 2025 y 2026; y saber si Deezer deja copiar sus portadas a una web sin ánimo de lucro — falta N9.503
 - Q217 (mensaje 476): Sí a la copia completa; qué queda para cerrar las imágenes, si se usa lo más moderno o algo hecho a mano, si se puede acelerar y si se han mirado todas las alternativas — falta N9.503
 - Q218 (mensaje 477): Lanzar en paralelo todas las tareas del bloque de imágenes, si se puede — falta N9.503
@@ -79,9 +79,9 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q225 (mensaje 489): Dejar la base de datos para más adelante, seguir en paralelo con las tareas que toquen y saber el estado: workflows, logs por revisar, ramas y qué hay en la web — falta N9.101
 - Q231 (mensaje 505): Que un año futuro (2027) avise pero no impida publicar la web; los años ya llegados siguen parando. Y saber por qué no se cargan más portadas — falta N9.503
 - Q232 (mensaje 506): Portadas vacías en el listado que la ficha sí tiene; recuadro al abrir un artista o un disco desde el buscador; la recarga parpadea y tarda; fotos con poca definición; en la página del artista no se sabe qué discos son los nuestros. Y qué queda de la web y de la carga de datos — falta N9.596
-- Q237 (mensaje 513): Saber si se han leído enteros los registros de las cargas de datos lanzadas desde ayer, si funcionan o no y si se ha corregido lo que fallaba — falta N9.572
 - Q238 (mensaje 515): Borrar de la rama de datos las fotos guardadas que la web ya no usa y seguir con las tareas de forma automática — falta N9.596
 - Q240 (mensaje 517): Saber si faltan cientos de cosas por subir y miles de portadas, y cuál es el estado; todo le sigue pareciendo horrible — falta N9.596
+- Q245 (mensaje 524): Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales, relaciones, casos de uso, requisitos y flujos de usuario — falta P18
 - Q247 (mensaje 527): Cómo saber que en las 600 tareas y los 300 ficheros no hay nada inventado: ni la solución, ni la validación, ni la aceptación, ni el descarte — falta N9.626
 - Q248 (mensaje 528): Acabar las tareas pendientes y cerrar esta fase completa, con pruebas unitarias, de integración, de aceptación y de navegador automáticas; nada de muestras al azar; en la fase siguiente se revisa todo de nuevo a fondo — falta N9.626
 - Q249 (mensaje 530): No acepta el rediseño: se ve casi igual que antes (estilos, distribución, pestañas y cabecera). Pide elegir entre estilos, otra distribución de la información, listados y fotos rápidos, navegación por sellos a la vista, y saber cuándo se publicó la web y que avise para cargar lo nuevo — falta N9.633
@@ -96,19 +96,17 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q262 (mensaje 552): En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin cargar por defecto; hacerlo bien en otra fase — falta N9.647
 - Q264 (mensaje 556): Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web — falta N9.644, N9.649
 - Q265 (mensaje 558): Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se pueda — falta N9.644, N9.649, N0.27, N9.596
-- Q268 (mensaje 562): Análisis a bajo nivel del ciclo de datos, fichero a fichero: arquitectura general y fase de recogida, con fuentes, cachés, volcados, saltar fases, tramo de fechas y alternativas, antes de seguir con las otras fases — falta N9.652
-- Q269 (mensaje 563): Revisar ya la recogida por completo, cambiar o analizar lo que haga falta y hacer pruebas para ver qué es lo mejor, sin interrumpir ni romper lo que hay; también la parte común (pipeline, CI, workflows) que le toque — falta N9.652
-- Q271 (mensaje 565): Otras fuentes de álbumes y artistas para la recogida, y saber si las reseñas entran en esta fase — falta N0.27, N9.572
+- Q271 (mensaje 565): Otras fuentes de álbumes y artistas para la recogida, y saber si las reseñas entran en esta fase — falta N0.27
 - Q272 (mensaje 572): Que la recogida esté analizada línea a línea (código, pruebas, configuración y workflows), que se miren todas las alternativas (servicios, APIs, copias completas, librerías, modelos de IA) y que se busquen webs de cada estilo y de cada subgénero — falta N0.27
 - Q273 (mensaje 573): Volver a leer Maximum Volume Music (da permiso); respuesta clara a si se ha leído cada línea de cada fichero, si se han mirado todas las alternativas y si se han buscado webs de cada estilo y subgénero — falta N0.27
-- Q274 (mensaje 577): Si las portadas van en la recogida y que salgan las que faltan y en HD; que el sistema admita otro año entero (2024) sin cargarlo aún; más velocidad y aguante en la recogida; más fuentes, en general y por género y subgénero — falta N9.658, N9.596
+- Q274 (mensaje 577): Si las portadas van en la recogida y que salgan las que faltan y en HD; que el sistema admita otro año entero (2024) sin cargarlo aún; más velocidad y aguante en la recogida; más fuentes, en general y por género y subgénero — falta N9.596
 - Q288 (mensaje 608): Que enriquecer funcione lo mejor posible, no que se simplifique: probar de verdad todas las alternativas (frameworks, librerías, API, copias de datos, lotes, modelos de IA, servicios externos) para cada tipo de fichero — falta N9.672
 - Q289 (mensaje 608): La pipeline general es compleja por tanta pieza hecha a medida: compararla con lo estándar — falta N9.675
 - Q291 (mensaje 610): Sí, quitar los discos que son otra versión de uno que ya existía (ediciones especiales, sin voz y sesiones de radio); y decir el estado actual — falta R41
 - Q292 (mensaje 614): Menos reglas a mano y condiciones sueltas en el código; que sea automático y con un patrón mejor (y cuántos if hay) — falta N9.675
 - Q293 (mensaje 616): Saber qué se ha revisado línea a línea en cada fichero de enriquecer y de la pipeline (código, pruebas, configuración, infraestructura, CI) y frente al estado del arte; probar las alternativas en paralelo, quedarse con la mejor tras la prueba, y si se ha hecho con varios agentes — falta N9.672, N9.675
 - Q296 (mensaje 619): Los géneros, como todo: revisar línea a línea cada fichero de su fase (código, pruebas, configuración, infraestructura, CI), frente al estado del arte actual, probar las alternativas en paralelo con varios agentes y quedarse con la mejor — falta N9.672
-- Q297 (mensaje 621): Seguir en automático sin que mire el móvil, sin importar la hora de las 11, y acabar enteros los seis bloques (recogida, registros de los workflows, CI y esperas, enriquecer, pipeline y géneros) antes de pasar a lo siguiente — falta N9.679, N9.675
+- Q297 (mensaje 621): Seguir en automático sin que mire el móvil, sin importar la hora de las 11, y acabar enteros los seis bloques (recogida, registros de los workflows, CI y esperas, enriquecer, pipeline y géneros) antes de pasar a lo siguiente — falta N9.675
 - Q301 (mensaje 631): Alternativas a las canciones de Deezer: otras API, copias descargables o pedirlas solo al abrir o pulsar algo — falta N9.672
 - Q303 (mensaje 632): Sí a quitar las canciones guardadas de Deezer y poner las de MusicBrainz, pidiendo a Deezer las que falten al abrir la ficha; y saber para qué se usa Deezer, porque si no se puede usar quedan solo casos sueltos — falta N9.672
 - Q304 (mensaje 634): Sin el reproductor de Deezer y sin que la web vaya más lenta: lo suyo, en segundo plano y solo si no cambia la velocidad; si no, quitarlo entero y buscar otras opciones. Y si una web que junta lo propio con peticiones a otros servicios escala como si todo fuese propio — falta N9.672
@@ -121,10 +119,6 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q311 (mensaje 653): Implementar y acabar todas las tareas de los bloques; no entiende qué se le pide de Deezer (contestado: nada; los datos de Deezer que quedan se conservan y se van cambiando por los de MusicBrainz) — falta N9.675
 - Q314 (mensaje 667): Acabar las tareas de los seis bloques; al bajar y subir muy rápido la pantalla parpadea (probarlo con todos los temas y vistas, country de todos los años); si portadas y artistas están en alta calidad; si discos y artistas tienen toda la información posible; qué fase se rediseña después — falta N9.675
 - Q316 (mensaje 669): Faltan muchos artistas sin foto — falta N9.684
-- Q320 (mensaje 675): Quitar el límite de 5 meses por defecto; cerrar bien los seis bloques y los fallos y mejoras vistos hoy; la siguiente fase, esperar — falta N9.686
-- Q321 (mensaje 677): Saber si se han pasado todas las pruebas completas de la web, cómo se ha medido y qué cubre el conjunto de pruebas automáticas — falta N9.687
-- Q322 (mensaje 678): Que el final de una lista sea el final de verdad: hoy se llega abajo y luego aparecen discos que no se habían cargado, en todas las vistas — falta N9.688
-- Q323 (mensaje 680): La cabecera sale muy brusca y es muy grande: unir en algo compacto el número de discos, los géneros y el tipo de vista, con menos sitio para los iconos; revisarla en todas las pantallas, estilos y vistas contra apps y webs conocidas y los pantallazos que tenemos — falta N9.689
 - Q324 (mensaje 682): Los listados no pueden llamar a Deezer ni a ningún servidor de fuera que se atasque: el funcionamiento normal sirve solo datos nuestros; fuera, solo al pulsar o desplegar algo. Y decir dónde se sigue llamando — falta N9.691
 - Q325 (mensaje 685): Publicar primero la cabecera y el final de las listas; después, analizar a fondo todo lo de Deezer (código, pruebas, configuración, procesos y web) y la mejor forma de que aguante fallos y no se note — falta N9.691
 - Q326 (mensaje 686): Primero la portada en HD de Cover Art Archive, después las demás alternativas y Deezer la última; datos y fuentes de las imágenes normalizados — falta N9.691, N9.692
@@ -132,10 +126,11 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q328 (mensaje 689): Sin dibujos ni arreglos provisionales en las portadas y sin llamar a Deezer; las fichas de disco y artista, inmediatas y guardadas; una solución de verdad que escale — falta N9.691, N9.692
 - Q329 (mensaje 690): Buscar alternativas a Deezer en todo internet sin dejar información incompleta en la web; revisar el modelo de datos entero; por qué no se puede guardar lo de Deezer — falta N9.691, N9.692
 - Q330 (mensaje 693): En todas las pantallas, vistas y fichas: revisar a qué enlaza cada una, preparar antes esos datos y fotos (también las nuestras), no volver a pedir lo guardado, usar herramientas ya hechas y probarlo todo — falta N9.691, N9.693
-- Q331 (mensaje 694): Estado de los bloques, los fallos y todo lo escrito desde las 10:00; por qué los listados enseñan discos con fecha futura, cuál es el límite y si deberían salir solo en Próximos — falta N9.694
-- Q332 (mensaje 695): Quitar los discos futuros de los listados como se propuso; acabar las tareas de los bloques que se puedan y las de fallos y mejoras; analizar entero el modelo de datos de la web y ponerlo en marcha; decir a qué hay que esperar, cómo están los procesos de datos y sus registros, y si hacen falta más almacenes de fotos — falta N9.692, N9.694
-- Q333 (mensaje 696): Quitar la fila fija de los listados y rehacer la cabecera con un uso moderno; que un disco se abra de una vez, sin entrar a trozos; que la foto del artista no salga vacía la primera vez — falta N9.696, N9.697, N9.698
+- Q332 (mensaje 695): Quitar los discos futuros de los listados como se propuso; acabar las tareas de los bloques que se puedan y las de fallos y mejoras; analizar entero el modelo de datos de la web y ponerlo en marcha; decir a qué hay que esperar, cómo están los procesos de datos y sus registros, y si hacen falta más almacenes de fotos — falta N9.692
 - Q334 (mensaje 699): Una prueba automática de toda la web, con todas sus combinaciones de opciones y aspectos, para que los fallos no los encuentre el usuario; no decir que algo va bien sin haberlo comprobado así — falta N9.699
+- Q335 (mensaje 704): Saber cuándo se acaban las tareas y qué queda; no parar entre una y otra — falta N9.699
+- Q336 (mensaje 710): Que al bajar o subir deprisa no se vea el fondo vacío; que el final y el principio de las listas no se queden sin mostrar nada; que las fichas de álbum y de artista abran al momento, siempre; y nada de esperas puestas en el código — falta N9.700, N9.701, N9.702
+- Q337 (mensaje 716): Hasta las 10:00, cerrar solo las tareas de fallos, mejoras y bloques; dar por buena una tarea únicamente con todas las pruebas en verde y comprobada en la web de verdad; no inventar nada — falta N9.699, N9.700, N9.701, N9.702
 
 ## Lo que Claude descartó sin preguntarte
 

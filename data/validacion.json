@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-27T21:12:35+00:00",
+ "fecha": "2026-12-28T03:23:00+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -32,9 +32,10 @@
    "ok": 3
   },
   "procesos": {
-   "ok": 21,
+   "ok": 20,
    "sin_comprobar": 2,
-   "aviso": 1
+   "aviso": 1,
+   "fallo": 1
   },
   "publicacion": {
    "ok": 1
@@ -311,7 +312,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 59
+   "rojo_seguidas": 60
   },
   "R27": {
    "estado": "ok",
@@ -3203,7 +3204,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "recoger",
-   "tarea": "N9.572"
+   "tarea": "N9.668"
   },
   "R49": {
    "estado": "ok",
@@ -3329,7 +3330,7 @@
    "fase_duena": "recoger"
   },
   "P18": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "procesos",
    "texto": "Hay un modelo escrito de la aplicación (data/modelo.yaml): entidades, campos obligatorios y opcionales, relaciones y casos de uso; los datos de cada carga lo cumplen y cada caso de uso tiene su prueba",
    "comprobaciones": [
@@ -3337,7 +3338,8 @@
     "sellos_revisados"
    ],
    "severidad": "vigila",
-   "fase_duena": "orquestacion"
+   "fase_duena": "orquestacion",
+   "rojo_seguidas": 1
   },
   "X280": {
    "estado": "ok",
@@ -3759,19 +3761,19 @@
   },
   "titulos_de_noticia": {
    "estado": "aviso",
-   "valor": 267,
+   "valor": 269,
    "detalle": "la web no los enseña y siguen en los datos: recopilatorios, bandas sonoras y EP según el título o la reseña, títulos en otro alfabeto y discos que nadie más confirma",
    "ejemplos": [
+    "Pale Jay – Low End Love Songs (Instrumentals)",
     "GUILD MERCHANT – キャップストーン",
     "undersaken – 試合終了",
     "crying chiyo – (=ዋωዋ=)",
     "Botanique le système – 勝利",
     "Macroblank – 栄光の探求 lp",
+    "If I Were You – Wither//Without (Instrumental)",
     "Brad Marino – On The Brink: Rarities, Remixes & Unreleased",
     "Color Green – God In A $ / Hazel Eyes",
-    "Drive-By Truckers – The Complete Dirty South",
-    "Explosions in the Sky – American Primeval (Soundtrack from the Netflix Series)",
-    "Macroblank – ヒーロー v2"
+    "Drive-By Truckers – The Complete Dirty South"
    ]
   },
   "sin_reediciones": {
@@ -4078,8 +4080,8 @@
      1
     ],
     "getreadytorock": [
-     54,
-     9
+     52,
+     8
     ],
     "loudwire": [
      198,
@@ -4094,7 +4096,7 @@
      4
     ],
     "wikipedia": [
-     543,
+     542,
      49
     ],
     "pitchfork_proximos": [
@@ -4130,11 +4132,11 @@
      1
     ],
     "tlobf": [
-     48,
+     47,
      3
     ],
     "quietus": [
-     43,
+     42,
      0
     ],
     "sideline": [
@@ -4182,7 +4184,7 @@
      35
     ],
     "radar_musicbrainz": [
-     1656,
+     1653,
      6
     ],
     "titulares_revistas": [
@@ -4190,11 +4192,11 @@
      17
     ],
     "radar_listenbrainz": [
-     1755,
+     1752,
      67
     ],
     "radar_deezer": [
-     1527,
+     1526,
      261
     ],
     "newwest": [
@@ -4234,7 +4236,7 @@
      2
     ]
    },
-   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-28)",
+   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-29)",
    "ejemplos": [
     "scm_resenas: 19 discos, 0 únicos",
     "scm_noticias: 1 discos, 0 únicos",
@@ -4272,16 +4274,17 @@
   },
   "frescura_fuente": {
    "estado": "aviso",
-   "valor": 7,
+   "valor": 8,
    "detalle": "fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días)",
    "ejemplos": [
-    "scm_noticias: último item 2026-10-06 (82 días; su cadencia es de 14 días y el umbral 44)",
-    "whiskeyriff: último item 2026-11-16 (41 días; su cadencia es de 6 días y el umbral 30)",
-    "melodicrock: último item 2026-06-23 (187 días; su cadencia es de 14 días y el umbral 42); mirada el 2026-12-23: sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun",
-    "fireworks: último item 2026-10-23 (65 días; su cadencia es de 18 días y el umbral 52)",
-    "anydecentmusic: último item 2026-11-13 (44 días; su cadencia es de 7 días y el umbral 30)",
-    "dyingscene: último item 2026-09-07 (111 días; su cadencia es de 16 días y el umbral 46)",
-    "newwest: último item 2026-09-09 (109 días; su cadencia es de 14 días y el umbral 42)"
+    "scm_noticias: último item 2026-10-06 (83 días; su cadencia es de 14 días y el umbral 44)",
+    "whiskeyriff: último item 2026-11-16 (42 días; su cadencia es de 6 días y el umbral 30)",
+    "melodicrock: último item 2026-06-23 (188 días; su cadencia es de 14 días y el umbral 42); mirada el 2026-12-23: sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun",
+    "fireworks: último item 2026-10-23 (66 días; su cadencia es de 18 días y el umbral 52)",
+    "anydecentmusic: último item 2026-11-13 (45 días; su cadencia es de 7 días y el umbral 30)",
+    "dyingscene: último item 2026-09-07 (112 días; su cadencia es de 16 días y el umbral 46)",
+    "punktastic: último item 2026-11-27 (31 días; su cadencia es de 3 días y el umbral 30)",
+    "newwest: último item 2026-09-09 (110 días; su cadencia es de 14 días y el umbral 42)"
    ]
   },
   "caida_de_items": {
@@ -4362,7 +4365,7 @@
   "criticas_de_wikipedia": {
    "estado": "ok",
    "valor": 72.1,
-   "detalle": "1757 artículos, 72.1 % con críticas; el último, leído hace 0 días",
+   "detalle": "1757 artículos, 72.1 % con críticas; el último, leído hace 1 días",
    "ejemplos": []
   },
   "radares_activos": {
@@ -4418,7 +4421,7 @@
   "descubrimiento_referencias": {
    "estado": "ok",
    "valor": null,
-   "detalle": "Metacritic – All New Music by Release Date: ok, 150 discos · en la web 123 · perdidos 3 (2.4 %) · descartados con motivo 12 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 2 | ListenBrainz – fresh releases: ok, 211 discos · en la web 73 · perdidos 4 (5.2 %) · descartados con motivo 58 · no son novedad 4 · de otros géneros 33 · sin poder saber su género 39 (máximo 10.0 % perdidos)",
+   "detalle": "Metacritic – All New Music by Release Date: ok, 150 discos · en la web 123 · perdidos 3 (2.4 %) · descartados con motivo 12 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 2 | ListenBrainz – fresh releases: ok, 215 discos · en la web 72 · perdidos 4 (5.3 %) · descartados con motivo 59 · no son novedad 5 · de otros géneros 35 · sin poder saber su género 40 (máximo 10.0 % perdidos)",
    "ejemplos": [
     "perdido: tony iommi – from the dark (heavy metal, metal, rock)",
     "perdido: susanne sundfor – revelations of divine love (art pop, electropop, jazz)",
@@ -4516,7 +4519,7 @@
   "resenas_enlazan_a_su_disco": {
    "estado": "ok",
    "valor": 99.92,
-   "detalle": "21889 de 21907 direcciones de reseña nombran a su disco (147 webs)",
+   "detalle": "21885 de 21903 direcciones de reseña nombran a su disco (146 webs)",
    "ejemplos": [
     "Tate McRae – So Close to What: https://www.telegraph.co.uk/music/news/sam-fender-people-watching-album-of-the-week/",
     "Dream Theater – Parasomnia: https://www.allmusic.com/album/view-from-the-top-of-the-world-mw0004399106",
@@ -4852,10 +4855,21 @@
    ]
   },
   "modelo_de_datos": {
-   "estado": "ok",
-   "valor": 0,
-   "detalle": "datos que no cumplen data/modelo.yaml, de 910246 guardados (27 entidades) y 201094 de los que recibe el navegador (10 clases de fichero); discos sin artista 1240, con un artista aún sin ficha 5; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 95.3 %, idioma 79.5 %, pistas 85.3 %, canciones 100.0 %, portada 100.0 %",
-   "ejemplos": []
+   "estado": "fallo",
+   "valor": 130,
+   "detalle": "datos que no cumplen data/modelo.yaml, de 909687 guardados (27 entidades) y 208694 de los que recibe el navegador (10 clases de fichero); discos sin artista 1271, con un artista aún sin ficha 5; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 95.3 %, idioma 86.6 %, pistas 85.3 %, canciones 100.0 %, portada 100.0 %",
+   "ejemplos": [
+    "fila · f-blues-reciente/desde: entero: '2026-10-01' is not of type 'object'",
+    "fila · f-blues-reciente/discos: entero: [{'id': 'cinelli-brothers-fresco', 'artista': 'The Cinelli Brothers', 'titulo': 'Fresco', 'fecha': '2026-10-01', 'sello'",
+    "fila · f-country-reciente/desde: entero: '2026-11-01' is not of type 'object'",
+    "fila · f-country-reciente/discos: entero: [{'id': 'cole-hardin-very-country-christmas', 'artista': 'Cole Hardin', 'titulo': 'A Very Country Christmas', 'fecha': '",
+    "fila · f-folk-reciente/desde: entero: '2026-11-01' is not of type 'object'",
+    "fila · f-folk-reciente/discos: entero: [{'id': 'alan-reed-grey-sky-thinking', 'artista': 'Alan Reed', 'titulo': 'Grey Sky Thinking', 'fecha': '2026-11-01', 'fa",
+    "fila · f-hardrock-reciente/desde: entero: '2026-11-01' is not of type 'object'",
+    "fila · f-hardrock-reciente/discos: entero: [{'id': 'alan-reed-grey-sky-thinking', 'artista': 'Alan Reed', 'titulo': 'Grey Sky Thinking', 'fecha': '2026-11-01', 'fa",
+    "fila · f-indiepop-reciente/desde: entero: '2026-11-01' is not of type 'object'",
+    "fila · f-indiepop-reciente/discos: entero: [{'id': 'blond-in-car-glider', 'artista': 'Blond in Car', 'titulo': 'GLIDER', 'fecha': '2026-11-04', 'sello': 'Creative "
+   ]
   },
   "origen_artistas": {
    "estado": "ok",
@@ -4871,8 +4885,8 @@
   },
   "fama_cobertura": {
    "estado": "ok",
-   "valor": 96.9,
-   "detalle": "21305 de 21996 discos con alguna medida de fama (mínimo 95.0 %)",
+   "valor": 96.8,
+   "detalle": "21302 de 21996 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Iain Doyle – The Power and The Prophecy",
@@ -4890,19 +4904,19 @@
    "estado": "ok",
    "valor": {
     "ficha": {
-     "con_fecha": 17193,
+     "con_fecha": 17194,
      "sin_fecha": 202,
      "caducados_pct": 0.0,
      "max_semana_pct": 8.1
     },
     "discografia": {
-     "con_fecha": 17396,
+     "con_fecha": 17397,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 11.9
     },
     "biografia": {
-     "con_fecha": 5474,
+     "con_fecha": 5475,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.4
@@ -4914,7 +4928,7 @@
      "max_semana_pct": 12.2
     },
     "discografias_sin_total": 248,
-    "discos_sin_artista_pct": 5.6
+    "discos_sin_artista_pct": 5.7
    },
    "detalle": "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)",
    "ejemplos": []
@@ -4940,8 +4954,8 @@
    "estado": "ok",
    "valor": {
     "musicbrainz": {
-     "consultas": 17395,
-     "aciertos": 14989,
+     "consultas": 17396,
+     "aciertos": 14990,
      "tasa_pct": 86.2
     },
     "listenbrainz": {
@@ -4951,12 +4965,12 @@
     },
     "deezer": {
      "consultas": 19236,
-     "aciertos": 15869,
-     "tasa_pct": 82.5
+     "aciertos": 16148,
+     "tasa_pct": 83.9
     },
     "wikidata": {
-     "consultas": 6153,
-     "aciertos": 5474,
+     "consultas": 6154,
+     "aciertos": 5475,
      "tasa_pct": 89.0
     },
     "theaudiodb": {
@@ -4987,7 +5001,7 @@
   },
   "tamano_ficheros": {
    "estado": "ok",
-   "valor": 39.8,
+   "valor": 39.6,
    "detalle": "el fichero más grande ocupa el 40 % de 100 MiB (aviso 85 %, fallo 95 %)",
    "ejemplos": []
   },
@@ -5003,22 +5017,17 @@
   },
   "tamano_sitio": {
    "estado": "ok",
-   "valor": 37.3,
-   "detalle": "site/ ocupa 400 MB, el 37 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "valor": 37.6,
+   "detalle": "site/ ocupa 403 MB, el 38 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
    "estado": "ok",
    "valor": 100.0,
-   "detalle": "100.0 % de 21531 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 4042, Cover Art Archive 6, otras webs 3; 802 discos sin portada",
+   "detalle": "100.0 % de 21542 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3715, otras webs 3, Cover Art Archive 1; 791 discos sin portada",
    "ejemplos": [
     "GBSR Duo / Taylor MacLennan – Morton Feldman: Trios",
-    "sekkar – virtual dissociation",
-    "Solstice – Clann: The Stables Gathering",
-    "Care – Love Crowns & Crucifies",
-    "Bush – NPR Bush: Tiny Desk Concert",
     "Aidan Baker & J. Zunz – Dilated Time",
-    "Troye Sivan – Apple Music Live",
     "Flamin’ Groovies – She Said Yeah",
     "Entropic Rot – A Rapture of Dust and Viscera"
    ]
@@ -5073,13 +5082,13 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0,
+   "valor": 1,
    "detalle": "días desde las capturas (máximo 8)",
    "ejemplos": []
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 551,
+   "valor": 550,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -5160,14 +5169,14 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 334,
-   "detalle": "334 peticiones de 703 mensajes; todas con requisito",
+   "valor": 337,
+   "detalle": "337 peticiones de 716 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
    "estado": "ok",
-   "valor": 0,
-   "detalle": "última recogida de todas las fuentes el 2026-12-27 (hace 0 días; máximo 8)",
+   "valor": 1,
+   "detalle": "última recogida de todas las fuentes el 2026-12-27 (hace 1 días; máximo 8)",
    "ejemplos": []
   },
   "respuesta_r25": {
@@ -5372,9 +5381,9 @@
   }
  },
  "totales": {
-  "ok": 349,
+  "ok": 348,
   "aviso": 6,
-  "fallo": 1,
+  "fallo": 2,
   "sin_comprobar": 5
  },
  "por_severidad": {
@@ -5382,9 +5391,9 @@
    "ok": 141
   },
   "vigila": {
-   "ok": 208,
+   "ok": 207,
    "aviso": 6,
-   "fallo": 1,
+   "fallo": 2,
    "sin_comprobar": 1
   },
   "info": {
@@ -5392,9 +5401,9 @@
   }
  },
  "peticiones": {
-  "total": 334,
-  "cumplida": 222,
-  "pendiente": 85,
+  "total": 337,
+  "cumplida": 231,
+  "pendiente": 79,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -6766,10 +6775,8 @@
     "id": "Q191",
     "mensaje": 437,
     "pide": "Con 20 años de discos: filtrar 2014 por género y ordenarlo, un listado de sellos y una búsqueda como la de Spotify o Tidal",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.492"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q192",
@@ -6942,8 +6949,7 @@
     "pide": "Nada a medias: si GitHub no puede guardar todos los ficheros al crecer, buscar otra solución",
     "estado": "pendiente",
     "faltan": [
-     "N9.503",
-     "N9.492"
+     "N9.503"
     ]
    },
    {
@@ -7113,10 +7119,8 @@
     "id": "Q237",
     "mensaje": 513,
     "pide": "Saber si se han leído enteros los registros de las cargas de datos lanzadas desde ayer, si funcionan o no y si se ha corregido lo que fallaba",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.572"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q238",
@@ -7175,8 +7179,10 @@
     "id": "Q245",
     "mensaje": 524,
     "pide": "Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales, relaciones, casos de uso, requisitos y flujos de usuario",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "P18"
+    ]
    },
    {
     "id": "Q246",
@@ -7370,19 +7376,15 @@
     "id": "Q268",
     "mensaje": 562,
     "pide": "Análisis a bajo nivel del ciclo de datos, fichero a fichero: arquitectura general y fase de recogida, con fuentes, cachés, volcados, saltar fases, tramo de fechas y alternativas, antes de seguir con las otras fases",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.652"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q269",
     "mensaje": 563,
     "pide": "Revisar ya la recogida por completo, cambiar o analizar lo que haga falta y hacer pruebas para ver qué es lo mejor, sin interrumpir ni romper lo que hay; también la parte común (pipeline, CI, workflows) que le toque",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.652"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q270",
@@ -7397,8 +7399,7 @@
     "pide": "Otras fuentes de álbumes y artistas para la recogida, y saber si las reseñas entran en esta fase",
     "estado": "pendiente",
     "faltan": [
-     "N0.27",
-     "N9.572"
+     "N0.27"
     ]
    },
    {
@@ -7425,7 +7426,6 @@
     "pide": "Si las portadas van en la recogida y que salgan las que faltan y en HD; que el sistema admita otro año entero (2024) sin cargarlo aún; más velocidad y aguante en la recogida; más fuentes, en general y por género y subgénero",
     "estado": "pendiente",
     "faltan": [
-     "N9.658",
      "N9.596"
     ]
    },
@@ -7602,7 +7602,6 @@
     "pide": "Seguir en automático sin que mire el móvil, sin importar la hora de las 11, y acabar enteros los seis bloques (recogida, registros de los workflows, CI y esperas, enriquecer, pipeline y géneros) antes de pasar a lo siguiente",
     "estado": "pendiente",
     "faltan": [
-     "N9.679",
      "N9.675"
     ]
    },
@@ -7788,37 +7787,29 @@
     "id": "Q320",
     "mensaje": 675,
     "pide": "Quitar el límite de 5 meses por defecto; cerrar bien los seis bloques y los fallos y mejoras vistos hoy; la siguiente fase, esperar",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.686"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q321",
     "mensaje": 677,
     "pide": "Saber si se han pasado todas las pruebas completas de la web, cómo se ha medido y qué cubre el conjunto de pruebas automáticas",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.687"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q322",
     "mensaje": 678,
     "pide": "Que el final de una lista sea el final de verdad: hoy se llega abajo y luego aparecen discos que no se habían cargado, en todas las vistas",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.688"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q323",
     "mensaje": 680,
     "pide": "La cabecera sale muy brusca y es muy grande: unir en algo compacto el número de discos, los géneros y el tipo de vista, con menos sitio para los iconos; revisarla en todas las pantallas, estilos y vistas contra apps y webs conocidas y los pantallazos que tenemos",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.689"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q324",
@@ -7891,10 +7882,8 @@
     "id": "Q331",
     "mensaje": 694,
     "pide": "Estado de los bloques, los fallos y todo lo escrito desde las 10:00; por qué los listados enseñan discos con fecha futura, cuál es el límite y si deberían salir solo en Próximos",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.694"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q332",
@@ -7902,20 +7891,15 @@
     "pide": "Quitar los discos futuros de los listados como se propuso; acabar las tareas de los bloques que se puedan y las de fallos y mejoras; analizar entero el modelo de datos de la web y ponerlo en marcha; decir a qué hay que esperar, cómo están los procesos de datos y sus registros, y si hacen falta más almacenes de fotos",
     "estado": "pendiente",
     "faltan": [
-     "N9.692",
-     "N9.694"
+     "N9.692"
     ]
    },
    {
     "id": "Q333",
     "mensaje": 696,
     "pide": "Quitar la fila fija de los listados y rehacer la cabecera con un uso moderno; que un disco se abra de una vez, sin entrar a trozos; que la foto del artista no salga vacía la primera vez",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.696",
-     "N9.697",
-     "N9.698"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q334",
@@ -7924,6 +7908,38 @@
     "estado": "pendiente",
     "faltan": [
      "N9.699"
+    ]
+   },
+   {
+    "id": "Q335",
+    "mensaje": 704,
+    "pide": "Saber cuándo se acaban las tareas y qué queda; no parar entre una y otra",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.699"
+    ]
+   },
+   {
+    "id": "Q336",
+    "mensaje": 710,
+    "pide": "Que al bajar o subir deprisa no se vea el fondo vacío; que el final y el principio de las listas no se queden sin mostrar nada; que las fichas de álbum y de artista abran al momento, siempre; y nada de esperas puestas en el código",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.700",
+     "N9.701",
+     "N9.702"
+    ]
+   },
+   {
+    "id": "Q337",
+    "mensaje": 716,
+    "pide": "Hasta las 10:00, cerrar solo las tareas de fallos, mejoras y bloques; dar por buena una tarea únicamente con todas las pruebas en verde y comprobada en la web de verdad; no inventar nada",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.699",
+     "N9.700",
+     "N9.701",
+     "N9.702"
     ]
    }
   ]
@@ -9069,8 +9085,6 @@
   }
  },
  "avisos_historial": [
-  "fuente «pauseandplay»: 43 → 3267",
-  "motivo «fuera de la ventana»: 44 → 128",
-  "motivo «no es un disco»: 437 → 66"
+  "motivo «no es un disco»: 66 → 119"
  ]
 }
