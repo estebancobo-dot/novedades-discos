@@ -552,14 +552,14 @@ entidades:
 ficheros_web:
   fila:
     que: Un disco en una lista. Es la misma fila en todos los ficheros; lo vacío no se escribe.
-    en: ['site/data/anio/*.json#discos/*', 'site/data/mes/*.json#discos/*', 'site/data/semanas/*.json#semanas/*/d/*', 'site/data/genero/*-20*.json#*', 'site/data/genero/*-reciente.json#discos/*', 'site/data/top/*.json#*', 'site/data/buscar/*.json#*',
+    en: ['site/data/semanas/*.json#semanas/*/d/*', 'site/data/genero/*-20*.json#*', 'site/data/genero/*-reciente.json#discos/*', 'site/data/top/*.json#*',
          'site/data/listas/*.json#x/*', 'site/data/artistas/*.json#d/*', 'site/data/d/*.json#r', 'site/data/d/*.json#p/*', 'site/data/d/*.json#m/*',
          'site/data/inicio.json#discos/*', 'site/data/inicio.json#radar_discos/*', 'site/data/inicio_resto.json#discos/*', 'site/data/discos.json#discos/*']
     esquema:
       type: object
       additionalProperties: false
       required: [id, artista, titulo, fecha, subgeneros]
-      properties:
+      properties: &de_fila
         id: {<<: *t, sale_de: disco.id}
         artista: {<<: *t, sale_de: disco.artista}
         titulo: {<<: *t, sale_de: disco.titulo}
@@ -583,6 +583,16 @@ ficheros_web:
         cita: {type: [object, 'null'], additionalProperties: false, required: [f, m], properties: {f: *t, m: *t, n: {type: number}}, sale_de: resena.frase, calculado: la mejor frase}
         puntos: {type: number, sale_de: disco.fuentes, calculado: 'orden de «Lo mejor»: críticas, notas y listas'}
         fama: {<<: *n, sale_de: fama_artista.fans, calculado: 'de 0 a 100, con seguidores (Deezer) y oyentes (ListenBrainz)'}
+  fila_corta:
+    que: La misma fila en los ficheros que se bajan por cientos. Desde `web.datos_cortos_desde` va sin `id` ni año de la portada si la web los puede calcular (`completar`).
+    en: ['site/data/anio/*.json#discos/*', 'site/data/mes/*.json#discos/*', 'site/data/buscar/*.json#*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [artista, titulo, fecha, subgeneros]
+      properties:
+        <<: *de_fila
+        portada: {type: [string, 'null'], pattern: '^(https://|(pa|dz|caa|bc):|img/|/)', sale_de: disco.portada, calculado: 'como la de la fila; «/…» es «pa:año del disco/…»'}
   disco:
     que: La ficha de un disco (`r` su fila, `f` lo demás, `p` parecidos, `m` otros del mismo artista).
     en: ['site/data/d/*.json']

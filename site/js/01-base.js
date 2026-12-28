@@ -207,7 +207,7 @@ const IR = {
   sub: s => ({ ...sinFiltros(), milista: false, orden: "fecha", subs: new Set([s]) }),
   lista: (lista, anio = estado.anio) => ({ ...sinFiltros(), milista: false, orden: "mejor", periodo: "listas", anio: String(anio), lista }),
   familia: familia => ({ familia, generos: false, subs: familia === "todas" ? estado.subs : new Set([...estado.subs].filter(s => s === SIN_SUB || SUB[s]?.familias?.includes(familia))) }),
-  periodo: periodo => ({ ...(periodo === "listas" ? { ...sinFiltros(), familia: estado.familia } : {}), periodo }),      // los demás filtros son de discos, no de listas
+  periodo: periodo => ({ ...(periodo === "listas" ? { ...sinFiltros(), familia: estado.familia } : {}), lista: "", periodo }),      // los demás filtros son de discos, no de listas
   fechas: (desde, hasta) => ({ desde, hasta, tandas: 1, orden: estado.orden === "mejor" ? "fecha" : estado.orden }),      // en «Lo mejor» manda el año, no las fechas
   rapido: r => { const [, desde, hasta] = rangosRapidos().find(x => x[0] === r); return { ...IR.fechas(desde, hasta), destacados: false }; },      // también si ya era ese: «Todas» es todo
 };
@@ -386,7 +386,7 @@ const fechaMovil = () => { const d = new Date(); return `${d.getFullYear()}-${St
 const hoyWeb = datos => { const real = fechaMovil(), dias = (comoFecha(real) - comoFecha(datos)) / 864e5; return dias > 0 && dias <= 90 ? real : datos; };
 const comoFecha = iso => new Date(iso.slice(0, 10) + "T12:00:00Z");
 // N9.593: un 1 de enero sin día seguro es que solo se sabe el año: se enseña el año, no «ene»
-const fechaAprox = iso => iso.endsWith("-01-01") ? iso.slice(0, 4) : FMT.mes.format(comoFecha(iso));
+const fechaAprox = iso => /-(01-01|12-31)$/.test(iso) ? iso.slice(0, 4) : FMT.mes.format(comoFecha(iso));
 function fechaLarga(iso, exacta = true) {
   return exacta ? FMT.larga.format(comoFecha(iso)) : t("fecha.aprox", { mes: fechaAprox(iso) });
 }

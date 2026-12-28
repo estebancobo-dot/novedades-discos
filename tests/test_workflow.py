@@ -132,12 +132,12 @@ def test_publicar_tiene_su_propia_cola_distinta_de_la_de_datos():
     assert "'datos'" in sem["concurrency"]["group"] and cola["group"] not in sem["concurrency"]["group"]     # humo tiene su cola, el resto «datos»
     # 26-dic: comprobar la web publicada (10 min) no hace esperar a la siguiente publicación, y si sale otra versión se comprueba esa
     assert vigila == {"group": "comprobar-publicada-${{ matrix.parte }}", "cancel-in-progress": True} and pub["jobs"]["comprobar"]["needs"] == "publicar"
-    assert "tests/e2e" not in str(pub["jobs"]["publicar"]["steps"]) and len([p for p in pub["jobs"]["comprobar"]["steps"] if "tests/e2e/" in str(p.get("run"))]) == 7
+    assert "tests/e2e" not in str(pub["jobs"]["publicar"]["steps"]) and len([p for p in pub["jobs"]["comprobar"]["steps"] if "tests/e2e/" in str(p.get("run"))]) == 8
     # N9.680: repartido en tres máquinas; cada paso corre en alguna, y las pantallas, en los dos idiomas de siempre
     partes, pasos = pub["jobs"]["comprobar"]["strategy"]["matrix"]["parte"], [p for p in pub["jobs"]["comprobar"]["steps"] if "tests/e2e/" in str(p.get("run"))]
-    assert partes == ["medidas", "huecos", "gestos", "enlaces", "movil-es", "movil-en"] and pub["jobs"]["comprobar"]["strategy"]["fail-fast"] is False
-    assert [next((x for x in partes if f"matrix.parte == '{x}'" in p["if"]), "") for p in pasos] == ["medidas", "medidas", "huecos", "gestos", "enlaces", "medidas", ""]
-    assert "--project=${{ matrix.parte }}" in pasos[6]["run"] and pasos[6]["if"] == "startsWith(matrix.parte, 'movil-')"
+    assert partes == ["medidas", "huecos", "largas", "gestos", "enlaces", "movil-es", "movil-en"] and pub["jobs"]["comprobar"]["strategy"]["fail-fast"] is False
+    assert [next((x for x in partes if f"matrix.parte == '{x}'" in p["if"]), "") for p in pasos] == ["medidas", "medidas", "huecos", "largas", "gestos", "enlaces", "medidas", ""]
+    assert "--project=${{ matrix.parte }}" in pasos[7]["run"] and pasos[7]["if"] == "startsWith(matrix.parte, 'movil-')"
     assert 'startswith("comprobar") | not' in open(os.path.join(RAIZ, ".github/workflows/aviso.yml"), encoding="utf-8").read(), "si se corta por otra publicación más nueva, no se avisa"
 
 

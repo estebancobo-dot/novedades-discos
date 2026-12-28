@@ -42,8 +42,11 @@ est = lambda **k: {"estado_fuentes": {"fuentes": {i: {"estado": e, "nombre": i} 
 fte = lambda **k: {"fuentes": {"f1": {**BASE["fuentes"]["f1"], **k}}}
 RES = [{"fuente": "f1", "nombre": "F"}]
 MB = lambda x: "-".join(x * n for n in (8, 4, 4, 4, 12))
+EVI = [{"fuente": "fuente", "etiqueta": "honky", "peso": 3, "subgenero": "honky", "via": "alias", "usada": True}]
+
+
 def DM(n=1, **k):       # un disco como los guardados de verdad (data/modelo.yaml) y aquello a lo que está unido
-    return D(n, **{"mbid": MB("a"), "mbid_artistas": [MB("b")], "resenas": RES, "fuentes": [{"id": "f1", "nombre": "F", "rol": "resena", "url": "https://x/1"}], **k})
+    return D(n, **{"mbid": MB("a"), "mbid_artistas": [MB("b")], "resenas": RES, "fuentes": [{"id": "f1", "nombre": "F", "rol": "resena", "url": "https://x/1"}], "evidencia": EVI, **k})
 UNIDO = {"data/artistas.json": {MB("b"): ARTISTA}, "data/fuentes.yaml": 'fuentes: [{id: f1, nombre: F, web: "https://x", rol: resena, lector: rss}]',
          "data/taxonomia.yaml": "familias: {country: {nombre: C, nombre_corto: C, nombre_en: C, nombre_corto_en: C, grupos: {G: {honky: {nombre: H, nombre_en: H, descripcion: d, descripcion_en: d}}}}}"}
 TERMINOS = {"por_defecto": {"revisado": "2026-10-01"}, "dominios": {}}
@@ -413,9 +416,12 @@ def test_cobertura_del_universo_con_descartados(vale, pasar):
 
 
 def test_modelo_ids_y_sellos(vale, pasar):
-    r = pasar("modelo_de_datos", {**UNIDO, "discos": [DM(1), DM(2, mbid_artistas=[], sello="Epic", sello_origen="fuente"), DM(3, mbid_artistas=[MB("c"), MB("d")], sello="Anti")]})
-    assert (r["estado"], r["valor"]) == ("ok", 0) and "de 14 guardados (" in r["detalle"], r
-    assert "discos sin artista 1, con un artista aún sin ficha 1; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 0.0 %, sello 50.0 %" in r["detalle"]
+    r = pasar("modelo_de_datos", {**UNIDO, "discos": [DM(1), DM(2, mbid_artistas=[], sello="Epic", sello_origen="fuente"), DM(3, mbid_artistas=[MB("c"), MB("d")], sello="Anti")], "umb": {"procedencia_pct_min": 0}})
+    assert (r["estado"], r["valor"]) == ("ok", 0) and "de 17 guardados (" in r["detalle"], r
+    assert "discos sin artista 1, con un artista aún sin ficha 1; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 50.0 %" in r["detalle"]
+    # N9.692: un dato que no se sabe de dónde sale para la carga; justo en el mínimo, no
+    sellos = lambda minimo: pasar("modelo_de_datos", {**UNIDO, "discos": [DM(1, subgeneros=[], sello="Epic", sello_origen="fuente"), DM(2, subgeneros=[], sello="Anti")], "umb": {"procedencia_pct_min": minimo}})
+    assert sellos(50)["estado"] == "ok" and (r := sellos(50.1))["estado"] == "fallo" and r["ejemplos"] == ["sello: solo se sabe de dónde sale en el 50.0 % de los discos (mínimo 50.1 %)"], r
     r = pasar("modelo_de_datos", {**UNIDO, "discos": [DM(7, subgeneros=["honky", "polka"], resenas=[{"fuente": 5, "nombre": "F"}])]})
     assert (r["estado"], r["valor"], r["ejemplos"]) == ("fallo", 2, ["resena · disco/d7/0: fuente: 5 is not of type 'string'", "disco.subgeneros → subgenero «polka»: no existe (en 1)"])
     vale("ids_unicos", {"discos": [D(2), D(1), D(2), D(1), D(1), D(3)]}, "fallo", 2, "identificadores de disco repetidos", "d1 ×3", "d2 ×2")

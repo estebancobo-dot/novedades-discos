@@ -234,6 +234,137 @@
    "esperado": "nu"
   }
  ],
+ "disco_corto": [
+  {
+   "entrada": {
+    "artista": "Ye Vagabonds",
+    "titulo": "All Tied Together",
+    "fecha": "2026-03-06",
+    "portada": "/0a1b2c3d-1111-2222-3333-444455556666"
+   },
+   "esperado": "{\"artista\": \"Ye Vagabonds\", \"fecha\": \"2026-03-06\", \"id\": \"ye-vagabonds-all-tied-together\", \"portada\": \"pa:2026/0a1b2c3d-1111-2222-3333-444455556666\", \"titulo\": \"All Tied Together\"}"
+  },
+  {
+   "entrada": {
+    "artista": "Ye Vagabonds",
+    "titulo": "All Tied Together",
+    "fecha": "2026-03-06",
+    "portada": "/0a1b2c3d-1111-2222-3333-444455556666",
+    "id": "otro-id"
+   },
+   "esperado": "{\"artista\": \"Ye Vagabonds\", \"fecha\": \"2026-03-06\", \"id\": \"otro-id\", \"portada\": \"pa:2026/0a1b2c3d-1111-2222-3333-444455556666\", \"titulo\": \"All Tied Together\"}"
+  },
+  {
+   "entrada": {
+    "artista": "The Band",
+    "titulo": "A Night & a Day",
+    "fecha": "2026-03-06",
+    "portada": "pa:2025/0a1b2c3d-1111-2222-3333-444455556666"
+   },
+   "esperado": "{\"artista\": \"The Band\", \"fecha\": \"2026-03-06\", \"id\": \"band-night-and-a-day\", \"portada\": \"pa:2025/0a1b2c3d-1111-2222-3333-444455556666\", \"titulo\": \"A Night & a Day\"}"
+  },
+  {
+   "entrada": {
+    "artista": "The Band",
+    "titulo": "A Night & a Day",
+    "fecha": "2026-03-06",
+    "portada": "pa:2025/0a1b2c3d-1111-2222-3333-444455556666",
+    "id": "otro-id"
+   },
+   "esperado": "{\"artista\": \"The Band\", \"fecha\": \"2026-03-06\", \"id\": \"otro-id\", \"portada\": \"pa:2025/0a1b2c3d-1111-2222-3333-444455556666\", \"titulo\": \"A Night & a Day\"}"
+  },
+  {
+   "entrada": {
+    "artista": "Björk",
+    "titulo": "Rock’n’Roll + Más",
+    "fecha": "2026-03-06",
+    "portada": "caa:0a1b2c3d-1111-2222-3333-444455556666"
+   },
+   "esperado": "{\"artista\": \"Björk\", \"fecha\": \"2026-03-06\", \"id\": \"bjork-rocknroll-and-mas\", \"portada\": \"caa:0a1b2c3d-1111-2222-3333-444455556666\", \"titulo\": \"Rock’n’Roll + Más\"}"
+  },
+  {
+   "entrada": {
+    "artista": "Björk",
+    "titulo": "Rock’n’Roll + Más",
+    "fecha": "2026-03-06",
+    "portada": "caa:0a1b2c3d-1111-2222-3333-444455556666",
+    "id": "otro-id"
+   },
+   "esperado": "{\"artista\": \"Björk\", \"fecha\": \"2026-03-06\", \"id\": \"otro-id\", \"portada\": \"caa:0a1b2c3d-1111-2222-3333-444455556666\", \"titulo\": \"Rock’n’Roll + Más\"}"
+  },
+  {
+   "entrada": {
+    "artista": "Røry",
+    "titulo": "Título",
+    "fecha": "2026-03-06"
+   },
+   "esperado": "{\"artista\": \"Røry\", \"fecha\": \"2026-03-06\", \"id\": \"r-ry-titulo\", \"portada\": null, \"titulo\": \"Título\"}"
+  },
+  {
+   "entrada": {
+    "artista": "Røry",
+    "titulo": "Título",
+    "fecha": "2026-03-06",
+    "id": "otro-id"
+   },
+   "esperado": "{\"artista\": \"Røry\", \"fecha\": \"2026-03-06\", \"id\": \"otro-id\", \"portada\": null, \"titulo\": \"Título\"}"
+  },
+  {
+   "entrada": {
+    "artista": "名前",
+    "titulo": "7",
+    "fecha": "2026-03-06",
+    "portada": "dz:0123456789abcdef0123456789abcdef"
+   },
+   "esperado": "{\"artista\": \"名前\", \"fecha\": \"2026-03-06\", \"id\": \"-7\", \"portada\": \"dz:0123456789abcdef0123456789abcdef\", \"titulo\": \"7\"}"
+  },
+  {
+   "entrada": {
+    "artista": "名前",
+    "titulo": "7",
+    "fecha": "2026-03-06",
+    "portada": "dz:0123456789abcdef0123456789abcdef",
+    "id": "otro-id"
+   },
+   "esperado": "{\"artista\": \"名前\", \"fecha\": \"2026-03-06\", \"id\": \"otro-id\", \"portada\": \"dz:0123456789abcdef0123456789abcdef\", \"titulo\": \"7\"}"
+  },
+  {
+   "entrada": {
+    "artista": "Кино",
+    "titulo": "B/W (Live)",
+    "fecha": "2026-03-06"
+   },
+   "esperado": "{\"artista\": \"Кино\", \"fecha\": \"2026-03-06\", \"id\": \"-b-w-live\", \"portada\": null, \"titulo\": \"B/W (Live)\"}"
+  },
+  {
+   "entrada": {
+    "artista": "Кино",
+    "titulo": "B/W (Live)",
+    "fecha": "2026-03-06",
+    "id": "otro-id"
+   },
+   "esperado": "{\"artista\": \"Кино\", \"fecha\": \"2026-03-06\", \"id\": \"otro-id\", \"portada\": null, \"titulo\": \"B/W (Live)\"}"
+  },
+  {
+   "entrada": {
+    "artista": "Uno",
+    "titulo": "The",
+    "fecha": "2026-03-06",
+    "portada": "/0a1b2c3d-1111-2222-3333-444455556666"
+   },
+   "esperado": "{\"artista\": \"Uno\", \"fecha\": \"2026-03-06\", \"id\": \"uno-the\", \"portada\": \"pa:2026/0a1b2c3d-1111-2222-3333-444455556666\", \"titulo\": \"The\"}"
+  },
+  {
+   "entrada": {
+    "artista": "Uno",
+    "titulo": "The",
+    "fecha": "2026-03-06",
+    "portada": "/0a1b2c3d-1111-2222-3333-444455556666",
+    "id": "otro-id"
+   },
+   "esperado": "{\"artista\": \"Uno\", \"fecha\": \"2026-03-06\", \"id\": \"otro-id\", \"portada\": \"pa:2026/0a1b2c3d-1111-2222-3333-444455556666\", \"titulo\": \"The\"}"
+  }
+ ],
  "norma": [
   {
    "entrada": "Cro‐Mags",

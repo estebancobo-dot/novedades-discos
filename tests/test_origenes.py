@@ -99,3 +99,18 @@ def test_lo_que_no_se_sabe_de_quien_es_cede_ante_lo_que_hoy_dice_musicbrainz():
     hoy["idioma"], ajeno = "spa", {"mbid": "m", "idioma": "eng"}
     D.completar_con_la_copia([ajeno], copia, {"eng"})
     assert ajeno["idioma"] == "eng" and not ajeno.get("idioma_origen"), "un idioma que no es de los nuestros no se decide aquí"
+
+
+def test_el_sello_sin_dueno_se_reconoce_en_lo_que_ya_leimos(tmp_path):
+    """28-dic: 200 de los 315 que quedaban estaban, iguales, en una revista ya leída o en su ficha de Deezer. Sin pedir nada."""
+    import json
+
+    from scraper.recogida.lecturas import sellos_de_lo_leido
+    from scraper.servicios import sello_de_deezer
+    leido = [{"artista": "ye vagabonds", "titulo": "All Tied Together", "sello": "River Lea"}, {"artista": "Otro", "titulo": "Disco", "sello": "Distinto"}, {"artista": "Sin", "titulo": "Sello"}]
+    (tmp_path / "loudwire.json").write_text(json.dumps({"items": leido}), encoding="utf-8")
+    d = [{"artista": "Ye Vagabonds", "titulo": "All tied together", "sello": "River Lea"}, {"artista": "Otro", "titulo": "Disco", "sello": "El suyo"},
+         {"artista": "Sin", "titulo": "Sello", "sello": "4AD", "deezer": {"id": 7}}, {"artista": "Con", "titulo": "Dueño", "sello": "A", "sello_origen": "fuente", "deezer": {"id": 7}}, {}]
+    assert sellos_de_lo_leido(d, str(tmp_path)) == 1 and [x.get("sello_origen") for x in d] == ["fuente", None, None, "fuente", None]
+    assert sello_de_deezer(d, {"dza:7": {"sello": "4AD Ltd"}, "dza:None": {}}) == 1 and [(x.get("sello"), x.get("sello_origen")) for x in d[2:4]] == [("4AD Ltd", "deezer"), ("A", "fuente")]
+    assert sellos_de_lo_leido([], str(tmp_path / "no-hay")) == 0

@@ -99,7 +99,7 @@ test('cambiar el idioma, el estilo y claro u oscuro: a un toque desde la cabecer
 test('un disco que aún no ha salido no se puede marcar como escuchado ni busca su nota; uno ya salido sí', async ({ page, datos }) => {
   await abrir(page);
   const ids = await page.evaluate(async () => { const m = Object.keys((await (await fetch('data/inicio.json')).json()).meses).sort(), l = [];
-    for (const k of m.slice(-3)) l.push(...(await (await fetch(`data/mes/${k}.json`)).json()).discos); return { no: l.find(d => d?.fecha > HOY && !d.n_resenas)?.id, si: DATOS.discos.find(d => d.fecha < HOY)?.id }; });
+    for (const k of m.slice(-3)) l.push(...completar((await (await fetch(`data/mes/${k}.json`)).json()).discos)); return { no: l.find(d => d?.fecha > HOY && !d.n_resenas)?.id, si: DATOS.discos.find(d => d.fecha < HOY)?.id }; });
   expect(ids.no && ids.si).toBeTruthy();
   for (const [id, sale] of [[ids.si, true], [ids.no, false]]) {
     await page.goto('./#disco=' + id); await expect(page.locator('#fichaTitulo')).toBeVisible(); await expect(page.locator('#fGuardar')).toBeVisible();

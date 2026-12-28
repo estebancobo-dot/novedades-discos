@@ -272,9 +272,9 @@ def test_el_estado_guarda_consultas_errores_y_lo_de_las_demas_fases(tmp_path, mo
 
 
 def test_main_une_artistas_precarga_recorre_y_guarda_en_ese_orden(crear, monkeypatch, capsys):
-    pasos, ds = [], [disco()]
+    pasos, ds = [], [{**disco(), "sello": "S", "sello_origen": None, "deezer": {"id": 7}}]
     monkeypatch.setattr(E, "cargar_config", lambda: {"rutas": {}})
-    ex = SimpleNamespace(avisos=lambda: ["Discogs vacío"], consultas={"w": 1})
+    ex = SimpleNamespace(cache={"dza:7": {"sello": "S"}}, avisos=lambda: ["Discogs vacío"], consultas={"w": 1})
     en = SimpleNamespace(ex=ex, precargar_wikidata=lambda c: pasos.append(("precargar", c)), guardar=lambda: pasos.append("guardar"))
     monkeypatch.setattr(E, "Enriquecedor", lambda config: en)
     for n in ("preparar", "terminar"):
@@ -289,5 +289,6 @@ def test_main_une_artistas_precarga_recorre_y_guarda_en_ese_orden(crear, monkeyp
     assert pasos == [("preparar", "enriquecer"), ("leer", "candidato"), ("unir", ds, "n1", "n2"), ("precargar", ds), ("recorrer", True, ds), "guardar", ("escribir", "candidato", ds),
                      ("terminar", "enriquecer"), ("estado", True, 5, 2, [{"disco": "X"}])]
     salida = capsys.readouterr().out
+    assert ds[0]["sello_origen"] == "deezer" and "ser los de Deezer: 1" in salida
     assert "artistas unidos por su nombre: 3" in salida and "servicio caído): Discogs vacío" in salida and "1 discos apartados por error" in salida
     assert "Sin subgénero: 5 · resueltos con etiquetas extra: 2 · consultas {'w': 1}" in salida

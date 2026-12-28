@@ -29,11 +29,18 @@ test('C4 · los géneros de un sello, aunque ocupen dos líneas: tocar uno abre 
   }
 });
 test('C7 · de un disco de 2025 a una lista de 2026 en la que sale: se abre la de 2026', async ({ page }) => {
-  await page.goto('./'); const { id, i, anio } = await page.evaluate(async () => { const d = (await (await fetch('data/anio/2025.json')).json()).discos.find(d => d.listas_anio), [i, anio] = Object.entries(d.listas_anio)[0]; return { id: d.id, i, anio }; });
+  await page.goto('./'); const { id, i, anio } = await page.evaluate(async () => { const d = completar((await (await fetch('data/anio/2025.json')).json()).discos).find(d => d.listas_anio), [i, anio] = Object.entries(d.listas_anio)[0]; return { id: d.id, i, anio }; });
   await page.goto('about:blank'); await page.goto('./#disco=' + id); const lista = page.locator('#ficha .listas-anio [data-ir-lista]').nth(+i); await lista.waitFor({ state: 'attached' });
   await page.evaluate(() => document.querySelector('#verListas')?.click()); await lista.click();
   await page.waitForFunction(id => listaDe(`${estado.anio}-${estado.lista}`)?.d.some(x => x[2] === id), id); await expect(page.locator('#contenido .pag-cab')).toBeVisible();
   expect(new URL(page.url()).searchParams.get('anio')).toBe(anio); expect(await page.evaluate(() => [...FALLOS])).toEqual([]);
+});
+test('C10 · tocar una lista y, mientras llega, cambiar de año: se ven las listas del otro año y no un error', async ({ page }) => {
+  await page.goto('./?orden=mejor&periodo=listas&anio=2025'); await page.locator('[data-ir-lista]').first().waitFor(); await page.locator('#anio').waitFor();
+  let soltar; const orden = new Promise(ok => { soltar = ok; }); await page.route(/data\/listas\/2025-/, async r => { await orden; await r.continue().catch(() => 0); });
+  await page.evaluate(() => { [...document.querySelectorAll('[data-ir-lista]')].find(b => !listaDe('2025-' + b.dataset.irLista)).click(); const s = document.querySelector('#anio'); s.value = '2026'; s.dispatchEvent(new Event('change', { bubbles: true })); });
+  await page.waitForFunction(() => !!listaDe('2026') && !document.querySelector('#contenido .estado')); soltar(); await expect(page.locator('#anio')).toHaveValue('2026');
+  expect(await page.evaluate(() => [estado.lista, ...FALLOS])).toEqual(['']);
 });
 test('C14 · seguir a un sello', async ({ page, datos }) => {
   const d = datos.inicio.discos.find(x => x.sello && x.fecha <= datos.inicio.actualizado); await preparar(page); await page.goto('./#disco=' + d.id); await enDisco(page);
