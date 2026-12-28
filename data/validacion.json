@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-28T06:55:14+00:00",
+ "fecha": "2026-12-28T09:58:39+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -311,7 +311,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 67
+   "rojo_seguidas": 68
   },
   "R27": {
    "estado": "ok",
@@ -4856,7 +4856,7 @@
   "modelo_de_datos": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "datos que no cumplen data/modelo.yaml, de 910647 guardados (27 entidades) y 864749 de los que recibe el navegador (11 clases de fichero); discos sin artista 1263, con un artista aún sin ficha 5; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 99.7 %, idioma 98.7 %, pistas 99.9 %, canciones 100.0 %, portada 100.0 %",
+   "detalle": "datos que no cumplen data/modelo.yaml, de 911034 guardados (27 entidades) y 864749 de los que recibe el navegador (11 clases de fichero); discos sin artista 1263, con un artista aún sin ficha 5; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 99.7 %, idioma 98.7 %, pistas 99.9 %, canciones 100.0 %, portada 100.0 %",
    "ejemplos": []
   },
   "origen_artistas": {
@@ -5005,13 +5005,13 @@
   "tamano_sitio": {
    "estado": "ok",
    "valor": 37.5,
-   "detalle": "site/ ocupa 403 MB, el 38 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "detalle": "site/ ocupa 403 MB, el 37 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
    "estado": "ok",
    "valor": 100.0,
-   "detalle": "100.0 % de 21539 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3747, otras webs 4, Cover Art Archive 1; 799 discos sin portada",
+   "detalle": "100.0 % de 21553 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3505, otras webs 4, Cover Art Archive 1; 785 discos sin portada",
    "ejemplos": [
     "GBSR Duo / Taylor MacLennan – Morton Feldman: Trios",
     "Aidan Baker & J. Zunz – Dilated Time",
@@ -5035,16 +5035,16 @@
   "rendimiento_movil": {
    "estado": "ok",
    "valor": 96,
-   "detalle": "Lighthouse móvil 96 (mínimo 90) · 2026-12-28 · LCP 2.7 s · bloqueo 30 ms · 1185 elementos",
+   "detalle": "Lighthouse móvil 96 (mínimo 90) · 2026-12-28 · LCP 2.8 s · bloqueo 20 ms · 1185 elementos",
    "ejemplos": [
     "fecha: 2026-12-28",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.7 s",
-    "tbt: 30 ms",
+    "lcp: 2.8 s",
+    "tbt: 20 ms",
     "cls: 0",
-    "fcp: 0.9 s",
+    "fcp: 1.0 s",
     "elementos: 1185",
-    "peso: Total size was 942 KiB"
+    "peso: Total size was 941 KiB"
    ]
   },
   "web_publicada": {
@@ -5151,7 +5151,7 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 29,
+   "valor": 30,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
