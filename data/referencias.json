@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-28T03:20:18+00:00",
+ "fecha": "2026-12-28T03:43:21+00:00",
  "referencias": {
   "metacritic": {
    "nombre": "Metacritic – All New Music by Release Date",
@@ -2680,7 +2680,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-28&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
+     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
     {
      "artista": "Nils Frahm",
