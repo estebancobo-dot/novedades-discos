@@ -578,10 +578,125 @@
    }
   },
   "enriquecer": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-28T04:41:31+00:00",
-   "segundos": 0,
-   "estimado_seg": 180
+   "segundos": 79,
+   "estimado_seg": 180,
+   "fin": "2026-12-28T04:42:53+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -56.1,
+   "unidades": {
+    "hechas": 30570,
+    "total": 30570,
+    "muestras": [
+     [
+      4.8,
+      1
+     ],
+     [
+      11.0,
+      4001
+     ],
+     [
+      16.6,
+      8001
+     ],
+     [
+      22.2,
+      12001
+     ],
+     [
+      28.3,
+      15678
+     ],
+     [
+      34.4,
+      18001
+     ],
+     [
+      40.5,
+      22001
+     ],
+     [
+      48.2,
+      24938
+     ],
+     [
+      54.2,
+      28001
+     ],
+     [
+      72.2,
+      29473
+     ],
+     [
+      75.1,
+      30570
+     ]
+    ]
+   },
+   "servicios": {
+    "bluesrockreview.com": {
+     "red": 0,
+     "cache": 30,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "anydecentmusic.com": {
+     "red": 3,
+     "cache": 16,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 1,
+     "intentos_sin_respuesta": 3
+    },
+    "maximumvolumemusic.com": {
+     "red": 0,
+     "cache": 8,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "metalplanetmusic.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "dyingscene.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 616,
+     "hallados": 2,
+     "bytes": 98087
+    },
+    "americanahighways.org": {
+     "red": 2,
+     "cache": 9,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2270,
+     "hallados": 2,
+     "bytes": 192709
+    },
+    "thelineofbestfit.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1244,
+     "hallados": 2,
+     "bytes": 63983
+    }
+   },
+   "peticiones": 9
   }
  },
  "ejecucion": {
@@ -627,14 +742,14 @@
    "bytes": 739
   },
   "americanahighways.org": {
-   "red": 2,
-   "cache": 0,
+   "red": 4,
+   "cache": 9,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 2252,
-   "hallados": 2,
-   "bytes": 587
+   "ms": 4522,
+   "hallados": 4,
+   "bytes": 193296
   },
   "americana-uk.com": {
    "red": 29,
@@ -658,7 +773,7 @@
   },
   "bluesrockreview.com": {
    "red": 2,
-   "cache": 0,
+   "cache": 30,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
@@ -666,14 +781,14 @@
    "hallados": 2
   },
   "dyingscene.com": {
-   "red": 2,
+   "red": 4,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 1174,
-   "hallados": 2,
-   "bytes": 466
+   "ms": 1790,
+   "hallados": 4,
+   "bytes": 98553
   },
   "distortedsoundmag.com": {
    "red": 81,
@@ -1140,7 +1255,39 @@
    "errores": 0,
    "ms": 143,
    "hallados": 1
+  },
+  "anydecentmusic.com": {
+   "red": 3,
+   "cache": 16,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 1,
+   "intentos_sin_respuesta": 3
+  },
+  "maximumvolumemusic.com": {
+   "red": 0,
+   "cache": 8,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "metalplanetmusic.com": {
+   "red": 0,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "thelineofbestfit.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1244,
+   "hallados": 2,
+   "bytes": 63983
   }
  },
- "renovada": "2026-12-28T04:41:22+00:00"
+ "renovada": "2026-12-28T04:42:53+00:00"
 }
