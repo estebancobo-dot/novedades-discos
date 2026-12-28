@@ -24,7 +24,7 @@ def _montar(tmp):
     hoy = dt.date.today()
     reciente = hoy - dt.timedelta(days=10)
     antiguo = dt.date(hoy.year - 2, 3, 1)
-    for rel in ("data/config.yaml", "data/taxonomia.yaml", "data/clasificacion.yaml", "data/generos_musicbrainz.txt", "data/sellos.yaml", "data/listas_fin_de_anio.yaml", "data/fases.yaml", "data/contratos.yaml", "data/mapeo_etiquetas.csv"):
+    for rel in ("data/config.yaml", "data/taxonomia.yaml", "data/clasificacion.yaml", "data/generos_musicbrainz.txt", "data/sellos.yaml", "data/listas_fin_de_anio.yaml", "data/fases.yaml", "data/contratos.yaml", "data/mapeo_etiquetas.csv", "data/medios.yaml"):
         os.makedirs(os.path.join(tmp, os.path.dirname(rel)), exist_ok=True)
         shutil.copy(os.path.join(RAIZ, rel), os.path.join(tmp, rel))
     with open(os.path.join(RAIZ, "data/fuentes.yaml"), encoding="utf-8") as f:
@@ -67,7 +67,7 @@ def _ejecutar(tmp, modulo, *args):
     return r.stdout
 
 
-def test_cadena_completa(tmp_path):
+def test_cadena_completa(tmp_path, monkeypatch):
     tmp = _montar(str(tmp_path))
     _ejecutar(tmp, "scraper.recoger", "--sin-mb", "--sin-bandcamp")
     _ejecutar(tmp, "scraper.clasificar")
@@ -104,6 +104,18 @@ def test_cadena_completa(tmp_path):
     assert estado["fuentes"]["lista"]["estado"] == "ok"
     assert estado["fuentes"]["rota"]["estado"] == "error"        # una fuente rota no tumba la recogida
     assert os.path.exists(os.path.join(tmp, "data/cache/lecturas/lista.json"))
+    # 28-dic: la web empezó a escribir dos clases de datos que el modelo no conocía y solo se vio en la carga siguiente
+    import glob
+    from fnmatch import fnmatch
+    from scraper.validar import modelo as M
+    WEB = M.modelo()["ficheros_web"]
+    monkeypatch.setattr(M, "ruta", lambda p: os.path.join(tmp, p))
+    n, malos = M.mirar(WEB, M.Lector([]))
+    malos = [x for x in malos if "'medios' is a required property" not in x]      # con un solo disco no hay medios que contar
+    assert n["fila"] and n["general"] and not malos, malos[:10]
+    patrones = [c.partition("#")[0] for e in WEB.values() for c in e.get("en") or []] + ["site/data/generado.json", "site/data/manifiesto.json"]
+    escritos = [os.path.relpath(f, tmp) for f in glob.glob(os.path.join(tmp, "site/data/**/*.json"), recursive=True)]
+    assert not (sin := [f for f in escritos if not any(fnmatch(f, x) for x in patrones)]), f"ficheros que la web escribe y no están en data/modelo.yaml: {sin}"
 
 
 def test_relanzar_reutiliza_lo_leido(tmp_path):
