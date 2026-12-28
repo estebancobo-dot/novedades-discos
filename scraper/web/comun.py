@@ -1,6 +1,7 @@
 """Piezas comunes de la web: URL_WEB, claves de archivo, carpetas generadas de forma atómica, avisos de entradas y ficha (trozos)."""
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import sys
@@ -31,6 +32,12 @@ RETIRADAS = ("data/fichas",)      # N9.506: carpetas que ya no se generan; la ra
 
 
 _PENDIENTES: list[tuple[str, str]] = []
+
+
+def lunes(fecha: str) -> str:
+    """El lunes de la semana de ese día."""
+    d = dt.date.fromisoformat(fecha)
+    return (d - dt.timedelta(days=d.weekday())).isoformat()
 
 
 def _carpeta_nueva(base: str, rel: str) -> str:
@@ -113,3 +120,8 @@ def _absoluta(u: str | None) -> str | None:
     if re.match(r"https?://", u):
         return u
     return URL_WEB + u if URL_WEB else None
+
+
+def por_puntos(ds: list[dict]) -> list[dict]:
+    """«Lo mejor»: por puntos; a igualdad, el más reciente, el más escuchado y, si aún empatan, siempre el mismo (`desempate`, site/js/03-listado.js)."""
+    return sorted(sorted(ds, key=lambda x: x["id"]), key=lambda x: (x.get("puntos") or 0, x["fecha"], x.get("fama") or 0), reverse=True)

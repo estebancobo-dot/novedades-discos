@@ -236,6 +236,38 @@ def test_la_de_la_edicion_digital_sustituye_a_la_foto_del_cd_y_no_se_repite(tmp_
     assert nav.pedidas == []
 
 
+def test_si_la_foto_es_pequena_se_miran_todas_sus_ediciones_una_vez_y_se_queda_la_mayor(tmp_path):
+    """N9.596: la de A salió de 250 px (borrosa); de sus tres ediciones, una no contesta con foto y la tercera es la más grande."""
+    lados = {"ed-1": 200, "ed-3": 700}
+    nav = Nav(lambda u: EstadoHTTP("coverartarchive.org", 404) if "ed-2" in u else _foto(next((x for e, x in lados.items() if e in u), 250)))
+    copiar(str(tmp_path), DISCOS[:1], ["2025"], PC, nav, HOY, digitales={A: "ed-1"})
+    ver = lambda n: json.loads((tmp_path / n).read_text())
+    assert ver("indice.json") == {A: 200}
+    nav.pedidas.clear()
+    r = copiar(str(tmp_path), DISCOS[:1], ["2025"], PC, nav, HOY, digitales={A: "ed-1 ed-2 ed-3"})
+    assert ver("indice.json") == {A: 700} and ver("ediciones.json") == {A: "ed-3"} and ver("comparadas.json") == [A] and r["quedan"] == 0 and len(nav.pedidas) == 3
+    nav.pedidas.clear()
+    copiar(str(tmp_path), DISCOS[:1], ["2025"], PC, nav, HOY, digitales={A: "ed-1 ed-2 ed-3"})
+    assert nav.pedidas == []
+
+
+def test_solo_se_miran_todas_las_ediciones_de_las_que_salieron_pequenas(tmp_path, monkeypatch):
+    """La lista dice el lado de las borrosas; lo elegido así no vuelve a la edición digital cuando la copia ya es grande."""
+    from scraper import detalles_mb
+    class Copia:
+        def portadas_digitales(self): return {A: "dig-a", B: "dig-b", C: "dig-c"}
+        def portadas_varias(self): return {A: "dig-a cd-a", B: "dig-b cd-b"}
+    monkeypatch.setattr(detalles_mb.Detalles, "abrir", classmethod(lambda cls, p: Copia()))
+    monkeypatch.setattr(portadas_anio, "ruta", lambda p: str(tmp_path / p))
+    (tmp_path / "data").mkdir()
+    lista, salida = tmp_path / "data/portadas_anio.json", tmp_path / "data/discos_portada_digital.json"
+    lista.write_text(json.dumps({"2025": {A: "aabbcc|dig-a|250", B: "aabbcc|dig-b"}}))
+    for esperada in ("aabbcc|dig-a|250", "aabbcc|cd-a"):
+        lista.write_text(json.dumps({"2025": {A: esperada, B: "aabbcc|dig-b"}}))
+        assert portadas_anio.apuntar_digitales(cargar_config()) == 3
+        assert json.loads(salida.read_text()) == {A: "dig-a cd-a", B: "dig-b", C: "dig-c"}
+
+
 def test_la_web_pide_la_nitida_a_la_misma_edicion_que_se_copio(tmp_path, monkeypatch):
     from scraper.web import portadas as wp
     bc = "https://f4.bcbits.com/img/a123_16.jpg"

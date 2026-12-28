@@ -8,7 +8,7 @@
 const $ = (s, el = document) => el.querySelector(s);
 // Lo que se pinta de una vez (Lighthouse: menos elementos = el móvil responde antes). El resto, con "ver más".
 // U6: en la portada, una semana anterior de entrada; las siguientes se pintan solas al acercarse al final
-const SEMANAS_POR_TANDA = 1, DISCOS_POR_TANDA = 30, FILAS_POR_TANDA = 100;
+const DISCOS_POR_TANDA = 30, FILAS_POR_TANDA = 100;
 const discosPorTanda = () => VISTA === "tabla" && estado.orden !== "mejor" ? FILAS_POR_TANDA : DISCOS_POR_TANDA;      // mensaje 672: la tabla pinta de 100 en 100 y la cuenta de lo que faltaba iba de 30 en 30: se paraba en «Ver más» y ponía los que aún no han salido en medio
 let observadorMas = null;
 let ALTAS = 0;            // N9.470 (D1): de las portadas eager de la pantalla solo las 2 primeras llevan fetchpriority="high" (la del LCP y su vecina); el resto, eager sin prioridad
@@ -143,7 +143,7 @@ function sitioActual() {
   const s = { y: Math.round(scrollY), tandas: estado.tandas }; if (!s.y) return s;
   for (let y = 70; y < innerHeight - 80; y += 45) for (const x of [.25, .6]) {
     const c = document.elementFromPoint(innerWidth * x, y)?.closest("#contenido [data-id]");
-    if (c) { const de = c.closest(".trozo")?.dataset.de; return { ...s, ...(de ? { tandas: Math.ceil((+de + 60) / discosPorTanda()) } : {}), id: c.dataset.id, top: Math.round(c.getBoundingClientRect().top) }; }
+    if (c) { const de = c.closest(".trozo")?.dataset.de, sem = c.closest("[data-semana]"); return { ...s, ...(sem ? { semana: sem.dataset.semana, topSemana: Math.round(sem.getBoundingClientRect().top) } : {}), ...(de ? { tandas: Math.ceil((+de + 60) / discosPorTanda()) } : {}), id: c.dataset.id, top: Math.round(c.getBoundingClientRect().top) }; }
   }
   return s;
 }
@@ -160,8 +160,9 @@ function ponerSitio() {
   if (Math.abs(scrollY - s.y) > 1) scrollTo(0, s.y);
   if (s.id) escribirDisco(s.id);
   const cs = s.id ? [...document.querySelectorAll(`#contenido [data-id="${CSS.escape(s.id)}"]`)].map(c => c.getBoundingClientRect().top - s.top) : [];
-  const dif = cs.sort((a, b) => Math.abs(a) - Math.abs(b))[0] || 0; if (Math.abs(dif) > 1) scrollBy(0, dif);
-  if (cs.length || VISTAS.actual?.ok) NAV.sitio = null; rellenar();
+  const sem = !cs.length && s.semana && $(`#contenido [data-semana="${s.semana}"]`);      // su semana aún no ha llegado: se coloca por ella y otra vez al llegar
+  const dif = sem ? sem.getBoundingClientRect().top - s.topSemana : cs.sort((a, b) => Math.abs(a) - Math.abs(b))[0] || 0; if (Math.abs(dif) > 1) scrollBy(0, dif);
+  if (cs.length || (VISTAS.actual?.ok && !sem?.matches(".semana-falta"))) NAV.sitio = null; rellenar();
 }
 for (const ev of ["wheel", "touchmove", "keydown"]) addEventListener(ev, () => { if (DATOS) NAV.sitio = null; }, { passive: true, capture: true });
 // La única puerta para cambiar de pantalla: arriba del todo si es nueva, en su sitio si se vuelve
@@ -210,12 +211,9 @@ const IR = {
   fechas: (desde, hasta) => ({ desde, hasta, tandas: 1, orden: estado.orden === "mejor" ? "fecha" : estado.orden }),      // en «Lo mejor» manda el año, no las fechas
   rapido: r => { const [, desde, hasta] = rangosRapidos().find(x => x[0] === r); return { ...IR.fechas(desde, hasta), destacados: false }; },      // también si ya era ese: «Todas» es todo
 };
-// Mientras llegan sus datos y su foto se queda la pantalla de antes (artistaListo, 05-artista.js): la página sale entera y no con un hueco. Si entre tanto se va a otro sitio, no se abre
-let TOQUE_ARTISTA = 0;      // si se tocan dos seguidos, vale el último
-async function irArtista(nombre) {
-  const dlg = $("#ficha"), toque = ++TOQUE_ARTISTA, donde = () => [toque === TOQUE_ARTISTA, NAV.idas, dlg.open, dlg.open || ABRIENDO].join(), antes = donde();
-  await artistaListo(nombre);
-  if (donde() !== antes) return;
+// La página sale en el acto, con lo que se sepa: sus datos y su foto se piden a la vez y entran al llegar (mensaje 711: hasta el 27-dic se esperaba a que llegaran, hasta 0,45 s sin que pasara nada)
+function irArtista(nombre) {
+  const dlg = $("#ficha"); pedirArtista(nombre);
   nuevoPaso();
   if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }      // el disco conserva su paso: «atrás» vuelve a él (N9.605)
   Object.assign(estado, IR.artista(nombre));
@@ -321,9 +319,11 @@ function idiomaInicial() {
   return IDIOMAS.includes(def) ? def : IDIOMAS[0];
 }
 async function cargarIdioma(l) {
-  if (!CACHE_TEXTOS[l]) CACHE_TEXTOS[l] = await fetch(`i18n/${l}.json${document.documentElement.dataset.textos || ""}`).then(r => r.ok ? r.json() : null).catch(() => null);
-  if (!CACHE_TEXTOS[l]) { delete CACHE_TEXTOS[l]; if (l !== IDIOMAS[0]) return cargarIdioma(IDIOMAS[0]); }
-  LANG = l; TEXTOS = CACHE_TEXTOS[l] || {};
+  if (!CACHE_TEXTOS[l]) {      // sin textos la web enseñaba sus códigos («inicio.esta_semana»): se pide otra vez y, si tampoco, quien lo pide lo dice y deja reintentar
+    const leer = () => fetch(`i18n/${l}.json${document.documentElement.dataset.textos || ""}`).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)));
+    CACHE_TEXTOS[l] = await leer().catch(leer);
+  }
+  LANG = l; TEXTOS = CACHE_TEXTOS[l];
   const z = { timeZone: "UTC" };
   FMT = {
     larga: new Intl.DateTimeFormat(LANG, { ...z, day: "numeric", month: "short", year: "numeric" }),
@@ -432,7 +432,8 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
     const lista = document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"] .portada img`);
     const ya = FOTOS.listas.get(urlGrande(url)), vista = ya?.complete && ya.naturalWidth > 0 ? urlGrande(url) : lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc;      // si la grande ya está bajada (07b-destinos.js), sale ella y no se pide otra
     const base = `<img class="base" src="${esc(vista || portadaMediana(d.portada || url))}" alt="" decoding="${vista ? "sync" : "async"}"`;
-    if (d.portada && url !== d.portada) return `${vacia}${base}><img class="grande" src="${esc(urlGrande(url))}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
+    // sin foto que enseñar ya (la tabla las tiene de 48 px), la mediana va sola y la grande detrás: a la vez, la grande (188 KB) le quitaba la línea y se veía el hueco 0,3 s
+    if (d.portada && url !== d.portada) return `${vacia}${base}${vista ? "" : ' fetchpriority="high" onload="trasLaBase(this)" onerror="trasLaBase(this)"'}><img class="grande" ${vista ? "" : "data-"}src="${esc(urlGrande(url))}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
     if (vista) return `${vacia}${base}${alt} onerror="portadaFallida(this)">`;          // N9.526: el esqueleto aún no sabe la grande: la misma foto del listado, no otra versión
   }
   if (!url) return vacia;
@@ -441,6 +442,8 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   // N9.680: las que se ven al abrir se pintan con su tarjeta. Con «async», el iPhone enseñaba el vinilo gris de 0,8 a 2,4 s con la foto ya descargada (9 de 9 vídeos)
   return `${vacia}<img src="${esc(url)}"${srcset}${alt} alt=""${carga} decoding="sync" onerror="portadaFallida(this)">`;
 }
+function trasLaBase(base) { const g = base.parentNode?.querySelector("img.grande[data-src]"); if (g) { g.src = g.dataset.src; g.removeAttribute("data-src"); } }
+window.trasLaBase = trasLaBase;
 // la versión mediana (≥ 350 px) del juego de imágenes de una portada: la que se usa cuando no hay otra ya descargada
 function portadaMediana(url) {
   const juego = srcsetPortada(url); if (!juego) return url;

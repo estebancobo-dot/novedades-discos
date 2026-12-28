@@ -49,7 +49,7 @@ def _portadas(url: str | None, deezer: dict | None) -> tuple[str | None, str | N
 
 
 def _copia(url: str | None, deezer: dict | None) -> tuple[str, tuple, list[str]] | None:
-    """(identificador, _anio_de(), direcciones) de nuestra copia, si se enseña: siempre que exista, salvo la pequeña de una revista cuando Deezer la tiene nítida."""
+    """(identificador, _anio_de(), direcciones) de nuestra copia, si se enseña: siempre que exista, salvo la pequeña cuando Deezer la tiene nítida."""
     i = origen({"portada": url, "deezer": deezer})
     x = i and _anio_de(i[0])
     return (i[0], x, i[1]) if x and not (x[3] and (deezer or {}).get("portada")) else None

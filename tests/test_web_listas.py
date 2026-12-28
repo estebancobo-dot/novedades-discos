@@ -3,7 +3,7 @@ import json
 from collections import Counter
 
 from scraper.config import cargar_yaml
-from scraper.web.listas import DeLaWeb, apuntar_en_discos, ficheros_listas, genero, partes, quitar_repetidas, repetidas, titulos_propios
+from scraper.web.listas import DeLaWeb, apuntar_en_discos, ficheros_listas, genero, listas_de_otro_anio, partes, quitar_repetidas, repetidas, titulos_propios
 
 CFG = cargar_yaml("data/listas_fin_de_anio.yaml")
 
@@ -82,3 +82,9 @@ def test_las_letras_que_no_se_separan_de_su_signo_no_impiden_reconocer_el_disco(
     """«Yıldırım» se quedaba en «y ld r m» y su disco figuraba como que faltaba (listas de 2025)."""
     w = DeLaWeb([{"artista": "Derya Yıldırım & Grup Şimşek", "titulo": "Yarın Yoksa", "fecha": "2025-03-14"}, {"artista": "Hataalii", "titulo": "I'LL BE AROUND", "fecha": "2025-04-04"}])
     assert w("Derya Yildirim & Grup Simsek", "Yarın Yoksa", "2025") and w("Hataałii", "I'll Be Around", "2025") and not w("Hataałii", "Otro", "2025")
+
+
+def test_un_disco_de_2025_en_una_lista_de_2026_lleva_a_la_de_2026():
+    listas = {"2025": {"x": {"listas": ["A", "Premio"]}}, "2026": {"y": {"listas": ["B", "Premio"]}}, "2024": {"z": {"listas": ["C"]}}}
+    d = lambda i, *l, f="2025-12-12": {"id": i, "fecha": f, "listas": list(l)}
+    assert listas_de_otro_anio(listas, [d("uno", "A", "B", "Premio"), d("dos", "A"), d("tres", "C", "Sin año", f="2026-01-02")]) == {"uno": {"1": "2026"}, "tres": {"0": "2024"}}

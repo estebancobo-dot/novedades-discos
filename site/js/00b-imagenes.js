@@ -30,8 +30,13 @@ const esCopiaPropia = u => /\/portadas-\d+\//.test(u);
 // Solo se piden fotos de estos servidores o de esta web (N9.102-4.2): una de una revista sin copia llegó a pesar 836 KB; el disco sale con su hueco
 function imagenPermitida(u) {
   if (!u || !/^https?:\/\//i.test(u)) return u || null;
-  let h = ""; try { h = new URL(u).hostname.toLowerCase(); } catch (e) { return null; }
-  return HOSTS_IMAGEN.some(x => x.startsWith(".") ? h.endsWith(x) : h === x) ? u : null;
+  const o = /^[^/]*\/\/[^/?#]*/.exec(u)[0]; if (!PERMITIDOS.has(o)) PERMITIDOS.set(o, servidorPermitido(o));      // se mira una vez por servidor y no una por disco: con todo el catálogo son 45.000
+  return PERMITIDOS.get(o) ? u : null;
+}
+const PERMITIDOS = new Map();
+function servidorPermitido(o) {
+  let h = ""; try { h = new URL(o).hostname.toLowerCase(); } catch (e) { return false; }
+  return HOSTS_IMAGEN.some(x => x.startsWith(".") ? h.endsWith(x) : h === x);
 }
 // Mensaje 506: la foto nítida pesa el triple. Con mala conexión (lo dice el navegador) o con ahorro de datos, la de 400 px: medido a 1,6 Mb/s bajando deprisa, 1,9 s en lugar de 2,8
 const redLenta = () => document.documentElement.classList.contains("red-lenta");      // se decide en index.html, una vez

@@ -217,9 +217,10 @@ def dueno(f: dict, fin: list[str], oficiales=(), texto: str = "", minimo: int = 
 
 
 def duenos_wikidata(nav: Navegador, ids: list[str], url: str = URL_SPARQL) -> dict[str, list[str]] | None:
-    """{número de MusicBrainz: sus dueños de hoy} (empresa matriz y «propiedad de», sin las que ya terminaron)."""
+    """{número de MusicBrainz: sus dueños de hoy} (empresa matriz y «propiedad de», sin las que ya terminaron). Personas no: suelen ser
+    fundadores que ya vendieron (28-dic: Bloodshot salía como de Rob Miller, y es de Exceleration desde 2021)."""
     consulta = """SELECT DISTINCT ?m ?n WHERE { VALUES ?m { %s } ?q wdt:P966 ?m . VALUES (?p ?v) { (p:P749 ps:P749) (p:P127 ps:P127) } ?q ?p ?s . ?s ?v ?d ; a wikibase:BestRank .
-      FILTER NOT EXISTS { ?s pq:P582 ?fin } FILTER NOT EXISTS { ?d wdt:P576 ?cerrada } ?d rdfs:label ?n FILTER(lang(?n) = "en") }""" % " ".join(f'"{m}"' for m in ids)
+      FILTER NOT EXISTS { ?s pq:P582 ?fin } FILTER NOT EXISTS { ?d wdt:P576 ?cerrada } FILTER NOT EXISTS { ?d wdt:P31 wd:Q5 } ?d rdfs:label ?n FILTER(lang(?n) = "en") }""" % " ".join(f'"{m}"' for m in ids)
     r = nav.post_json(url, ("query=" + urllib.parse.quote(consulta, safe="")).encode(), acepta="application/sparql-results+json", tipo="application/x-www-form-urlencoded")
     if r.estado != 200:
         return None

@@ -12,7 +12,9 @@ async function bajar(u, vacio, priority = "auto") {      // `vacio`: lo que vale
   if (!r.ok) throw Object.assign(new Error(r.status), { estado: r.status }); return r.json();
 }
 // `alLlegar`: qué se hace con ello una sola vez (lo que devuelva es lo que queda guardado); `leer`: otra manera de bajarlo
-const pedirDatos = (u, { vacio, alLlegar = x => x, leer = () => bajar(u, vacio) } = {}) => CLIENTE.query({ queryKey: [u], queryFn: async () => alLlegar(await leer()) ?? true });
+const pedirDatos = (u, { vacio, alLlegar, leer = () => bajar(u, vacio) } = {}) => CLIENTE.query({ queryKey: [u], queryFn: async () => { const x = await leer(); if (!alLlegar) return x ?? true; const r = alLlegar(x) ?? true; await ceder(); return r; } });
+// Mezclar miles de discos y pintar la pantalla iban seguidos, en una sola tarea de un tercio de segundo en un móvil modesto, sin atender al dedo: entre lo uno y lo otro se deja paso
+const ceder = () => window.scheduler?.yield ? scheduler.yield() : new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
 const tengo = u => CLIENTE.getQueryData([u]);
 
 // ------------------------------------------------------------ estado <-> URL
@@ -318,10 +320,13 @@ function pintarSuscribir() {
   $("#suscribir").innerHTML = sus;
 }
 let PANEL_PIDE = "";
+// El panel abierto se pone al día en su propia tarea, detrás de la lista, y una sola vez aunque lo pidan varios a la vez
+let PANEL_PRONTO = false;
+const repasarPanel = () => { if (PANEL_PRONTO) return; PANEL_PRONTO = true; ceder().then(() => { PANEL_PRONTO = false; if (!$("#panel").hidden) pintarPanel(); }); };
 function pintarPanel() {
   // mensaje 672: con parte de los años sin bajar, el panel contaba solo lo que había («Ver 723 discos» de 2.530) y ahí se quedaba. Ahora no da un número hasta tenerlos todos
   const falta = estado.orden !== "mejor" && !enPortada() && necesitaCompleto(), pide = [urlEstado(), DATOS.discos.length].join("|");
-  if (falta && PANEL_PIDE !== pide) { PANEL_PIDE = pide; Promise.all([sobraInicio() ? null : cargarInicio(), cargarNecesario()]).then(() => { if (!$("#panel").hidden) pintarPanel(); }); }
+  if (falta && PANEL_PIDE !== pide) { PANEL_PIDE = pide; Promise.all([sobraInicio() ? null : cargarInicio(), cargarNecesario()]).then(repasarPanel); }
   const contando = falta && PANEL_PIDE === pide;
   const portada = !COMPLETO && !!DATOS.cuentas && enPortada();      // N9.685: sin nada elegido, los números son los del catálogo, que ya vienen hechos
   const sinDiscos = !COMPLETO && (portada || soloSubs()) && cuentasGenero();      // N9.488: con solo subgéneros elegidos, las cuentas ya vienen hechas
@@ -339,6 +344,7 @@ function pintarPanel() {
     }
   }
   html += `<div class="grupo"><h4>${t("panel.otros")}</h4><div class="chips">${chip(SIN_SUB, t("panel.sin_subgenero"), "")}</div></div>`;
+  pintarMeses();
   $("#subgeneros").innerHTML = html;
   filtrarSubs();
   $("#fDesde").value = estado.desde; $("#fHasta").value = estado.hasta; $("#fSello").value = estado.sello;
@@ -406,7 +412,8 @@ function anotarFallo(k) { FALLOS.add(k); if (VISTAS.actual) VISTAS.actual.ok = f
 const htmlFallo = (dato = "data-reintentar-carga") => `<div class="estado vacio-caja" data-seccion="fallo-carga"><p>${t("aviso.fallo")}</p><button class="chip" ${dato}>${t("estado.reintentar")}</button></div>`;
 function faltaPorFallo() {
   if (!FALLOS.size || estado.artista || (estado.generos && DATOS.cuentas)) return false;      // (el artista tiene su propio aviso)
-  if (enListas()) return ["", estado.lista && "-" + estado.lista].some(x => FALLOS.has(`listas-${estado.anio}${x}`));
+  if (enListas()) return ["", "-" + (estado.lista || claveSuma())].some(x => FALLOS.has(`listas-${estado.anio}${x}`));
+  if (estado.sello && FALLOS.has(urlSello(estado.sello))) return true;
   if (COMPLETO) return false;
   if (!sobraInicio() && (FALLOS.has("inicio") || (FALLOS.has("resto") && pideResto()))) return true;
   if (bastaBuscar() || bastaTop() || bastaMias()) return false;
@@ -472,16 +479,17 @@ function cargarTop(k) {
 }
 // N9.102-4.9: buscar pide data/buscar/<clave>.json (los discos con una palabra que empieza así; scraper/web/buscar.py) en vez de los años enteros (1,5 MB).
 const urlBuscar = k => `data/buscar/${k}.json`;
-function claveBuscar(q, corrientes = true) {      // la de la palabra más larga; las muy corrientes («the», «live»), solo si no hay otra; "" si todo está en otro alfabeto
+function claveBuscar(q, corrientes = true) {      // la de la palabra más larga; las muy corrientes («the», «live»), solo si no hay otra; lo escrito en otro alfabeto, en un solo fichero (N9.703)
   const c = DATOS.buscar; if (!c) return "";
-  let mejor = "", largo = 0, comun = "", largoComun = 0;
+  let mejor = "", largo = 0, comun = "", largoComun = 0, otro = "";
   for (const p of norm(q).split(/\s+/)) {
     const m = p.match(/[\p{L}\p{N}]+/u); if (!m) continue;
     const k = m[0].slice(0, c.letras), entera = m[0].length >= c.letras || m.index + m[0].length < p.length;      // «ma» puede seguir («margo»); «r» en «r.e.m.», no
-    if (!(entera || p === norm(q).trim()) || !/^[a-z0-9]+$/.test(k)) continue;
+    if (!/^[a-z0-9]+$/.test(k)) { otro = c.otro || ""; continue; }
+    if (!(entera || p === norm(q).trim())) continue;
     if (c.sin.includes(k)) { if (m[0].length > largoComun) { comun = k; largoComun = m[0].length; } } else if (m[0].length > largo) { mejor = k; largo = m[0].length; }
   }
-  return mejor || (corrientes ? comun : "");
+  return mejor || otro || (corrientes ? comun : "");
 }
 function cargarBuscar(q) {
   const k = claveBuscar(q);
@@ -501,7 +509,12 @@ const cargarBusqueda = () => { const q = estado.q; return Promise.all([cargarBus
 const urlGenero = (k, a) => `data/genero/${k}-${a}.json`; let GENERO_FALLA = false;
 // Los recuentos vienen hechos con todo lo que hay en los ficheros (`cuentas`, `anios`, `meses`: por ellos se sabe qué bajar); lo que se enseña es sin lo anunciado (mensaje 694).
 // Lo anunciado está entero en inicio.json; sin él, base.json trae `futuros`: { fecha: { clave de género o "": cuántos } }
+let ANUNCIADOS = { de: null };      // se cuenta una vez mientras no cambien los datos: cada toque lo pedía tres veces
 function anunciados() {
+  const de = [HOY, DATOS, DATOS.futuros, DATOS.futuros ? 0 : DATOS.discos.length]; if (!ANUNCIADOS.de?.every((x, i) => x === de[i])) ANUNCIADOS = { de, r: contarAnunciados() };
+  return ANUNCIADOS.r;
+}
+function contarAnunciados() {
   const r = {}, pon = (c, k, n) => { (r[c] ||= {})[k] = (r[c][k] || 0) + n; };
   const de = (f, cs) => { if (f > HOY) for (const [c, n] of cs) { pon(c, f.slice(0, 4), n); if (!c) pon("meses", f.slice(0, 7), n); } };
   if (DATOS.futuros) for (const [f, cs] of Object.entries(DATOS.futuros)) de(f, Object.entries(cs));
@@ -520,7 +533,10 @@ function clavesGenero() {          // de qué ficheros salen los discos de lo qu
   if (estado.subs.size && ($("#panel").hidden || soloSubs())) return [...estado.subs].map(s => "s-" + s);      // (el panel cuenta los demás subgéneros: necesita toda la familia)
   return estado.familia !== "todas" ? ["f-" + estado.familia] : [];
 }
-const generoListo = (k, a) => !DATOS.cuentas[k]?.[a] || !!tengo(urlGenero(k, a));
+// N9.633: lo primero, sus últimos meses (<clave>-reciente.json, unos 90 discos): { desde, discos }. Con mala conexión el año entero hacía esperar más de un segundo a las fotos
+const recienteDe = k => tengo(urlGenero(k, "reciente"))?.desde || "9999-12-31"; let RECIENTE_FALLA = false;
+const cargarReciente = k => pedirDatos(urlGenero(k, "reciente"), { alLlegar: x => { mezclarDiscos(x.discos, true); return { desde: x.desde }; } }).catch(() => { RECIENTE_FALLA = true; });      // sin él, el año
+const generoListo = (k, a) => !DATOS.cuentas[k]?.[a] || !!tengo(urlGenero(k, a)) || recienteDe(k) <= a + "-01-01";
 const anioListo = a => FALLOS.has(a) || anioTraido(a);
 function anioTraido(a) { if (anioCargado(a)) return true; if (porMeses() && (mesesTramo() || Object.keys(DATOS.meses)).every(m => m.slice(0, 4) !== a || mesListo(m))) return true; const ks = clavesGenero(); return ks.length > 0 && ks.every(k => generoListo(k, a)); }
 function cargarGenero(anios) {
@@ -562,7 +578,7 @@ function aniosNecesarios() {
   if ((INICIO_PENDIENTE || (RESTO_PENDIENTE && estado.desde < DATOS.desde_primera)) && soloGeneros() && estado.desde) return todos.filter(a => a >= estado.desde.slice(0, 4) && a <= (estado.hasta || "9999").slice(0, 4));      // N9.115: sin el índice de inicio entero, el género sale de sus ficheros
   if (estado.generos || estado.artista || estado.q || estado.sello || estado.milista) return todos;          // buscar: en todos los años
   if (estado.orden === "mejor") return todos.filter(a => a === String(estado.anio));
-  if ((estado.desde && estado.desde >= DATOS.desde_inicio) || (!estado.desde && (estado.orden === "calendario" || (enPortada() && VISTA !== "tabla")))) return [];      // (la portada baja sus semanas al llegar a ellas: traerSemanas)
+  if ((estado.desde && estado.desde >= DATOS.desde_inicio) || (!estado.desde && (estado.orden === "calendario" || (enPortada() && VISTA !== "tabla")))) return [];      // (la portada baja sus semanas al llegar a ellas: pedirSemanas)
   const desde = (estado.desde || "0000").slice(0, 4), hasta = (estado.hasta || "9999").slice(0, 4);
   return todos.filter(a => a >= desde && a <= hasta);
 }
@@ -588,6 +604,7 @@ function cargarResto(ya) {
 // ¿lo que se abre necesita el resto de la ventana de inicio? La portada y las listas que ya caen dentro de la primera parte, no (el resto llega después y en silencio)
 function pideResto() {
   if (estado.artista || estado.orden === "mejor") return false;
+  if (estado.orden === "calendario" && !estado.q) return !!estado.mesCal && estado.mesCal + "-01" < DATOS.desde_primera;      // lo anunciado va en la primera parte: Próximos esperaba 370 KB que no usa (N9.635)
   if (estado.desde && estado.desde >= DATOS.desde_primera) return false;
   return !!(estado.generos || estado.milista || estado.orden !== "fecha" || hayBusqueda());
 }
@@ -654,6 +671,7 @@ function coberturaDesde() {
   for (const y of todosLosAnios().reverse()) {
     const ini = y + "-01-01"; if (ini >= cov || (ini > HOY && !conFuturos())) continue;
     if (anioListo(y)) { cov = ini; continue; }
+    const ks = clavesGenero(), de = ks.map(recienteDe).sort().at(-1); if (de < cov) cov = de;
     if (porMeses()) for (let m = 12; m; m--) { const k = `${y}-${String(m).padStart(2, "0")}`; if (k + "-01" >= cov) continue; if (!mesListo(k)) break; cov = k + "-01"; }
     break;
   }
@@ -666,7 +684,6 @@ const coberturaMeses = () => {      // solo meses enteros
 // Con parte de los años por bajar, los discos que ya tienen su sitio definitivo: los publicados desde donde está todo. Los demás, al llegar lo que falta
 const aMedias = () => necesitaCompleto() && listaParcialValida(1);
 const aSalvo = orden => { if (!aMedias()) return orden; const cov = coberturaMeses(); return orden.filter(d => d.fecha >= cov && d.fecha <= HOY); };
-const semanasQueFaltan = ultima => Math.max(1, Math.round((Date.parse(ultima) - Date.parse(`${todosLosAnios()[0]}-01-01`)) / 6048e5));      // de la portada, hasta el primer año
 function listaParcialValida(tandas = estado.tandas) {
   if (COMPLETO || estado.q || estado.sello || estado.milista || estado.artista || estado.generos || estado.orden !== "fecha" || porDias() || (enPortada() && VISTA !== "tabla")) return false;
   if (VISTA === "tabla" && estado.tabla && !(estado.tabla.campo === "fecha" && estado.tabla.dir === "desc")) return false;      // por artista, sello…: hacen falta todos
@@ -715,13 +732,31 @@ function totalPerezoso() {      // el total de la lista si aún está a medias y
   return aniosNecesarios().reduce((s, a) => s + (n[a] || 0), 0);
 }
 const mesQueFalta = (cov = coberturaDesde()) => porMeses() && Object.keys(DATOS.meses).sort().reverse().find(k => k + "-01" < cov && k >= estado.desde.slice(0, 7) && !mesListo(k));      // el mes más reciente que falta por bajar
-// N9.685: la portada sigue hacia atrás, semana a semana, hasta el primer disco: un mes cada vez (unos 70 KB)
-const faltaPortada = () => !COMPLETO && (RESTO_PENDIENTE || (porMeses() ? !!mesQueFalta() : todosLosAnios().some(a => !anioListo(a))));
-const traerSemanas = () => { if (RESTO_PENDIENTE) return cargarResto(true); const m = mesQueFalta(); return m ? cargarMes(m) : cargarAnios(todosLosAnios()); };
+// Lo que falta por bajar para enseñar una semana de la portada (N9.702): data/semanas/AAAA.json lleva, de cada una, los 8-12 discos que se ven y cuántos hay (45 KB un año; scraper/web/semanas.py).
+// Hasta el 27-dic se bajaban sus meses enteros, unos 250 discos por semana, y al bajar deprisa no llegaban a tiempo
+const urlSemanas = a => `data/semanas/${a}.json`, SEM_TOP = new Map(); let SEMANAS_FALLA = false;
+function cargarSemanas(a) {
+  return pedirDatos(urlSemanas(a), { alLlegar: x => { for (const { k, n, d } of x.semanas) {
+    normalizar(d.filter(y => !POR_ID[y.id])); SEM_TOP.set(k, { n, ds: d.map(y => { if (!POR_ID[y.id]) { POR_ID[y.id] = y; RADAR_PEND.add(y); } return POR_ID[y.id]; }) }); } } }).catch(() => { SEMANAS_FALLA = true; });      // sin él, los meses enteros, como antes
+}
+function faltaDeSemana(k) {
+  const a = finSemana(k).slice(0, 4);
+  return SEM_TOP.has(k) ? [] : DATOS.semanas?.[a] && !SEMANAS_FALLA && !tengo(urlSemanas(a)) && k < DATOS.desde_primera ? [() => cargarSemanas(a)] : faltaDeSemanaEntera(k);
+}
+// y para tenerlos todos (al tocar «Ver N discos menos conocidos»): el resto de la ventana de inicio y sus meses (unos 70 KB cada uno); sin ellos, su año
+function faltaDeSemanaEntera(k) {
+  if (COMPLETO || k >= (RESTO_PENDIENTE ? DATOS.desde_primera : DATOS.desde_inicio)) return [];
+  const pide = [], fin = finSemana(k); if (RESTO_PENDIENTE && fin >= DATOS.desde_inicio) pide.push(() => cargarResto(true));
+  if (k >= DATOS.desde_inicio) return pide;
+  for (const m of new Set([k.slice(0, 7), fin.slice(0, 7)])) { if (m + "-01" >= DATOS.desde_inicio) continue; const a = m.slice(0, 4);
+    if (porMeses() ? !mesListo(m) : !!DATOS.anios?.[a] && !anioListo(a)) pide.push(() => porMeses() ? cargarMes(m) : cargarAnios([a])); }
+  return pide;
+}
 function pasoPerezosa(mas = 1) {          // lo siguiente que hace falta para una tanda más (null: nada): primero el resto del inicio y luego un año cada vez, del más reciente al más antiguo
   if (!necesitaCompleto() || listaParcialValida(estado.tandas + mas)) return null;
   if ((INICIO_PENDIENTE || RESTO_PENDIENTE) && !sobraInicio()) return cargarInicio();
   const m = mesQueFalta(); if (m) return cargarMes(m);
+  const [k] = clavesGenero(); if (k && !RECIENTE_FALLA && !tengo(urlGenero(k, "reciente")) && (!estado.hasta || estado.hasta >= HOY)) return cargarReciente(k);
   const faltan = aniosNecesarios().filter(a => !anioListo(a)).reverse(), hoy = HOY.slice(0, 4);
   const reciente = faltan.find(a => a <= hoy) || faltan[0];
   return cargarNecesario(sobraInicio() ? faltan.filter(a => a >= reciente) : [reciente]);      // sin el índice de inicio, con lo anunciado (~10 KB): si no, la lista no se podía pintar hasta tener también los años viejos
@@ -774,7 +809,7 @@ function actualizar() {
     const carga = Promise.all([sobraInicio() ? null : cargarInicio(), perezosaPosible() ? avanzarPerezosa(0) : cargarNecesario()]);
     if (listaParcialValida()) {      // N9.124: «Todas», un año…: lo primero que se ve ya está cargado (lo reciente); los años viejos llegan detrás y no mueven nada
       escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
-      if (!$("#panel").hidden) pintarPanel();
+      repasarPanel();
       completarParcial(carga);
       return;
     }
@@ -789,5 +824,5 @@ function actualizar() {
     return;
   }
   escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
-  if (!$("#panel").hidden) pintarPanel();
+  repasarPanel();
 }

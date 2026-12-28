@@ -174,7 +174,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     + Object.values(JSON.parse(fs.readFileSync(path.join(RAIZ, 'i18n/es.json'), 'utf8'))).join(' ')).match(/\p{Extended_Pictographic}/gu) || [];
   comprobar(emojisCodigo.length === 0, `sin emojis en ninguna pantalla de la web (${emojisCodigo.join(' ') || 'ninguno'})`, 'I4');
   const w1 = await p.evaluate(() => {
-    const secciones = [...document.querySelectorAll('#contenido section')];
+    const secciones = [...document.querySelectorAll('#contenido section:not(.hueco, .semana-falta)')], guardadas = [...document.querySelectorAll('#contenido section:is(.hueco, .semana-falta)')];      // las semanas de más abajo guardan su sitio con su título (N9.702)
     const tarjetas = [...document.querySelectorAll('.tarjeta')];
     const seguir = [...document.querySelectorAll('[data-seccion="a-seguir"] li')];
     // paleta: colores con saturación en la interfaz (sin portadas ni cuadros de nota) → tonos distintos
@@ -191,7 +191,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const fs = sel => parseFloat(getComputedStyle(document.querySelector(sel) || document.body).fontSize);
     return {
       verTodo: secciones.length > 0 && secciones.every(s => s.querySelector('h2 .ver-todo[href]')), nSecciones: secciones.length,
-      unH2: secciones.every(s => s.querySelectorAll(':scope > h2').length === 1),
+      unH2: secciones.every(s => s.querySelectorAll(':scope > h2').length === 1) && guardadas.every(s => /\d{4}$/.test(s.dataset.titulo)),
       separadas: secciones.every(s => parseFloat(getComputedStyle(s).marginTop) + parseFloat(getComputedStyle(s).marginBottom) >= 20),
       jerarquia: fs('.carril .t-titulo') > fs('.carril .t-artista') && fs('.carril .t-artista') >= fs('.carril .t-meta') && fs('#irInicio') > fs('.carril .t-titulo') && fs('.protagonista .t-titulo') > fs('#irInicio'),
       tonos: [...tonos],
@@ -275,12 +275,12 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // U6: carga ligera: la portada no pinta cientos de tarjetas de golpe, el índice no pesa de más y al bajar se carga más
   const ligera = await p.evaluate(() => ({ elementos: document.querySelectorAll('*').length,
     desglose: [...document.querySelectorAll('main > *, main section, #previa, body > *')].map(e => (e.dataset?.seccion || e.id || e.className || e.tagName) + ':' + e.querySelectorAll('*').length).filter(x => !/:[0-9]$/.test(x)).slice(0, 25).join(' '),
-    semanas: document.querySelectorAll('[data-seccion="recientes"] .semana').length }));
+    semanas: document.querySelectorAll('[data-seccion="recientes"] .semana:not(.hueco, .semana-falta)').length }));
   const pesoIndice = fs.statSync(path.join(RAIZ, 'data/discos.json')).size;
   const _idx = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/discos.json'), 'utf8'));
   const nDiscos = Math.max(1, (Array.isArray(_idx) ? _idx : (_idx.discos || [])).length);   // el límite es por disco: el catálogo crece
   await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(700);
-  const semanasTras = await p.evaluate(() => document.querySelectorAll('[data-seccion="recientes"] .semana').length);
+  const semanasTras = await p.evaluate(() => document.querySelectorAll('[data-seccion="recientes"] .semana:not(.hueco, .semana-falta)').length);
   await p.evaluate(() => window.scrollTo(0, 0));
   comprobar(ligera.elementos < 4000 && pesoIndice / nDiscos < 420 && semanasTras > ligera.semanas,
     `carga ligera: ${ligera.elementos} elementos al abrir, índice de ${(pesoIndice / 1e6).toFixed(2)} MB (${Math.round(pesoIndice / nDiscos)} B por disco, máx. 420), al bajar ${ligera.semanas} → ${semanasTras} semanas${ligera.elementos >= 4000 ? ' · ' + ligera.desglose : ''}`, 'U6');
@@ -752,7 +752,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     o.sort((a, b) => +b.textContent.match(/\((\d[\d.,]*)\)/)?.[1].replace(/\D/g, '') - +a.textContent.match(/\((\d[\d.,]*)\)/)?.[1].replace(/\D/g, ''));
     return o[0]?.value || ''; });
   if (paisElegido) {
-    await linea(p, '#fPais'); await p.selectOption('#fPais', paisElegido); await p.click('#cerrarFiltros'); await p.waitForTimeout(400);
+    await linea(p, '#fPais'); await p.selectOption('#fPais', paisElegido); await p.click('#cerrarFiltros'); await p.waitForFunction(() => document.querySelector('#activos [data-quitar="pais"]') && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true', null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(400);
     const e4 = await p.evaluate(async pa => { const x = await (await fetch('data/discos.json')).json(), por = {};
       for (const d of x.discos) por[d.id] = d.pais;
       const ids = [...document.querySelectorAll('#contenido .tarjeta')].map(t => t.dataset.id);
@@ -1315,23 +1315,19 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(r.tarjetas > 0 && r.cabecera.includes(String(r.total)), `la cabecera dice cuántos hay (${r.cabecera}) y salen tarjetas (${r.tarjetas} de ${r.total})`, 'X21');
   await ctx.close();
 }
-// X22: las portadas lentas de Cover Art Archive se sirven desde la propia web (img/caa/…) y cargan
+// X22 (y N9.503): las portadas salen de nuestras copias; de fuera, solo las que no se pueden copiar (Deezer, Bandcamp) o las que esperan su copia de esta noche
 {
   const ctx = await navegador.newContext({ viewport: { width: 412, height: 923 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce' });
-  const p = await ctx.newPage();
-  const externas = [];
-  p.on('request', r => { if (/coverartarchive\.org/.test(r.url())) externas.push(r.url()); });
+  const p = await ctx.newPage(), externas = [];
+  p.on('request', r => { if (/coverartarchive\.org|archive\.org/.test(r.url())) externas.push(r.url()); });
   await p.goto(BASE, { waitUntil: 'networkidle' });
   await p.waitForSelector('.tarjeta');
-  await p.evaluate(() => { estado.familia = 'todas'; estado.orden = 'fecha'; });
-  const r = await p.evaluate(async () => {
-    const propias = DATOS.discos.filter(d => (d.portada || '').startsWith('img/'));
-    const alCaa = DATOS.discos.filter(d => /coverartarchive/.test(d.portada || '') && !(d.deezer_id)).length;
-    const probar = await Promise.all(propias.slice(0, 5).map(d => new Promise(res => { const i = new Image(); i.onload = () => res(i.naturalWidth); i.onerror = () => res(0); i.src = d.portada; })));
-    return { propias: propias.length, alCaa, probar };
+  const r = await p.evaluate(() => {
+    const de = {}; for (const d of DATOS.discos) if (d.portada) { const o = deImagen(d.portada)?.origen || new URL(d.portada, location.href).hostname; de[o] = (de[o] || 0) + 1; }
+    return { de, todas: Object.values(de).reduce((a, b) => a + b, 0), raras: Object.keys(de).filter(o => !['propia', 'deezer', 'cover_art_archive', 'bandcamp'].includes(o)) };
   });
-  comprobar(r.propias === 0 ? r.alCaa >= 0 : r.probar.every(w => w >= 100), `portadas de Cover Art Archive copiadas a la web: ${r.propias} (las ${r.probar.length} probadas cargan: ${r.probar.join(', ')})`, 'X22');
-  comprobar(r.propias === 0 || externas.length < Math.max(20, 0.5 * (r.propias + r.alCaa)), `la portada no pide a coverartarchive.org lo que ya tiene copiado (${externas.length} peticiones externas)`, 'X22');
+  comprobar(r.raras.length === 0 && (r.de.propia || 0) > 0.6 * r.todas, `de dónde sale cada portada: ${JSON.stringify(r.de)}`, 'X22');
+  comprobar(externas.length <= 2 * (r.de.cover_art_archive || 0), `la portada no pide a coverartarchive.org lo que ya tiene copiado (${externas.length} peticiones externas)`, 'X22');
   await ctx.close();
 }
 // X23: un filtro de fechas (rango largo, «Este año», «Todas las fechas») termina en una lista plana con el número del botón «Ver N»
@@ -2831,7 +2827,7 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
   await p.waitForFunction(() => [...document.querySelectorAll('#contenido .tarjeta img')].some(i => i.naturalWidth), null, { timeout: 8000 }).catch(() => {});
   const f = await p.evaluate(async () => {
     const c = [...document.querySelectorAll('#contenido .tarjeta')].find(x => x.querySelector('img')?.naturalWidth); if (!c) return null;
-    abrirFicha(c.dataset.id); await new Promise(requestAnimationFrame);      // lo primero que se ve: si el detalle ya estaba preparado, la ficha se completa antes de pintarse
+    abrirFicha(c.dataset.id); while (!document.querySelector('#ficha').open) await new Promise(requestAnimationFrame);      // lo primero que se ve (N9.697: el disco espera un instante a sus datos y sale entero)
     const una = document.querySelector('#ficha .f-portada img'); const t0 = performance.now();
     while (performance.now() - t0 < 6000 && !(document.querySelector('#ficha .f-cuerpo:not([aria-busy])')?.childElementCount)) await new Promise(r => setTimeout(r, 30));
     return { sigue: !!una && una.isConnected && una === document.querySelector('#ficha .f-portada img'), fotos: document.querySelectorAll('#ficha .f-portada img').length };

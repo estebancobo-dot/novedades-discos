@@ -1,5 +1,5 @@
 // Cada pantalla con discos, en las cuatro formas de ver: cómo queda, no solo que esté. Cada proyecto (idioma y tamaño) lo repite entero.
-const { test, expect, CASOS, preparar, abrir, abreLinea } = require('./web.cjs');
+const { test, expect, CASOS, preparar, abrir, abreLinea, siguio } = require('./web.cjs');
 const VISTAS = ['rejilla', 'grande', 'lista', 'tabla'];
 
 for (const caso of Object.keys(CASOS)) test(`${caso}: se ve bien en las cuatro vistas`, async ({ page, datos, isMobile }, info) => {
@@ -184,7 +184,7 @@ for (const [nombre, ruta, vista] of [['la portada', './'], ['todas las fechas', 
     const r = await page.evaluate(async () => {
       const ids = () => { const l = [], ver = n => { for (const e of n.querySelectorAll('img, .vacia')) if (e.tagName === 'IMG' || !e.parentNode.querySelector('img')) l.push(e.closest('[data-id], tr')); for (const t of n.querySelectorAll('template')) ver(t.content); }; ver(document.querySelector('#contenido')); return l; };
       observadorMas?.disconnect(); await cargarResto(true); const original = portadaHTML, pasos = [];
-      for (let i = 0; i < 5 && (SIN_ESCRIBIR.length || document.querySelector('#mas')); i++) { if (!SIN_ESCRIBIR.length && !document.querySelector('#mas[data-resto]')) { pintarMas(); observadorMas?.disconnect(); } const antes = new Set(ids()); let escritas = 0; window.portadaHTML = (...a) => { escritas++; return original(...a); };
+      for (let i = 0; i < 5 && (SIN_ESCRIBIR.length || document.querySelector('#mas')); i++) { if (!SIN_ESCRIBIR.length) { pintarMas(); observadorMas?.disconnect(); } const antes = new Set(ids()); let escritas = 0; window.portadaHTML = (...a) => { escritas++; return original(...a); };
         if (SIN_ESCRIBIR.length) escribirHueco(0, false); else pintarMas(); observadorMas?.disconnect(); window.portadaHTML = original; const ahora = ids(), quedan = new Set(ahora); pasos.push({ escritas, nuevas: ahora.filter(e => !antes.has(e)).length, quitadas: [...antes].filter(e => !quedan.has(e)).length }); }
       const todos = [...document.querySelectorAll('#contenido [data-seccion="resultados"] .tarjeta, #contenido [data-seccion="orden"] .tarjeta, #contenido [data-seccion="dia"] .tarjeta, #contenido tbody button[data-id]')].map(e => e.dataset.id);
       return { pasos, repetidos: todos.length - new Set(todos).size }; });
@@ -212,4 +212,82 @@ test('con los datos llegando despacio, la vista cambia al tocarla y la lista se 
   await expect(page.locator('#contenido .tabla-discos tbody tr').first()).toBeVisible({ timeout: 1000 }); await expect(page.locator('#contenido .barra-lista')).not.toContainText(/\+.*\+/);
   suelta(); await expect.poll(() => page.locator('#contenido .tabla-discos tbody tr').count()).toBeGreaterThanOrEqual(100);
   await expect(page.locator('#contenido')).not.toHaveAttribute('aria-busy', 'true');
+});
+
+// Mensaje 710: cada trozo que se añadía hacía que el navegador volviera a mirar los estilos de TODOS los discos ya escritos (1.743 elementos en el trozo 40, creciendo), por unas reglas «título + lo que venga».
+// Se cuentan elementos y no milésimas: da lo mismo en cualquier máquina
+for (const estilo of ['revista', 'vinilo', 'escenario', 'fanzine']) test(`${estilo}: escribir más lista no obliga a repasar lo que ya está escrito`, async ({ page, browser, browserName }, info) => {
+  test.skip(browserName !== 'chromium' || info.project.name !== 'movil-es', 'la cuenta la da Chromium');
+  await page.addInitScript(e => localStorage.setItem('nd:estilo', JSON.stringify(e)), estilo);
+  await preparar(page); await page.goto('./?familia=country'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 40);
+  expect(await page.evaluate(() => document.documentElement.dataset.estilo || 'revista')).toBe(estilo);
+  const discos = await page.evaluate(() => { for (let i = 0; i < 25; i++) escribirHueco(0, false); return document.body.offsetHeight && document.querySelectorAll('#contenido .tarjeta').length; }); expect(discos).toBeGreaterThan(200);
+  await page.waitForLoadState('networkidle'); await browser.startTracing(page, { categories: ['devtools.timeline'] });
+  await page.evaluate(() => { document.body.offsetHeight; const h = document.querySelector('.hueco'), n = h.cloneNode(); h.replaceWith(n); document.body.offsetHeight; });
+  const n = Math.max(...JSON.parse((await browser.stopTracing()).toString()).traceEvents.filter(e => e.name === 'UpdateLayoutTree').map(e => e.args.elementCount || 0));
+  expect(n, `con ${discos} discos escritos`).toBeLessThan(400);
+});
+
+// Mensajes 710 y 713: la portada bajaba los meses en fila, del más nuevo al más viejo; de un salto al final se veía más de 4 s un círculo sobre el fondo. Ahora cada semana tiene su sitio y pide solo lo suyo
+test('portada: de un salto al final, a la mitad y al principio, en el dibujo siguiente ya hay semanas y solo se pide lo de ese sitio', async ({ page }) => {
+  const pedidos = []; page.on('request', r => { const m = /\/data\/((?:mes|anio|semanas)\/[\d-]+)\.json/.exec(r.url()); if (m) pedidos.push(m[1]); });
+  await preparar(page); await page.goto('./'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('[data-seccion="recientes"]') && !RESTO_PENDIENTE);
+  const alto = () => page.evaluate(() => document.documentElement.scrollHeight), alAbrir = await alto();
+  for (const [sitio, f] of [['final', 1], ['mitad', .5], ['cuarto', .25], ['principio', 0]]) {
+    pedidos.length = 0;
+    const r = await page.evaluate(async f => { const h = document.documentElement; scrollTo(0, f * (h.scrollHeight - innerHeight)); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const y = scrollY, a = innerHeight, enSitio = [.3, .5, .7].map(p => !!document.elementFromPoint(innerWidth / 3, a * p)?.closest('#contenido section, footer')).filter(Boolean).length > 1;      // (uno puede caer en el margen entre dos semanas)
+      const titulos = [...document.querySelectorAll('#contenido section h2, #contenido section[data-titulo]')].filter(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < a; }).length;
+      const vistas = () => [...document.querySelectorAll('.semana-falta, .semana.hueco')].filter(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < a; }).length;
+      const t0 = performance.now(); while (vistas() && performance.now() - t0 < 5000) await new Promise(r => requestAnimationFrame(r));
+      return { enSitio, titulos, faltan: vistas(), movida: Math.abs(scrollY - y) > 1 }; }, f);
+    expect(r, sitio).toEqual({ enSitio: true, titulos: expect.any(Number), faltan: 0, movida: false }); if (f && f < 1) expect(r.titulos, sitio).toBeGreaterThan(0);
+    if (f === 1) { await expect(page.locator('footer')).toBeVisible(); expect(pedidos).toEqual([await page.evaluate(() => 'semanas/' + Object.keys(DATOS.semanas).sort()[0])]); }
+    expect(pedidos.length, `${sitio}: ${pedidos}`).toBeLessThan(3); expect(pedidos.filter(x => !x.startsWith('semanas/')), 'ningún mes entero').toEqual([]);
+  }
+  expect(Math.abs(await alto() - alAbrir) / alAbrir).toBeLessThan(.05);
+});
+
+// El fichero de cada semana (scraper/web/semanas.py) elige los discos con las mismas reglas que la web: se comparan todas las semanas de todos los años con lo que saldría de los datos enteros
+test('portada: las semanas antiguas enseñan justo los discos que tocan, y al desplegar salen los demás', async ({ page }, info) => {
+  await preparar(page); await page.goto('./'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('[data-seccion="recientes"]') && !RESTO_PENDIENTE);
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); const boton = page.locator('.semana .menos-conocidos').last(); await expect(boton).toBeVisible(); await expect.poll(() => page.evaluate(() => SEM_FALTAN.length === 0 || SEM_TOP.size > 0)).toBe(true);
+  const dice = +(await boton.innerText()).replace(/\D/g, ''), seccion = page.locator('.semana', { has: page.locator('.menos-conocidos') }).last(), k = await seccion.getAttribute('data-semana'), rejilla = seccion.locator('.rejilla[data-de-semana]');
+  await boton.click(); await expect(boton).toHaveAttribute('aria-expanded', 'true'); await expect(rejilla).toBeVisible(); expect(await rejilla.locator('.tarjeta').count(), k).toBe(dice);
+  expect(await seccion.locator('[data-id]').evaluateAll(l => new Set(l.map(x => x.dataset.id)).size === l.length)).toBe(true); await boton.click(); await expect(rejilla).toBeHidden();
+  if (info.project.name !== 'movil-es') return;
+  const mal = await page.evaluate(async () => { await Promise.all(Object.keys(DATOS.semanas).map(cargarSemanas)); await cargarCompleto(); const mal = [];
+    for (const [k, { n, ds }] of SEM_TOP) { const todos = discosDeSemana(k), v = repartirFama(todos).vis.slice(0, MAX_CARRIL).map(d => d.id); if (n !== todos.length || v.join() !== ds.map(d => d.id).join()) mal.push([k, n, todos.length, v.join(), ds.map(d => d.id).join()]); }
+    return { mal: mal.slice(0, 3), n: SEM_TOP.size }; });
+  expect(mal.mal).toEqual([]); expect(mal.n).toBeGreaterThan(80);
+});
+
+// Con el sitio guardado en una semana que aún no ha llegado: al recargar se vuelve a ella y no a otra
+test('portada: al recargar abajo del todo se vuelve al mismo disco', async ({ page }) => {
+  await preparar(page); await page.goto('./'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('[data-seccion="recientes"]') && !RESTO_PENDIENTE);
+  const visto = () => page.evaluate(() => { const s = sitioActual(); return { id: s.id, top: s.top }; });
+  await page.evaluate(() => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * .6)); await expect.poll(async () => (await visto()).id).toBeTruthy(); await page.waitForLoadState('networkidle'); const antes = await visto();
+  await page.reload(); await expect.poll(async () => (await visto()).id, { timeout: 8000 }).toBe(antes.id); expect(Math.abs((await visto()).top - antes.top)).toBeLessThan(3);
+});
+
+// 27-dic, encontrado por la prueba que toca todo (N9.699): la página daba error y se quedaba la lista de antes
+test('«Lo mejor» del mes, con un país cuyos discos no tienen ninguna reseña: lo dice y deja quitar el filtro', async ({ page, request }) => {
+  const resp = await request.get('data/discos.json'); test.skip(!resp.ok(), 'la web publicada no lleva discos.json');
+  const { discos, actualizado } = await resp.json(), anio = actualizado.slice(0, 4), de = discos.filter(d => d.pais && d.fecha.startsWith(anio) && d.fecha <= actualizado.slice(0, 10)), con = new Set(de.filter(d => d.n_resenas || d.listas?.length).map(d => d.pais)), pais = de.find(d => !con.has(d.pais))?.pais; test.skip(!pais, 'todos los países tienen alguna reseña este año');
+  await preparar(page); await page.goto(`./?orden=mejor&anio=${anio}&periodo=mes&pais=${pais}`);
+  await expect(page.locator('#contenido [data-seccion="ranking"] .estado')).toBeVisible(); await expect(page.locator('#mesRanking option')).toHaveCount(1);
+  await page.locator('#activos [data-quitar="pais"]').click(); await expect(page.locator('#contenido .ranking-disco, #contenido .tabla-discos').first()).toBeVisible();
+});
+
+test('al cambiar de lista, lo que cae fuera de la pantalla se coloca después o al bajar, y nada cambia de sitio', async ({ page }, info) => {
+  test.skip(!/movil/.test(info.project.name), 'solo con una pantalla estrecha'); await preparar(page); await page.goto('./'); await siguio(page);
+  const r = await page.evaluate(async () => {
+    const cambia = f => document.querySelector(`#familias [data-f="${f}"]`).click(), hay = () => document.querySelectorAll('#contenido .tarjeta').length;
+    cambia('metal'); const alTocar = { sin: NUEVOS.length, discos: hay() }, alto = document.body.scrollHeight;
+    await new Promise(r => { const mira = () => NUEVOS.length ? setTimeout(mira, 20) : r(); mira(); });
+    const quieta = document.body.scrollHeight; cambia('country'); const otra = NUEVOS.length; scrollTo(0, 900); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const vacias = [...document.querySelectorAll('#contenido .trozo')].filter(x => { const q = x.getBoundingClientRect(); return q.top < innerHeight && q.bottom > 0 && x.matches('.nuevo'); }).length;
+    return { alTocar, movido: Math.abs(quieta - alto) / alto, otra, vacias };
+  });
+  expect(r.alTocar.sin).toBeGreaterThan(0); expect(r.alTocar.discos).toBeGreaterThan(20); expect(r.movido).toBeLessThan(.05); expect(r.otra).toBeGreaterThan(0); expect(r.vacias).toBe(0);
 });

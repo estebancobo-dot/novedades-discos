@@ -202,7 +202,7 @@ Cada disco trae una dirección de foto. Un repositorio por año guarda nuestra c
 - Toda dirección de un servicio de fotos sale de `data/imagenes.yaml` (Python y navegador): nuestras copias, Deezer, Cover Art Archive y Bandcamp.
 
 ### Los ficheros de la web (`scraper/web/`, unos 35 s)
-`python -m scraper.web` lee `data/*.json` y escribe: `inicio.json` (lo que se ve al abrir) e `inicio_resto.json`; `anio/`; `genero/`; `artistas/`;
+`python -m scraper.web` lee `data/*.json` y escribe: `inicio.json` (lo que se ve al abrir) e `inicio_resto.json`; `semanas/` (la portada); `anio/`; `genero/`; `artistas/`;
 `buscar/`; `d/` (un fichero por disco); `fichas/` (lo mismo por mes); `top/`, `mejores/`, `listas/`; páginas `d/` y `a/`; 40 RSS; calendarios; mapa del sitio.
 - Si falta artistas, popularidad o fama, se para (`exigir_entradas`). Si un fichero pasa de su tope, se para (`manifiesto.py:58`): el de 2025 va al 78 %.
 - Las carpetas se cambian de golpe al terminar; los ficheros sueltos, no.

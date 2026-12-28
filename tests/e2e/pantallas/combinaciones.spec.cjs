@@ -28,7 +28,7 @@ for (let tanda = 0; tanda < TANDAS; tanda++) test(`combinaciones de filtros al a
   const resp = await request.get('data/discos.json'); test.skip(!resp.ok(), 'la web publicada no lleva discos.json');
   test.setTimeout(150_000);      // el motor del iPhone tarda más en cada paso
   const { discos, medios } = await resp.json(), r = azar(SEMILLA * 1000 + tanda + 1); let vacias = 0;
-  await preparar(page); await page.goto('./'); const hoy = await page.evaluate(() => HOY);
+  await preparar(page); await page.goto('./'); const hoy = await (await page.waitForFunction(() => HOY)).jsonValue();      // sin esperar, en una máquina lenta salía vacía y la prueba contaba también lo que no ha salido (27-dic)
   for (let i = 0; i < POR_TANDA; i++) {
     const f = combinacion(r, discos, medios), url = './?' + new URLSearchParams(f), buenos = new Set(discos.filter(d => cumple(d, f, medios, hoy)).map(d => d.id)), hay = buenos.size; if (!hay) vacias++;
     // una de cada tres se abre de cero; las otras, sin recargar (como al ir atrás y adelante), con lo que la web ya tenía cargado

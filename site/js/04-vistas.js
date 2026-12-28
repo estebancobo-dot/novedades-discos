@@ -31,22 +31,27 @@ function rejillaFama(ds, minimo = MIN_VISIBLES, conHeroe = false, clase = "") {
   const { vis, resto } = repartirFama(ds, minimo);
   if (clase && vis.length > MAX_CARRIL) resto.unshift(...vis.splice(MAX_CARRIL));      // N9.633: una fila que se desliza no lleva 150 portadas; las demás, debajo o en «Ver todo»
   const lista = conHeroe ? `<div class="rejilla protagonista">${heroe(vis[0])}</div>${carril(vis.slice(1).map(d => tarjeta(d)), undefined, Math.max(EN_FILA, document.querySelectorAll(".previa .carril > .tarjeta").length))}` : clase ? carril(vis.map(d => tarjeta(d))) : `<div class="rejilla">${vis.map(d => tarjeta(d)).join("")}</div>`;
-  return lista + (resto.length
-    ? `<button class="mas menos-conocidos" aria-expanded="false">${t("inicio.menos_conocidos", { n: resto.length })}</button>
-       <div class="rejilla" hidden data-plegados="${esc(resto.map(d => d.id).join(" "))}"></div>` : "");
+  return lista + menosConocidos(resto.length, `data-plegados="${esc(resto.map(d => d.id).join(" "))}"`);
+}
+const menosConocidos = (n, cuales) => n ? `<button class="mas menos-conocidos" aria-expanded="false">${t("inicio.menos_conocidos", { n })}</button>
+       <div class="rejilla" hidden ${cuales}></div>` : "";
+// Los plegados se escriben al desplegarlos (N9.635): eran unas cien tarjetas por semana que nadie veía. Los de una semana antigua de la portada, además, se piden entonces
+async function desplegarMenos(boton) {
+  const r = boton.nextElementSibling, k = r.dataset.deSemana;
+  if (k && !r.children.length) {
+    if (boton.getAttribute("aria-busy") === "true") return;
+    const pide = faltaDeSemanaEntera(k); if (pide.length) { boton.setAttribute("aria-busy", "true"); await Promise.all(pide.map(f => f())); boton.removeAttribute("aria-busy"); }
+    const vistos = new Set(SEM_TOP.get(k).ds), l = discosDeSemana(k).filter(d => !vistos.has(d)); if (!l.length) return;      // sin conexión: el aviso ya lo dice y se puede volver a tocar
+    r.innerHTML = l.map(d => tarjeta(d)).join("");
+  }
+  if (r.dataset.plegados) { r.innerHTML = r.dataset.plegados.split(" ").map(i => tarjeta(POR_ID[i])).join(""); r.removeAttribute("data-plegados"); }
+  r.hidden = !r.hidden; boton.setAttribute("aria-expanded", String(!r.hidden));
 }
 
-// Las semanas anteriores se bajan antes de llegar a ellas, cuando se acaban las fotos que preparar (pedirFotos): si no, bajando deprisa sus portadas llegaban tarde. `toca`: ya se ha llegado y se escriben al venir
-function traerAntes(mas) {
-  const v = VISTAS.actual;
-  mas.traer ||= traerSemanas().then(() => { mas.traer = null; if (!mas.isConnected || v !== VISTAS.actual) return; if (mas.toca) { mas.toca = false; mas.onclick(); } else { FOTOS.espera = v.k; revisarFotos(); } });
-}
 function conectarMas() {
   const mas = $("#mas");
   mas?.classList.remove("espera");
-  if (mas) mas.onclick = () => { const v = VISTAS.actual;
-    if (!mas.hasAttribute("data-resto") || !faltaPortada() || v?.lista?.hay?.(estado.tandas + 1)) pintarMas();
-    else { mas.toca = true; traerAntes(mas); } };      // portada: las semanas anteriores (N9.102-4.9, N9.685)
+  if (mas) mas.onclick = pintarMas;
   reservar(); rellenar(); alVagar(medirTrozos);
   // carga continua: al acercarse el botón "Ver más", se pinta la tanda siguiente (el botón sigue para teclado)
   observadorMas?.disconnect();
@@ -143,7 +148,6 @@ function pintarCalendario(lista, main) {
   $("#calAnt").onclick = () => ver({ mesCal: meses[i - 1] });
   $("#calSig").onclick = () => ver({ mesCal: meses[i + 1] });
   main.querySelectorAll("[data-dia]").forEach(b => { b.onclick = () => ver({ diaCal: b.dataset.dia }); });
-  pintarMeses();
 }
 
 // Año de "Lo mejor" por defecto: el año en curso; en enero, mientras no llena su lista con discos ya salidos y con reseña (`corto`, scraper.web), el anterior (N9.579).
@@ -165,7 +169,7 @@ function puestoAnio(d) {
   if (d._detalle && DATOS.puesto_en_detalle) return 0;                // y si no viene, es que no está entre los primeros del año
   const anio = d.fecha.slice(0, 4), max = (DATOS.ranking_max || { anio: 100 }).anio;
   if (!(d.puntos > 0) || !anioCargado(anio)) return 0;
-  const orden = DATOS.discos.filter(x => x.fecha.startsWith(anio)).sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha));
+  const orden = DATOS.discos.filter(x => x.fecha.startsWith(anio)).sort((a, b) => b.puntos - a.puntos || desempate(a, b));
   const i = orden.findIndex(x => x.id === d.id);
   return i >= 0 && i < max ? i + 1 : 0;
 }
@@ -209,24 +213,24 @@ function ordenRanking(lista) {
   const max = DATOS.ranking_max || { anio: 100, mes: 50, semana: 20 };
   const cuentan = lista.filter(d => d.fecha <= HOY && (d.n_resenas || d.listas?.length));        // un lunes, o el día 1, lo nuevo aún no tiene reseñas: se abre el último mes o semana que sí
   const meses = [...new Set(cuentan.map(d => d.fecha.slice(0, 7)))].sort();
-  if (estado.periodo === "mes" && !meses.includes(estado.mesRanking))
-    estado.mesRanking = meses.includes(HOY.slice(0, 7)) ? HOY.slice(0, 7) : meses[meses.length - 1] || "";
+  if (estado.periodo === "mes" && meses.length && !meses.includes(estado.mesRanking)) estado.mesRanking = meses.includes(HOY.slice(0, 7)) ? HOY.slice(0, 7) : meses.at(-1);
+  const mes = estado.mesRanking.startsWith(estado.anio) ? estado.mesRanking : `${estado.anio}-01`;      // sin ningún disco (por el filtro, o porque no han llegado) se dice, pero ese mes no se queda elegido
   const semana = lunes(cuentan.map(d => d.fecha).sort().pop() || HOY);
   let ds = lista, titulo = t("mejores.titulo", { anio: String(estado.anio) });
   if (estado.periodo === "mes") {
-    ds = lista.filter(d => d.fecha.startsWith(estado.mesRanking));
-    titulo = t("mejores.titulo_mes", { mes: FMT.mesAnio.format(comoFecha(estado.mesRanking + "-01")) });
+    ds = lista.filter(d => d.fecha.startsWith(mes));
+    titulo = t("mejores.titulo_mes", { mes: FMT.mesAnio.format(comoFecha(mes + "-01")) });
   } else if (estado.periodo === "semana") {
     ds = lista.filter(d => d.fecha >= semana && d.fecha <= finSemana(semana));
     titulo = t("mejores.titulo_semana", { fecha: fechaLarga(semana) });
   }
   // en un periodo corto solo cuentan los discos con alguna reseña o lista (si no, el orden no dice nada)
   let orden = ds.filter(d => estado.periodo === "anio" || d.n_resenas || d.listas?.length)
-    .sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha));
+    .sort((a, b) => b.puntos - a.puntos || desempate(a, b));
   if (estado.unoPorArtista) {          // F6 (como RYM): solo el mejor disco de cada artista
     const vistos = new Set(); orden = orden.filter(d => { const k = norm(d.artista); if (vistos.has(k)) return false; vistos.add(k); return true; });
   }
-  return { orden: orden.slice(0, max[estado.periodo] || 50), titulo, meses };
+  return { orden: orden.slice(0, max[estado.periodo] || 50), titulo, meses: meses.length ? meses : [mes] };
 }
 function pintarRanking(lista, main) {
   let { orden, titulo, meses } = ordenRanking(lista);
@@ -253,7 +257,7 @@ function pintarRanking(lista, main) {
 function discosDeHoy(discos, hoy, max = 8) {
   const md = hoy.slice(5), anio = hoy.slice(0, 4);
   return discos.filter(d => d.fecha.slice(5) === md && d.fecha.slice(0, 4) < anio && d.fecha_exacta !== false)
-    .sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha)).slice(0, max);
+    .sort((a, b) => b.puntos - a.puntos || desempate(a, b)).slice(0, max);
 }
 function seccionTalDia() {
   const l = discosDeHoy(DATOS.discos, HOY);
@@ -308,7 +312,6 @@ const filasLista = ds => `<ul class="lista-fuera">${ds.map(([a, ti, , n]) => `<l
 const huecosDisco = n => `<div class="tarjeta" aria-hidden="true"><div class="t-img"><div class="portada"><div class="vacia"></div></div></div><div class="t-texto"><div class="t-titulo">&nbsp;</div><div class="t-artista">&nbsp;</div><div class="t-meta">&nbsp;</div></div></div>`.repeat(n);
 const enCuantas = n => `<div class="t-sello">${t("mejores.en_listas", { n })}</div>`;
 function pintarListas(main) {
-  pintarMeses();
   if (estado.lista) return pintarUnaLista(main);
   const anio = String(estado.anio), fam = estado.familia, hay = DATOS.mejores?.[anio]?.n_listas, ind = hay ? pedirLista(anio) : null;
   const cab = `<section class="semana" data-seccion="listas"><h2 class="barra-lista"><span>${t("listas.titulo", { anio })}</span></h2>${barraPeriodos()}`;
@@ -330,7 +333,7 @@ function pintarListas(main) {
 }
 const TAMANOS_MOSAICO = "(min-width: 900px) 120px, 60px";
 function discosDeLista(l, suma) {      // los que están en la web, en su orden, y los cuatro de su foto
-  const ds = [...new Set(l.d.map(d => POR_ID[d[2]]).filter(Boolean))]; if (!l.o && !suma) ds.sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha));      // sin puestos, los mejor valorados primero
+  const ds = [...new Set(l.d.map(d => POR_ID[d[2]]).filter(Boolean))]; if (!l.o && !suma) ds.sort((a, b) => b.puntos - a.puntos || desempate(a, b));      // sin puestos, los mejor valorados primero
   const con = ds.filter(d => d.portada); return { ds, caras: l.o || suma ? con : ordenFama(con) };
 }
 function pintarUnaLista(main) {

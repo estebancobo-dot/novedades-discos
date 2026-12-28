@@ -17,7 +17,16 @@ const PANTALLAS = {
   proximos: () => '?orden=calendario', esperados: () => '?orden=calendario&prox=esperados', explorar: () => '?generos=1', sellos: () => '?generos=sellos',
   sello: d => '?sello=' + e(d.sello), buscar: () => '?q=love', por_nota: () => '?orden=nota', por_artista: () => '?orden=artista', pais: d => '?pais=' + d.pais,
   medio: d => '?medio=' + e(d.medio), nota_minima: () => '?nmin=8', con_criticas: () => '?resenas=1',
+  mi_musica: () => '?milista=1', mi_musica_vacia: () => '?milista=1',
   un_anio: d => `?desde=${d.anio}-01-01&hasta=${d.anio}-12-31`, semana: d => `?desde=${d.semana}&hasta=${d.hoy}`, artista: d => '?artista=' + e(d.artista),
+};
+
+// Lo que ya tendría guardado en su móvil quien abre la pantalla: discos en los tres estados, artistas y sellos
+const GUARDADO = {
+  mi_musica: d => ({
+    milista: Object.fromEntries(d.suyos.map((x, i) => [x.id, { a: x.artista, t: x.titulo, f: x.fecha, guardado: d.hoy, e: { [['luego', 'fav', 'escuchado'][i % 3]]: 1 } }])),
+    siguiendo: Object.fromEntries(d.suyos.map(x => [x.artista.toLowerCase(), x.artista])), sellos: { [d.sello.toLowerCase()]: d.sello },
+  }),
 };
 
 async function leerDatos(base, elegir) {
@@ -29,6 +38,7 @@ async function leerDatos(base, elegir) {
     hoy, semana: new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10), anio: 2025, familia: uno(Object.keys(general.familias)),
     genero: uno(generos), generos: [uno(generos), uno(generos)], sello: masDe(inicio.discos, d => d.sello), pais: masDe(inicio.discos, d => d.pais),
     medio: general.medios?.[0]?.id || '', artista: uno(conFicha).artista,
+    suyos: conFicha.filter(d => /^[a-z ]+$/i.test(d.artista)).slice(0, 9),
   };
 }
 
@@ -154,6 +164,7 @@ class Recorrido {
     await p.waitForFunction(LISTA_LISTA, null, { timeout: 20000 });
     if (o.visita === 'segunda') {
       await this.espera(2500);
+      await this.apuntarCodigo?.();
       await p.goto(direccion, { waitUntil: 'commit' });
       await p.waitForFunction(LISTA_LISTA, null, { timeout: 20000 });
     }
@@ -172,6 +183,8 @@ class Recorrido {
       if (o.ritmo === 'pausado') await this.mira();
       await this.abrir('artista', 'artista', `document.querySelector('.artista-cab') && !document.querySelector('#ficha[open]')`, () => this.dedo ? boton.tap() : boton.click());
       await this.bajarYSubir('artista', config.topes.tapa_pagina_px);
+      // desde un disco de su propia página, su nombre devuelve a ella: ya se ha vuelto
+      if (await p.evaluate(s => __sitio().donde === s, sitio.donde)) return;
       await p.goBack();
       await this.espera(700);
       if (!await p.evaluate(fichaLista)) this.falla('artista: «atrás» no vuelve al disco', 'otra cosa', disco.id);
@@ -182,13 +195,15 @@ class Recorrido {
   async correr({ cobertura = null } = {}) {
     try {
       await this.preparar();
-      if (cobertura) await this.pagina.coverage.startJSCoverage({ resetOnNavigation: false });
+      this.apuntarCodigo = await cobertura?.seguir(this.pagina);
       await this.hacer(await leerDatos(this.base, this.elegir));
     } catch (x) { this.falla('el recorrido no termina', x.message.split('\n')[0].slice(0, 200), 0); }
-    if (cobertura) cobertura.sumar(await this.pagina.coverage.stopJSCoverage().catch(() => []));
+    const sinDatos = await this.pagina?.evaluate(() => typeof FALLOS === 'undefined' ? [] : [...FALLOS]).catch(() => []) || [];
+    if (sinDatos.length) this.falla(`la web da por fallidos estos datos: ${sinDatos.join(', ')}`, sinDatos.length, 0);
+    await this.apuntarCodigo?.();
     await this.contexto?.close();
     return { fallos: this.fallos, medidas: this.medidas };
   }
 }
 
-module.exports = { Recorrido, PANTALLAS };
+module.exports = { GUARDADO, Recorrido, PANTALLAS, LISTA_LISTA, leerDatos };

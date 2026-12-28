@@ -7,8 +7,7 @@
 function eventosContenido() {
   $("#contenido").addEventListener("click", e => {
     const mc = e.target.closest(".menos-conocidos");
-    if (mc) { const r = mc.nextElementSibling; if (r.dataset.plegados) { r.innerHTML = r.dataset.plegados.split(" ").map(i => tarjeta(POR_ID[i])).join(""); r.removeAttribute("data-plegados"); }      // N9.635: se escriben al desplegarlos; antes, unas cien tarjetas por semana que nadie veía
-      r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
+    if (mc) { desplegarMenos(mc); return; }
     const f = e.target.closest("button[data-semana]"); if (f) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: f.dataset.hasta, }); mostrar(); return; }
     if (e.target.closest("[data-compartir-sello]")) { compartir(estado.sello, estado.sello, location.href); return; }
     const sg = e.target.closest("[data-sub-pagina]"); if (sg) { nuevoPaso(); Object.assign(estado, IR.sub(sg.dataset.subPagina)); mostrar(); return; }
@@ -68,9 +67,9 @@ function eventosPanel() {
   const abrir = () => { if (!panel.hidden) return; abrirCapa(() => cerrar(true)); panel.hidden = false; document.documentElement.classList.add("con-panel");
     detras().forEach(n => n.inert = true);
     $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel();
-    if (estado.orden === "mejor" && !anioCargado(String(estado.anio))) cargarAnios([String(estado.anio)]).then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.482: el ranking solo trae sus 100
+    if (estado.orden === "mejor" && !anioCargado(String(estado.anio))) cargarAnios([String(estado.anio)]).then(repasarPanel);      // N9.482: el ranking solo trae sus 100
     // lo que falte lo pide pintarPanel()      // N9.488: la lista puede estar a medias (se baja según se avanza)
-    if (INICIO_PENDIENTE || RESTO_PENDIENTE) cargarInicio().then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.95: las cuentas del panel necesitan el inicio
+    if (INICIO_PENDIENTE || RESTO_PENDIENTE) cargarInicio().then(repasarPanel);      // N9.95: las cuentas del panel necesitan el inicio
     $("#cerrarFiltros").focus({ preventScroll: true });
   };
   const cerrar = deAtras => { const abierto = !panel.hidden; if (abierto && deAtras !== true) dejarCapa(); panel.hidden = true; document.documentElement.classList.remove("con-panel");
@@ -129,7 +128,7 @@ function eventosFiltros() {
   $("#conResenas").onchange = e => { estado.conResenas = e.target.checked; mostrar(); };
   $("#misArtistas").onchange = e => { estado.misArtistas = e.target.checked; mostrar(); };
   // N9.685: al abrir «País» o «Reseñado por» desde la portada se bajan los demás años (al elegir uno harían falta igual) y salen todas las opciones con su número
-  for (const x of document.querySelectorAll("#panel [data-linea=pais], #panel [data-linea=medio]")) x.addEventListener("toggle", () => { if (x.open && !COMPLETO && enPortada()) cargarCompleto().then(() => { if (!$("#panel").hidden) pintarPanel(); }); });
+  for (const x of document.querySelectorAll("#panel [data-linea=pais], #panel [data-linea=medio]")) x.addEventListener("toggle", () => { if (x.open && !COMPLETO && enPortada()) cargarCompleto().then(repasarPanel); });
   $("#fPais").onchange = e => { estado.pais = e.target.value; mostrar(); };
   $("#fMedio").onchange = e => { estado.medio = e.target.value; mostrar(); };
   // U2: quitar un filtro activo desde su etiqueta
@@ -229,22 +228,20 @@ function eventosAjustes() {
   $("#leyenda").addEventListener("click", e => { if (e.target === $("#leyenda")) $("#leyenda").close(); });
   // N9.473: tema claro, oscuro o el del móvil; `ponerTema` está en index.html porque corre antes de pintar
   $("#tema").value = local.get("tema", "auto"); $("#tema").onchange = e => { local.set("tema", e.target.value); ponerTema(e.target.value); };
-  // N9.630: el estilo. La letra se baja antes de cambiar: con `font-display: optional`, si no está lista al pintar no entra hasta la siguiente visita
+  // N9.630: el estilo cambia en el mismo toque; su letra, si aún se está bajando, entra al llegar (`data-sin-letra`: con `font-display: optional`, si se usa antes de tenerla no entra hasta la siguiente visita)
   const hoja = $("#aspecto"), estilos = [...hoja.querySelectorAll("[data-poner-estilo]")];
   const marcarEstilo = () => estilos.forEach(b => { const si = b.dataset.ponerEstilo === document.documentElement.dataset.estilo; b.setAttribute("aria-checked", si); b.tabIndex = si ? 0 : -1; });
-  const elegirEstilo = async b => {
-    const e = b.dataset.ponerEstilo; local.set("estilo", e); b.focus();
-    try { await Promise.race([document.fonts.load(`700 20px ${getComputedStyle(b).getPropertyValue("--titulos").split(",")[0]}`), new Promise(r => setTimeout(r, 1500))]); } catch (x) { /* sin letra propia: la del aparato */ }
-    if (local.get("estilo", "") === e) { ponerEstilo(e); marcarEstilo(); }
-  };
+  const LETRAS = Object.fromEntries(estilos.map(b => [b.dataset.ponerEstilo, `700 20px ${getComputedStyle(b).getPropertyValue("--titulos").split(",")[0]}`])), llegadas = new Set(), raiz = document.documentElement;
+  const conLetra = (el, e) => { el.toggleAttribute("data-sin-letra", !llegadas.has(e)); if (!llegadas.has(e)) document.fonts.load(LETRAS[e]).catch(() => {}).then(() => { llegadas.add(e); if (el !== raiz || raiz.dataset.estilo === e) el.removeAttribute("data-sin-letra"); }); };
+  const elegirEstilo = b => { const e = b.dataset.ponerEstilo; local.set("estilo", e); b.focus(); if (e !== raiz.dataset.estilo) { conLetra(raiz, e); ponerEstilo(e); marcarEstilo(); } };
   hoja.querySelector(".estilos").onclick = e => { const b = e.target.closest("[data-poner-estilo]"); if (b) elegirEstilo(b); };
   hoja.querySelector(".estilos").onkeydown = e => {      // un grupo de opciones: se cambia con las flechas
     const paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!paso) return;
     e.preventDefault(); elegirEstilo(estilos[(estilos.indexOf(document.activeElement) + paso + estilos.length) % estilos.length]);
   };
   marcarEstilo();
-  $("#abrirAspecto").onclick = async () => {      // cada muestra, con su letra de verdad: se bajan al abrir la hoja (unos 130 KB), no antes
-    await Promise.race([Promise.all(estilos.map(b => document.fonts.load(`700 20px ${getComputedStyle(b).getPropertyValue("--titulos").split(",")[0]}`))).catch(() => {}), new Promise(r => setTimeout(r, 400))]);
+  $("#abrirAspecto").onclick = () => {      // cada muestra, con su letra de verdad: se bajan al abrir la hoja (unos 130 KB), no antes
+    for (const b of estilos) conLetra(b, b.dataset.ponerEstilo);
     pintarSuscribir(); hoja.showModal(); abrirCapa(() => hoja.close());
   };
   hoja.addEventListener("close", dejarCapa);
@@ -253,9 +250,10 @@ function eventosAjustes() {
   $("#buscarVersion").onclick = async () => { if (await hayVersionNueva()) ponerVersionNueva(); else toast(t("version.al_dia")); };
   // idioma: se guarda la elección; con el panel o una ficha abiertos, se repintan en el idioma nuevo
   $("#idioma").onchange = async e => {
-    const l = e.target.value; local.set("idioma", l);
-    if (estado.lang) estado.lang = l;
-    await cargarIdioma(l); aplicarTextos(); actualizar();
+    const l = e.target.value;
+    try { await cargarIdioma(l); } catch (x) { e.target.value = LANG; toast(t("aviso.fallo")); return; }
+    local.set("idioma", l); if (estado.lang) estado.lang = l;
+    aplicarTextos(); actualizar();
     if ($("#ficha").open && FICHA_ABIERTA) abrirFicha(FICHA_ABIERTA);
   };
 }

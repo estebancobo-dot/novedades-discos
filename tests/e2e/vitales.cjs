@@ -60,6 +60,15 @@ const PRIORIDAD = () => { const q = s => [...document.querySelectorAll(s)];
   const t0 = Date.now(); await p.click('.tarjeta'); await p.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 60000 }); const ms_abrir = Date.now() - t0;
   await p.waitForTimeout(1200);
   R.ficha = Object.assign(await vit(), { abrir_ms: ms_abrir }); await axe('ficha');
+  // Abrir un disco se mide tres veces, cada una con la web recién abierta, y cuenta la de en medio: con una sola, el mismo código daba de 128 a 208 ms según la máquina (28-dic)
+  const veces = [R.ficha.inp_ms];
+  for (let i = 0; i < 2; i++) {
+    const otro = await navegador.newContext({ viewport: { width: 412, height: 900 }, isMobile: true, hasTouch: true }); await otro.route(u => !/^http:\/\/localhost/.test(u.href) && !/^(data|blob):/.test(u.href), r => r.abort());
+    const q = await otro.newPage(); await (await otro.newCDPSession(q)).send('Emulation.setCPUThrottlingRate', { rate: 4 }); await q.addInitScript(OBS); await q.goto(URLB, { waitUntil: 'commit' });
+    await q.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 120000 }); await q.waitForTimeout(1500);
+    await q.click('.tarjeta'); await q.waitForSelector('#ficha[open] .f-cuerpo', { timeout: 60000 }); await q.waitForTimeout(1200); veces.push(await q.evaluate(() => Math.round(__v.inp))); await otro.close();
+  }
+  R.ficha.inp_veces = [...veces]; R.ficha.inp_ms = veces.sort((a, b) => a - b)[1];
   // artista (desde la ficha, y si no hay enlace, directo)
   const art = await p.evaluate(() => (document.querySelector('#ficha [data-artista]') || {}).dataset?.artista || (document.querySelector('.tarjeta .t-artista') || {}).textContent || 'Deerhoof');
   await p.goto(URLB + '?artista=' + encodeURIComponent(art), { waitUntil: 'commit' }); await p.waitForSelector('.artista-cab, .pagina-artista, [class*="artista"]', { timeout: 60000 }).catch(() => {}); await p.waitForTimeout(2000);

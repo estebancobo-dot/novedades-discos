@@ -318,8 +318,12 @@ def test_pruebas_web_corre_en_jobs_paralelos_y_publicar_rama_reutiliza_su_result
     reutiliza el resultado del navegador solo si lo unido tiene el mismo contenido que ya probó Pruebas."""
     web = _wf("pruebas.yml")["jobs"]["web"]
     assert set(web["strategy"]["matrix"]["parte"]) == {"A", "B", "C", "fluidez", "fluidez-2", "pantallas", "pantallas-2", "pantallas-3", "iphone", "iphone-2",
-                                                        "recorrer-1", "recorrer-2", "recorrer-3"}
+                                                        "recorrer-1", "recorrer-2", "recorrer-3", "inventario-1", "inventario-2", "inventario-3", "inventario-4", "averias-1", "averias-2", "averias-3"}
     assert '--parte "${PARTE#recorrer-}/3"' in next(p["run"] for p in web["steps"] if "recorrer.cjs" in str(p.get("run"))), "N9.699: entre las tres máquinas, todos los recorridos"
+    assert '--parte "${PARTE#inventario-}/4"' in next(p["run"] for p in web["steps"] if "inventario.cjs" in str(p.get("run"))), "mensaje 702: entre las cuatro, todas las pantallas"
+    assert '--parte "${PARTE#averias-}/3"' in next(p["run"] for p in web["steps"] if "cortes.cjs" in str(p.get("run"))), "mensaje 702: entre las tres, todas las pantallas"
+    juntar = next(p["run"] for p in _wf("pruebas.yml")["jobs"]["cobertura"]["steps"] if "juntar.cjs" in str(p.get("run")))
+    assert "/tmp/cobertura 7 " in juntar, "mensaje 701: se suman las siete máquinas; si falta una, en rojo"
     trozos = [sorted(re.findall(r"'(\d/\d)'", p["run"])) for p in web["steps"] if "--shard" in str(p.get("run"))]
     assert trozos == [["1/3", "2/3", "3/3"], ["1/2", "2/2"]], "todos los trozos, uno en cada máquina: si falta uno, sus pantallas no las prueba nadie"
     assert web["strategy"]["fail-fast"] is False

@@ -77,7 +77,8 @@ function INSTRUMENTO() {
     console.log(k.padEnd(17), r.error || `fotos al abrir ${String(r.abrir).padStart(4)} ms · sin pintar al bajar: ${r.pct.map((x, i) => `${x} % a ${VELOCIDADES[i]} px/s`).join(' · ')}`); if (mal(r)) { fallos.push(k); (r.tarde || []).forEach(x => console.log('    tarde:', x)); } }
   if (!SOLO.length || SOLO.includes('larga')) for (const [vista, ancho] of [['rejilla', 412], ['tabla', 412], ['rejilla', 1280], ['tabla', 1280]]) {
     const una = async () => { try { return await larga(vista, ancho); } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) }; } }, mal = r => r.error || r.fps < tope('lista_larga_fps_min') || r.volver > tope('lista_larga_volver_ms_max') || r.salto > 4;
-    let r = await una(); if (mal(r)) r = await una(); const k = `1.500 discos, ${vista} a ${ancho} px`;
+    // hasta tres veces: aquí dos tercios del tiempo son dibujar sin tarjeta gráfica, y la máquina que toca cada noche va un cuarto más deprisa o más despacio (28 y 38 con la misma web; 27-dic). El mínimo no cambia
+    let r = await una(); for (let i = 0; i < 2 && mal(r); i++) r = await una(); const k = `1.500 discos, ${vista} a ${ancho} px`;
     console.log(k, r.error || `${r.fps} fotogramas/s al bajar · volver a la lista ${r.volver} ms · se mueve ${r.salto} px`); if (mal(r)) fallos.push(k);
   }
   // N9.637 (mensaje 546): bajar 20 s seguidos con el dedo por una familia entera, contando TODAS las portadas, también las que están en Deezer. Los tramos cortos de arriba no lo veían: a partir de los 8 s faltaban 4–7 de cada 10

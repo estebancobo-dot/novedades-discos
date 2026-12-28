@@ -63,64 +63,34 @@ function restaurarVista(k) {
   main.className = v.clases; main.replaceChildren(...v.nodos);      // (las clases, las de cuando se pintó: al guardarla ya son las de la pantalla siguiente, y volvía con la maquetación del artista)
   estado.tandas = v.tandas; olvidarHuecos(); FILA = null;
   const { nodos, aviso, ...actual } = v; VISTAS.actual = actual;
-  anunciar(v.aviso); pintarMeses(); conectarMas(); seguirPerezosa(); ponerMandos();
+  anunciar(v.aviso); conectarMas(); seguirPerezosa(); ponerMandos();
   for (const n of main.querySelectorAll(".saltos")) if (n.marcar) PESTANAS.add(n);
   return true;
 }
-// N9.494: «Ver más» (y la carga continua al bajar) solo AÑADE. Antes se borraba y rehacía la pantalla entera en cada tanda: las portadas parpadeaban y la página saltaba.
-// Lo que ya está (misma tarjeta, misma fila) no se toca; solo se añade lo nuevo y se corrigen los recuentos de las cabeceras.
-let AMPLIANDO = false;
-const claveNodo = c => c.nodeType === 1 ? c.dataset.id || c.dataset.seccion || c.id || c.tagName : "#";
-function ampliar(viejo, nuevo) {
-  if (viejo.matches?.("[data-id], .menos-conocidos, .menos-conocidos + .rejilla")) return;        // una tarjeta que ya está, o los «menos conocidos» que quizá se han desplegado
-  const cola = new Map();
-  for (const c of [...viejo.childNodes]) { if (c.nodeType !== 1 && !c.textContent.trim()) continue; const k = claveNodo(c); if (!cola.has(k)) cola.set(k, []); cola.get(k).push(c); }
-  let antes = null;
-  for (const c of [...nuevo.childNodes]) {
-    if (c.nodeType !== 1 && !c.textContent.trim()) continue;
-    const w = cola.get(claveNodo(c))?.shift();
-    if (!w) { if (antes) antes.after(c); else viejo.prepend(c); antes = c; continue; }
-    if (c.nodeType === 1) ampliar(w, c); else if (w.data !== c.data) w.data = c.data;
-    antes = w;
-  }
-  for (const l of cola.values()) for (const c of l) c.remove();
-}
 function ponerHTML(main, html) {
   html = CABECERA + html; CABECERA = ""; const saltos = () => estado.sello && saltosSello(main);
-  if (AMPLIANDO && main.childNodes.length) { const tpl = document.createElement("template"); tpl.innerHTML = html; ampliar(main, tpl.content); return; }
   if (!guardarVista(main)) guardarImagenes(main);
-  main.replaceChildren(plantilla(html)); saltos();
+  main.replaceChildren(plantilla(html)); saltos(); soloLoQueSeVe(main);
 }
-// N9.635: al bajar, una lista solo AÑADE su trozo siguiente. Antes se volvía a escribir la pantalla entera en cada tanda para quedarse con lo nuevo: con la portada a medias
-// eran 10 parones de unos 300 ms en una sola bajada, y cada uno más largo que el anterior. Cada vista llama a `crecer` con su lista ya ordenada, cómo se escribe un trozo (`html`) y dónde va (`anadir`).
-// Si entre tanto han llegado datos (un mes, un año) se ordena otra vez: si lo que ya se ve queda igual, se sigue por donde iba; si no, `null` y se compara la pantalla entera (`ampliar`).
-const deTanda = (l, n, cuantos) => l.slice((n - 1) * cuantos, n * cuantos);      // lo que añade la tanda n (la primera es la 1)
-function crecer(porTanda, orden, ordenar, html, anadir) {
-  let mirados = DATOS.discos.length, vale = true;
-  // Si han llegado más discos, la lista se rehace (salvo que cambie algo de lo ya escrito: entonces hay que pintarla entera). También para la reserva de fotos: con la lista vieja se
-  // quedaba sin nada que pedir hasta que se escribía otro trozo, y al bajar deprisa faltaban fotos (N9.668)
-  const alDia = escritos => {
-    if (mirados !== DATOS.discos.length) { const otra = ordenar(losQuePasan()); mirados = DATOS.discos.length; vale = !orden.slice(0, escritos).some((x, i) => x !== otra[i]); if (vale) orden = otra; }
-    return vale;
-  };
-  VISTAS.lista = n => {
-    const ya = (n - 1) * porTanda; if (!alDia(ya)) return null;
-    const quedan = orden.length > n * porTanda; anadir(deTanda(orden, n, porTanda), { ultimo: orden[ya - 1], quedan }); return quedan;
-  };
-  VISTAS.lista.hay = n => !alDia((n - 1) * porTanda) || orden.length > (n - 1) * porTanda;
-  VISTAS.lista.fotos = n => alDia(estado.tandas * porTanda) && (n - 1) * porTanda < orden.length ? fotosDe(html(deTanda(orden, n, porTanda))) : null;      // las fotos de la tanda n, sin escribirla
+// N9.633: con mala conexión, al abrir solo se bajan las fotos que se ven (styles.css, `.abriendo`); las demás, cuando ya están o en cuanto se baja. El navegador pedía a la vez
+// tres pantallas y las de la primera tardaban un segundo más
+function soloLoQueSeVe(main) {
+  if (!document.documentElement.classList.contains("abriendo")) return;
+  for (const i of main.getElementsByTagName("img")) { const r = i.parentNode.getBoundingClientRect(); if (r.top >= innerHeight) return; if (r.left < innerWidth) i.loading = "eager"; }
 }
 // N9.635: una lista larga va en trozos de filas enteras. En cuanto un trozo se ha colocado una vez se apunta su alto y el navegador deja de colocarlo y pintarlo mientras está lejos
 // (content-visibility, styles.css; sigue en la página: «buscar en la página» lo encuentra). Con 3.000 discos recorridos bajaba a 14 fotogramas por segundo y volver a la pestaña tardaba 1,6 s.
 const ANCHA = matchMedia("(min-width: 900px)"), ESTRECHA = matchMedia("(max-width: 559px)");
 function enTrozos(ds, grande = false, una = d => tarjeta(d)) {      // 12 y 60 dan filas enteras con cualquier número de columnas; el disco grande ocupa dos sitios o, si va a todo el ancho, su propio trozo
   const max = ANCHA.matches ? 60 : 12, solo = grande && VISTA === "rejilla" && (ESTRECHA.matches || document.documentElement.dataset.estilo === "escenario");
-  let h = ""; for (let i = 0, n = solo ? 1 : grande && VISTA === "rejilla" ? max - 1 : max; i < ds.length; i += n, n = max) { const de = ESCRITOS, l = ds.slice(i, i + n); h += trozo(l, () => `<div class="rejilla trozo" data-de="${de}">${l.map(una).join("")}</div>`); }
+  let h = ""; for (let i = 0, n = solo ? 1 : grande && VISTA === "rejilla" ? max - 1 : max; i < ds.length; i += n, n = max) { const de = ESCRITOS, l = ds.slice(i, i + n); h += trozo(l, () => `<div class="rejilla trozo${de > 1 && de < DISCOS_POR_TANDA && ESTRECHA.matches ? " nuevo" : ""}" data-de="${de}">${l.map(una).join("")}</div>`); }
   return h;
 }
 // Mensaje 678: una lista mide desde el principio lo que ocupan TODOS sus discos. Antes solo contaban los ya escritos: se llegaba a un final falso, con el pie de la página, y salían más.
 // Los primeros se escriben; los demás dejan un hueco con su alto, que se escribe al acercarse. La diferencia entre el alto calculado y el de verdad la absorbe el hueco vecino: nada se mueve
-const HUECOS = new Map(), SIN_ESCRIBIR = $("#contenido").getElementsByClassName("hueco"), LEJANOS = $("#contenido").getElementsByClassName("lejos"); let N_HUECO = 0, ESCRITOS = 0, RELLENO = 0, FILA = null;
+const HUECOS = new Map(), SIN_ESCRIBIR = $("#contenido").getElementsByClassName("hueco"), LEJANOS = $("#contenido").getElementsByClassName("lejos"),
+  NUEVOS = $("#contenido").getElementsByClassName("nuevo");      // al cambiar de lista, lo que cae fuera de la pantalla se coloca con el móvil libre (medirTrozos) o al bajar: colocarlo todo era la mitad de lo que tardaba un filtro
+let N_HUECO = 0, ESCRITOS = 0, RELLENO = 0, FILA = null;
 function trozo(ds, html, tag = "div", n = ds.length) {      // `n`: los que se ven (en un día, los menos conocidos van plegados)
   const de = ESCRITOS; ESCRITOS += ds.length; if (de < discosPorTanda()) return html();
   HUECOS.set(++N_HUECO, { ds, html, n }); return `<${tag} class="hueco" data-hueco="${N_HUECO}"></${tag}>`;
@@ -133,10 +103,11 @@ function olvidarHuecos() {      // los de pantallas que ya no existen
 }
 // Cuánto mide cada fila, según las que ya están escritas: de ahí sale el alto de cada hueco y el de lo que aún no se ha bajado (`#mas`)
 function reservar() {
-  const main = $("#contenido"), mas = $("#mas"), semanas = [...main.querySelectorAll('[data-seccion="recientes"] > .semana')]; if (!SIN_ESCRIBIR.length && !mas) return;
-  if (mas?.dataset.semanas) { if (semanas.length) mas.style.setProperty("--falta", `${Math.round(mas.dataset.semanas * (semanas.at(-1).getBoundingClientRect().bottom - semanas[0].getBoundingClientRect().top) / semanas.length)}px`); return; }
+  const main = $("#contenido"), mas = $("#mas"); if (!SIN_ESCRIBIR.length && !mas && !SEM_FALTAN.length) return;
+  const semanas = [...main.querySelectorAll('[data-seccion="recientes"] > .semana')], escritas = semanas.filter(x => !x.matches(".hueco, .semana-falta"));
+  if (semanas.length) { const alto = FILA?.semana || escritas.reduce((s, x) => s + x.getBoundingClientRect().height, 0) / escritas.length; if (alto) { FILA = { semana: alto }; for (const x of semanas) if (x.matches(".hueco, .semana-falta") && !x.style.height) x.style.height = `${Math.round(alto)}px`; } return; }
   if (!FILA) {      // se mide una vez por pantalla: si cambiara al llegar datos, la página cambiaría de alto con el dedo puesto
-    const todas = [...main.querySelectorAll(".trozo, .dia > .rejilla:not([hidden]), .ranking-lista")], l = todas.filter(x => !x.previousElementSibling?.matches(".con-grande")).slice(0, 8);
+    const todas = [...main.querySelectorAll(".trozo, .dia > .rejilla:not([hidden]), .ranking-lista")], l = todas.filter(x => !x.matches(".nuevo") && !x.previousElementSibling?.matches(".con-grande")).slice(0, 8);
     let alto = 0, filas = 0, aire = 0, col = 1;
     for (const x of l.length ? l : todas) {
       const c = getComputedStyle(x), n = [...x.children].filter(h => !h.matches(".hueco")); if (!n.length) continue;
@@ -146,30 +117,85 @@ function reservar() {
     if (!alto) return; FILA = { alto: alto / filas, aire, col };
   }
   const mide = n => Math.max(0, Math.ceil(n / FILA.col) * FILA.alto - FILA.aire);
+  for (const x of NUEVOS) x.style.containIntrinsicHeight ||= `${mide(x.childElementCount)}px`;
   for (const x of SIN_ESCRIBIR) if (!x.style.height) x.style.height = `${mide(deHueco(x)?.n || 0)}px`;
   if (mas) mas.style.setProperty("--falta", `${Math.round(mide(+mas.dataset.faltan || 0) + FILA.aire)}px`);      // con la separación de la última fila escrita; el botón no añade la suya (la tabla encogía 20 px al llegar lo último)
 }
 const primerHueco = (y, l = SIN_ESCRIBIR) => { let a = 0, b = l.length; while (a < b) { const m = (a + b) >> 1; if (l[m].getBoundingClientRect().bottom > y) b = m; else a = m + 1; } return a; };
+// El hueco que absorbe la diferencia de alto: el de al lado o, en la portada, la semana que aún no ha llegado
+function vecinoDe(els, i, arriba) {      // `i`: el primero de `els` en SIN_ESCRIBIR. Si por su lado ya no queda ninguno (el final de la portada), el del otro: sin él la página encogía
+  const de = arriba => {
+    let v = SIN_ESCRIBIR[arriba ? i - 1 : i + els.length]; const el = arriba ? els[0] : els.at(-1); if (v || !el.dataset.semana) return v;
+    for (v = el; (v = arriba ? v.previousElementSibling : v.nextElementSibling);) if (v.matches(".semana-falta")) return v;
+  };
+  return de(arriba) || de(!arriba);
+}
+const primerHuecoDe = el => { const y = el.getBoundingClientRect().bottom; let i = primerHueco(y - .5); while (SIN_ESCRIBIR[i] && SIN_ESCRIBIR[i] !== el) i++; return i; };
+function nodosDeHueco(el) { const h = deHueco(el), nuevo = h && plantilla(h.html()); HUECOS.delete(+el.dataset.hueco); return nuevo ? [...nuevo.children] : []; }
 function escribirHueco(i, arriba) {
-  const el = SIN_ESCRIBIR[i], h = deHueco(el), vecino = SIN_ESCRIBIR[arriba ? i - 1 : i + 1], antes = el.getBoundingClientRect().height; HUECOS.delete(+el.dataset.hueco);
-  const nuevo = h && plantilla(h.html()), n = nuevo ? [...nuevo.children] : []; el.replaceWith(...n);
+  const el = SIN_ESCRIBIR[i], vecino = vecinoDe([el], i, arriba), antes = el.getBoundingClientRect().height, n = nodosDeHueco(el); el.replaceWith(...n);
   const dif = n.length ? n.at(-1).getBoundingClientRect().bottom - n[0].getBoundingClientRect().top - antes : -antes;
   if (vecino && Math.abs(dif) > .5) vecino.style.height = `${Math.max(0, parseFloat(vecino.style.height) - dif)}px`;
 }
+// Varios huecos seguidos de una vez: se miden todos, se escriben todos y se mide el resultado una sola vez. De uno en uno, el navegador recalculaba la página cinco veces por trozo y bajando
+// deprisa cada imagen de la pantalla tardaba 67 ms en vez de 17: no llegaba y se veía el fondo (mensaje 710)
+function escribirHuecos(els, arriba) {
+  if (els.length === 1) return escribirHueco(primerHuecoDe(els[0]), arriba);
+  const i = primerHuecoDe(els[0]), vecino = vecinoDe(els, i, arriba), antes = els.at(-1).getBoundingClientRect().bottom - els[0].getBoundingClientRect().top, puestos = [];
+  for (const el of els) { const n = nodosDeHueco(el); el.replaceWith(...n); puestos.push(...n); }
+  const dif = puestos.length ? puestos.at(-1).getBoundingClientRect().bottom - puestos[0].getBoundingClientRect().top - antes : -antes;
+  if (vecino && Math.abs(dif) > .5) vecino.style.height = `${Math.max(0, parseFloat(vecino.style.height) - dif)}px`;
+}
 function rellenar() {      // lo que se ve, ya; lo que viene, con el móvil libre y empezando por lo más cercano
-  const alto = innerHeight;
-  for (;;) { const i = primerHueco(-alto / 2), el = SIN_ESCRIBIR[i]; if (!el || el.getBoundingClientRect().top > alto * 1.5) break; escribirHueco(i, el.getBoundingClientRect().bottom < alto / 2); }
-  for (let i = primerHueco(-alto, LEJANOS), el; (el = LEJANOS[i]) && el.getBoundingClientRect().top < alto * 2;) el.classList.remove("lejos");      // de un salto, el aviso de `LEJOS` llega un fotograma tarde: en blanco
+  const alto = innerHeight, deprisa = FOTOS.ritmo > DEPRISA, abajo = alto * (deprisa ? 4 : 1.5), quitar = [];
+  if (SEM_FALTAN.length) pedirSemanas(alto);
+  if (scrollY) colocarNuevos();
+  for (let i = primerHueco(-alto, LEJANOS), el; (el = LEJANOS[i]) && el.getBoundingClientRect().top < alto * 2; i++) quitar.push(el);      // de un salto, el aviso de `LEJOS` llega un fotograma tarde: en blanco
+  for (let vuelta = 0; vuelta < 5; vuelta++) {      // (si lo escrito mide menos que su hueco, entra otro)
+    const l = []; for (let i = primerHueco(-alto / 2), el; (el = SIN_ESCRIBIR[i]) && el.getBoundingClientRect().top < abajo; i++) l.push(el);
+    if (!l.length) break;
+    const encima = l.filter(el => el.getBoundingClientRect().bottom < alto / 2), debajo = l.slice(encima.length);
+    if (debajo.length) escribirHuecos(debajo, false); if (encima.length) escribirHuecos(encima, true);
+  }
+  for (const el of quitar) el.classList.remove("lejos");
   if (SIN_ESCRIBIR.length) RELLENO ||= alVagar(seguirRellenando);
 }
 function seguirRellenando(plazo) {
-  RELLENO = 0; let hecho = 0;
+  RELLENO = 0; let hecho = 0; if (FOTOS.ritmo > DEPRISA) return mirarFrenada();      // en marcha, solo lo que se va a ver (`rellenar`); al frenar se sigue
   do {
-    const i = primerHueco(0), abajo = SIN_ESCRIBIR[i], encima = SIN_ESCRIBIR[i - 1];
-    if (abajo && abajo.getBoundingClientRect().top < innerHeight + MARGEN_LISTA) escribirHueco(i, false); else if (encima && encima.getBoundingClientRect().bottom > -MARGEN_LISTA) escribirHueco(i - 1, true); else { if (hecho) alVagar(medirTrozos); return; }
+    const i = primerHueco(0), abajo = SIN_ESCRIBIR[i], encima = SIN_ESCRIBIR[i - 1], hasta = (abajo || encima)?.dataset.semana ? innerHeight * 2 : MARGEN_LISTA;      // una semana de la portada son 50 elementos y se escribe en nada: basta con dos pantallas
+    if (abajo && abajo.getBoundingClientRect().top < innerHeight + hasta) escribirHueco(i, false); else if (encima && encima.getBoundingClientRect().bottom > -hasta) escribirHueco(i - 1, true); else { if (hecho) alVagar(medirTrozos); return; }
     hecho++;
   } while (plazo?.timeRemaining?.() > 8);
   RELLENO = alVagar(seguirRellenando); alVagar(medirTrozos);
+}
+// La portada tiene desde el principio el sitio y el título de TODAS sus semanas; cada una pide solo lo suyo al acercarse. Antes se bajaban en fila, de un mes en un mes, y al llegar
+// al final se veía más de 4 s un círculo sobre el fondo (mensajes 710 y 713; N9.702)
+const SEM_FALTAN = $("#contenido").getElementsByClassName("semana-falta"), SEM_EN_CAMINO = new Set(), SEMANAS = { mirados: 0, de: new Map() };
+function discosDeSemana(k) {      // solo se miran los discos que han llegado desde la última vez
+  const l = DATOS.discos; if (SEMANAS.mirados > l.length) Object.assign(SEMANAS, { mirados: 0, de: new Map() });
+  for (; SEMANAS.mirados < l.length; SEMANAS.mirados++) { const d = l[SEMANAS.mirados]; if (esFuturo(d)) continue; const s = lunes(d.fecha); if (!SEMANAS.de.has(s)) SEMANAS.de.set(s, []); SEMANAS.de.get(s).push(d); }
+  return ordenFama([...(SEMANAS.de.get(k) || [])]);
+}
+const huecoDeSemana = k => { HUECOS.set(++N_HUECO, { ds: SEM_TOP.get(k)?.ds || discosDeSemana(k), html: () => semanaHTML(k), n: 0, semana: k }); return N_HUECO; };
+// Al ir bajando, los discos de una semana se piden a tres márgenes y sus fotos a dos y medio (dos tercios de segundo a 9000 px/s): pedir los datos ya cerca era pedir las fotos cuando ya se veían (24-41 % sin pintar a 9000 px/s). Con tope
+// por distancia: contar «las 12 siguientes» acababa bajando la web entera
+function pedirSemanas(alto) {
+  const m = FOTOS.movida && !redLenta() ? MARGEN_LISTA : 0, antes = m * 3 || alto, cerca = []; let urge = false;
+  for (let i = primerHueco(-antes, SEM_FALTAN), el; el = SEM_FALTAN[i]; i++) { const r = el.getBoundingClientRect(); if (r.top >= alto + antes) break; cerca.push([el, r.top > alto ? r.top - alto : -r.bottom]); }      // a cuánto de lo que se ve; negativo: se ve
+  for (const [el, lejos] of cerca.sort((a, b) => a[1] - b[1])) {
+    const pide = lejos < (m * 2.5 || alto) ? ponerSemana(el) : faltaDeSemana(el.dataset.semana); if (!pide.length) continue;
+    if (lejos <= 0) urge = true; if (lejos <= 0 || !urge && (lejos < m || !SEM_EN_CAMINO.size)) traerSemana(el.dataset.semana, pide);      // lo que se ve, lo primero y sin compartir la conexión; lo lejano, de una en una
+  }
+}
+function ponerSemana(el) {      // con sus discos ya bajados deja de faltar; si no, devuelve lo que hay que pedir
+  const k = el.dataset.semana, pide = faltaDeSemana(k); if (pide.length) return pide;
+  if (!anioTraido(k.slice(0, 4)) && FALLOS.has(k.slice(0, 4)) && !SEM_TOP.has(k) && !discosDeSemana(k).length) return pide;      // no se pudo bajar: se queda su sitio y el aviso ofrece reintentar
+  el.dataset.hueco = huecoDeSemana(k); el.classList.replace("semana-falta", "hueco"); return pide;
+}
+function traerSemana(k, pide) {
+  if (SEM_EN_CAMINO.has(k)) return; SEM_EN_CAMINO.add(k);
+  Promise.all(pide.map(f => f())).then(() => { SEM_EN_CAMINO.delete(k); if (!SEM_FALTAN.length) return; if (NAV.sitio) ponerSitio(); else rellenar(); revisarFotos(); });
 }
 function rellenarTodo() { while (SIN_ESCRIBIR.length) escribirHueco(0, false); }      // para las pruebas que cuentan todos los discos
 function escribirDisco(id) { const i = [...SIN_ESCRIBIR].findIndex(x => deHueco(x)?.ds.some(d => d.id === id)); if (i >= 0) escribirHueco(i, true); }
@@ -186,8 +212,10 @@ function listaLarga(orden, ordenar, anadir) {
   };
 }
 const botonMas = (puestos, total) => aMedias() ? `<button class="mas" id="mas" data-faltan="${Math.max(0, (total ?? 0) - puestos)}">${t("comun.ver_mas")}</button>` : "";
+function colocarNuevos() { while (NUEVOS.length) { NUEVOS[0].style.containIntrinsicHeight = ""; NUEVOS[0].classList.remove("nuevo"); } }
 function medirTrozos() {
-  const l = [...document.querySelectorAll("#contenido .trozo:not(.medido)")];
+  if (FOTOS.ritmo > DEPRISA) return mirarFrenada();
+  colocarNuevos(); const l = [...document.querySelectorAll("#contenido .trozo:not(.medido)")];
   l.map(x => [x, x.getBoundingClientRect().height]).forEach(([x, alto]) => { if (alto) { x.style.containIntrinsicHeight = `auto ${alto}px`; x.classList.add("medido"); LEJOS.observe(x); } });
 }
 // Mensaje 667: el navegador vuelve a dibujar un trozo cuando ya casi se ve y, bajando o subiendo deprisa, la pantalla se quedaba en blanco. Se decide aquí, con mucho más margen
@@ -196,16 +224,14 @@ let ANCHO_TROZOS = innerWidth;
 addEventListener("resize", () => {      // girar el móvil cambia el alto de todos, también en las pantallas guardadas
   if (innerWidth === ANCHO_TROZOS) return; ANCHO_TROZOS = innerWidth;
   for (const n of [$("#contenido"), ...[...VISTAS.guardadas.values()].flatMap(v => v.nodos)]) n.querySelectorAll?.(".trozo.medido").forEach(x => { LEJOS.unobserve(x); x.classList.remove("medido", "lejos"); x.style.containIntrinsicHeight = ""; });
-  for (const x of SIN_ESCRIBIR) x.style.height = ""; FILA = null; reservar(); rellenar();
+  for (const x of [...SIN_ESCRIBIR, ...SEM_FALTAN]) x.style.height = ""; FILA = null; reservar(); rellenar();
   alVagar(medirTrozos);
 });
 for (const m of [ANCHA, ESTRECHA]) m.addEventListener("change", () => { if (DATOS && $("#contenido .trozo")) pintar(); });      // otras columnas: otros trozos
 function pintarMas() {
-  if ($("#mas[data-resto]")) estado.tandas++;
-  const a = VISTAS.actual, quedan = a?.lista && a.ver === VISTAS.ver ? a.lista(estado.tandas) : null;
-  if (quedan !== null) { a.tandas = estado.tandas; const m = $("#mas[data-semanas]"); if (m) m.dataset.semanas = Math.max(1, m.dataset.semanas - 1); if (quedan || ($("#mas[data-resto]") && faltaPortada())) conectarMas(); else { observadorMas?.disconnect(); $("#mas")?.remove(); reservar(); rellenar(); alVagar(medirTrozos); } return; }
-  if (!$("#mas[data-resto]")) { NAV.sitio = sitioActual(); pintar(); return; }
-  AMPLIANDO = true; try { pintar(); } finally { AMPLIANDO = false; }
+  const a = VISTAS.actual, quedan = a?.lista && a.ver === VISTAS.ver ? a.lista() : null;
+  if (quedan === null) { NAV.sitio = sitioActual(); pintar(); return; }
+  a.tandas = estado.tandas; if (quedan) conectarMas(); else { observadorMas?.disconnect(); $("#mas")?.remove(); reservar(); rellenar(); alVagar(medirTrozos); }
 }
 // lo que se añade al final de una pantalla (el resto de la portada, tras las primeras tarjetas) reutiliza igual las imágenes
 function anadirHTML(main, html) { main.append(plantilla(html)); }
@@ -222,7 +248,7 @@ function anadirHTML(main, html) { main.append(plantilla(html)); }
     if (main.getAttribute("aria-busy") !== "true") { quitar(); return; }
     if (espera || caja || estado.artista) return;
     espera = setTimeout(() => {
-      espera = 0; if (main.getAttribute("aria-busy") !== "true" || estado.artista) return;
+      espera = 0; if (main.getAttribute("aria-busy") !== "true" || "amedias" in main.dataset || estado.artista) return;      // `amedias`: lo que se ve ya es lo nuevo y solo se completa; no se tapa
       const r = main.getBoundingClientRect(), gris = "background:var(--linea);border-radius:";
       caja = document.createElement("div"); caja.id = "esqueletoLista"; caja.setAttribute("aria-hidden", "true");
       caja.style.cssText = `position:absolute;z-index:1;box-sizing:border-box;left:${r.left + scrollX}px;top:${r.top + scrollY}px;width:${r.width}px;height:${Math.min(r.height, innerHeight * 1.5)}px;overflow:hidden;background:var(--fondo)`;
@@ -243,7 +269,7 @@ const FOTOS_A_LA_VEZ = 24, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto an
 // a la vez, a los 8 segundos faltaba la mitad (N9.637, mensaje 546: Country, todos los años)
 const RESERVA = { primero: 12, quieto: 90, bajando: 360, lenta: 12 };
 let ABIERTA = false, LISTO_LO_VISTO = false;      // LISTO_LO_VISTO: hasta que se ha preparado lo que se ve (07b-destinos.js), de la lista solo las fotos que vienen justo detrás
-const FOTOS = { espera: "", ritmo: 0, previas: [], grandes: [], pausa: 0, listas: new Map(), enCurso: new Set(), porWeb: {}, cola: [], de: "", tanda: 0, tic: 0, movida: false };
+const FOTOS = { ritmo: 0, previas: [], grandes: [], pausa: 0, listas: new Map(), enCurso: new Set(), porWeb: {}, cola: [], tic: 0, movida: false };
 const alVagar = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
 const revisarFotos = () => { FOTOS.tic ||= alVagar(() => { FOTOS.tic = 0; pedirFotos(); }); };
 const webDe = src => /^https?:\/\/([^/]+)/.exec(src || "")?.[1] || location.host;
@@ -276,15 +302,13 @@ function dejarPaso(clave) {
     im.removeAttribute("srcset"); im.src = ""; im.acabar();
   }
 }
-// Las fotos que se verán primero en la pantalla que viene, bajadas antes de cambiar: así no se ve un hueco entre la foto de antes y la nueva (mensaje 597). Como mucho 0,3 s
-function fotosAntes(pares) {
-  const l = pares.filter(([d]) => d?.portada).map(([d, tamanos]) => { const [f] = fotosDe(portadaHTML(d, false, tamanos)); prepararFoto(f); return FOTOS.listas.get(claveFoto(f))?.decode().catch(() => {}); });
-  return l.length ? Promise.race([Promise.all(l), new Promise(r => setTimeout(r, 300))]) : null;
-}
-const fotosDe = html => { const x = document.createElement("template"); x.innerHTML = html; return [...x.content.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset") || "", sizes: i.sizes })); };
+// Las fotos que se verán primero en la pantalla que viene se piden antes de pintarla. No se las espera: la pantalla cambia ya (mensaje 714)
+const fotosAntes = pares => { for (const [d, tamanos] of pares) if (d?.portada) prepararFoto(fotosDe(portadaHTML(d, false, tamanos))[0]); };
+const fotosDe = (html, enTira = 1e3) => { const x = document.createElement("template"); x.innerHTML = html; for (const e of x.content.querySelectorAll(`.carril > :nth-child(n + ${enTira + 1})`)) e.remove(); return [...x.content.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset") || "", sizes: i.sizes })); };
 function pedirFotos() {
   if (document.hidden || typeof DATOS === "undefined" || !DATOS || !ABIERTA || performance.now() < FOTOS.pausa) return;      // mientras la página se abre, solo las fotos que se ven: las demás alargaban la carga (mensaje 668)
-  const ficha = $("#ficha"), caja = ficha?.open ? ficha : $("#contenido"), imgs = caja.getElementsByTagName("img"), lenta = redLenta();
+  const ficha = $("#ficha"), caja = ficha?.open ? ficha : $("#contenido"), imgs = caja.getElementsByTagName("img"), lenta = redLenta(), raiz = document.documentElement.classList;
+  if (raiz.contains("abriendo")) { if (!imgs.length || [...imgs].some(i => i.loading === "eager" && !i.complete)) return; raiz.remove("abriendo"); }      // las que se ven, primero (soloLoQueSeVe)
   let a = 0, b = imgs.length;      // la primera que se ve (van en orden de arriba abajo)
   while (a < b) { const m = (a + b) >> 1; if (imgs[m].getBoundingClientRect().bottom > 0) b = m; else a = m + 1; }
   if (!FOTOS.movida) for (let i = a; i < imgs.length; i++) { const r = imgs[i].getBoundingClientRect(); if (r.top > innerHeight) break; if (!imgs[i].complete && r.left < innerWidth && r.right > 0) return; }      // al abrir no se compite con lo que se ve
@@ -297,28 +321,31 @@ function pedirFotos() {
   for (let i = a; i < imgs.length && faltan > 0; i++) { if (lleno()) return; pedir(imgs[i]); faltan -= hueco(imgs[i]) || .25; }
   if (FOTOS.previas.length) FOTOS.previas = lasQueEsperan(FOTOS.previas);      // después de las que vienen justo detrás, las primeras de donde se puede ir (07b-destinos.js)
   if (!ficha?.open) for (let i = primerHueco(0); i < SIN_ESCRIBIR.length && faltan > 0; i++) {      // los trozos que aún no están escritos
-    const h = deHueco(SIN_ESCRIBIR[i]); if (!h) continue; h.fotos ||= fotosDe(h.html());
-    if (h.fotos.length) h.fotos = lasQueEsperan(h.fotos); if (lleno()) return; faltan -= h.ds.length * (VISTA === "tabla" ? .25 : 1);
+    const h = deHueco(SIN_ESCRIBIR[i]); if (!h) continue; if (!h.fotos) { h.fotos = fotosDe(h.html()); if (h.semana) h.n = h.fotos.length; }
+    if (h.fotos.length) h.fotos = lasQueEsperan(h.fotos); if (lleno()) return; faltan -= h.n * (VISTA === "tabla" ? .25 : 1);
   }
-  const mas = $("#mas:not([data-resto])"); if (!ficha?.open && faltan > 0 && mas?.onclick && (FOTOS.movida || listaParcialValida(estado.tandas + 1))) mas.onclick();      // se acaba lo bajado: el año siguiente, antes de llegar
-  const v = VISTAS.actual;
-  if (FOTOS.espera && (FOTOS.espera !== v?.k || (FOTOS.tanda - estado.tandas) * innerHeight / 2 < MARGEN_LISTA)) FOTOS.espera = "";      // los datos del mes siguiente se traen antes; sus fotos, solo al acercarse a él
-  if (!ficha?.open && faltan > 0 && !FOTOS.espera && v?.lista?.fotos) {      // las tandas que aún no están escritas, de una en una: cada una se mira una sola vez
-    const de = [v.k, DATOS.discos.length].join("|"); if (FOTOS.de !== de) Object.assign(FOTOS, { de, cola: [], tanda: 0 });
-    FOTOS.tanda = Math.max(FOTOS.tanda, estado.tandas + 1);
-    for (;;) {
-      FOTOS.cola = lasQueEsperan(FOTOS.cola); if (lleno()) return;
-      const l = (FOTOS.tanda - estado.tandas - 1) * discosPorTanda() < faltan ? v.lista.fotos(FOTOS.tanda) : null; if (!l) break;
-      FOTOS.tanda++; FOTOS.cola.push(...l);
-    }
-    const m = $("#mas[data-resto]"); if (m && FOTOS.movida && !lenta && faltaPortada() && (FOTOS.tanda - estado.tandas) * innerHeight / 2 < Math.max(MARGEN_LISTA, FOTOS.ritmo * 1500)) traerAntes(m);      // lo preparado se acaba en segundo y medio a este paso (una semana ocupa media pantalla)
-  }
+  const mas = $("#mas"); if (!ficha?.open && faltan > 0 && mas?.onclick && (FOTOS.movida || listaParcialValida(estado.tandas + 1))) mas.onclick();      // se acaba lo bajado: el año siguiente, antes de llegar
+  if (!ficha?.open && FOTOS.cola.length) FOTOS.cola = lasQueEsperan(FOTOS.cola);      // las que se cortaron al tocar algo (dejarPaso)
   if (lenta || esperan) return;
   for (let i = a - 1; i >= 0; i--) { if (lleno()) return; pedir(imgs[i]); }
 }
+// Mensaje 710: mientras se va deprisa solo se escribe lo que se va a ver (`rellenar`); medir trozos y adelantar trabajo, al frenar. Con todo a la vez el navegador no llegaba a dibujar y se
+// veía el fondo (en fanzine, todo amarillo)
+const DEPRISA = 4;      // px por milisegundo: unas cinco pantallas por segundo
+let FRENADA = 0;
+// frenar es que entre dos dibujos de la pantalla se haya movido poco, también si el dedo la para en seco (ahí no llega ningún aviso más)
+function mirarFrenada() {
+  if (FRENADA) return;
+  let y = scrollY, t0 = performance.now(); const mirar = t => {
+    const v = Math.abs(scrollY - y) / Math.max(1, t - t0); y = scrollY; t0 = t;
+    if (v > DEPRISA) { FRENADA = requestAnimationFrame(mirar); return; }
+    FRENADA = 0; FOTOS.ritmo = v; rellenar(); revisarFotos(); alVagar(medirTrozos);
+  };
+  FRENADA = requestAnimationFrame(mirar);
+}
 let PASO = [0, 0];      // para saber a qué paso se baja (px por ms)
-addEventListener("scroll", () => { FOTOS.movida = true; const t = performance.now(), dt = t - PASO[0]; if (dt > 30) { FOTOS.ritmo = dt < 500 ? Math.abs(scrollY - PASO[1]) / dt : 0; PASO = [t, scrollY]; } rellenar(); revisarFotos(); }, { passive: true, capture: true });
-document.addEventListener("visibilitychange", revisarFotos); { const ya = () => { ABIERTA = true; revisarFotos(); }; addEventListener("load", ya); setTimeout(ya, 2500); }      // con tope: una sola foto lenta de otra web retenía el «load» más de 9 s
+addEventListener("scroll", () => { FOTOS.movida = true; document.documentElement.classList.remove("abriendo"); const t = performance.now(), dt = t - PASO[0]; if (dt > 30) { FOTOS.ritmo = dt < 500 ? Math.abs(scrollY - PASO[1]) / dt : 0; PASO = [t, scrollY]; } rellenar(); if (FOTOS.ritmo > DEPRISA) mirarFrenada(); revisarFotos(); }, { passive: true, capture: true });
+document.addEventListener("visibilitychange", revisarFotos); { const ya = () => { ABIERTA = true; revisarFotos(); }; addEventListener("load", ya); setTimeout(() => { document.documentElement.classList.remove("abriendo"); ya(); }, 2500); }      // con tope: una sola foto lenta de otra web retenía el «load» más de 9 s
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") revisarFotos(); }, true);      // (en `document`: el «load» de una foto no llega a `window`)
 for (const d of [$("#contenido"), $("#ficha")]) new MutationObserver(revisarFotos).observe(d, { childList: true, subtree: true });
 function toast(texto) {

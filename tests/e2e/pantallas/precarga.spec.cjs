@@ -8,7 +8,7 @@ const PANTALLAS = { portada: '', género: '?familia=metal', subgénero: '?sub=th
 for (const [nombre, ruta] of Object.entries(PANTALLAS)) test(`${nombre}: todo lo que lleva a otro sitio está en la tabla de destinos`, async ({ page }) => {
   await preparar(page); await page.goto('./' + ruta); await lista(page); await siguio(page);
   // lo que se toca y no cambia de pantalla: guardar, compartir, plegar, saltar dentro de la página, elegir la vista o el orden…
-  const fuera = ['data-vista', 'data-salto', 'data-col', 'data-olvidar', 'data-vacio-salida', 'data-disco-tipo', 'data-discografia', 'data-disco-limpiar', 'data-reintentar', 'data-compartir', 'data-seguir', 'data-dest-barra', 'data-clase', 'data-estado', 'data-faltan', 'data-resto', 'data-ir'];
+  const fuera = ['data-vista', 'data-salto', 'data-col', 'data-olvidar', 'data-vacio-salida', 'data-disco-tipo', 'data-discografia', 'data-disco-limpiar', 'data-reintentar', 'data-compartir', 'data-seguir', 'data-dest-barra', 'data-clase', 'data-estado', 'data-faltan', 'data-ir'];
   const mirar = () => page.evaluate(fuera => { const mal = new Set(), clases = new Set(); for (const b of document.querySelectorAll('#contenido button, #ficha button, #familias button, #secciones button, #rapidos button')) {
     const s = [...b.attributes].map(a => a.name).filter(a => a.startsWith('data-') && a !== 'data-inicial' && a !== 'data-n' && a !== 'data-portada'); if (!s.length || b.disabled || s.some(x => fuera.some(f => f === 'data-ir' ? x === f : x.startsWith(f)))) continue;
     if (destinoDe(b)) clases.add(s[0]); else if (!b.closest('.linea-tiempo')) mal.add(s.join(' ') + ' ' + b.className); } return { mal: [...mal], clases: clases.size }; }, fuera);
@@ -23,7 +23,7 @@ test('lo que se ve en una pantalla quieta se abre sin pedir nada: sus datos y su
   test.setTimeout(120000); await page.addInitScript(() => performance.setResourceTimingBufferSize(5000)); await preparar(page); const mal = [];
   for (const [ruta, que] of TOQUES) {
     await page.goto(ruta === 'disco' ? './' : './' + ruta); await lista2(page);
-    if (ruta === 'disco') { await page.evaluate(() => abrirFicha(DATOS.discos.filter(d => d.portada && d.sello && d.fecha <= HOY && idsLista().includes(d.id))[1].id)); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); await siguio(page); await page.waitForFunction(() => (!RESTO_PENDIENTE || INICIO_PENDIENTE) && LISTO_LO_VISTO && !FOTOS.previas.length && !FOTOS.grandes.length && !FOTOS.enCurso.size); }
+    if (ruta === 'disco') { await page.evaluate(() => abrirFicha(DATOS.discos.filter(d => d.portada && d.sello && claveBuscar(d.sello) && d.fecha <= HOY && idsLista().includes(d.id))[1].id)); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); await siguio(page); await page.waitForFunction(() => (!RESTO_PENDIENTE || INICIO_PENDIENTE) && LISTO_LO_VISTO && !FOTOS.previas.length && !FOTOS.grandes.length && !FOTOS.enCurso.size); }
     const cuantas = await page.evaluate(() => FOTOS.listas.size); if (cuantas > 400) mal.push(`${ruta}: ${cuantas} fotos preparadas sin tocar nada`);      // las que vienen al bajar y ocho por cada sitio adonde se puede ir; antes de preparar nada, Metal ya bajaba 410 (27-dic)
     const pedidos = [], ver = r => { if (/\/data\//.test(r.url())) pedidos.push(r.url().split('/data/')[1]); }; page.on('request', ver);
     const r = await page.evaluate(async que => { const e = [...document.querySelectorAll(que)].find(x => { const r = x.getBoundingClientRect(); return r.width && r.top >= 0 && r.top < innerHeight * 1.5 && r.left < innerWidth; }); if (!e) return { falta: true };
@@ -39,6 +39,13 @@ test('lo que se ve en una pantalla quieta se abre sin pedir nada: sus datos y su
   expect(mal).toEqual([]);
 });
 
+test('un sello escrito en otro alfabeto sale de su fichero, sin bajar los años enteros', async ({ page }) => {
+  await preparar(page); const pedidos = []; page.on('request', r => { const m = /\/data\/((?:anio|mes|buscar)\/.*)/.exec(r.url()); if (m) pedidos.push(m[1]); });
+  await page.goto('./?generos=sellos'); await siguio(page); const [sello, cuantos] = await page.evaluate(async () => { await cargarNombres(); const x = NOMBRES.s.find(x => !/[a-z0-9]/i.test(x.nombre)); return [x?.nombre, x?.n]; }); test.skip(!sello, 'ningún sello en otro alfabeto');
+  pedidos.length = 0; await page.goto('./?sello=' + encodeURIComponent(sello)); await expect(page.locator('#contenido .tarjeta[data-id]').first()).toBeVisible(); await expect(page.locator('#contenido')).not.toHaveAttribute('aria-busy', 'true');
+  expect(pedidos.filter(x => !x.startsWith('buscar/')), sello).toEqual([]); expect(pedidos).toContain('buscar/_.json');
+  expect(cuantos).toBeGreaterThan(0); expect(await page.evaluate(() => losQuePasan().length)).toBe(cuantos);
+});
 test('lo que ya se ha bajado no se vuelve a pedir, por muchas vueltas que se den', async ({ page }) => {
   test.setTimeout(90000); await preparar(page); const n = {}; await page.goto('./'); await lista(page);      // el iPhone cuenta dos veces lo que index.html adelanta: se cuenta desde aquí, con lo ya bajado puesto a uno
   for (const u of await page.evaluate(() => performance.getEntriesByType('resource').map(x => x.name))) { const m = /\/data\/(.+)$/.exec(u); if (m) n[m[1]] = 1; }
@@ -64,4 +71,49 @@ test('lo que se baja por si acaso deja sitio a lo que se toca', async ({ page })
     return { aLaVez, siguen: enCamino().map(i => i.foto.src), vuelven: FOTOS.cola.some(f => f.src.endsWith('?lista')), sinPedir: FOTOS.grandes.length };
   });
   expect(r.aLaVez).toBeLessThanOrEqual(2); expect(r.siguen).toEqual(['./img/no-llega.png?0']); expect(r.vuelven).toBe(true); expect(r.sinPedir).toBe(5);
+});
+
+// N9.633: con mala conexión, un género tardaba 4 s en enseñar sus primeras fotos: esperaba al año entero (1.148 discos en indie rock) y a las fotos de tres pantallas más abajo
+const masGrande = base => Object.keys(base.cuentas).filter(k => k.startsWith('s-') && k !== 's-_sin').sort((a, b) => Object.values(base.cuentas[b]).reduce((x, y) => x + y) - Object.values(base.cuentas[a]).reduce((x, y) => x + y))[0];
+test('un género se abre con sus últimos meses; el año llega al bajar y no cambia nada de lo que ya se veía', async ({ page, datos }) => {
+  const k = masGrande(datos.base), pide = []; page.on('request', r => { const m = /data\/genero\/(.*)\.json/.exec(r.url()); if (m) pide.push(m[1]); });
+  await preparar(page); await page.goto('./?sub=' + k.slice(2)); await lista(page); await siguio(page);
+  expect([...new Set(pide)]).toEqual([k + '-reciente']);
+  const ve = () => page.evaluate(() => ({ mejores: [...document.querySelectorAll('[data-seccion=lo-mejor-de] [data-id]')].map(x => x.dataset.id), lista: [...document.querySelectorAll('[data-seccion=resultados] [data-id]')].slice(0, 30).map(x => x.dataset.id), n: document.querySelector('.barra-lista > .b-n')?.textContent }));
+  const antes = await ve(); expect(antes.lista.length).toBe(30);
+  await page.evaluate(async k => { for (let i = 0; i < 60 && !Object.keys(DATOS.cuentas[k]).some(a => tengo(urlGenero(k, a))); i++) { scrollBy(0, 1500); await new Promise(r => setTimeout(r, 50)); } }, k);
+  expect(await page.evaluate(k => Object.keys(DATOS.cuentas[k]).some(a => tengo(urlGenero(k, a))), k), 'al bajar llega el año').toBe(true);
+  // la pantalla hecha de nuevo con todo lo bajado es la misma
+  await page.evaluate(() => { scrollTo(0, 0); VISTAS.guardadas.clear(); if (VISTAS.actual) VISTAS.actual.ok = false; pintar(); });
+  expect(await ve()).toEqual(antes);
+});
+test('con mala conexión, al abrir solo se bajan las fotos que se ven; las demás, después', async ({ page, datos }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { configurable: true, value: { effectiveType: '3g', downlink: 1.5, saveData: false, addEventListener() {} } }));
+  const pide = [], espera = []; let suelta = false;
+  await page.route(u => /^https:/.test(u.href) && /\.(avif|webp|jpe?g|png)(\?|$)/.test(u.pathname), r => { pide.push(r.request().url()); if (suelta) return r.fallback(); espera.push(r); });
+  await preparar(page); await page.goto('./?sub=' + masGrande(datos.base).slice(2), { waitUntil: 'commit' }); await lista(page); await expect.poll(() => pide.length).toBeGreaterThan(2);
+  const de = () => page.evaluate(() => { const l = [...document.querySelectorAll('#contenido img')], ve = i => { const r = i.parentNode.getBoundingClientRect(); return r.top < innerHeight && r.left < innerWidth; }; return { ven: l.filter(ve).map(i => i.currentSrc || i.src), abajo: l.filter(i => !ve(i)).map(i => i.currentSrc || i.src) }; });
+  const { ven, abajo } = await de(); expect(ven.length).toBeGreaterThan(2); expect(abajo.length).toBeGreaterThan(10);
+  expect(pide.filter(u => abajo.includes(u) && !ven.includes(u)), 'ninguna de más abajo mientras faltan las que se ven').toEqual([]);
+  suelta = true; for (const r of espera) await r.fallback();
+  await expect.poll(async () => { const { abajo } = await de(); return pide.filter(u => abajo.includes(u)).length; }, 'y luego llegan').toBeGreaterThan(5);
+  await expect(page.locator('html')).not.toHaveClass(/abriendo/);
+});
+test('si varios artistas se llaman igual, sus fotos también están preparadas al mirar el disco', async ({ page }) => {
+  const fotos = new Set(); page.on('request', r => { if (r.resourceType() === 'image') fotos.add(r.url()); });
+  await preparar(page); await page.goto('./#disco=king-gizzard-and-the-lizard-wizard-live-in-new-york-city-26'); await page.locator('#fichaArtista').waitFor(); await page.waitForFunction(() => LISTO_LO_VISTO && !FOTOS.grandes.length && !FOTOS.enCurso.size, null, { timeout: 15000 });
+  const antes = new Set(fotos); await page.locator('#fichaArtista').click(); const foto = page.locator('.homonimo img').first(); await foto.waitFor();
+  expect(await page.locator('.homonimo').count()).toBeGreaterThan(1); expect(antes.has(await foto.evaluate(i => i.currentSrc || i.src))).toBe(true);
+});
+test('un disco abierto sin foto que enseñar pide primero la mediana y, cuando llega, la grande', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('nd:vista', JSON.stringify('tabla'))); await preparar(page); await page.goto('./?familia=metal'); await lista(page);
+  const r = await page.evaluate(async () => {
+    let d; for (const x of DATOS.discos.filter(d => d.portada && !document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"]`)).slice(0, 20)) { const y = x._detalle ? x : await cargarDetalle(x); if (y?.portada_grande && y.portada_grande !== y.portada) { d = y; break; } }
+    if (!d) return null;
+    const caja = document.createElement('div'); caja.innerHTML = portadaHTML(d, true); const base = caja.querySelector('img.base'), g = caja.querySelector('img.grande');
+    if (!base || !g) return null; const antes = g.getAttribute('src'), espera = g.dataset.src; trasLaBase(base); return { antes, espera, luego: g.getAttribute('src'), queda: g.dataset.src };
+  });
+  test.skip(!r, 'ningún disco con dos tamaños de foto'); expect(r.antes).toBeNull(); expect(r.espera).toBeTruthy(); expect(r.luego).toBe(r.espera); expect(r.queda).toBeUndefined();
+  // y de verdad, tocando un disco: acaba con la grande puesta
+  await page.locator('#contenido [data-id]').first().click(); await page.waitForFunction(() => { const f = document.querySelector('#ficha'); return f.open && f.getAttribute('aria-busy') !== 'true' && !f.querySelector('.f-portada img[data-src]'); });
 });

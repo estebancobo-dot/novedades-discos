@@ -22,7 +22,7 @@ const CASOS = [
 ].filter(c => !SOLO.length || SOLO.includes(c[0]));
 const mediana = l => { const s = l.filter(x => x != null).sort((a, b) => a - b); return s.length ? s[s.length >> 1] : null; };
 async function uno(b, [nombre, ruta, preparar, sel], n) {
-  const ctx = await b.newContext({ viewport: { width: 412, height: 839 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2.625, locale: 'es-ES' });
+  const ctx = await b.newContext({ ignoreHTTPSErrors: true, viewport: { width: 412, height: 839 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2.625, locale: 'es-ES' });
   try {
     const p = await ctx.newPage(), s = await ctx.newCDPSession(p);
     if (DEEZER) await ctx.route(/dzcdn\.net/, async r => { await new Promise(ok => setTimeout(ok, DEEZER)); await r.continue().catch(() => {}); });
@@ -45,8 +45,8 @@ async function uno(b, [nombre, ruta, preparar, sel], n) {
             o.tarde ??= im.filter(i => !i.complete && !i.naturalWidth).map(i => { const k = i.srcset ? i.srcset + '|' + i.sizes : i.src, igual = typeof FOTOS === 'undefined' ? null : FOTOS.listas.get(k); return (igual ? igual.complete ? 'preparada' : 'pedida' : [...FOTOS?.listas?.values?.() || []].some(x => x.currentSrc && x.currentSrc === i.currentSrc) ? 'otra medida' : 'SIN PEDIR') + ' ' + (i.currentSrc || i.src).replace(/^https?:..([^/]+).*[/]([^/]+[/][^/]+)$/, '$1 $2') + ' ' + Math.round(i.getBoundingClientRect().width); });
             if (caja.querySelector('.a-foto-espera')) o.n = 0; else if (im.every(i => i.complete || i.naturalWidth)) { o.fotos = t; o.hecho = true; return; } }
           if (t > 8000) { o.hecho = true; return; } requestAnimationFrame(mira); }; requestAnimationFrame(mira); }, { capture: true, once: true });
-      return { x, y, bien: !!a && (e.contains(a) || a.contains(e)) }; }, sel);
-    if (!r.bien) return { falta: true, tapado: true };
+      return { x, y, encima: a ? a.outerHTML.slice(0, 160) : 'nada', bien: !!a && (e.contains(a) || a.contains(e)) }; }, sel);
+    if (!r.bien) return { falta: true, tapado: r.encima };
     await s.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: r.x, y: r.y }] }); await p.waitForTimeout(90); await s.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await p.waitForFunction(() => window.__m?.hecho, null, { timeout: 10000 }); return await p.evaluate(() => window.__m);
   } catch (e) { return { error: e.message.split('\n')[0].slice(0, 90) }; } finally { await ctx.close(); }
@@ -57,7 +57,7 @@ async function uno(b, [nombre, ruta, preparar, sel], n) {
   await b.close(); let mal = 0; const fuera = {};
   for (const [k, l] of Object.entries(res)) {
     const texto = mediana(l.map(x => x.texto)), fotos = mediana(l.map(x => x.fotos)), nada = l.every(x => x.falta || x.error), pasa = !nada && !l.some(x => x.error) && fotos != null && (!TOPE || fotos <= TOPE); if (!pasa) mal++;
-    fuera[k] = { texto, fotos, todos: l.map(x => x.fotos ?? (x.error || (x.tapado ? 'tapado' : x.falta ? 'no hay' : 'no llegan'))) };
+    fuera[k] = { texto, fotos, todos: l.map(x => x.fotos ?? (x.error || (x.tapado ? `lo tapa ${x.tapado}` : x.falta ? 'no hay' : 'no llegan'))) };
     console.log(`${pasa ? '  bien ' : '✗ FALLA'} ${k.padEnd(22)} texto ${String(texto ?? '–').padStart(5)} ms · fotos ${String(fotos ?? '–').padStart(5)} ms   (${fuera[k].todos.join(' · ')})`);
   }
   if (process.argv.includes('--explica')) for (const [k, l] of Object.entries(res)) console.log(k, JSON.stringify(l[0].tarde));

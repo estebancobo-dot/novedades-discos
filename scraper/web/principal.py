@@ -32,7 +32,8 @@ from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
 from .portadas import _portadas, compactar, compactar_portada, con_tono, es_nuestra, portada_nitida, portada_permitida
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, marcar_publicada, regenerar_previa
 from ..resenas import cargar_medios, deduplicar_medios
-from .listas import apuntar_en_discos, ficheros_listas, quitar_repetidas, titulos_propios
+from .listas import apuntar_en_discos, ficheros_listas, listas_de_otro_anio, quitar_repetidas, titulos_propios
+from .semanas import ficheros_semanas
 from .resenas import cita, es_destacado, etiquetas_visibles, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
 
 
@@ -102,7 +103,7 @@ def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maxi
     carpeta = _carpeta_nueva(base, "data/top")
     n = 0
     for anio in anios:
-        del_anio = sorted((x for x in indice if x["fecha"].startswith(anio)), key=lambda x: (x.get("puntos") or 0, x["fecha"]), reverse=True)
+        del_anio = comun.por_puntos([x for x in indice if x["fecha"].startswith(anio)])
         for fam in ["todas", *familias]:
             elegidos = [x for x in del_anio if fam == "todas" or fam in x["familias"]][:maximo]
             with escribir(os.path.join(carpeta, f"{anio}-{fam}.json")) as f:
@@ -270,14 +271,15 @@ def main():
     medios = medios_filtro(discos, salida, cfg_fuentes, int((cfg_web.get("filtro_medios") or {}).get("minimo_discos", 200)))     # N9.62
     # Las listas de fin de año van en el índice como números de `nombres_listas`: escritas con su nombre ocupaban 193 KB solo en 2025 (la web las pone al leer)
     nombres_indice = [n for n, _ in Counter(n for d in salida for n in d["listas"]).most_common()]
-    numero = {n: i for i, n in enumerate(nombres_indice)}
+    numero, otro_anio = {n: i for i, n in enumerate(nombres_indice)}, listas_de_otro_anio(listas, salida)
     for d in salida:
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
         if det.get("portada_alt"):
             det["portada_alt"] = compactar_portada(det["portada_alt"])
         fichas[d["id"]] = det
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
-        indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"]), "listas": [numero[n] for n in d["listas"]]}))
+        indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"]), "listas": [numero[n] for n in d["listas"]],
+                                 **({"listas_anio": otro_anio[d["id"]]} if d["id"] in otro_anio else {})}))
     p_ad = comun.ruta(config["rutas"].get("artistas_discos", "data/artistas_discos.json"))
     artistas_discos = json.load(open(p_ad, encoding="utf-8")) if os.path.exists(p_ad) else None      # N9.103-5.6: sin el fichero, páginas como hasta ahora
     _paginas_artista(base, discos, salida, artistas, parecidos, fama_art, indice, artistas_discos,
@@ -292,7 +294,7 @@ def main():
     logos = ficheros_sellos(base, json.load(open(p_si, encoding="utf-8")) if os.path.exists(p_si) else {}, sellos, finales_de(cfg_sellos))      # N9.644
     fichero_sellos(base, indice, int(cfg_web.get("sellos_con_fotos", 300)), logos)
     buscador["canciones"] = ficheros_canciones(base, salida, buscador["letras"], int((cfg_web.get("buscar") or {}).get("canciones_max", 400)))          # N9.563
-    cuentas = ficheros_genero(base, indice)
+    cuentas = ficheros_genero(base, indice, actualizado, ponderacion={"media": round(media_global, 2), "peso": peso_prior}, **(cfg_web.get("genero_reciente") or {}))
     ficheros_top(base, indice, familias, [a for a, i in mejores.items() if i["tipo"] == "discos"], int((cfg_web.get("ranking_max") or {}).get("anio") or 100))
     # X28: las listas de fin de año completas, cada una en su fichero, y la suma de todas (N9.643)
     dir_listas = _carpeta_nueva(base, "data/listas")
@@ -332,7 +334,8 @@ def main():
     impr, mes_antes = completo.get("imprescindible") or {}, (hoy_i.replace(day=1) - dt.timedelta(days=1)).isoformat()[:7]
     ids_radar = {x["id"] for x in radar}
     radar += [x for x in completo["discos"] if x["id"] not in ids_radar and x["fecha"][:7] == mes_antes and (x.get("nota") or 0) >= impr.get("nota", 8) and x.get("n_notas", 0) >= impr.get("resenas", 3)]
-    inicio = {**completo, "desde_inicio": desde_inicio, "aviso_datos_dias": int(cfg_web.get("aviso_datos_dias", 0)), "sellos_finales": finales_de(cfg_sellos), "desde_primera": desde_primera, "total": len(completo["discos"]),
+    semanas = ficheros_semanas(base, [d for d in salida if d["fecha"] <= actualizado], {x["id"]: x for x in sin_familias(completo["discos"], completo["familias"])}, desde_primera)
+    inicio = {**completo, "semanas": semanas, "desde_inicio": desde_inicio, "aviso_datos_dias": int(cfg_web.get("aviso_datos_dias", 0)), "sellos_finales": finales_de(cfg_sellos), "desde_primera": desde_primera, "total": len(completo["discos"]),
               "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": {m: len(xs) for m, xs in sorted(por_mes.items())}, "por_meses": True,
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}
     # N9.500: color medio de cada portada, solo en lo que enseña la primera pantalla (unos 8 KB comprimidos): el hueco no se ve gris mientras llega la foto
