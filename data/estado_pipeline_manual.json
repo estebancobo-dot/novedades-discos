@@ -2304,10 +2304,46 @@
    "peticiones": 2
   },
   "busqueda_inversa": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-28T06:37:01+00:00",
-   "segundos": 0,
-   "estimado_seg": 284
+   "segundos": 232,
+   "estimado_seg": 284,
+   "fin": "2026-12-28T06:40:57+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -18.3,
+   "servicios": {
+    "diymag.com": {
+     "red": 74,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 118013,
+     "hallados": 74,
+     "bytes": 8511098
+    },
+    "boolintunes.com": {
+     "red": 53,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 24272,
+     "hallados": 53,
+     "bytes": 3041029
+    },
+    "everythingisnoise.net": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2742,
+     "hallados": 2,
+     "bytes": 687
+    }
+   },
+   "peticiones": 129
   }
  },
  "ejecucion": {
@@ -2333,14 +2369,14 @@
  ],
  "contadores": {
   "everythingisnoise.net": {
-   "red": 2,
+   "red": 4,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 1260,
-   "hallados": 2,
-   "bytes": 2
+   "ms": 4002,
+   "hallados": 4,
+   "bytes": 689
   },
   "idieyoudie.com": {
    "red": 2,
@@ -4322,7 +4358,27 @@
    "ms": 26969,
    "hallados": 2,
    "bytes": 1317679
+  },
+  "diymag.com": {
+   "red": 74,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 118013,
+   "hallados": 74,
+   "bytes": 8511098
+  },
+  "boolintunes.com": {
+   "red": 53,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 24272,
+   "hallados": 53,
+   "bytes": 3041029
   }
  },
- "renovada": "2026-12-28T06:36:54+00:00"
+ "renovada": "2026-12-28T06:40:57+00:00"
 }

@@ -4972,13 +4972,13 @@
  "fecha_lectura_parcial": "2026-12-28",
  "busqueda_inversa": {
   "fecha": "2026-12-28",
-  "segundos": 282.0,
-  "peticiones": 908,
-  "errores": 3,
-  "resenas_nuevas": 8,
+  "segundos": 229.8,
+  "peticiones": 533,
+  "errores": 0,
+  "resenas_nuevas": 0,
   "por_revista": {
    "americanahighways": {
-    "peticiones": 2,
+    "peticiones": 1,
     "titulares": 9744,
     "aciertos": 0
    },
@@ -4995,7 +4995,7 @@
    "backseatmafia": {
     "peticiones": 0,
     "titulares": 4283,
-    "aciertos": 1
+    "aciertos": 0
    },
    "bigtakeover": {
     "peticiones": 1,
@@ -5014,12 +5014,12 @@
     "motivo": "Bloqueado: bluesrockreview.com: página de verificación (one moment, please...)"
    },
    "boolintunes": {
-    "peticiones": 101,
+    "peticiones": 53,
     "titulares": 2701,
     "aciertos": 0
    },
    "bpm_revista": {
-    "peticiones": 66,
+    "peticiones": 1,
     "titulares": 3189,
     "aciertos": 0
    },
@@ -5039,9 +5039,9 @@
     "aciertos": 0
    },
    "diymag": {
-    "peticiones": 101,
+    "peticiones": 74,
     "titulares": 5270,
-    "aciertos": 1
+    "aciertos": 0
    },
    "dyingscene": {
     "peticiones": 1,
@@ -5064,16 +5064,14 @@
     "aciertos": 0
    },
    "everythingisnoise": {
-    "peticiones": 0,
+    "peticiones": 2,
     "titulares": 5401,
-    "aciertos": 1,
-    "error": "Caida: everythingisnoise.net: robots.txt no se pudo bajar (everythingisnoise.net: ConnectionError): no se puede saber qué permite"
+    "aciertos": 0
    },
    "femmetal": {
-    "peticiones": 0,
-    "titulares": 2011,
-    "aciertos": 0,
-    "error": "Caida: femmetal.rocks: robots.txt no se pudo bajar (femmetal.rocks: ConnectionError): no se puede saber qué permite"
+    "peticiones": 1,
+    "titulares": 2019,
+    "aciertos": 0
    },
    "firenote": {
     "peticiones": 1,
@@ -5106,10 +5104,9 @@
     "aciertos": 0
    },
    "idieyoudie": {
-    "peticiones": 0,
+    "peticiones": 1,
     "titulares": 3615,
-    "aciertos": 0,
-    "error": "Caida: idieyoudie.com: robots.txt no se pudo bajar (idieyoudie.com: ConnectTimeout): no se puede saber qué permite"
+    "aciertos": 0
    },
    "igloo": {
     "peticiones": 1,
@@ -5122,7 +5119,7 @@
     "aciertos": 0
    },
    "kerrang": {
-    "peticiones": 63,
+    "peticiones": 1,
     "titulares": 317,
     "aciertos": 0
    },
@@ -5165,7 +5162,7 @@
    "musicomh": {
     "peticiones": 0,
     "titulares": 10083,
-    "aciertos": 1,
+    "aciertos": 0,
     "motivo": "Bloqueado: musicomh.com: página de verificación (/.well-known/sgcaptcha/)"
    },
    "narc": {
@@ -5179,7 +5176,7 @@
     "aciertos": 0
    },
    "noizze": {
-    "peticiones": 92,
+    "peticiones": 1,
     "titulares": 2372,
     "aciertos": 0
    },
@@ -5200,9 +5197,9 @@
     "aciertos": 0
    },
    "progressivesubway": {
-    "peticiones": 2,
+    "peticiones": 1,
     "titulares": 2083,
-    "aciertos": 1
+    "aciertos": 0
    },
    "punknews": {
     "peticiones": 1,
@@ -5210,7 +5207,7 @@
     "aciertos": 0
    },
    "quietus": {
-    "peticiones": 81,
+    "peticiones": 80,
     "titulares": 21400,
     "aciertos": 0
    },
@@ -5236,9 +5233,9 @@
     "motivo": "Bloqueado: rocksins.com: página de verificación (one moment, please...)"
    },
    "scenepointblank": {
-    "peticiones": 2,
+    "peticiones": 1,
     "titulares": 554,
-    "aciertos": 1
+    "aciertos": 0
    },
    "scm_resenas": {
     "peticiones": 1,
@@ -5261,9 +5258,9 @@
     "aciertos": 0
    },
    "thesoundboard": {
-    "peticiones": 2,
+    "peticiones": 1,
     "titulares": 3387,
-    "aciertos": 1
+    "aciertos": 0
    },
    "toiletovhell": {
     "peticiones": 1,
@@ -5284,7 +5281,7 @@
    "velvetthunder": {
     "peticiones": 0,
     "titulares": 6544,
-    "aciertos": 1,
+    "aciertos": 0,
     "motivo": "Bloqueado: velvetthunder.co.uk: página de verificación (/.well-known/sgcaptcha/)"
    },
    "wallofsound": {
@@ -5293,7 +5290,7 @@
     "aciertos": 0
    },
    "wonderboxmetal": {
-    "peticiones": 82,
+    "peticiones": 1,
     "titulares": 992,
     "aciertos": 0
    },
@@ -5306,10 +5303,10 @@
   },
   "motivo": "completa",
   "ejecucion": {
-   "id": "52225113494-1",
+   "id": "52238021768-1",
    "rama": "main",
-   "sha": "cfc998c594",
-   "fecha": "2026-12-28T04:48:38+00:00"
+   "sha": "4942f222ca",
+   "fecha": "2026-12-28T06:40:56+00:00"
   }
  },
  "rastro": {
