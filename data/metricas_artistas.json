@@ -2452,6 +2452,63 @@
      "por_web": {}
     }
    }
+  },
+  {
+   "inicio": "2026-12-28T06:41:39+00:00",
+   "trabajos": {
+    "parecidos": {
+     "segundos": 3.14,
+     "peticiones": 0,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 0,
+     "por_web": {}
+    },
+    "popularidad": {
+     "segundos": 3.62,
+     "peticiones": 0,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 0,
+     "por_web": {}
+    },
+    "fama_listenbrainz": {
+     "segundos": 0.06,
+     "peticiones": 0,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 0,
+     "por_web": {}
+    },
+    "fama_deezer": {
+     "segundos": 6.5,
+     "peticiones": 0,
+     "cache": 14,
+     "errores": 0,
+     "bytes": 0,
+     "por_web": {
+      "api.deezer.com": {
+       "cache": 14
+      }
+     }
+    },
+    "resolver_nombres": {
+     "segundos": 6.72,
+     "peticiones": 0,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 0,
+     "por_web": {}
+    },
+    "fichas_y_discografias": {
+     "segundos": 256.12,
+     "peticiones": 0,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 0,
+     "por_web": {}
+    }
+   }
   }
  ]
 }
