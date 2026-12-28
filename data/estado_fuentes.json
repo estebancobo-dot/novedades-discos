@@ -5323,10 +5323,10 @@
  },
  "clasificacion": {
   "version_reglas": "a747bd413bb8",
-  "huella": "7d7ae10673e9",
-  "candidatos": "7eea426a19f7",
-  "fecha": "2026-12-27",
-  "discos": 22600,
+  "huella": "734b8da92276",
+  "candidatos": "ae76e6381a6a",
+  "fecha": "2026-12-28",
+  "discos": 22602,
   "cambian_subgenero": null,
   "acierto": {
    "calibracion": 81.9,
@@ -5334,7 +5334,6 @@
   },
   "descartes_por_motivo": {
    "clasificación: no es un disco nuevo («(Deluxe» en el título)": 113,
-   "clasificación: otra versión de «Low End Love Songs (2024)»": 1,
    "clasificación: idioma por (por los títulos de sus canciones)": 8,
    "clasificación: no es un disco nuevo («OST» en el título)": 10,
    "clasificación: no es un disco nuevo («1991-08» en el título)": 1,
@@ -5359,13 +5358,12 @@
    "clasificación: edición ampliada de «The Life of a Showgirl» (2025-10-03)": 1,
    "clasificación: no es un disco nuevo («(deluxe» en el título)": 5,
    "clasificación: no es un disco nuevo («1989–1991» en el título)": 1,
-   "clasificación: otra versión de un disco: MusicBrainz no lo tiene como disco propio": 39,
+   "clasificación: otra versión de un disco: MusicBrainz no lo tiene como disco propio": 38,
    "clasificación: sesión de radio («Audiotree»)": 20,
    "clasificación: edición ampliada de «The Animal» (2025-10-03)": 1,
    "clasificación: no es un disco nuevo («2008 - 2023» en el título)": 1,
    "clasificación: no es un disco nuevo («2018-2021» en el título)": 1,
    "clasificación: no es un disco nuevo («Deluxe Edition» en el título)": 18,
-   "clasificación: otra versión de «Wither//Without (2024)»": 1,
    "clasificación: no es un disco nuevo (la fuente lo etiqueta «Reissues»)": 13,
    "clasificación: idioma nld (por los títulos de sus canciones)": 5,
    "clasificación: idioma isl (por los títulos de sus canciones)": 1,
@@ -5418,7 +5416,6 @@
    "clasificación: no es un disco nuevo («Redux» en el título)": 6,
    "clasificación: edición ampliada de «KOREAN» (2025-04-28)": 1,
    "clasificación: no es un disco nuevo («2015-2025» en el título)": 1,
-   "clasificación: otra versión de «Digital Dream (2024)»": 1,
    "clasificación: edición ampliada de «I Don’t Know How But They Found Me!» (2025-04-25)": 1,
    "clasificación: otra versión de «Artifex (2025)»": 1,
    "clasificación: idioma kor (por los títulos de sus canciones)": 1,
@@ -5450,6 +5447,7 @@
    "clasificación: no es un disco nuevo («1963–1971» en el título)": 1,
    "clasificación: edición ampliada de «Foreign Tongues» (2026-07-10)": 1,
    "clasificación: otra versión de «Aftermath (1966)»": 1,
+   "clasificación: otra versión de «Naturally (2005)»": 1,
    "clasificación: edición ampliada de «Evangeline vs. The Machine» (2025-05-02)": 1,
    "clasificación: no es un disco nuevo («1996-1998» en el título)": 1,
    "clasificación: edición ampliada de «The Rubber Teeth Talk» (2025-06-27)": 1,
@@ -5616,6 +5614,7 @@
    "clasificación: edición ampliada de «.After» (2025-10-31)": 1,
    "clasificación: otra versión de «Eye to the Telescope (2004)»": 1,
    "clasificación: no es un disco nuevo («1972-74» en el título)": 2,
+   "clasificación: otra versión de «Comme à la radio (1969)»": 1,
    "clasificación: no es un disco nuevo («1973-74» en el título)": 1,
    "clasificación: no es un disco nuevo («1975-77» en el título)": 1,
    "clasificación: no es un disco nuevo («1965-99» en el título)": 1,
@@ -5690,6 +5689,18 @@
    "clasificación: revisado a mano, lista de canciones": 1,
    "clasificación: revisado a mano, artículo de homenaje": 1
   },
-  "historial": []
+  "historial": [
+   {
+    "fecha": "2026-12-27",
+    "version_reglas": "a747bd413bb8",
+    "huella": "7d7ae10673e9",
+    "discos": 22600,
+    "cambian_subgenero": null,
+    "acierto": {
+     "calibracion": 81.9,
+     "prueba": 64.7
+    }
+   }
+  ]
  }
 }
