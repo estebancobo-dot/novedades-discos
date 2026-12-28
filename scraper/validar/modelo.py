@@ -63,8 +63,7 @@ class Lector:
     def ficheros(self, patron: str) -> list[str]:
         if "*" not in patron:
             return [patron]
-        con_nombre = {ruta(c.partition("#")[0]) for e in modelo()["ficheros_web"].values() for c in e.get("en") or [] if "*" not in c.partition("#")[0]}      # «artistas/indice.json» no es la página de un artista
-        return sorted(f for f in glob.glob(ruta(patron)) if f not in con_nombre)      # todos (28-dic): son 12 s, y mirando 400 de cada clase se escapaba un dato de 5 discos
+        return sorted(glob.glob(ruta(patron)))      # todos (28-dic): son 12 s, y mirando 400 de cada clase se escapaba un dato de 5 discos
 
     def raices(self, patron: str):
         if patron == "disco":

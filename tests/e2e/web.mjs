@@ -2882,7 +2882,7 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
 // cada bloque existe solo si hay dato. Se prueba con el fichero del artista adulterado (con todo / sin nada), así no depende de qué haya recogido la última carga.
 {
   const dirA = path.join(RAIZ, 'data/artistas');
-  const clave = fs.readdirSync(dirA).filter(f => f.endsWith('.json') && f !== 'indice.json').find(f => { try { const x = JSON.parse(fs.readFileSync(path.join(dirA, f), 'utf8')); return x.artistas?.length === 1 && x.artistas[0].mbid && x.d?.length; } catch (e) { return false; } })?.replace(/\.json$/, '');
+  const clave = fs.readdirSync(dirA).filter(f => f.endsWith('.json')).find(f => { try { const x = JSON.parse(fs.readFileSync(path.join(dirA, f), 'utf8')); return x.artistas?.length === 1 && x.artistas[0].mbid && x.d?.length; } catch (e) { return false; } })?.replace(/\.json$/, '');
   const base = JSON.parse(fs.readFileSync(path.join(dirA, `${clave}.json`), 'utf8'));
   const sub = await (async () => { const d = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/base.json'), 'utf8')); return Object.values(d.familias).flatMap(f => f.grupos.flatMap(g => g.subs.map(s => s.id)))[0]; })();
   const COMPLETA = { fin: 1999, tipo: 'Group', disuelto: undefined, genero: [sub], lb: 12345, alias: ['Alias Uno', 'Alias Dos'],
@@ -3618,7 +3618,7 @@ if (corre('B')) {
 // X302–X308 (22-dic): siete arreglos de una vez. Datos de ejemplo dentro de la prueba: no dependen de qué discos traiga la carga.
 if (corre('B')) {
   const dirA = path.join(RAIZ, 'data/artistas'), nombresA = fs.existsSync(dirA) ? fs.readdirSync(dirA) : [];
-  let artF = null; for (const f of nombresA) { if (f === 'indice.json') continue; const x = JSON.parse(fs.readFileSync(path.join(dirA, f), 'utf8')), a = x.artistas?.length === 1 && x.artistas[0]; if (a && a.dz && a.genero?.length && (a.discografia || []).length >= 13 && a.discografia.some(d => d.id)) { artF = x; break; } }
+  let artF = null; for (const f of nombresA) { const x = JSON.parse(fs.readFileSync(path.join(dirA, f), 'utf8')), a = x.artistas?.length === 1 && x.artistas[0]; if (a && a.dz && a.genero?.length && (a.discografia || []).length >= 13 && a.discografia.some(d => d.id)) { artF = x; break; } }
   // X302 (N9.530): los géneros de la ficha del artista, en el móvil debajo de los discos, también filtran
   if (artF) {
     const ctx = await ctxN9(412), p = await ctx.newPage(); await listoN9(p, '?artista=' + encodeURIComponent(artF.nombre)); await p.waitForSelector('.a-ficha [data-filtro-sub]', { timeout: 20000 }).catch(() => {});

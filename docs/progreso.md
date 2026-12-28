@@ -1,9 +1,10 @@
-# Dónde estamos (27-dic-2026)
+# Dónde estamos (28-dic-2026)
 
 **Qué sigue:** `python -m scraper.tareas --siguiente`. Enseña la tarea, qué documento leer antes y cómo se comprueba. La lista entera, en orden, está en `docs/tareas.md`.
 
-**Mensaje 558 (24-dic): el usuario da la web por buena; lo que venga son mejoras futuras.** Aceptado y cerrado: N9.611 a N9.618, N9.629 a N9.632 y N9.634. N9.633 y N9.635 siguen abiertas: no llegan a sus cifras. Queda: los dueños de los sellos (N9.644), el tag
-`fase1-candidata` en `main` y `fase1-candidata-datos` en `datos` (N9.649), y la última carga completa, que se lanza después; con ella, el tag `fase1`. Mejoras: N9.633, N9.635, N9.503, N9.572, N9.626, más reseñas (N0.27) y portadas que faltan (N9.596). Más adelante: N9.101, N9.324 y N9.624. Seis decisiones son del usuario.
+**Mensaje 716 (27-dic, noche):** cerrar solo todas las tareas de bugs, mejoras y bloques. Una tarea se cierra con las Pruebas de GitHub en verde **y** vista en la web publicada, nunca antes. La siguiente fase (N9.627, N9.647) espera a que él lo diga.
+Decide el usuario: N9.407 (discos que nadie ha reseñado; ahí van los 95 conciertos de Magoo), N9.103-3.13, N9.406 y N9.575. Más adelante: N9.101, N9.324 y N9.624. Al final, el tag `fase1` (N9.649).
+Trampa: la web publicada deja a veces de contestar unos minutos a una máquina de GitHub; un rojo en `publicar.yml` se repite desde otra antes de creerlo, y la prueba dice qué no llegó.
 
 **Mensajes 562 a 571 (24-dic): recogida rehecha con pruebas y números** (N9.651 a N9.657; `docs/fuentes-y-generos.md`).
 

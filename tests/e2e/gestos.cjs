@@ -4,13 +4,15 @@
 //   deprisa: bajando y subiendo de golpe por country de todos los años, la página no cambia de alto ni se queda en blanco · fotos: una foto sin guardar no espera al programa de guardado (sw.js)
 // Uso:  node tests/e2e/gestos.cjs [carpeta=site | https://la-web-publicada/]      Topes: data/presupuesto_rendimiento.yaml, claves gestos_*
 const { chromium } = require('playwright');
+const { loQueNoLlega } = require('./fotos_locales.cjs');
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const PUBLICADA = /^https?:/.test(process.argv[2] || '') && process.argv[2].replace(/\/?$/, '/'), raiz = path.resolve(!PUBLICADA && process.argv[2] || path.join(__dirname, '../../site'));
 const yaml = fs.readFileSync(path.join(__dirname, '../../data/presupuesto_rendimiento.yaml'), 'utf8'), tope = k => +yaml.match(new RegExp(`^${k}:\\s*([\\d.]+)`, 'm'))[1];
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2' };
 const servidor = http.createServer((q, r) => { let f = path.join(raiz, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (f.endsWith('/')) f += 'index.html';
   fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream', 'cache-control': 'max-age=600', ...(e ? {} : { 'content-encoding': 'gzip' }) }); r.end(e ? '' : zlib.gzipSync(b, { level: 1 })); }); });
-const fallos = [], comprobar = (ok, texto) => { console.log(`${ok ? '  bien ' : '  FALLA'} ${texto}`); if (!ok) fallos.push(texto); };
+let queLlego = () => '';
+const fallos = [], comprobar = (ok, texto) => { console.log(`${ok ? '  bien ' : '  FALLA'} ${texto}${ok ? '' : queLlego()}`); if (!ok) fallos.push(texto); };
 const espera = ms => new Promise(ok => setTimeout(ok, ms));
 // un dedo de verdad: baja, se mueve en `pasos` toques y se levanta; así la página sigue sola con su inercia
 async function dedo(c, x0, y0, x1, y1, pasos = 6) {
@@ -28,7 +30,7 @@ const MIRAR = () => {
   requestAnimationFrame(function f() { document.body && getComputedStyle(document.body).display !== 'none' && document.querySelector('.secciones') ? foto() : requestAnimationFrame(f); });
 };
 (async () => {
-  await new Promise(ok => servidor.listen(0, ok)); const URL_BASE = PUBLICADA || `http://localhost:${servidor.address().port}/`, b = await chromium.launch();
+  await new Promise(ok => servidor.listen(0, ok)); const URL_BASE = PUBLICADA || `http://localhost:${servidor.address().port}/`, b = await chromium.launch(); queLlego = loQueNoLlega(b);
   const PUNTO = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
   const nueva = async (ls = {}, idioma = 'es-ES', sinFotos = false) => {
     const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true, locale: idioma, ignoreHTTPSErrors: true, ...(sinFotos ? { serviceWorkers: 'block' } : {}) });
@@ -79,7 +81,7 @@ const MIRAR = () => {
       comprobar(r.saltos <= tope('gestos_salto_scroll_max'), `los discos no saltan de sitio (${r.saltos.toFixed(3)})`); await ctx.close();
     }
     // mensaje 672: la tabla y la lista siguen solas hasta el final, en orden y sin enseñar un botón; el panel no da un número de discos que no es
-    await Promise.all(['tabla', 'lista'].map(async vista => { const { ctx, p } = await nueva({ 'nd:vista': vista, 'nd:estilo': 'fanzine' }); await p.goto(URL_BASE + '?familia=country&desde='); await lista(p); await p.waitForTimeout(800);
+    await Promise.all(['tabla', 'lista'].map(async vista => { const { ctx, p } = await nueva({ 'nd:vista': vista, 'nd:estilo': 'fanzine' }, 'es-ES', true); await p.goto(URL_BASE + '?familia=country&desde='); await lista(p); await p.waitForTimeout(800);
       const r = await p.evaluate(async () => { const fila = document.querySelector('#contenido .tarjeta, #contenido tbody tr'), foto = fila.querySelector('img, .vacia').getBoundingClientRect(), aire = fila.getBoundingClientRect().height - foto.height, boton = document.querySelector('#mas'), color = boton && getComputedStyle(boton).color;
         // de golpe a la mitad: se queda ahí; lo que entra por encima de la rueda no arrastra la página
         scrollTo(0, 9000); await new Promise(ok => setTimeout(ok, 500)); scrollTo(0, 9000); await new Promise(ok => setTimeout(ok, 900)); const arrastra = Math.abs(scrollY - 9000);
@@ -123,4 +125,4 @@ const MIRAR = () => {
       comprobar(ruta.guardada, 'una foto guardada sale de lo guardado sin pedirla a la red'); console.log(`    camino de la foto guardada: ${ruta.sin}`); await ctx.close(); }
   } finally { await b.close(); servidor.close(); }
   console.log(fallos.length ? `\n${fallos.length} fallos` : '\nTodo bien'); process.exit(fallos.length ? 1 : 0);
-})().catch(e => { console.error(e); process.exit(2); });
+})().catch(e => { console.error(e, queLlego()); process.exit(2); });
