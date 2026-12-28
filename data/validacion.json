@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-28T05:04:10+00:00",
+ "fecha": "2026-12-28T06:48:27+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -311,7 +311,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 65
+   "rojo_seguidas": 66
   },
   "R27": {
    "estado": "ok",
@@ -1256,9 +1256,8 @@
    "comprobaciones": [
     "discografias_vacias"
    ],
-   "severidad": "vigila",
-   "fase_duena": "consolidar",
-   "tarea": "N9.690"
+   "severidad": "bloquea",
+   "fase_duena": "consolidar"
   },
   "K1": {
    "estado": "ok",
@@ -3715,13 +3714,13 @@
    "estado": "ok",
    "valor": {
     "synthdark": 3026,
-    "metal": 4184,
+    "metal": 4183,
     "rock": 3301,
     "indiepop": 4514,
     "country": 2530,
     "hardrock": 1934,
     "folk": 2898,
-    "punkgarage": 2285,
+    "punkgarage": 2284,
     "blues": 920
    },
    "detalle": "mínimo 20 por familia",
@@ -3730,7 +3729,7 @@
   "solo_ingles": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "2343 discos sin idioma verificado",
+   "detalle": "2342 discos sin idioma verificado",
    "ejemplos": []
   },
   "sin_ep": {
@@ -3759,19 +3758,19 @@
   },
   "titulos_de_noticia": {
    "estado": "aviso",
-   "valor": 269,
+   "valor": 267,
    "detalle": "la web no los enseña y siguen en los datos: recopilatorios, bandas sonoras y EP según el título o la reseña, títulos en otro alfabeto y discos que nadie más confirma",
    "ejemplos": [
-    "Pale Jay – Low End Love Songs (Instrumentals)",
     "GUILD MERCHANT – キャップストーン",
     "undersaken – 試合終了",
     "crying chiyo – (=ዋωዋ=)",
     "Botanique le système – 勝利",
     "Macroblank – 栄光の探求 lp",
-    "If I Were You – Wither//Without (Instrumental)",
     "Brad Marino – On The Brink: Rarities, Remixes & Unreleased",
     "Color Green – God In A $ / Hazel Eyes",
-    "Drive-By Truckers – The Complete Dirty South"
+    "Drive-By Truckers – The Complete Dirty South",
+    "Explosions in the Sky – American Primeval (Soundtrack from the Netflix Series)",
+    "Macroblank – ヒーロー v2"
    ]
   },
   "sin_reediciones": {
@@ -3807,7 +3806,7 @@
     "2026-10": 1244,
     "2026-11": 816,
     "2026-12": 412,
-    "2027-01": 119,
+    "2027-01": 118,
     "2027-02": 126,
     "2027-03": 57,
     "2027-04": 26,
@@ -3824,7 +3823,7 @@
   },
   "varios_subgeneros": {
    "estado": "ok",
-   "valor": 8392,
+   "valor": 8391,
    "detalle": "discos con dos o más subgéneros: 37.6 % (mínimo 10.0 %)",
    "ejemplos": []
   },
@@ -4095,7 +4094,7 @@
     ],
     "wikipedia": [
      542,
-     49
+     48
     ],
     "pitchfork_proximos": [
      28,
@@ -4183,7 +4182,7 @@
     ],
     "radar_musicbrainz": [
      1653,
-     6
+     5
     ],
     "titulares_revistas": [
      134,
@@ -4458,7 +4457,7 @@
     "sello": 90.7,
     "pistas": 95.8,
     "subgenero": 82.5,
-    "enlace_escucha": 92.9
+    "enlace_escucha": 92.4
    },
    "detalle": "22002 discos ya publicados",
    "ejemplos": []
@@ -4496,9 +4495,9 @@
    "valor": {
     "media": 12261,
     "alta": 7956,
-    "baja": 2122
+    "baja": 2121
    },
-   "detalle": "22339 de 22339 discos con fuente; confianza en la fecha: 7956 alta, 12261 media, 2122 baja; 17 fuentes medidas",
+   "detalle": "22338 de 22338 discos con fuente; confianza en la fecha: 7956 alta, 12261 media, 2121 baja; 17 fuentes medidas",
    "ejemplos": []
   },
   "duplicados": {
@@ -4545,24 +4544,24 @@
   "reseñas_con_frase": {
    "estado": "ok",
    "valor": 70.9,
-   "detalle": "17335 de 24463 reseñas con frase; 107 empiezan a medias",
+   "detalle": "17338 de 24463 reseñas con frase; 107 empiezan a medias",
    "ejemplos": [
-    "None: shame thrive when they can be versatile. They can write a cl",
-    "None: are one of the most politically outspoken punk bands today. ",
-    "None: no floor by more eaze & claire rousay Longtime collaborators",
+    "None: primarily known for his involvement with à;Grumh…-has been q",
+    "None: the band and the man – are one of the legendary names for my",
+    "None: claire rousay’s “on holding” pairs dusty piano with field re",
+    "None: he year was 2008. The place is Gelsenkirchen, Germany. Four ",
     "None: there can’t be many music fans out there who haven’t heard o",
-    "None: late night drive home are a distinctly and self-consciously ",
-    "None: album review The Lovely Basement Lowlands Precious Recording",
-    "None: 'Tis the season. No, not the holidays. 'Tis the season for d",
     "None: that’s Matthew Murphy, Tord Øverland Knudsen, and Dan Haggis",
-    "None: spill tab Exists in Extremes on ANGIE",
-    "None: first thoughts José González is a Swedish indie-folk singer "
+    "None: folk music’s errant prince — returns with Gallants, his eigh",
+    "None: have been on an upwards trajectory their entire career, with",
+    "None: 'I know you're hurting, everyone is hurting, everyone is try",
+    "None: mgk’s newest jump in genre takes him to heartland-pop earnes"
    ]
   },
   "canciones": {
    "estado": "ok",
    "valor": 81.6,
-   "detalle": "18227 de 22339 fichas con lista de canciones",
+   "detalle": "18227 de 22338 fichas con lista de canciones",
    "ejemplos": []
   },
   "popularidad_discos": {
@@ -4828,8 +4827,8 @@
   },
   "duplicados_parecidos": {
    "estado": "ok",
-   "valor": 28,
-   "detalle": "28 pares sospechosos (aviso a partir de 30)",
+   "valor": 27,
+   "detalle": "27 pares sospechosos (aviso a partir de 30)",
    "ejemplos": [
     "haircuts for men: «DELUXE ’70, V6» ~ «DELUXE ’70, V7» (92)",
     "NEEDTOBREATHE: «Best of the Insiders: 4th Edition» ~ «Best of the Insiders: 5th Edition» (97)",
@@ -4857,7 +4856,7 @@
   "modelo_de_datos": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "datos que no cumplen data/modelo.yaml, de 909635 guardados (27 entidades) y 882296 de los que recibe el navegador (11 clases de fichero); discos sin artista 1283, con un artista aún sin ficha 5; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 98.4 %, idioma 98.7 %, pistas 99.9 %, canciones 100.0 %, portada 100.0 %",
+   "detalle": "datos que no cumplen data/modelo.yaml, de 910647 guardados (27 entidades) y 864749 de los que recibe el navegador (11 clases de fichero); discos sin artista 1263, con un artista aún sin ficha 5; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 99.7 %, idioma 98.7 %, pistas 99.9 %, canciones 100.0 %, portada 100.0 %",
    "ejemplos": []
   },
   "origen_artistas": {
@@ -4874,8 +4873,8 @@
   },
   "fama_cobertura": {
    "estado": "ok",
-   "valor": 96.8,
-   "detalle": "21306 de 22002 discos con alguna medida de fama (mínimo 95.0 %)",
+   "valor": 96.9,
+   "detalle": "21309 de 22002 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Iain Doyle – The Power and The Prophecy",
@@ -4990,33 +4989,33 @@
   },
   "tamano_ficheros": {
    "estado": "ok",
-   "valor": 39.6,
+   "valor": 39.7,
    "detalle": "el fichero más grande ocupa el 40 % de 100 MiB (aviso 85 %, fallo 95 %)",
    "ejemplos": []
   },
   "presupuesto_web": {
    "estado": "aviso",
-   "valor": 83.5,
-   "detalle": "el que más se acerca a su tope es «artistas», al 84 % (aviso 70 %, fallo 90 %)",
+   "valor": 81.9,
+   "detalle": "el que más se acerca a su tope es «anio», al 82 % (aviso 70 %, fallo 90 %)",
    "ejemplos": [
-    "artistas: 0.83 MB de 1.00 (84 %)",
     "anio: 3.28 MB de 4.00 (82 %)",
     "buscar: 2.43 MB de 3.00 (81 %)"
    ]
   },
   "tamano_sitio": {
    "estado": "ok",
-   "valor": 37.6,
+   "valor": 37.5,
    "detalle": "site/ ocupa 403 MB, el 38 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
    "estado": "ok",
    "valor": 100.0,
-   "detalle": "100.0 % de 21541 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3717, otras webs 3, Cover Art Archive 1; 798 discos sin portada",
+   "detalle": "100.0 % de 21539 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3747, otras webs 4, Cover Art Archive 1; 799 discos sin portada",
    "ejemplos": [
     "GBSR Duo / Taylor MacLennan – Morton Feldman: Trios",
     "Aidan Baker & J. Zunz – Dilated Time",
+    "Praxis – Switzerland I",
     "Flamin’ Groovies – She Said Yeah",
     "Entropic Rot – A Rapture of Dust and Viscera"
    ]
@@ -5050,8 +5049,8 @@
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 22339,
-   "detalle": "la web tiene 22339 discos y los datos 22339",
+   "valor": 22338,
+   "detalle": "la web tiene 22338 discos y los datos 22338",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -5083,14 +5082,14 @@
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 22339,
-   "detalle": "páginas de disco de 22339 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 22338,
+   "detalle": "páginas de disco de 22338 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
    "valor": 14.5,
-   "detalle": "% de fichas con resumen (3229 de 22339); todas con 1–2 frases",
+   "detalle": "% de fichas con resumen (3229 de 22338); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -5377,10 +5376,10 @@
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 141
+   "ok": 142
   },
   "vigila": {
-   "ok": 207,
+   "ok": 206,
    "aviso": 7,
    "fallo": 1,
    "sin_comprobar": 1
@@ -5391,8 +5390,8 @@
  },
  "peticiones": {
   "total": 337,
-  "cumplida": 243,
-  "pendiente": 67,
+  "cumplida": 262,
+  "pendiente": 48,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -7162,19 +7161,15 @@
     "id": "Q247",
     "mensaje": 527,
     "pide": "Cómo saber que en las 600 tareas y los 300 ficheros no hay nada inventado: ni la solución, ni la validación, ni la aceptación, ni el descarte",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.626"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q248",
     "mensaje": 528,
     "pide": "Acabar las tareas pendientes y cerrar esta fase completa, con pruebas unitarias, de integración, de aceptación y de navegador automáticas; nada de muestras al azar; en la fase siguiente se revisa todo de nuevo a fondo",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.626"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q249",
@@ -7275,10 +7270,8 @@
     "id": "Q260",
     "mensaje": 547,
     "pide": "Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos opcionales y pestañas; qué enseña cada vista; listas de fin de año por género y crítico; y sellos con logotipo y más datos",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.644"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q261",
@@ -7309,7 +7302,6 @@
     "pide": "Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web",
     "estado": "pendiente",
     "faltan": [
-     "N9.644",
      "N9.649"
     ]
    },
@@ -7319,7 +7311,6 @@
     "pide": "Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se pueda",
     "estado": "pendiente",
     "faltan": [
-     "N9.644",
      "N9.649",
      "N0.27",
      "N9.596"
@@ -7491,19 +7482,15 @@
     "id": "Q288",
     "mensaje": 608,
     "pide": "Que enriquecer funcione lo mejor posible, no que se simplifique: probar de verdad todas las alternativas (frameworks, librerías, API, copias de datos, lotes, modelos de IA, servicios externos) para cada tipo de fichero",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.672"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q289",
     "mensaje": 608,
     "pide": "La pipeline general es compleja por tanta pieza hecha a medida: compararla con lo estándar",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.675"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q290",
@@ -7525,20 +7512,15 @@
     "id": "Q292",
     "mensaje": 614,
     "pide": "Menos reglas a mano y condiciones sueltas en el código; que sea automático y con un patrón mejor (y cuántos if hay)",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.675"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q293",
     "mensaje": 616,
     "pide": "Saber qué se ha revisado línea a línea en cada fichero de enriquecer y de la pipeline (código, pruebas, configuración, infraestructura, CI) y frente al estado del arte; probar las alternativas en paralelo, quedarse con la mejor tras la prueba, y si se ha hecho con varios agentes",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.672",
-     "N9.675"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q294",
@@ -7558,19 +7540,15 @@
     "id": "Q296",
     "mensaje": 619,
     "pide": "Los géneros, como todo: revisar línea a línea cada fichero de su fase (código, pruebas, configuración, infraestructura, CI), frente al estado del arte actual, probar las alternativas en paralelo con varios agentes y quedarse con la mejor",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.672"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q297",
     "mensaje": 621,
     "pide": "Seguir en automático sin que mire el móvil, sin importar la hora de las 11, y acabar enteros los seis bloques (recogida, registros de los workflows, CI y esperas, enriquecer, pipeline y géneros) antes de pasar a lo siguiente",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.675"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q298",
@@ -7597,10 +7575,8 @@
     "id": "Q301",
     "mensaje": 631,
     "pide": "Alternativas a las canciones de Deezer: otras API, copias descargables o pedirlas solo al abrir o pulsar algo",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.672"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q302",
@@ -7613,55 +7589,43 @@
     "id": "Q303",
     "mensaje": 632,
     "pide": "Sí a quitar las canciones guardadas de Deezer y poner las de MusicBrainz, pidiendo a Deezer las que falten al abrir la ficha; y saber para qué se usa Deezer, porque si no se puede usar quedan solo casos sueltos",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.672"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q304",
     "mensaje": 634,
     "pide": "Sin el reproductor de Deezer y sin que la web vaya más lenta: lo suyo, en segundo plano y solo si no cambia la velocidad; si no, quitarlo entero y buscar otras opciones. Y si una web que junta lo propio con peticiones a otros servicios escala como si todo fuese propio",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.672"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q305",
     "mensaje": 635,
     "pide": "Qué alternativas hay a Deezer y probarlas todas",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.672"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q306",
     "mensaje": 636,
     "pide": "Que el estudio de las alternativas a Deezer se haga desde cero y no con lo de días anteriores",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.672"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q307",
     "mensaje": 640,
     "pide": "Que las copias nuevas, los horarios de los workflows, el guardado y los modos (semana, meses y años pasados, próximos) estén acompasados y no se pierda nada; y por qué no se usan las copias de ListenBrainz y Cover Art",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.675"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q308",
     "mensaje": 641,
     "pide": "Que lo que se guarda en disco se rote o se reparta para no pasar los topes de tamaño del repositorio ni de cada fichero",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.675"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q309",
@@ -7685,10 +7649,8 @@
     "id": "Q311",
     "mensaje": 653,
     "pide": "Implementar y acabar todas las tareas de los bloques; no entiende qué se le pide de Deezer (contestado: nada; los datos de Deezer que quedan se conservan y se van cambiando por los de MusicBrainz)",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.675"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q312",
@@ -7708,10 +7670,8 @@
     "id": "Q314",
     "mensaje": 667,
     "pide": "Acabar las tareas de los seis bloques; al bajar y subir muy rápido la pantalla parpadea (probarlo con todos los temas y vistas, country de todos los años); si portadas y artistas están en alta calidad; si discos y artistas tienen toda la información posible; qué fase se rediseña después",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.675"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q315",
@@ -7724,10 +7684,8 @@
     "id": "Q316",
     "mensaje": 669,
     "pide": "Faltan muchos artistas sin foto",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.684"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q317",

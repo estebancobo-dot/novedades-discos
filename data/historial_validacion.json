@@ -5939,17 +5939,17 @@
 {
 "fecha": "2026-12-28",
 "modo": "incremental",
-"discos": 22339,
-"descartados": 16104,
+"discos": 22338,
+"descartados": 16106,
 "por_familia": {
 "synthdark": 3026,
-"metal": 4184,
+"metal": 4183,
 "rock": 3301,
 "indiepop": 4514,
 "country": 2530,
 "hardrock": 1934,
 "folk": 2898,
-"punkgarage": 2285,
+"punkgarage": 2284,
 "blues": 920
 },
 "por_fuente": {
@@ -6033,7 +6033,7 @@
 "EP según MusicBrainz": 359,
 "SINGLE según MusicBrainz": 41,
 "alfabeto no latino": 132,
-"clasificación": 6692,
+"clasificación": 6694,
 "fuera de la ventana": 128,
 "idioma ang": 1,
 "idioma ara": 3,
