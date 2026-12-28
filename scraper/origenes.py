@@ -13,11 +13,16 @@ def deducir(d: dict, mb: dict) -> None:
     tiene el sello de su fuente (el de Deezer se apunta desde el 29-nov) y el idioma de los títulos: contado en los datos del 20-dic, antes de leerlo así, 0 de 13.071
     con idioma estaban sin ficha. Lo que no se puede saber se queda sin origen y lo cuenta `modelo_de_datos`."""
     pistas = (d.get("deezer") or {}).get("pistas")
-    for campo, origen in (("sello", "musicbrainz" if d.get("sello") in (mb.get("sellos") or []) else None if d.get("mbid") else "fuente"),
+    for campo, origen in (("sello", "musicbrainz" if d.get("sello") in ("[no label]", *(mb.get("sellos") or [])) else None if d.get("mbid") else "fuente"),
                           ("idioma", None if d.get("mbid") else "titulos"),
                           ("pistas", "deezer" if pistas and d.get("pistas") == pistas else None)):
         if d.get(campo) and not d.get(campo + "_origen") and origen:
             d[campo + "_origen"] = origen
+
+
+def sin_dueno(d: dict, campo: str) -> bool:
+    """Un dato que está y no se sabe de quién es: cede ante el que hoy da la copia de MusicBrainz para ese mismo disco, que sí lo dice (28-dic: 468 sellos, 274 idiomas y 92 números de canciones)."""
+    return campo in CON_ORIGEN and bool(d.get(campo)) and not d.get(campo + "_origen")
 
 
 def pasar(d: dict, otro: dict, campo: str) -> None:
