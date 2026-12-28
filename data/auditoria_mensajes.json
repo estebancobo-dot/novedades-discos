@@ -1,12 +1,12 @@
 {
  "cuenta": {
-  "datos": 183,
-  "fallo": 4,
-  "navegador": 39,
+  "datos": 187,
+  "fallo": 5,
+  "navegador": 44,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 75
+  "pendiente": 68
  },
  "peticiones": [
   {
@@ -2869,10 +2869,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.492"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3189,7 +3188,7 @@
    "nivel": "pendiente",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.503, N9.492"
+    "faltan N9.503"
    ]
   },
   {
@@ -3496,10 +3495,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.572"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3611,9 +3609,9 @@
    "requisitos": [
     "P18"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "P18 · modelo_de_datos: ok (datos)",
+    "P18 · modelo_de_datos: fallo",
     "P18 · sellos_revisados: ok (datos)"
    ]
   },
@@ -3975,11 +3973,10 @@
     "P10",
     "P9"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "P9 · peticiones_registradas: ok (datos)",
-    "faltan N9.652"
+    "P9 · peticiones_registradas: ok (datos)"
    ]
   },
   {
@@ -3991,11 +3988,10 @@
     "P10",
     "P9"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "P9 · peticiones_registradas: ok (datos)",
-    "faltan N9.652"
+    "P9 · peticiones_registradas: ok (datos)"
    ]
   },
   {
@@ -4026,7 +4022,7 @@
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "P9 · peticiones_registradas: ok (datos)",
-    "faltan N0.27, N9.572"
+    "faltan N0.27"
    ]
   },
   {
@@ -4074,7 +4070,7 @@
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "P9 · peticiones_registradas: ok (datos)",
-    "faltan N9.658, N9.596"
+    "faltan N9.596"
    ]
   },
   {
@@ -4394,7 +4390,7 @@
    "nivel": "pendiente",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.679, N9.675"
+    "faltan N9.675"
    ]
   },
   {
@@ -4713,13 +4709,12 @@
     "R29",
     "X48"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "R29 · web:filtros: pasa en el navegador",
     "R29 · web:X48: pasa en el navegador",
-    "X48 · web:X48: pasa en el navegador",
-    "faltan N9.686"
+    "X48 · web:X48: pasa en el navegador"
    ]
   },
   {
@@ -4730,12 +4725,11 @@
    "requisitos": [
     "R13"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
     "R13 · coherencia_fuentes: ok (datos)",
     "R13 · muestra_de_referencia: ok (datos)",
-    "R13 · acuerdo_wikipedia: ok (datos)",
-    "faltan N9.687"
+    "R13 · acuerdo_wikipedia: ok (datos)"
    ]
   },
   {
@@ -4746,10 +4740,9 @@
    "requisitos": [
     "X48"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
-    "X48 · web:X48: pasa en el navegador",
-    "faltan N9.688"
+    "X48 · web:X48: pasa en el navegador"
    ]
   },
   {
@@ -4760,10 +4753,9 @@
    "requisitos": [
     "X52"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
-    "X52 · web:X52: pasa en el navegador",
-    "faltan N9.689"
+    "X52 · web:X52: pasa en el navegador"
    ]
   },
   {
@@ -4876,10 +4868,9 @@
    "requisitos": [
     "X48"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
-    "X48 · web:X48: pasa en el navegador",
-    "faltan N9.694"
+    "X48 · web:X48: pasa en el navegador"
    ]
   },
   {
@@ -4895,7 +4886,7 @@
    "detalle": [
     "X48 · web:X48: pasa en el navegador",
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.692, N9.694"
+    "faltan N9.692"
    ]
   },
   {
@@ -4908,10 +4899,9 @@
    "requisitos": [
     "X48"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
-    "X48 · web:X48: pasa en el navegador",
-    "faltan N9.696, N9.697, N9.698"
+    "X48 · web:X48: pasa en el navegador"
    ]
   },
   {
@@ -4930,6 +4920,60 @@
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "faltan N9.699"
+   ]
+  },
+  {
+   "id": "Q335",
+   "mensaje": 704,
+   "tambien": [
+    705,
+    706,
+    707,
+    708,
+    709
+   ],
+   "pide": "Saber cuándo se acaban las tareas y qué queda; no parar entre una y otra",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.699"
+   ]
+  },
+  {
+   "id": "Q336",
+   "mensaje": 710,
+   "tambien": [
+    711,
+    712,
+    713,
+    714,
+    715
+   ],
+   "pide": "Que al bajar o subir deprisa no se vea el fondo vacío; que el final y el principio de las listas no se queden sin mostrar nada; que las fichas de álbum y de artista abran al momento, siempre; y nada de esperas puestas en el código",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.700, N9.701, N9.702"
+   ]
+  },
+  {
+   "id": "Q337",
+   "mensaje": 716,
+   "tambien": [],
+   "pide": "Hasta las 10:00, cerrar solo las tareas de fallos, mejoras y bloques; dar por buena una tarea únicamente con todas las pruebas en verde y comprobada en la web de verdad; no inventar nada",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.699, N9.700, N9.701, N9.702"
    ]
   }
  ]

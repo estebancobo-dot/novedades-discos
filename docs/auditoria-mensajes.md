@@ -2,16 +2,16 @@
 
 Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/peticiones.yaml` con sus requisitos y con la evidencia real de la última validación (comprobaciones de datos y prueba en navegador). **Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); naranja = falta la prueba; rojo = falla.**
 
-**222 de 334 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
+**231 de 337 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
 
 | Evidencia | Peticiones |
 |---|---:|
-| 🟢 navegador | 39 |
-| 🟡 solo datos | 183 |
+| 🟢 navegador | 44 |
+| 🟡 solo datos | 187 |
 | ⚪ sin comprobar: solo cita un requisito general | 26 |
 | 🟠 sin prueba | 6 |
-| ⏳ pendiente de una tarea | 75 |
-| 🔴 falla | 4 |
+| ⏳ pendiente de una tarea | 68 |
+| 🔴 falla | 5 |
 | ⛔ rechazada por una regla tuya | 1 |
 
 ## Peticiones por revisar (naranja y rojo)
@@ -35,6 +35,8 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
   - R46 · sin ninguna comprobación
 - **Q073** (mensaje 88): Adelante con la propuesta de géneros tal cual (y de dónde la he sacado)
   - R46 · sin ninguna comprobación
+- **Q245** (mensaje 524): Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales, relaciones, casos de uso, requisitos y flujos de usuario
+  - P18 · modelo_de_datos: fallo
 - **Q291** (mensaje 610): Sí, quitar los discos que son otra versión de uno que ya existía (ediciones especiales, sin voz y sesiones de radio); y decir el estado actual
   - R41 · titulos_de_noticia: aviso
 
@@ -232,7 +234,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q188 | 433 | Revisar los registros de las cargas y los ficheros que desbordan GitHub; no tener que crear una cuenta sin sab | 🟡 solo datos | P10 |
 | Q189 | 434 | Que las tareas tengan orden, fases y bloques claros en vez de cientos sueltas | 🟡 solo datos | P10 |
 | Q190 | 436 | Que aguante años de artistas, álbumes e información y entidades nuevas, en velocidad, búsqueda y cargas | ⏳ pendiente de una tarea | P10 |
-| Q191 | 437 | Con 20 años de discos: filtrar 2014 por género y ordenarlo, un listado de sellos y una búsqueda como la de Spo | ⏳ pendiente de una tarea | P10 |
+| Q191 | 437 | Con 20 años de discos: filtrar 2014 por género y ordenarlo, un listado de sellos y una búsqueda como la de Spo | 🟡 solo datos | P10 |
 | Q192 | 438 | Revisar todos los documentos para saber de verdad las tareas, su estado, su validación y su orden | 🟡 solo datos | P10 |
 | Q193 | 439 | La portada parpadea y no carga al bajar; todas las imágenes van lentas; navegación mala y lenta | 🟡 solo datos | P10 |
 | Q194 | 439 | Qué documentos se usan de verdad y por qué hay tantos | 🟡 solo datos | P10 |
@@ -278,7 +280,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q234 | 510 | Seguir en paralelo y avisar al publicar; saber si la revisión de datos, fases, workflows y cada fichero está h | 🟡 solo datos | P10 |
 | Q235 | 511 | Revisar cada fichero de código, configuración, infraestructura y CI contra el estado del arte de hoy (librería | 🟡 solo datos | P10 |
 | Q236 | 512 | Saber si la ficha del disco y la del artista son siempre iguales o cambian según la información; si el análisi | 🟡 solo datos | P10 |
-| Q237 | 513 | Saber si se han leído enteros los registros de las cargas de datos lanzadas desde ayer, si funcionan o no y si | ⏳ pendiente de una tarea | P10 |
+| Q237 | 513 | Saber si se han leído enteros los registros de las cargas de datos lanzadas desde ayer, si funcionan o no y si | 🟡 solo datos | P10 |
 | Q238 | 515 | Borrar de la rama de datos las fotos guardadas que la web ya no usa y seguir con las tareas de forma automátic | ⏳ pendiente de una tarea | P10 |
 | Q239 | 516 | Seguir con las tareas y avisar cuando esté publicado | 🟡 solo datos | P10 |
 | Q240 | 517 | Saber si faltan cientos de cosas por subir y miles de portadas, y cuál es el estado; todo le sigue pareciendo  | ⏳ pendiente de una tarea | P9, P10 |
@@ -286,7 +288,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q242 | 520 | Saber por qué se recortaron las fotos y por qué cambian de aspecto según la pantalla; que volver atrás lleve s | 🟡 solo datos | P10 |
 | Q243 | 521 (+522) | No copiar una sola web: analizar varias enteras, en línea y con las capturas enviadas, y juntar lo que tienen  | 🟡 solo datos | P10 |
 | Q244 | 523 | Mirar también webs de referencia de otros negocios, no solo de música, para saber cómo resolver de forma óptim | 🟡 solo datos | P10 |
-| Q245 | 524 | Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales,  | 🟡 solo datos | P18 |
+| Q245 | 524 | Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales,  | 🔴 falla | P18 |
 | Q246 | 526 | Que la revisión de cada línea de código, pruebas y sus variantes, configuración, infraestructura, CI y workflo | 🟡 solo datos | P10 |
 | Q247 | 527 | Cómo saber que en las 600 tareas y los 300 ficheros no hay nada inventado: ni la solución, ni la validación, n | ⏳ pendiente de una tarea | P10 |
 | Q248 | 528 | Acabar las tareas pendientes y cerrar esta fase completa, con pruebas unitarias, de integración, de aceptación | ⏳ pendiente de una tarea | P10 |
@@ -309,8 +311,8 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q265 | 558 | Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se  | ⏳ pendiente de una tarea | R37 |
 | Q266 | 559 | Que al recargar la página quede igual: en la de un disco se pierden las flechas | 🟢 navegador | X87, X270 |
 | Q267 | 561 | Volver a activar la actualización automática de datos cuando acabe la última carga | 🟡 solo datos | P10 |
-| Q268 | 562 | Análisis a bajo nivel del ciclo de datos, fichero a fichero: arquitectura general y fase de recogida, con fuen | ⏳ pendiente de una tarea | P10, P9 |
-| Q269 | 563 | Revisar ya la recogida por completo, cambiar o analizar lo que haga falta y hacer pruebas para ver qué es lo m | ⏳ pendiente de una tarea | P10, P9 |
+| Q268 | 562 | Análisis a bajo nivel del ciclo de datos, fichero a fichero: arquitectura general y fase de recogida, con fuen | 🟡 solo datos | P10, P9 |
+| Q269 | 563 | Revisar ya la recogida por completo, cambiar o analizar lo que haga falta y hacer pruebas para ver qué es lo m | 🟡 solo datos | P10, P9 |
 | Q270 | 564 | Saber si las alternativas de la recogida se conocen y si se han probado; probar las que puedan mejorar algo (v | 🟡 solo datos | P10, P9 |
 | Q271 | 565 | Otras fuentes de álbumes y artistas para la recogida, y saber si las reseñas entran en esta fase | ⏳ pendiente de una tarea | P10, P9 |
 | Q272 | 572 | Que la recogida esté analizada línea a línea (código, pruebas, configuración y workflows), que se miren todas  | ⏳ pendiente de una tarea | P10, P9 |
@@ -361,10 +363,10 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q317 | 670 | La página tarda en cargar, no es suave y al entrar se carga a cachos | 🟢 navegador | X132, X133 |
 | Q318 | 671 | La tira horizontal de imágenes tiene un movimiento muy raro | 🟢 navegador | X132 |
 | Q319 | 672 | Fanzine con 2 discos por fila y no 3; las listas y la tabla sin botón de «ver más»; listas con márgenes y port | 🟢 navegador | P10, X132 |
-| Q320 | 675 | Quitar el límite de 5 meses por defecto; cerrar bien los seis bloques y los fallos y mejoras vistos hoy; la si | ⏳ pendiente de una tarea | P10, R29, X48 |
-| Q321 | 677 | Saber si se han pasado todas las pruebas completas de la web, cómo se ha medido y qué cubre el conjunto de pru | ⏳ pendiente de una tarea | R13 |
-| Q322 | 678 | Que el final de una lista sea el final de verdad: hoy se llega abajo y luego aparecen discos que no se habían  | ⏳ pendiente de una tarea | X48 |
-| Q323 | 680 | La cabecera sale muy brusca y es muy grande: unir en algo compacto el número de discos, los géneros y el tipo  | ⏳ pendiente de una tarea | X52 |
+| Q320 | 675 | Quitar el límite de 5 meses por defecto; cerrar bien los seis bloques y los fallos y mejoras vistos hoy; la si | 🟢 navegador | P10, R29, X48 |
+| Q321 | 677 | Saber si se han pasado todas las pruebas completas de la web, cómo se ha medido y qué cubre el conjunto de pru | 🟡 solo datos | R13 |
+| Q322 | 678 | Que el final de una lista sea el final de verdad: hoy se llega abajo y luego aparecen discos que no se habían  | 🟢 navegador | X48 |
+| Q323 | 680 | La cabecera sale muy brusca y es muy grande: unir en algo compacto el número de discos, los géneros y el tipo  | 🟢 navegador | X52 |
 | Q324 | 682 | Los listados no pueden llamar a Deezer ni a ningún servidor de fuera que se atasque: el funcionamiento normal  | ⏳ pendiente de una tarea | P10, X132 |
 | Q325 | 685 | Publicar primero la cabecera y el final de las listas; después, analizar a fondo todo lo de Deezer (código, pr | ⏳ pendiente de una tarea | P10, X48 |
 | Q326 | 686 | Primero la portada en HD de Cover Art Archive, después las demás alternativas y Deezer la última; datos y fuen | ⏳ pendiente de una tarea | P10 |
@@ -372,10 +374,13 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q328 | 689 | Sin dibujos ni arreglos provisionales en las portadas y sin llamar a Deezer; las fichas de disco y artista, in | ⏳ pendiente de una tarea | P10 |
 | Q329 | 690 | Buscar alternativas a Deezer en todo internet sin dejar información incompleta en la web; revisar el modelo de | ⏳ pendiente de una tarea | P10 |
 | Q330 | 693 | En todas las pantallas, vistas y fichas: revisar a qué enlaza cada una, preparar antes esos datos y fotos (tam | ⏳ pendiente de una tarea | P10 |
-| Q331 | 694 | Estado de los bloques, los fallos y todo lo escrito desde las 10:00; por qué los listados enseñan discos con f | ⏳ pendiente de una tarea | X48 |
+| Q331 | 694 | Estado de los bloques, los fallos y todo lo escrito desde las 10:00; por qué los listados enseñan discos con f | 🟢 navegador | X48 |
 | Q332 | 695 | Quitar los discos futuros de los listados como se propuso; acabar las tareas de los bloques que se puedan y la | ⏳ pendiente de una tarea | X48, P10 |
-| Q333 | 696 (+697) | Quitar la fila fija de los listados y rehacer la cabecera con un uso moderno; que un disco se abra de una vez, | ⏳ pendiente de una tarea | X48 |
+| Q333 | 696 (+697) | Quitar la fila fija de los listados y rehacer la cabecera con un uso moderno; que un disco se abra de una vez, | 🟢 navegador | X48 |
 | Q334 | 699 (+700,701,702) | Una prueba automática de toda la web, con todas sus combinaciones de opciones y aspectos, para que los fallos  | ⏳ pendiente de una tarea | P10 |
+| Q335 | 704 (+705,706,707,708,709) | Saber cuándo se acaban las tareas y qué queda; no parar entre una y otra | ⏳ pendiente de una tarea | P10 |
+| Q336 | 710 (+711,712,713,714,715) | Que al bajar o subir deprisa no se vea el fondo vacío; que el final y el principio de las listas no se queden  | ⏳ pendiente de una tarea | P10 |
+| Q337 | 716 | Hasta las 10:00, cerrar solo las tareas de fallos, mejoras y bloques; dar por buena una tarea únicamente con t | ⏳ pendiente de una tarea | P10 |
 
 ## Mensajes que no piden nada (376)
 
