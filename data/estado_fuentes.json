@@ -5306,5 +5306,27 @@
   "faltaban_al_empezar": 0,
   "total": 0,
   "ejemplos": []
+ },
+ "etiquetas_extra": {
+  "discos_sin_subgenero": 10607,
+  "con_subgenero_tras_extra": 0,
+  "consultas": {
+   "tidal": 7,
+   "deezer": 2,
+   "discogs": 2
+  },
+  "omitidas": {},
+  "llamadas_reales": {
+   "tidal": 7,
+   "deezer": 1,
+   "discogs": 2
+  },
+  "desde_cache": {
+   "deezer": 1
+  },
+  "bloqueos": {},
+  "avisos": [],
+  "discos_con_error": 0,
+  "errores_disco": []
  }
 }

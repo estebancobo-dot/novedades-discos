@@ -59,10 +59,291 @@
    "peticiones": 2
   },
   "enriquecer": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-28T03:33:02+00:00",
-   "segundos": 0,
-   "estimado_seg": 1703
+   "segundos": 180,
+   "estimado_seg": 1703,
+   "fin": "2026-12-28T03:36:06+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -89.4,
+   "unidades": {
+    "hechas": 30570,
+    "total": 30570,
+    "muestras": [
+     [
+      5.5,
+      1
+     ],
+     [
+      11.2,
+      1167
+     ],
+     [
+      17.9,
+      2090
+     ],
+     [
+      24.3,
+      3697
+     ],
+     [
+      29.7,
+      4821
+     ],
+     [
+      36.0,
+      6338
+     ],
+     [
+      42.1,
+      10001
+     ],
+     [
+      56.1,
+      10045
+     ],
+     [
+      65.1,
+      12535
+     ],
+     [
+      70.6,
+      15548
+     ],
+     [
+      77.3,
+      16098
+     ],
+     [
+      85.8,
+      17194
+     ],
+     [
+      92.4,
+      18013
+     ],
+     [
+      104.2,
+      20709
+     ],
+     [
+      109.8,
+      22768
+     ],
+     [
+      114.8,
+      23255
+     ],
+     [
+      121.4,
+      24001
+     ],
+     [
+      127.0,
+      24629
+     ],
+     [
+      133.7,
+      26001
+     ],
+     [
+      144.4,
+      27152
+     ],
+     [
+      151.2,
+      28001
+     ],
+     [
+      171.7,
+      29473
+     ],
+     [
+      177.2,
+      30260
+     ],
+     [
+      177.2,
+      30570
+     ]
+    ]
+   },
+   "servicios": {
+    "bluesrockreview.com": {
+     "red": 34,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 34407,
+     "hallados": 34,
+     "bytes": 2966292,
+     "repetidas": 2
+    },
+    "louderthanwar.com": {
+     "red": 6,
+     "cache": 146,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 9243,
+     "hallados": 6,
+     "bytes": 1138301
+    },
+    "bluesblastmagazine.com": {
+     "red": 2,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 900,
+     "hallados": 2,
+     "bytes": 100163
+    },
+    "americana-uk.com": {
+     "red": 7,
+     "cache": 3,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2232,
+     "hallados": 7,
+     "bytes": 1038521
+    },
+    "distortedsoundmag.com": {
+     "red": 2,
+     "cache": 4,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 266,
+     "hallados": 2,
+     "bytes": 132562
+    },
+    "thelineofbestfit.com": {
+     "red": 3,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2500,
+     "hallados": 3,
+     "bytes": 130463
+    },
+    "metalplanetmusic.com": {
+     "red": 26,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 35292,
+     "hallados": 26,
+     "bytes": 2877286,
+     "repetidas": 1
+    },
+    "americanahighways.org": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 144,
+     "4xx": 1
+    },
+    "angrymetalguy.com": {
+     "red": 5,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1103,
+     "hallados": 5,
+     "bytes": 454569
+    },
+    "nodepression.org": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "anydecentmusic.com": {
+     "red": 3,
+     "cache": 16,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 1,
+     "intentos_sin_respuesta": 3
+    },
+    "maximumvolumemusic.com": {
+     "red": 17,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 12053,
+     "hallados": 17,
+     "bytes": 2270693
+    },
+    "melodicrock.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1245,
+     "no_hallados": 1,
+     "hallados": 1,
+     "bytes": 64580
+    },
+    "tidal.com": {
+     "red": 8,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 3602,
+     "no_hallados": 6,
+     "bytes": 58740,
+     "otros": 1,
+     "hallados": 1
+    },
+    "klofmag.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "api.deezer.com": {
+     "red": 1,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 347,
+     "hallados": 1,
+     "bytes": 13388
+    },
+    "api.discogs.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 466,
+     "hallados": 2,
+     "bytes": 29511
+    },
+    "fireworks-magazine.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    }
+   },
+   "peticiones": 119
   }
  },
  "ejecucion": {
@@ -96,7 +377,180 @@
    "ms": 690,
    "hallados": 2,
    "bytes": 330084
+  },
+  "bluesrockreview.com": {
+   "red": 34,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 34407,
+   "hallados": 34,
+   "bytes": 2966292,
+   "repetidas": 2
+  },
+  "louderthanwar.com": {
+   "red": 6,
+   "cache": 146,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 9243,
+   "hallados": 6,
+   "bytes": 1138301
+  },
+  "bluesblastmagazine.com": {
+   "red": 2,
+   "cache": 2,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 900,
+   "hallados": 2,
+   "bytes": 100163
+  },
+  "americana-uk.com": {
+   "red": 7,
+   "cache": 3,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 2232,
+   "hallados": 7,
+   "bytes": 1038521
+  },
+  "distortedsoundmag.com": {
+   "red": 2,
+   "cache": 4,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 266,
+   "hallados": 2,
+   "bytes": 132562
+  },
+  "thelineofbestfit.com": {
+   "red": 3,
+   "cache": 2,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 2500,
+   "hallados": 3,
+   "bytes": 130463
+  },
+  "metalplanetmusic.com": {
+   "red": 26,
+   "cache": 2,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 35292,
+   "hallados": 26,
+   "bytes": 2877286,
+   "repetidas": 1
+  },
+  "americanahighways.org": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 144,
+   "4xx": 1
+  },
+  "angrymetalguy.com": {
+   "red": 5,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1103,
+   "hallados": 5,
+   "bytes": 454569
+  },
+  "nodepression.org": {
+   "red": 0,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "anydecentmusic.com": {
+   "red": 3,
+   "cache": 16,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 1,
+   "intentos_sin_respuesta": 3
+  },
+  "maximumvolumemusic.com": {
+   "red": 17,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 12053,
+   "hallados": 17,
+   "bytes": 2270693
+  },
+  "melodicrock.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1245,
+   "no_hallados": 1,
+   "hallados": 1,
+   "bytes": 64580
+  },
+  "tidal.com": {
+   "red": 8,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 3602,
+   "no_hallados": 6,
+   "bytes": 58740,
+   "otros": 1,
+   "hallados": 1
+  },
+  "klofmag.com": {
+   "red": 0,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "api.deezer.com": {
+   "red": 1,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 347,
+   "hallados": 1,
+   "bytes": 13388
+  },
+  "api.discogs.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 466,
+   "hallados": 2,
+   "bytes": 29511
+  },
+  "fireworks-magazine.com": {
+   "red": 0,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
   }
  },
- "renovada": "2026-12-28T03:32:52+00:00"
+ "renovada": "2026-12-28T03:36:06+00:00"
 }
