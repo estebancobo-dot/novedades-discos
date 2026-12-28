@@ -430,7 +430,7 @@ function ordenDeLista(porMes = new Map()) {      // `porMes`: ahí quedan los di
     return ds => porClave([...ds], clave, (x, y, a, b) => y - x || desempate(a, b)); }
   if (!porMeses) return ds => primeroLoExacto(ordenFama([...ds]), estado.q);
   return ds => {      // N9.494: dentro de cada mes el orden se decide con TODOS sus discos, no con los pintados: si no, cada tanda recolocaba las tarjetas que ya se estaban viendo
-    porMes.clear(); for (const d of [...ds].sort((a, b) => ((a.fecha > HOY) - (b.fecha > HOY)) || (a.fecha > HOY ? a.fecha.localeCompare(b.fecha) : b.fecha.localeCompare(a.fecha)))) { const m = mesDe(d); if (!porMes.has(m)) porMes.set(m, []); porMes.get(m).push(d); }
+    porMes.clear(); for (const d of [...ds].sort((a, b) => ((a.fecha > HOY) - (b.fecha > HOY)) || (a.fecha > HOY ? a.fecha.localeCompare(b.fecha) : 0) || desempate(a, b))) { const m = mesDe(d); if (!porMes.has(m)) porMes.set(m, []); porMes.get(m).push(d); }
     return [...porMes.values()].flatMap(ds => deSello ? ds : ordenFama(ds)); };
 }
 // Una semana de la portada. La que aún no ha llegado, o queda lejos, es su título y un sitio con su alto (pedirSemanas, 02-portadas.js)
@@ -498,7 +498,7 @@ function pintarVista() {
   if (estado.milista) cola = seccionSiguiendo() + cola;
   if (estado.milista && estado.orden === "fecha") {     // Mi lista: para escuchar, favoritos y escuchados
     for (const st of ESTADOS) {
-      const ds = lista.filter(d => MI_LISTA[d.id]?.e?.[st]).sort((a, b) => b.fecha.localeCompare(a.fecha));
+      const ds = lista.filter(d => MI_LISTA[d.id]?.e?.[st]).sort(desempate);
       if (ds.length) html += `<section class="semana" data-seccion="lista-${st}"><h2><span>${t("lista.sec_" + st)}</span><span>${ds.length}</span></h2>
         <div class="rejilla">${ds.map(d => tarjeta(d)).join("")}</div></section>`;
     }

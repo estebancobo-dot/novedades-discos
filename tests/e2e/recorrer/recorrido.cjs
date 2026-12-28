@@ -183,6 +183,8 @@ class Recorrido {
       if (o.ritmo === 'pausado') await this.mira();
       await this.abrir('artista', 'artista', `document.querySelector('.artista-cab') && !document.querySelector('#ficha[open]')`, () => this.dedo ? boton.tap() : boton.click());
       await this.bajarYSubir('artista', config.topes.tapa_pagina_px);
+      // desde un disco de su propia página, su nombre devuelve a ella: ya se ha vuelto
+      if (await p.evaluate(s => __sitio().donde === s, sitio.donde)) return;
       await p.goBack();
       await this.espera(700);
       if (!await p.evaluate(fichaLista)) this.falla('artista: «atrás» no vuelve al disco', 'otra cosa', disco.id);

@@ -457,7 +457,7 @@ function pintarFicha(d, dlg, { id, nivel, alto, entera }) {
   const vista = yaPintada?.querySelector("img");
   if (vista) {          // (el esqueleto aún no sabía la dirección de la grande: se añade encima y entra con su fundido)
     const nueva = $(".f-portada", dlg), grande = nueva.querySelector("img.grande");
-    if (grande && !yaPintada.querySelector("img.grande")) { vista.classList.add("base"); yaPintada.append(grande); }
+    if (grande && !yaPintada.querySelector("img.grande")) { vista.classList.add("base"); yaPintada.append(grande); if (vista.complete) trasLaBase(vista); else for (const ev of ["load", "error"]) vista.addEventListener(ev, () => trasLaBase(vista), { once: true }); }
     nueva.replaceWith(yaPintada);
   }
   if (!TITULO_FICHA) TITULO_FICHA = document.title; document.title = `${d.titulo} · ${d.artista} · ${t("marca")}`;

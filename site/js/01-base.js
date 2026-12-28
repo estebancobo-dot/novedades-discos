@@ -432,7 +432,8 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
     const lista = document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"] .portada img`);
     const ya = FOTOS.listas.get(urlGrande(url)), vista = ya?.complete && ya.naturalWidth > 0 ? urlGrande(url) : lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc;      // si la grande ya está bajada (07b-destinos.js), sale ella y no se pide otra
     const base = `<img class="base" src="${esc(vista || portadaMediana(d.portada || url))}" alt="" decoding="${vista ? "sync" : "async"}"`;
-    if (d.portada && url !== d.portada) return `${vacia}${base}><img class="grande" src="${esc(urlGrande(url))}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
+    // sin foto que enseñar ya (la tabla las tiene de 48 px), la mediana va sola y la grande detrás: a la vez, la grande (188 KB) le quitaba la línea y se veía el hueco 0,3 s
+    if (d.portada && url !== d.portada) return `${vacia}${base}${vista ? "" : ' fetchpriority="high" onload="trasLaBase(this)" onerror="trasLaBase(this)"'}><img class="grande" ${vista ? "" : "data-"}src="${esc(urlGrande(url))}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
     if (vista) return `${vacia}${base}${alt} onerror="portadaFallida(this)">`;          // N9.526: el esqueleto aún no sabe la grande: la misma foto del listado, no otra versión
   }
   if (!url) return vacia;
@@ -441,6 +442,8 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   // N9.680: las que se ven al abrir se pintan con su tarjeta. Con «async», el iPhone enseñaba el vinilo gris de 0,8 a 2,4 s con la foto ya descargada (9 de 9 vídeos)
   return `${vacia}<img src="${esc(url)}"${srcset}${alt} alt=""${carga} decoding="sync" onerror="portadaFallida(this)">`;
 }
+function trasLaBase(base) { const g = base.parentNode?.querySelector("img.grande[data-src]"); if (g) { g.src = g.dataset.src; g.removeAttribute("data-src"); } }
+window.trasLaBase = trasLaBase;
 // la versión mediana (≥ 350 px) del juego de imágenes de una portada: la que se usa cuando no hay otra ya descargada
 function portadaMediana(url) {
   const juego = srcsetPortada(url); if (!juego) return url;

@@ -105,3 +105,15 @@ test('si varios artistas se llaman igual, sus fotos también están preparadas a
   const antes = new Set(fotos); await page.locator('#fichaArtista').click(); const foto = page.locator('.homonimo img').first(); await foto.waitFor();
   expect(await page.locator('.homonimo').count()).toBeGreaterThan(1); expect(antes.has(await foto.evaluate(i => i.currentSrc || i.src))).toBe(true);
 });
+test('un disco abierto sin foto que enseñar pide primero la mediana y, cuando llega, la grande', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('nd:vista', JSON.stringify('tabla'))); await preparar(page); await page.goto('./?familia=metal'); await lista(page);
+  const r = await page.evaluate(async () => {
+    let d; for (const x of DATOS.discos.filter(d => d.portada && !document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"]`)).slice(0, 20)) { const y = x._detalle ? x : await cargarDetalle(x); if (y?.portada_grande && y.portada_grande !== y.portada) { d = y; break; } }
+    if (!d) return null;
+    const caja = document.createElement('div'); caja.innerHTML = portadaHTML(d, true); const base = caja.querySelector('img.base'), g = caja.querySelector('img.grande');
+    if (!base || !g) return null; const antes = g.getAttribute('src'), espera = g.dataset.src; trasLaBase(base); return { antes, espera, luego: g.getAttribute('src'), queda: g.dataset.src };
+  });
+  test.skip(!r, 'ningún disco con dos tamaños de foto'); expect(r.antes).toBeNull(); expect(r.espera).toBeTruthy(); expect(r.luego).toBe(r.espera); expect(r.queda).toBeUndefined();
+  // y de verdad, tocando un disco: acaba con la grande puesta
+  await page.locator('#contenido [data-id]').first().click(); await page.waitForFunction(() => { const f = document.querySelector('#ficha'); return f.open && f.getAttribute('aria-busy') !== 'true' && !f.querySelector('.f-portada img[data-src]'); });
+});
