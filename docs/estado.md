@@ -1,22 +1,22 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-28 03:29 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-28T03:29:13+00:00.
+Escrito solo el 2026-12-28 03:31 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-28T03:29:13+00:00.
 
 ## Cuánto está hecho
 
 - **Requisitos**: 348 de 361 en verde (**96 %**) · 🟡 aviso 6 · 🔴 fallo 2 · ⚫ sin comprobar 5
 - **Tus peticiones del chat**: 231 de 336 cumplidas (**69 %**); 79 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
-- **Tareas cerradas**: 716 hechas · 676 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
+- **Tareas cerradas**: 722 hechas · 682 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
 ## Publicado, a la espera de que digas si vale
 
-- N9.503 (en la web desde el 2026-12-23): Un solo sistema de copia de portadas para todo el catálogo, sacadas de Cover Art Archive y no de Deezer (sus condiciones prohíben copiar). Hoy hay tres…
+- Nada.
 
 ## Fase siguiente: revisarlo todo, uno a uno
 
-- 983 de las 983 tareas cerradas, por volver a comprobar (`data/tareas_cerradas`).
-- 1 de los 366 ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`).
+- 989 de las 989 tareas cerradas, por volver a comprobar (`data/tareas_cerradas`).
+- 0 de los 366 ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`).
 
 ## En marcha
 
@@ -24,11 +24,11 @@ Escrito solo el 2026-12-28 03:29 UTC (proceso y validación: `python -m scraper.
 
 ## Qué falta para terminar
 
-**31 tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.
+**25 tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.
 
 | Bloque | Sin empezar | A medias |
 |---|---:|---:|
-| 1. Fotos y rapidez en todas las pantallas | 1 | 13 |
+| 1. Fotos y rapidez en todas las pantallas | 1 | 7 |
 | 5. Discos y géneros correctos y completos | 0 | 1 |
 | 9. Orden interno, lo último | 2 | 1 |
 | 10. Esperan una decisión tuya | 4 | 0 |
