@@ -913,13 +913,13 @@
 },
 "777": {
 "dueno": "Passenger",
-"f": "2026-12-24",
+"f": "2026-12-28",
 "id": "2a409244-f65a-488f-a4f9-514698c6d048",
 "pais": "GB",
 "redes": {
 "discogs": "https://www.discogs.com/label/27589"
 },
-"v": 3
+"v": 4
 },
 "777music": {
 "f": "2026-12-28",
@@ -3431,12 +3431,12 @@
 "web": "http://www.ape.uk.net/"
 },
 "apeshit": {
-"f": "2026-12-25",
+"f": "2026-12-28",
 "id": "aa650ee4-fa94-4171-b02a-9ea912059417",
 "redes": {
 "discogs": "https://www.discogs.com/label/2745662"
 },
-"v": 3
+"v": 4
 },
 "apeshitbluenote": {
 "f": "2026-12-26"
@@ -7202,7 +7202,7 @@
 },
 "blackmage": {
 "desde": "2018",
-"f": "2026-12-24",
+"f": "2026-12-28",
 "id": "6a5ef049-c52a-42aa-b88d-050c036afe7d",
 "pais": "US",
 "redes": {
@@ -7210,7 +7210,7 @@
 "instagram": "https://www.instagram.com/blackmage/",
 "soundcloud": "https://soundcloud.com/blackmageofficial"
 },
-"v": 3
+"v": 4
 },
 "blackonblack": {
 "f": "2026-12-28",
@@ -7823,7 +7823,7 @@
 "f": "2026-12-24"
 },
 "bluesbabe": {
-"f": "2026-12-24",
+"f": "2026-12-28",
 "fundadores": [
 "Jill Scott"
 ],
@@ -7831,7 +7831,7 @@
 "redes": {
 "discogs": "https://www.discogs.com/label/397290"
 },
-"v": 3
+"v": 4
 },
 "bluesfuneral": {
 "f": "2026-12-28",
@@ -8844,9 +8844,9 @@
 },
 "brothermisterproductions": {
 "desde": "2018",
-"f": "2026-12-24",
+"f": "2026-12-28",
 "id": "c0409461-0707-4659-bad3-955691f61e81",
-"v": 3
+"v": 4
 },
 "brothermisterproductionsmackavenuemusicgroup": {
 "f": "2026-12-26"
@@ -14520,6 +14520,24 @@
 "v": 4,
 "web": "http://www.delosmusic.com/"
 },
+"demon": {
+"dueno": "BBC Studios",
+"f": "2026-12-28",
+"id": "45721d83-32e3-479f-830f-15216efe323c",
+"pais": "GB",
+"redes": {
+"discogs": "https://www.discogs.com/label/8522"
+},
+"suyos": [
+"Demon Soundtracks",
+"Diabolo Records",
+"Imp Records",
+"Mau Mau"
+],
+"texto": "Demon Music Group Limited (DMG; formerly Object Enterprises Limited from 1982–1991 and Music Collection International Limited from 1991–2000) is a record company owned by BBC Studios that is mainly concerned with back-catalogue rights and re-issuing recordings as compilations on physical media (CDs and vinyl) via supermarkets and specialist stores.",
+"texto_url": "https://en.wikipedia.org/wiki/Demon_Music_Group",
+"v": 4
+},
 "demonmusicgroup": {
 "desde": "1980",
 "dueno": "BBC Studios",
@@ -14865,7 +14883,7 @@
 "dh2": {
 "desde": "2024",
 "dueno": "Dirty Hit",
-"f": "2026-12-26",
+"f": "2026-12-28",
 "id": "6bb3e6d6-3655-4014-9a68-eff6df75e450",
 "redes": {
 "bandcamp": "https://dh-2.bandcamp.com/",
@@ -14874,7 +14892,7 @@
 "soundcloud": "https://soundcloud.com/dh2records",
 "youtube": "https://www.youtube.com/channel/UC6-2UKpwS4Pk8aDVTv6C_TQ"
 },
-"v": 3,
+"v": 4,
 "web": "https://www.dh2.co/"
 },
 "diablomusicworldwildwaves": {
@@ -16007,6 +16025,30 @@
 "redes": {
 "discogs": "https://www.discogs.com/label/3732010"
 },
+"v": 4
+},
+"downwards": {
+"desde": "1993",
+"f": "2026-12-28",
+"fundadores": [
+"Karl O’Connor",
+"Peter Sutton"
+],
+"id": "a21dc3d2-33da-4e5c-bc6d-d978052712a8",
+"pais": "GB",
+"redes": {
+"bandcamp": "https://downwardsrecords.bandcamp.com/",
+"discogs": "https://www.discogs.com/label/315",
+"facebook": "https://www.facebook.com/pages/Downwards-Records/255360997821158",
+"soundcloud": "https://soundcloud.com/downwards"
+},
+"suyos": [
+"(D/N)",
+"Cub",
+"Resonance"
+],
+"texto": "Downwards Records is a record label founded by the techno DJs and producers Regis and Female in Birmingham, England in 1993. The label was initially established to release the set of tracks that fellow Birmingham DJ and producer Surgeon had recorded in the small studio that ex-Napalm Death drummer Mick Harris had built in his downstairs toilet. Although most closely associated with techno's Birmingham sound, which it pioneered, the label has released a wide range of music, from garage rock and shoegaze to industrial music and electronica.",
+"texto_url": "https://en.wikipedia.org/wiki/Downwards_Records",
 "v": 4
 },
 "doyouhavepeace": {
@@ -17978,9 +18020,9 @@
 "f": "2026-12-24"
 },
 "epicrecordsuk": {
-"f": "2026-12-25",
+"f": "2026-12-28",
 "id": "457e5cbf-15fc-4fa2-a3cb-5da98534b52f",
-"v": 3
+"v": 4
 },
 "epictronic": {
 "f": "2026-12-28",
@@ -18895,9 +18937,9 @@
 "f": "2026-12-24"
 },
 "faithless": {
-"f": "2026-12-26",
+"f": "2026-12-28",
 "id": "1233dff3-5c0b-49ff-bbcd-2400da958c0f",
-"v": 3
+"v": 4
 },
 "fakefour": {
 "f": "2026-12-24"
@@ -22971,7 +23013,7 @@
 },
 "griselda": {
 "desde": "2012",
-"f": "2026-12-25",
+"f": "2026-12-28",
 "fundadores": [
 "Conway the Machine",
 "Mach‐Hommy",
@@ -22988,7 +23030,7 @@
 },
 "texto": "Griselda Records (also Griselda x Fashion Rebels; GXFR) is an American independent Hip-hop record label based in Buffalo, New York. It was founded by rapper Westside Gunn, his brother Conway the Machine, and Mach-Hommy in 2012. In addition to the founding members, Benny the Butcher and in-house producer Daringer make up the flagship artists of the Griselda Records roster. The name Griselda comes from drug lord Griselda Blanco. \"Griselda\" also refers to a loose-knit hip-hop collective composed of the core signees of the label, amongst others. The collective's de facto leader is the label's founder Westside Gunn.",
 "texto_url": "https://en.wikipedia.org/wiki/Griselda_Records",
-"v": 3
+"v": 4
 },
 "griseldarecordsmassappeal": {
 "f": "2026-12-26"
@@ -28267,7 +28309,7 @@
 "kemosabe": {
 "desde": "2011",
 "dueno": "Sony Music",
-"f": "2026-12-25",
+"f": "2026-12-28",
 "fundadores": [
 "Dr. Luke"
 ],
@@ -28275,7 +28317,7 @@
 "pais": "US",
 "texto": "Kemosabe Records is an American record label founded by record producer Dr. Luke in 2011. It was launched as an imprint of RCA Records, a division of Sony Music Entertainment. Based in Los Angeles, California, the label has signed acts including Doja Cat, Kesha, Becky G, Juicy J, R. City, Lil Bibby, G.R.L., LunchMoney Lewis, and Yelle.",
 "texto_url": "https://en.wikipedia.org/wiki/Kemosabe_Records",
-"v": 3
+"v": 4
 },
 "kemosaberca": {
 "f": "2026-12-26"
@@ -30679,7 +30721,7 @@
 },
 "livefromearth": {
 "desde": "2014",
-"f": "2026-12-25",
+"f": "2026-12-28",
 "id": "35b45812-24b0-4989-9f53-7d0f744e9db1",
 "logo": {
 "c": "Live From Earth Logo.pdf",
@@ -30697,7 +30739,7 @@
 "suyos": [
 "Live From Earth Klub"
 ],
-"v": 3
+"v": 4
 },
 "livefromearthcolumbia": {
 "f": "2026-12-26"
@@ -31659,24 +31701,24 @@
 "v": 4
 },
 "m83recording": {
-"f": "2026-12-25",
+"f": "2026-12-28",
 "id": "b2a16b11-6dd8-46cd-809c-79fb54c511ea",
 "pais": "FR",
 "redes": {
 "discogs": "https://www.discogs.com/label/295045"
 },
-"v": 3
+"v": 4
 },
 "maalavikamanoj": {
 "f": "2026-12-24"
 },
 "machineentertainmentgroup": {
-"f": "2026-12-26",
+"f": "2026-12-28",
 "id": "036fad80-8ce5-4faa-b660-1b2ed0d1fb48",
 "redes": {
 "discogs": "https://www.discogs.com/label/666371"
 },
-"v": 3
+"v": 4
 },
 "macho": {
 "f": "2026-12-24"
@@ -32759,6 +32801,11 @@
 "bandcamp": "https://meakusma.bandcamp.com/",
 "discogs": "https://www.discogs.com/label/120717"
 },
+"v": 4
+},
+"meatbeats": {
+"f": "2026-12-28",
+"id": "1400924a-bb47-43ca-9b94-ec4de6be8e2b",
 "v": 4
 },
 "meathouse": {
@@ -39241,9 +39288,9 @@
 "f": "2026-12-24"
 },
 "palacecreek": {
-"f": "2026-12-24",
+"f": "2026-12-28",
 "id": "021b43e3-83ec-4fe7-b5a5-49b383e683c2",
-"v": 3,
+"v": 4,
 "web": "https://www.palacecreek.com/"
 },
 "palacecreekvirginmusic": {
@@ -41922,14 +41969,14 @@
 },
 "publicconsumption": {
 "desde": "2019",
-"f": "2026-12-25",
+"f": "2026-12-28",
 "id": "514dac9d-8d05-407e-8fde-588892542bc6",
 "pais": "US",
 "redes": {
 "facebook": "https://www.facebook.com/PublicConsumptionRecordingCo",
 "instagram": "https://www.instagram.com/pubconsumption/"
 },
-"v": 3,
+"v": 4,
 "web": "https://www.publicconsumption.co/"
 },
 "publicconsumptionatlantic": {
@@ -44914,10 +44961,10 @@
 "web": "http://rocnation.com/"
 },
 "rocnationdistribution": {
-"f": "2026-12-26",
+"f": "2026-12-28",
 "id": "a9126a7c-9d19-4a2f-ba44-8a9a582b8ed0",
 "suyos": [],
-"v": 3
+"v": 4
 },
 "rolfzero": {
 "f": "2026-12-24"
@@ -48387,9 +48434,9 @@
 "v": 4
 },
 "sommerhouse": {
-"f": "2026-12-25",
+"f": "2026-12-28",
 "id": "67d2374c-064f-4e7c-ade7-c34a37a845fe",
-"v": 3
+"v": 4
 },
 "somniium": {
 "f": "2026-12-24"
@@ -49660,12 +49707,12 @@
 "f": "2026-12-26"
 },
 "srockmusicproduction": {
-"f": "2026-12-26",
+"f": "2026-12-28",
 "id": "a8ddf248-0e47-4d21-b168-53fe0098eadc",
 "redes": {
 "discogs": "https://www.discogs.com/label/375220"
 },
-"v": 3
+"v": 4
 },
 "ssk": {
 "f": "2026-12-28",
@@ -50106,9 +50153,9 @@
 "web": "http://stolenbodyrecords.co.uk/"
 },
 "stolenjuice": {
-"f": "2026-12-25",
+"f": "2026-12-28",
 "id": "1eaadaa1-efc9-4f1b-ab51-9383c15af55d",
-"v": 3
+"v": 4
 },
 "stolenjuiceawal": {
 "f": "2026-12-26"
@@ -51978,6 +52025,21 @@
 },
 "v": 4
 },
+"telamo": {
+"desde": "2012",
+"f": "2026-12-28",
+"id": "0c2a9129-9cbe-44e8-b425-858027b66cd1",
+"pais": "DE",
+"redes": {
+"discogs": "https://www.discogs.com/label/466465"
+},
+"suyos": [
+"21 Music",
+"Telamonte"
+],
+"v": 4,
+"web": "http://www.telamo.de/"
+},
 "teleferico": {
 "f": "2026-12-28",
 "id": "457bbc1b-2c27-43f7-9265-05d9686b60d3",
@@ -53022,9 +53084,9 @@
 "v": 4
 },
 "thewavemusicgroup": {
-"f": "2026-12-27",
+"f": "2026-12-28",
 "id": "5205789d-1c6d-498c-a469-c584abcb27a9",
-"v": 3
+"v": 4
 },
 "thewavemusicgroupcapitol": {
 "f": "2026-12-28"
@@ -55471,7 +55533,7 @@
 "universalmusicaustralia": {
 "desde": "1997",
 "dueno": "Universal Music Group International",
-"f": "2026-12-24",
+"f": "2026-12-28",
 "id": "58a95510-5b87-41dd-9cd1-235fc75611f3",
 "logo": {
 "c": "Universal Music Australia logo.svg",
@@ -55491,7 +55553,7 @@
 ],
 "texto": "Universal Music Australia Pty Ltd. (UMA) is the largest Australian music corporation. It is a division of the Universal Music Group. Universal Music Australia's corporate headquarters are located in Sydney, Australia.",
 "texto_url": "https://en.wikipedia.org/wiki/Universal_Music_Australia",
-"v": 3,
+"v": 4,
 "web": "https://www.umusic.com.au/"
 },
 "universalmusicaustraliapty": {
@@ -55509,8 +55571,7 @@
 "EMI Music Australia Pty. Limited",
 "EMI Recorded Music Australia Pty Ltd.",
 "Island Records Australia",
-"Lost Highway Australia",
-"Virgin Music Australia"
+"Lost Highway Australia"
 ],
 "v": 4,
 "web": "https://www.umusic.com.au/"
@@ -55857,6 +55918,24 @@
 },
 "v": 4,
 "web": "http://www.urashima.it/"
+},
+"urban": {
+"desde": "1993",
+"dueno": "Universal Music GmbH",
+"f": "2026-12-28",
+"id": "fcbb1055-4bd4-4f94-9b02-4740aedea493",
+"pais": "DE",
+"redes": {
+"discogs": "https://www.discogs.com/label/2017",
+"instagram": "https://www.instagram.com/universal.urban/"
+},
+"suyos": [
+"Peace Records",
+"Universal Records"
+],
+"texto": "Urban Records is a German record label subsidiary of Universal Music Group. The label was founded in 1993 by Sascha Basler as a sub-label of Polydor Germany. In 1994, Urban became a sub-label of Motor Music and in 1995 Urban was Germany's most successful dance label. In 1999, Urban Records became part of Universal Records as a result of a merger between PolyGram-Universal and Universal Music GmbH. Universal decided to merge Urban/Universal Records with the rap label Def Jam Germany into the Urban Def Jam label group.",
+"texto_url": "https://en.wikipedia.org/wiki/Urban_Records",
+"v": 4
 },
 "urbanscandal": {
 "f": "2026-12-28",
@@ -56797,6 +56876,16 @@
 "texto_url": "https://en.wikipedia.org/wiki/Virgin_Records",
 "v": 4
 },
+"virginmusicaustralia": {
+"desde": "2021",
+"f": "2026-12-28",
+"id": "d4fdc76d-9d28-4a00-a486-221560d6991f",
+"pais": "AU",
+"redes": {
+"discogs": "https://www.discogs.com/label/2465947"
+},
+"v": 4
+},
 "virginmusicfrlassd": {
 "f": "2026-12-28",
 "id": "1bde5375-aa0f-4cc4-9f66-7959a02cfb33",
@@ -56815,7 +56904,6 @@
 "INgrooves",
 "Ingrooves Music Group",
 "Virgin Music",
-"Virgin Music Australia",
 "Virgin Music Brasil",
 "Virgin Music Label & Artist Services Czechia",
 "Virgin Music Label & Artist Services France",
@@ -59664,8 +59752,7 @@
 },
 "נענעדיסק": {
 "desde": "1988",
-"dueno": "Nitzan Zeira",
-"f": "2026-12-25",
+"f": "2026-12-28",
 "id": "e5a64d4f-19f3-492f-8f40-3fb9da336b0b",
 "pais": "IL",
 "redes": {
@@ -59679,7 +59766,7 @@
 "suyos": [
 "קדמא"
 ],
-"v": 3,
+"v": 4,
 "web": "https://music.nanadisc.co.il/"
 },
 "カクハリスム": {
