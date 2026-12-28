@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-28T03:50:39+00:00",
+ "fecha": "2026-12-28T04:57:35+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -34,8 +34,7 @@
   "procesos": {
    "ok": 20,
    "sin_comprobar": 2,
-   "aviso": 1,
-   "fallo": 1
+   "aviso": 2
   },
   "publicacion": {
    "ok": 1
@@ -312,7 +311,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 63
+   "rojo_seguidas": 64
   },
   "R27": {
    "estado": "ok",
@@ -3330,7 +3329,7 @@
    "fase_duena": "recoger"
   },
   "P18": {
-   "estado": "fallo",
+   "estado": "aviso",
    "capa": "procesos",
    "texto": "Hay un modelo escrito de la aplicación (data/modelo.yaml): entidades, campos obligatorios y opcionales, relaciones y casos de uso; los datos de cada carga lo cumplen y cada caso de uso tiene su prueba",
    "comprobaciones": [
@@ -3338,8 +3337,7 @@
     "sellos_revisados"
    ],
    "severidad": "vigila",
-   "fase_duena": "orquestacion",
-   "rojo_seguidas": 4
+   "fase_duena": "orquestacion"
   },
   "X280": {
    "estado": "ok",
@@ -3716,13 +3714,13 @@
   "familias_presentes": {
    "estado": "ok",
    "valor": {
-    "synthdark": 3025,
-    "metal": 4183,
-    "rock": 3300,
-    "indiepop": 4513,
+    "synthdark": 3026,
+    "metal": 4184,
+    "rock": 3301,
+    "indiepop": 4514,
     "country": 2530,
-    "hardrock": 1932,
-    "folk": 2896,
+    "hardrock": 1934,
+    "folk": 2898,
     "punkgarage": 2285,
     "blues": 920
    },
@@ -3732,7 +3730,7 @@
   "solo_ingles": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "2342 discos sin idioma verificado",
+   "detalle": "2343 discos sin idioma verificado",
    "ejemplos": []
   },
   "sin_ep": {
@@ -3761,19 +3759,19 @@
   },
   "titulos_de_noticia": {
    "estado": "aviso",
-   "valor": 267,
+   "valor": 269,
    "detalle": "la web no los enseña y siguen en los datos: recopilatorios, bandas sonoras y EP según el título o la reseña, títulos en otro alfabeto y discos que nadie más confirma",
    "ejemplos": [
+    "Pale Jay – Low End Love Songs (Instrumentals)",
     "GUILD MERCHANT – キャップストーン",
     "undersaken – 試合終了",
     "crying chiyo – (=ዋωዋ=)",
     "Botanique le système – 勝利",
     "Macroblank – 栄光の探求 lp",
+    "If I Were You – Wither//Without (Instrumental)",
     "Brad Marino – On The Brink: Rarities, Remixes & Unreleased",
     "Color Green – God In A $ / Hazel Eyes",
-    "Drive-By Truckers – The Complete Dirty South",
-    "Explosions in the Sky – American Primeval (Soundtrack from the Netflix Series)",
-    "Macroblank – ヒーロー v2"
+    "Drive-By Truckers – The Complete Dirty South"
    ]
   },
   "sin_reediciones": {
@@ -3789,14 +3787,14 @@
     "2025-02": 873,
     "2025-03": 1048,
     "2025-04": 1009,
-    "2025-05": 1114,
-    "2025-06": 959,
+    "2025-05": 1116,
+    "2025-06": 960,
     "2025-07": 764,
     "2025-08": 964,
     "2025-09": 1054,
     "2025-10": 1295,
     "2025-11": 948,
-    "2025-12": 531,
+    "2025-12": 532,
     "2026-01": 830,
     "2026-02": 858,
     "2026-03": 951,
@@ -3805,8 +3803,8 @@
     "2026-06": 909,
     "2026-07": 763,
     "2026-08": 853,
-    "2026-09": 963,
-    "2026-10": 1243,
+    "2026-09": 964,
+    "2026-10": 1244,
     "2026-11": 816,
     "2026-12": 412,
     "2027-01": 119,
@@ -3826,7 +3824,7 @@
   },
   "varios_subgeneros": {
    "estado": "ok",
-   "valor": 8389,
+   "valor": 8392,
    "detalle": "discos con dos o más subgéneros: 37.6 % (mínimo 10.0 %)",
    "ejemplos": []
   },
@@ -3843,7 +3841,7 @@
   "coherencia_fuentes": {
    "estado": "ok",
    "valor": 94.7,
-   "detalle": "4243 de 4480; mínimo 90.0 %",
+   "detalle": "4245 de 4482; mínimo 90.0 %",
    "ejemplos": [
     "Sunny Bleau and The Moons – Passion & Regrets: fuente de blues, subgéneros ['indie-pop']",
     "moe. – Circle of Giants: fuente de country, subgéneros ['prog-rock']",
@@ -4064,8 +4062,8 @@
      0
     ],
     "americanahighways": [
-     107,
-     30
+     108,
+     31
     ],
     "heavyharmonies": [
      90,
@@ -4365,7 +4363,7 @@
   "criticas_de_wikipedia": {
    "estado": "ok",
    "valor": 72.1,
-   "detalle": "1757 artículos, 72.1 % con críticas; el último, leído hace 1 días",
+   "detalle": "1762 artículos, 72.1 % con críticas; el último, leído hace 0 días",
    "ejemplos": []
   },
   "radares_activos": {
@@ -4436,10 +4434,15 @@
    ]
   },
   "sellos_revisados": {
-   "estado": "ok",
-   "valor": 0,
+   "estado": "aviso",
+   "valor": 4,
    "detalle": "grupos de sellos con nombre parecido y sin revisar",
-   "ejemplos": []
+   "ejemplos": [
+    "Demon Music Group | Demon Records",
+    "Epic | Epic Records UK | epic label",
+    "Rock Company | S-Rock Music Production",
+    "The Wave Music Group | Wave Records"
+   ]
   },
   "ids_unicos": {
    "estado": "ok",
@@ -4455,9 +4458,9 @@
     "sello": 90.7,
     "pistas": 95.8,
     "subgenero": 82.5,
-    "enlace_escucha": 93.0
+    "enlace_escucha": 92.9
    },
-   "detalle": "21996 discos ya publicados",
+   "detalle": "22002 discos ya publicados",
    "ejemplos": []
   },
   "cobertura_portadas": {
@@ -4491,11 +4494,11 @@
   "pruebas_por_fuente": {
    "estado": "ok",
    "valor": {
-    "media": 12258,
+    "media": 12261,
     "alta": 7956,
-    "baja": 2119
+    "baja": 2122
    },
-   "detalle": "22333 de 22333 discos con fuente; confianza en la fecha: 7956 alta, 12258 media, 2119 baja; 17 fuentes medidas",
+   "detalle": "22339 de 22339 discos con fuente; confianza en la fecha: 7956 alta, 12261 media, 2122 baja; 17 fuentes medidas",
    "ejemplos": []
   },
   "duplicados": {
@@ -4507,7 +4510,7 @@
   "resenas_discos_conocidos": {
    "estado": "ok",
    "valor": 99.0,
-   "detalle": "519 de 524 discos con nota de Metacritic tienen ≥ 3 reseñas (mínimo 90.0 %)",
+   "detalle": "520 de 525 discos con nota de Metacritic tienen ≥ 3 reseñas (mínimo 90.0 %)",
    "ejemplos": [
     "James Brandon Lewis Trio – Apple Cores: 2 reseñas",
     "Andy Fairweather Low – The Invisible Bluesman: 0 reseñas",
@@ -4519,7 +4522,7 @@
   "resenas_enlazan_a_su_disco": {
    "estado": "ok",
    "valor": 99.92,
-   "detalle": "21885 de 21903 direcciones de reseña nombran a su disco (146 webs)",
+   "detalle": "21898 de 21916 direcciones de reseña nombran a su disco (146 webs)",
    "ejemplos": [
     "Tate McRae – So Close to What: https://www.telegraph.co.uk/music/news/sam-fender-people-watching-album-of-the-week/",
     "Dream Theater – Parasomnia: https://www.allmusic.com/album/view-from-the-top-of-the-world-mw0004399106",
@@ -4536,30 +4539,30 @@
   "resenas_cobertura": {
    "estado": "fallo",
    "valor": 44.8,
-   "detalle": "9857 de 21996 discos publicados tienen reseña = 44.8 % (mínimo 30.0 %); tres o más: 11.8 %; por familia: blues 75.7 %; country 54.8 %; folk 52.6 %; hardrock 55.8 %; indiepop 37.9 %; metal 58.3 %; punkgarage 44.3 %; rock 44.0 %; synthdark 17.9 %; 9392 discos solo de radar = 42.7 % (máximo 40.0 %)",
+   "detalle": "9862 de 22002 discos publicados tienen reseña = 44.8 % (mínimo 30.0 %); tres o más: 11.8 %; por familia: blues 75.7 %; country 54.8 %; folk 52.6 %; hardrock 55.8 %; indiepop 37.9 %; metal 58.3 %; punkgarage 44.3 %; rock 44.0 %; synthdark 17.9 %; 9394 discos solo de radar = 42.7 % (máximo 40.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
    "estado": "ok",
-   "valor": 70.6,
-   "detalle": "17252 de 24446 reseñas con frase; 107 empiezan a medias",
+   "valor": 70.9,
+   "detalle": "17335 de 24463 reseñas con frase; 107 empiezan a medias",
    "ejemplos": [
-    "None: primarily known for his involvement with à;Grumh…-has been q",
-    "None: the band and the man – are one of the legendary names for my",
-    "None: claire rousay’s “on holding” pairs dusty piano with field re",
-    "None: he year was 2008. The place is Gelsenkirchen, Germany. Four ",
+    "None: shame thrive when they can be versatile. They can write a cl",
+    "None: are one of the most politically outspoken punk bands today. ",
+    "None: no floor by more eaze & claire rousay Longtime collaborators",
     "None: there can’t be many music fans out there who haven’t heard o",
+    "None: late night drive home are a distinctly and self-consciously ",
+    "None: album review The Lovely Basement Lowlands Precious Recording",
+    "None: 'Tis the season. No, not the holidays. 'Tis the season for d",
     "None: that’s Matthew Murphy, Tord Øverland Knudsen, and Dan Haggis",
-    "None: folk music’s errant prince — returns with Gallants, his eigh",
-    "None: have been on an upwards trajectory their entire career, with",
-    "None: 'I know you're hurting, everyone is hurting, everyone is try",
-    "None: mgk’s newest jump in genre takes him to heartland-pop earnes"
+    "None: spill tab Exists in Extremes on ANGIE",
+    "None: first thoughts José González is a Swedish indie-folk singer "
    ]
   },
   "canciones": {
    "estado": "ok",
    "valor": 81.6,
-   "detalle": "18225 de 22333 fichas con lista de canciones",
+   "detalle": "18227 de 22339 fichas con lista de canciones",
    "ejemplos": []
   },
   "popularidad_discos": {
@@ -4623,7 +4626,7 @@
      "2025-02": 64.1,
      "2025-03": 47.7,
      "2025-04": 59.8,
-     "2025-05": 57.8,
+     "2025-05": 57.4,
      "2025-06": 49.2,
      "2025-07": 47.1,
      "2025-08": 58.3,
@@ -4640,7 +4643,7 @@
      "2026-07": 53.8,
      "2026-08": 55.0,
      "2026-09": 61.1,
-     "2026-10": 50.3
+     "2026-10": 50.6
     },
     "hardrock": {
      "2025-01": 62.3,
@@ -4648,7 +4651,7 @@
      "2025-03": 64.2,
      "2025-04": 60.6,
      "2025-05": 58.7,
-     "2025-06": 49.4,
+     "2025-06": 48.9,
      "2025-07": 58.7,
      "2025-08": 57.9,
      "2025-09": 63.9,
@@ -4663,7 +4666,7 @@
      "2026-06": 78.5,
      "2026-07": 50.0,
      "2026-08": 31.3,
-     "2026-09": 50.4,
+     "2026-09": 50.9,
      "2026-10": 48.1
     },
     "indiepop": {
@@ -4688,13 +4691,13 @@
      "2026-07": 42.3,
      "2026-08": 36.4,
      "2026-09": 39.1,
-     "2026-10": 32.7
+     "2026-10": 32.9
     },
     "metal": {
      "2025-01": 63.7,
      "2025-02": 62.9,
      "2025-03": 58.3,
-     "2025-04": 57.8,
+     "2025-04": 58.3,
      "2025-05": 57.6,
      "2025-06": 56.4,
      "2025-07": 59.9,
@@ -4711,13 +4714,13 @@
      "2026-06": 57.5,
      "2026-07": 58.7,
      "2026-08": 61.4,
-     "2026-09": 60.7,
+     "2026-09": 60.9,
      "2026-10": 58.9
     },
     "punkgarage": {
      "2025-01": 52.4,
      "2025-02": 51.2,
-     "2025-03": 39.3,
+     "2025-03": 40.2,
      "2025-04": 45.1,
      "2025-05": 47.3,
      "2025-06": 40.6,
@@ -4741,8 +4744,8 @@
     "rock": {
      "2025-01": 34.5,
      "2025-02": 46.5,
-     "2025-03": 48.4,
-     "2025-04": 50.3,
+     "2025-03": 49.7,
+     "2025-04": 51.0,
      "2025-05": 46.0,
      "2025-06": 44.1,
      "2025-07": 46.3,
@@ -4750,7 +4753,7 @@
      "2025-09": 46.8,
      "2025-10": 42.8,
      "2025-11": 34.7,
-     "2025-12": 25.6,
+     "2025-12": 25.3,
      "2026-01": 42.5,
      "2026-02": 41.7,
      "2026-03": 39.7,
@@ -4767,7 +4770,7 @@
      "2025-02": 14.7,
      "2025-03": 17.3,
      "2025-04": 19.6,
-     "2025-05": 13.3,
+     "2025-05": 13.2,
      "2025-06": 16.9,
      "2025-07": 16.3,
      "2025-08": 15.5,
@@ -4825,8 +4828,8 @@
   },
   "duplicados_parecidos": {
    "estado": "ok",
-   "valor": 27,
-   "detalle": "27 pares sospechosos (aviso a partir de 30)",
+   "valor": 28,
+   "detalle": "28 pares sospechosos (aviso a partir de 30)",
    "ejemplos": [
     "haircuts for men: «DELUXE ’70, V6» ~ «DELUXE ’70, V7» (92)",
     "NEEDTOBREATHE: «Best of the Insiders: 4th Edition» ~ «Best of the Insiders: 5th Edition» (97)",
@@ -4842,34 +4845,20 @@
   },
   "datos_que_se_contradicen": {
    "estado": "ok",
-   "valor": 7,
+   "valor": 4,
    "detalle": "datos que se contradicen entre sí o con lo que se ve (aviso a partir de 11)",
    "ejemplos": [
     "canciones de 0 segundos en Magoo – 06.26.26 • ROMP Festival • Owensboro, KY (live)",
     "letras rotas en Cirkus Pr��tz – Manifesto: Cirkus Pr��tz",
-    "mismo álbum en Deezer: Camel Power Club – Can I Tell You a Secret | Camel Power Club – All I Do Is Dreaming",
-    "mismo álbum en Deezer: Daal – Waves From The Underground | Daal – Live: Waves From The Underground",
-    "mismo álbum en Deezer: Sweet – Live 2025 | Sweet – Live 25",
     "mismo álbum en Spotify: Fuine – Ráca Faire | Fuine – In Too Deep, IV",
     "mismo álbum en Spotify: Radical Reecer – Stalwart : Flourish | Radical Reecer – Pastel Tea : Sunkissed"
    ]
   },
   "modelo_de_datos": {
-   "estado": "fallo",
-   "valor": 130,
-   "detalle": "datos que no cumplen data/modelo.yaml, de 910577 guardados (27 entidades) y 208694 de los que recibe el navegador (10 clases de fichero); discos sin artista 1260, con un artista aún sin ficha 5; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 97.7 %, idioma 98.6 %, pistas 99.6 %, canciones 100.0 %, portada 100.0 %",
-   "ejemplos": [
-    "fila · f-blues-reciente/desde: entero: '2026-10-01' is not of type 'object'",
-    "fila · f-blues-reciente/discos: entero: [{'id': 'cinelli-brothers-fresco', 'artista': 'The Cinelli Brothers', 'titulo': 'Fresco', 'fecha': '2026-10-01', 'sello'",
-    "fila · f-country-reciente/desde: entero: '2026-11-01' is not of type 'object'",
-    "fila · f-country-reciente/discos: entero: [{'id': 'cole-hardin-very-country-christmas', 'artista': 'Cole Hardin', 'titulo': 'A Very Country Christmas', 'fecha': '",
-    "fila · f-folk-reciente/desde: entero: '2026-11-01' is not of type 'object'",
-    "fila · f-folk-reciente/discos: entero: [{'id': 'alan-reed-grey-sky-thinking', 'artista': 'Alan Reed', 'titulo': 'Grey Sky Thinking', 'fecha': '2026-11-01', 'fa",
-    "fila · f-hardrock-reciente/desde: entero: '2026-11-01' is not of type 'object'",
-    "fila · f-hardrock-reciente/discos: entero: [{'id': 'alan-reed-grey-sky-thinking', 'artista': 'Alan Reed', 'titulo': 'Grey Sky Thinking', 'fecha': '2026-11-01', 'fa",
-    "fila · f-indiepop-reciente/desde: entero: '2026-11-01' is not of type 'object'",
-    "fila · f-indiepop-reciente/discos: entero: [{'id': 'blond-in-car-glider', 'artista': 'Blond in Car', 'titulo': 'GLIDER', 'fecha': '2026-11-04', 'sello': 'Creative "
-   ]
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "datos que no cumplen data/modelo.yaml, de 909635 guardados (27 entidades) y 882296 de los que recibe el navegador (11 clases de fichero); discos sin artista 1283, con un artista aún sin ficha 5; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 98.4 %, idioma 98.7 %, pistas 99.9 %, canciones 100.0 %, portada 100.0 %",
+   "ejemplos": []
   },
   "origen_artistas": {
    "estado": "ok",
@@ -4885,8 +4874,8 @@
   },
   "fama_cobertura": {
    "estado": "ok",
-   "valor": 96.9,
-   "detalle": "21305 de 21996 discos con alguna medida de fama (mínimo 95.0 %)",
+   "valor": 96.8,
+   "detalle": "21306 de 22002 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Iain Doyle – The Power and The Prophecy",
@@ -4928,7 +4917,7 @@
      "max_semana_pct": 12.2
     },
     "discografias_sin_total": 248,
-    "discos_sin_artista_pct": 5.6
+    "discos_sin_artista_pct": 5.7
    },
    "detalle": "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)",
    "ejemplos": []
@@ -4936,7 +4925,7 @@
   "discografias_vacias": {
    "estado": "ok",
    "valor": 0.11,
-   "detalle": "16 de 14348 artistas con un disco en MusicBrainz tienen la discografía a cero (máximo 0.2 %)",
+   "detalle": "16 de 14349 artistas con un disco en MusicBrainz tienen la discografía a cero (máximo 0.2 %)",
    "ejemplos": [
     "Alick Nkhata",
     "Annie A",
@@ -5001,7 +4990,7 @@
   },
   "tamano_ficheros": {
    "estado": "ok",
-   "valor": 39.7,
+   "valor": 39.6,
    "detalle": "el fichero más grande ocupa el 40 % de 100 MiB (aviso 85 %, fallo 95 %)",
    "ejemplos": []
   },
@@ -5011,8 +5000,8 @@
    "detalle": "el que más se acerca a su tope es «artistas», al 84 % (aviso 70 %, fallo 90 %)",
    "ejemplos": [
     "artistas: 0.83 MB de 1.00 (84 %)",
-    "anio: 3.27 MB de 4.00 (82 %)",
-    "buscar: 2.42 MB de 3.00 (81 %)"
+    "anio: 3.28 MB de 4.00 (82 %)",
+    "buscar: 2.43 MB de 3.00 (81 %)"
    ]
   },
   "tamano_sitio": {
@@ -5024,7 +5013,7 @@
   "portadas_de_casa": {
    "estado": "ok",
    "valor": 100.0,
-   "detalle": "100.0 % de 21538 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3748, otras webs 3, Cover Art Archive 1; 795 discos sin portada",
+   "detalle": "100.0 % de 21541 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3717, otras webs 3, Cover Art Archive 1; 798 discos sin portada",
    "ejemplos": [
     "GBSR Duo / Taylor MacLennan – Morton Feldman: Trios",
     "Aidan Baker & J. Zunz – Dilated Time",
@@ -5061,8 +5050,8 @@
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 22333,
-   "detalle": "la web tiene 22333 discos y los datos 22333",
+   "valor": 22339,
+   "detalle": "la web tiene 22339 discos y los datos 22339",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -5094,14 +5083,14 @@
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 22333,
-   "detalle": "páginas de disco de 22333 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 22339,
+   "detalle": "páginas de disco de 22339 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
    "valor": 14.5,
-   "detalle": "% de fichas con resumen (3229 de 22333); todas con 1–2 frases",
+   "detalle": "% de fichas con resumen (3229 de 22339); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -5382,8 +5371,8 @@
  },
  "totales": {
   "ok": 348,
-  "aviso": 6,
-  "fallo": 2,
+  "aviso": 7,
+  "fallo": 1,
   "sin_comprobar": 5
  },
  "por_severidad": {
@@ -5392,8 +5381,8 @@
   },
   "vigila": {
    "ok": 207,
-   "aviso": 6,
-   "fallo": 2,
+   "aviso": 7,
+   "fallo": 1,
    "sin_comprobar": 1
   },
   "info": {

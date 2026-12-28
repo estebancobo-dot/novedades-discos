@@ -1,10 +1,10 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-28 04:56 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-28T03:50:39+00:00.
+Escrito solo el 2026-12-28 04:57 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-28T04:57:35+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 348 de 361 en verde (**96 %**) · 🟡 aviso 6 · 🔴 fallo 2 · ⚫ sin comprobar 5
+- **Requisitos**: 348 de 361 en verde (**96 %**) · 🟡 aviso 7 · 🔴 fallo 1 · ⚫ sin comprobar 5
 - **Tus peticiones del chat**: 243 de 336 cumplidas (**72 %**); 67 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 722 hechas · 682 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
@@ -37,8 +37,7 @@ Escrito solo el 2026-12-28 04:56 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 63 validaciones seguidas en rojo)
-- 🔴 P18: Hay un modelo escrito de la aplicación (data/modelo): entidades, campos obligatorios y opcionales, relaciones y casos de uso; los datos de cada carga lo cumplen y cada caso de uso tiene su prueba — **sin tarea que lo arregle** (lleva 4 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 64 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
