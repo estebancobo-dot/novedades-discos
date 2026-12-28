@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-28T03:44:01+00:00",
+ "fecha": "2026-12-28T03:50:39+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -312,7 +312,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 62
+   "rojo_seguidas": 63
   },
   "R27": {
    "estado": "ok",
@@ -3339,7 +3339,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion",
-   "rojo_seguidas": 3
+   "rojo_seguidas": 4
   },
   "X280": {
    "estado": "ok",
@@ -5046,15 +5046,15 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 98,
-   "detalle": "Lighthouse móvil 98 (mínimo 90) · 2026-12-28 · LCP 2.3 s · bloqueo 10 ms · 1185 elementos",
+   "valor": 97,
+   "detalle": "Lighthouse móvil 97 (mínimo 90) · 2026-12-28 · LCP 2.4 s · bloqueo 20 ms · 1185 elementos",
    "ejemplos": [
     "fecha: 2026-12-28",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.3 s",
-    "tbt: 10 ms",
+    "lcp: 2.4 s",
+    "tbt: 20 ms",
     "cls: 0",
-    "fcp: 1.0 s",
+    "fcp: 1.1 s",
     "elementos: 1185",
     "peso: Total size was 941 KiB"
    ]
