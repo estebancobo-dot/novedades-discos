@@ -552,7 +552,7 @@ entidades:
 ficheros_web:
   fila:
     que: Un disco en una lista. Es la misma fila en todos los ficheros; lo vacío no se escribe.
-    en: ['site/data/anio/*.json#discos/*', 'site/data/mes/*.json#discos/*', 'site/data/semanas/*.json#semanas/*/d/*', 'site/data/genero/*.json#*', 'site/data/top/*.json#*', 'site/data/buscar/*.json#*',
+    en: ['site/data/anio/*.json#discos/*', 'site/data/mes/*.json#discos/*', 'site/data/semanas/*.json#semanas/*/d/*', 'site/data/genero/*-20*.json#*', 'site/data/genero/*-reciente.json#discos/*', 'site/data/top/*.json#*', 'site/data/buscar/*.json#*',
          'site/data/listas/*.json#x/*', 'site/data/artistas/*.json#d/*', 'site/data/d/*.json#r', 'site/data/d/*.json#p/*', 'site/data/d/*.json#m/*',
          'site/data/inicio.json#discos/*', 'site/data/inicio.json#radar_discos/*', 'site/data/inicio_resto.json#discos/*', 'site/data/discos.json#discos/*']
     esquema:
@@ -600,7 +600,7 @@ ficheros_web:
           properties:
             confianza: {<<: *t, sale_de: mencion.id, calculado: 'alta, media o baja según cuántas fuentes coinciden'}
             confianza_n: {<<: *n, sale_de: mencion.id, calculado: cuántas coinciden}
-            fuentes: {type: array, items: {type: object, additionalProperties: false, properties: {nombre: *t, url: *url, fecha: *dian, rol: *t}}, sale_de: mencion.nombre}
+            fuentes: {type: array, items: {type: object, additionalProperties: false, properties: {nombre: *t, url: *urln, fecha: *dian, rol: *t, coincide: {type: boolean}}}, sale_de: mencion.nombre}
             portada_grande: {<<: *foto, sale_de: disco.portada}
             portada_nitida: {<<: *foto, sale_de: disco.portada}
             portada_alt: {<<: *foto, sale_de: ficha_deezer.portada}
@@ -716,6 +716,17 @@ ficheros_web:
     que: 'Canciones que tienen una palabra que empieza así: título, disco y artista.'
     en: ['site/data/canciones/*.json#*']
     esquema: {type: array, minItems: 3, maxItems: 3, items: {type: string}, sale_de: cancion.t}
+  indice_artistas:
+    que: Qué artistas tienen página y con cuántos discos. No lo lee ninguna pantalla; con él, la comprobación de la web publicada elige qué artistas abrir.
+    en: ['site/data/artistas/indice.json#*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [k, n, d]
+      properties:
+        k: {<<: *t, sale_de: artista.nombre, calculado: su nombre en la dirección de su página}
+        n: {<<: *t, sale_de: artista.nombre}
+        d: {<<: *n, sale_de: disco.artista, calculado: cuántos discos suyos hay en la web}
   nombres:
     que: Artistas (`a`) y sellos (`s`) para el buscador y sus índices, con cuántos discos tienen si son más de uno.
     en: ['site/data/nombres.json']
@@ -750,6 +761,7 @@ ficheros_web:
         total: {<<: *n, sale_de: disco.id, calculado: cuántos discos}
         anios: {type: object, additionalProperties: *n, sale_de: disco.fecha, calculado: discos por año}
         meses: {type: object, additionalProperties: *n, sale_de: disco.fecha, calculado: discos por mes}
+        semanas: {type: object, additionalProperties: *n, sale_de: disco.fecha, calculado: semanas de cada año con discos en la portada}
         discos: {type: array, sale_de: disco.id, calculado: las primeras filas}
         radar_discos: {type: array, sale_de: disco.id, calculado: 'bien puntuados de artistas poco conocidos'}
         desde_inicio: {<<: *dia, sale_de: disco.fecha, calculado: desde qué día llegan las filas de la portada}

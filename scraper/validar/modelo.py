@@ -16,7 +16,6 @@ from .. import imagenes
 from ..config import ruta
 from .comun import R, comprobacion, sobre_discos
 
-MUESTRA = 400       # ficheros de cada clase que se miran cuando la web escribe miles iguales
 _DEL_MODELO = ("que", "de", "apunta", "sale_de", "calculado")      # palabras nuestras: no son de JSON Schema
 
 
@@ -58,14 +57,14 @@ def _abrir(p: str):
 class Lector:
     """Sigue los caminos del modelo («data/artistas.json#*/origen/miembros/*», «disco/*/fuentes/*»); cada fichero se lee una vez."""
 
-    def __init__(self, discos: list[dict], muestra: int = MUESTRA):
-        self.discos, self.muestra, self.abiertos = {str(d.get("id")): d for d in discos}, muestra, {}
+    def __init__(self, discos: list[dict]):
+        self.discos, self.abiertos = {str(d.get("id")): d for d in discos}, {}
 
     def ficheros(self, patron: str) -> list[str]:
         if "*" not in patron:
             return [patron]
-        todos = sorted(glob.glob(ruta(patron)))
-        return todos[::max(1, -(-len(todos) // self.muestra))]
+        con_nombre = {ruta(c.partition("#")[0]) for e in modelo()["ficheros_web"].values() for c in e.get("en") or [] if "*" not in c.partition("#")[0]}      # «artistas/indice.json» no es la página de un artista
+        return sorted(f for f in glob.glob(ruta(patron)) if f not in con_nombre)      # todos (28-dic): son 12 s, y mirando 400 de cada clase se escapaba un dato de 5 discos
 
     def raices(self, patron: str):
         if patron == "disco":
