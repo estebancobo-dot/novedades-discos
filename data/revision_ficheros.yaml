@@ -144,7 +144,7 @@ bloques:
     site/js/09-novedades-artistas.js: {leido: 2026-12-27, huella: "a60414eb8a", veredicto: se_queda, alternativa: "Avisos de tus artistas; propio y pequeño (115 líneas)", tareas: []}
     site/manifest.webmanifest: {leido: 2026-12-27, huella: "e01d981c06", veredicto: se_queda, alternativa: "Estándar de aplicación web instalable; 15 líneas", tareas: []}
     site/prueba-tidal.html: {leido: 2026-12-22, huella: "aa46726008", veredicto: se_queda, alternativa: "Es para que el usuario pruebe en su móvil si Tidal abre; se queda hasta que la use o diga que no"}
-    site/styles.css: {leido: 2026-12-28, huella: "627e6e1026", veredicto: se_queda, alternativa: "0 selectores repetidos y ninguna clase sin uso (23-dic, N9.625). Decía: CSS a mano escrito a capas: 856 reglas, 147 selectores definidos más de una vez y 12 clases sin uso. Open Props o las capas de CSS (@layer) ordenarían colores y tamaños; Tailwind obligaría a reescribir el HTML entero", tareas: [N9.625]}
+    site/styles.css: {leido: 2026-12-28, huella: "53814da9fa", veredicto: se_queda, alternativa: "0 selectores repetidos y ninguna clase sin uso (23-dic, N9.625). Decía: CSS a mano escrito a capas: 856 reglas, 147 selectores definidos más de una vez y 12 clases sin uso. Open Props o las capas de CSS (@layer) ordenarían colores y tamaños; Tailwind obligaría a reescribir el HTML entero", tareas: [N9.625]}
   "11. Validación y vigilancia":
     .coveragerc: {leido: 2026-12-27, huella: "a30e0e41b5", veredicto: se_queda, alternativa: "coverage.py (estándar); quitado un fichero que ya no existe", tareas: [N9.522]}
     data/axe_base.yaml: {leido: 2026-12-22, huella: "b510bc669c", veredicto: se_queda, alternativa: "axe-core (estándar de accesibilidad); lista vacía", tareas: [N9.521]}
