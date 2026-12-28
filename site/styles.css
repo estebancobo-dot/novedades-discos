@@ -1245,6 +1245,7 @@ main:not(.lista):not(.grande):not(.tabla) :is(.protagonista .t-artista, .ranking
   .carril::-webkit-scrollbar { display: none; }
   .carril > * { min-width: 0; }      /* sin «imán»: frenaba cada deslizamiento y lo clavaba siempre dos discos más allá (mensaje 671) */
   main:is(.lista, .grande, .tabla) .rejilla.carril { display: grid; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr !important; overflow: visible; margin-inline: 0; padding: 0; }
+  @media (min-width: 560px) { main.grande .rejilla.carril { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }      /* dos por fila, como en las listas: uno solo ocupaba 788 px en una tableta */
   /* «Mejores notas»: de cuatro en cuatro, y el resto al lado */
   [data-seccion="mejores-notas"] .lista-notas { display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); grid-auto-columns: 84vw; gap: 0 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
     scroll-padding-left: var(--gutter); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); border: 0; scrollbar-width: none; }

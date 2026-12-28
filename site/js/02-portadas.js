@@ -83,7 +83,7 @@ function soloLoQueSeVe(main) {
 const ANCHA = matchMedia("(min-width: 900px)"), ESTRECHA = matchMedia("(max-width: 559px)");
 function enTrozos(ds, grande = false, una = d => tarjeta(d)) {      // 12 y 60 dan filas enteras con cualquier número de columnas; el disco grande ocupa dos sitios o, si va a todo el ancho, su propio trozo
   const max = ANCHA.matches ? 60 : 12, solo = grande && VISTA === "rejilla" && (ESTRECHA.matches || document.documentElement.dataset.estilo === "escenario");
-  let h = ""; for (let i = 0, n = solo ? 1 : grande && VISTA === "rejilla" ? max - 1 : max; i < ds.length; i += n, n = max) { const de = ESCRITOS, l = ds.slice(i, i + n); h += trozo(l, () => `<div class="rejilla trozo${de > 1 && de < DISCOS_POR_TANDA && ESTRECHA.matches ? " nuevo" : ""}" data-de="${de}">${l.map(una).join("")}</div>`); }
+  let h = ""; for (let i = 0, n = solo ? 1 : grande && VISTA === "rejilla" ? max - 1 : max; i < ds.length; i += n, n = max) { const de = ESCRITOS, l = ds.slice(i, i + n); h += trozo(l, () => `<div class="rejilla trozo${de > 1 && de < DISCOS_POR_TANDA && ESTRECHA.matches ? " nuevo" : ""}" data-de="${de}">${l.map((d, j) => grande && !i && !j ? enCarril(d) : una(d)).join("")}</div>`); }
   return h;
 }
 // Mensaje 678: una lista mide desde el principio lo que ocupan TODOS sus discos. Antes solo contaban los ya escritos: se llegaba a un final falso, con el pie de la página, y salían más.

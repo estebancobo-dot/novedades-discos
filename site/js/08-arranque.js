@@ -233,7 +233,7 @@ function eventosAjustes() {
   const marcarEstilo = () => estilos.forEach(b => { const si = b.dataset.ponerEstilo === document.documentElement.dataset.estilo; b.setAttribute("aria-checked", si); b.tabIndex = si ? 0 : -1; });
   const LETRAS = Object.fromEntries(estilos.map(b => [b.dataset.ponerEstilo, `700 20px ${getComputedStyle(b).getPropertyValue("--titulos").split(",")[0]}`])), llegadas = new Set(), raiz = document.documentElement;
   const conLetra = (el, e) => { el.toggleAttribute("data-sin-letra", !llegadas.has(e)); if (!llegadas.has(e)) document.fonts.load(LETRAS[e]).catch(() => {}).then(() => { llegadas.add(e); if (el !== raiz || raiz.dataset.estilo === e) el.removeAttribute("data-sin-letra"); }); };
-  const elegirEstilo = b => { const e = b.dataset.ponerEstilo; local.set("estilo", e); b.focus(); if (e !== raiz.dataset.estilo) { conLetra(raiz, e); ponerEstilo(e); marcarEstilo(); } };
+  const elegirEstilo = b => { const e = b.dataset.ponerEstilo; local.set("estilo", e); b.focus(); if (e !== raiz.dataset.estilo) { conLetra(raiz, e); ponerEstilo(e); marcarEstilo(); if (DATOS) pintar(); } };      // cada estilo coloca los discos y pide las fotos a su medida
   hoja.querySelector(".estilos").onclick = e => { const b = e.target.closest("[data-poner-estilo]"); if (b) elegirEstilo(b); };
   hoja.querySelector(".estilos").onkeydown = e => {      // un grupo de opciones: se cambia con las flechas
     const paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!paso) return;
