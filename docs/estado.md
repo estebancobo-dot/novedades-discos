@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-28 03:43 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-28T03:29:13+00:00.
+Escrito solo el 2026-12-28 03:44 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-28T03:44:01+00:00.
 
 ## Cuánto está hecho
 
 - **Requisitos**: 348 de 361 en verde (**96 %**) · 🟡 aviso 6 · 🔴 fallo 2 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 231 de 336 cumplidas (**69 %**); 79 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Tus peticiones del chat**: 243 de 336 cumplidas (**72 %**); 67 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 722 hechas · 682 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
@@ -37,8 +37,8 @@ Escrito solo el 2026-12-28 03:43 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 61 validaciones seguidas en rojo)
-- 🔴 P18: Hay un modelo escrito de la aplicación (data/modelo): entidades, campos obligatorios y opcionales, relaciones y casos de uso; los datos de cada carga lo cumplen y cada caso de uso tiene su prueba — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 62 validaciones seguidas en rojo)
+- 🔴 P18: Hay un modelo escrito de la aplicación (data/modelo): entidades, campos obligatorios y opcionales, relaciones y casos de uso; los datos de cada carga lo cumplen y cada caso de uso tiene su prueba — **sin tarea que lo arregle** (lleva 3 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -64,20 +64,9 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q114 (mensaje 204): Tidal abre el navegador y no la app (Spotify sí abre la app); en la web Spotify sale destacado y Tidal con lupa (solo búsqueda): arreglarlo; auditar con rigor todo el sistema y algoritmia de carga de datos, fase por fase: qué fases hay, qué estudio del arte, qué herramientas, webs, APIs, frameworks e IAs se usan; y decidir yo cómo seguir sin que el usuario tenga que elegir — falta N0.19
 - Q115 (mensaje 205): Por qué las fases son así, qué hacen las apps profesionales, qué frameworks, proyectos de GitHub, persistencia, tolerancia a fallos y modelos se usan; cómo saber cuántos discos se publican en el mundo cada día, cuáles nos aplican y de ahí información normal, críticas e información especialista — falta N0.19
 - Q163 (mensaje 324): Persistencia en ficheros de texto guardados en git en 2026 es absurda; los cambios explicados son cosméticos, no profundos ni profesionales; exige análisis a fondo de la parte de datos nueva — falta N9.101
-- Q166 (mensaje 335): La web nueva: ¿está terminada y en main? Siguen tardando las imágenes en listados, ficha (álbumes similares), artistas, y al recargar sigue el parpadeo — falta N9.104
-- Q170 (mensaje 362): En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes similares salen tarde, lentos y pequeños; la foto redonda del artista y la discografía salen muy pequeñas; hay parpadeo y la navegación no es fluida — falta N9.120
-- Q172 (mensaje 374): Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hecho ya está subido — falta N9.120
 - Q190 (mensaje 436): Que aguante años de artistas, álbumes e información y entidades nuevas, en velocidad, búsqueda y cargas — falta N9.324, N9.327
-- Q208 (mensaje 460): Revisar los pantallazos y las webs accesibles y resolver el tema de las imágenes al completo, de una vez — falta N9.503
-- Q211 (mensaje 464): Revisar código, pantallas propias, webs accesibles y pantallazos, mezclarlo todo y cerrar la carga de imágenes. Su móvil: Google Pixel 9a, Chrome o Brave, 5G o WiFi — falta N9.503
-- Q215 (mensaje 469): Nada a medias: si GitHub no puede guardar todos los ficheros al crecer, buscar otra solución — falta N9.503
-- Q216 (mensaje 470): Sí a los repositorios de portadas de 2025 y 2026; y saber si Deezer deja copiar sus portadas a una web sin ánimo de lucro — falta N9.503
-- Q217 (mensaje 476): Sí a la copia completa; qué queda para cerrar las imágenes, si se usa lo más moderno o algo hecho a mano, si se puede acelerar y si se han mirado todas las alternativas — falta N9.503
-- Q218 (mensaje 477): Lanzar en paralelo todas las tareas del bloque de imágenes, si se puede — falta N9.503
-- Q220 (mensaje 479): No trabajar en más años que los del catálogo: no lo ha pedido — falta N9.503
 - Q224 (mensaje 488): Saber si es cierto lo de las tareas descartadas y repetidas (487: cómo se llegó a esa conclusión) — falta N9.101
 - Q225 (mensaje 489): Dejar la base de datos para más adelante, seguir en paralelo con las tareas que toquen y saber el estado: workflows, logs por revisar, ramas y qué hay en la web — falta N9.101
-- Q231 (mensaje 505): Que un año futuro (2027) avise pero no impida publicar la web; los años ya llegados siguen parando. Y saber por qué no se cargan más portadas — falta N9.503
 - Q232 (mensaje 506): Portadas vacías en el listado que la ficha sí tiene; recuadro al abrir un artista o un disco desde el buscador; la recarga parpadea y tarda; fotos con poca definición; en la página del artista no se sabe qué discos son los nuestros. Y qué queda de la web y de la carga de datos — falta N9.596
 - Q238 (mensaje 515): Borrar de la rama de datos las fotos guardadas que la web ya no usa y seguir con las tareas de forma automática — falta N9.596
 - Q240 (mensaje 517): Saber si faltan cientos de cosas por subir y miles de portadas, y cuál es el estado; todo le sigue pareciendo horrible — falta N9.596
@@ -125,12 +114,11 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q327 (mensaje 688): Que todo elemento de la web y del código esté modelado y normalizado, también las imágenes, con su origen y cómo se asocian — falta N9.692
 - Q328 (mensaje 689): Sin dibujos ni arreglos provisionales en las portadas y sin llamar a Deezer; las fichas de disco y artista, inmediatas y guardadas; una solución de verdad que escale — falta N9.691, N9.692
 - Q329 (mensaje 690): Buscar alternativas a Deezer en todo internet sin dejar información incompleta en la web; revisar el modelo de datos entero; por qué no se puede guardar lo de Deezer — falta N9.691, N9.692
-- Q330 (mensaje 693): En todas las pantallas, vistas y fichas: revisar a qué enlaza cada una, preparar antes esos datos y fotos (también las nuestras), no volver a pedir lo guardado, usar herramientas ya hechas y probarlo todo — falta N9.691, N9.693
+- Q330 (mensaje 693): En todas las pantallas, vistas y fichas: revisar a qué enlaza cada una, preparar antes esos datos y fotos (también las nuestras), no volver a pedir lo guardado, usar herramientas ya hechas y probarlo todo — falta N9.691
 - Q332 (mensaje 695): Quitar los discos futuros de los listados como se propuso; acabar las tareas de los bloques que se puedan y las de fallos y mejoras; analizar entero el modelo de datos de la web y ponerlo en marcha; decir a qué hay que esperar, cómo están los procesos de datos y sus registros, y si hacen falta más almacenes de fotos — falta N9.692
 - Q334 (mensaje 699): Una prueba automática de toda la web, con todas sus combinaciones de opciones y aspectos, para que los fallos no los encuentre el usuario; no decir que algo va bien sin haberlo comprobado así — falta N9.699
 - Q335 (mensaje 704): Saber cuándo se acaban las tareas y qué queda; no parar entre una y otra — falta N9.699
-- Q336 (mensaje 710): Que al bajar o subir deprisa no se vea el fondo vacío; que el final y el principio de las listas no se queden sin mostrar nada; que las fichas de álbum y de artista abran al momento, siempre; y nada de esperas puestas en el código — falta N9.700, N9.701, N9.702
-- Q337 (mensaje 716): Hasta las 10:00, cerrar solo las tareas de fallos, mejoras y bloques; dar por buena una tarea únicamente con todas las pruebas en verde y comprobada en la web de verdad; no inventar nada — falta N9.699, N9.700, N9.701, N9.702
+- Q337 (mensaje 716): Hasta las 10:00, cerrar solo las tareas de fallos, mejoras y bloques; dar por buena una tarea únicamente con todas las pruebas en verde y comprobada en la web de verdad; no inventar nada — falta N9.699
 
 ## Lo que Claude descartó sin preguntarte
 

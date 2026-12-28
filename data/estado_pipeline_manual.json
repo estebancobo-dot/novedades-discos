@@ -741,10 +741,13 @@
    "peticiones": 2
   },
   "validar": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-28T03:43:30+00:00",
-   "segundos": 0,
-   "estimado_seg": 25
+   "segundos": 31,
+   "estimado_seg": 25,
+   "fin": "2026-12-28T03:44:04+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 24.0
   }
  },
  "ejecucion": {
@@ -1013,5 +1016,5 @@
    "bytes": 708
   }
  },
- "renovada": "2026-12-28T03:43:27+00:00"
+ "renovada": "2026-12-28T03:44:04+00:00"
 }

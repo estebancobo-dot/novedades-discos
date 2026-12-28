@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-28T03:29:13+00:00",
+ "fecha": "2026-12-28T03:44:01+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -312,7 +312,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 61
+   "rojo_seguidas": 62
   },
   "R27": {
    "estado": "ok",
@@ -3339,7 +3339,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion",
-   "rojo_seguidas": 2
+   "rojo_seguidas": 3
   },
   "X280": {
    "estado": "ok",
@@ -3761,19 +3761,19 @@
   },
   "titulos_de_noticia": {
    "estado": "aviso",
-   "valor": 269,
+   "valor": 267,
    "detalle": "la web no los enseña y siguen en los datos: recopilatorios, bandas sonoras y EP según el título o la reseña, títulos en otro alfabeto y discos que nadie más confirma",
    "ejemplos": [
-    "Pale Jay – Low End Love Songs (Instrumentals)",
     "GUILD MERCHANT – キャップストーン",
     "undersaken – 試合終了",
     "crying chiyo – (=ዋωዋ=)",
     "Botanique le système – 勝利",
     "Macroblank – 栄光の探求 lp",
-    "If I Were You – Wither//Without (Instrumental)",
     "Brad Marino – On The Brink: Rarities, Remixes & Unreleased",
     "Color Green – God In A $ / Hazel Eyes",
-    "Drive-By Truckers – The Complete Dirty South"
+    "Drive-By Truckers – The Complete Dirty South",
+    "Explosions in the Sky – American Primeval (Soundtrack from the Netflix Series)",
+    "Macroblank – ヒーロー v2"
    ]
   },
   "sin_reediciones": {
@@ -3815,7 +3815,7 @@
     "2027-04": 26,
     "2027-06": 7
    },
-   "detalle": "ventana ['2025-01-01', '2027-06-27']; mínimo 30 por mes",
+   "detalle": "ventana ['2025-01-01', '2027-06-28']; mínimo 30 por mes",
    "ejemplos": []
   },
   "taxonomia_valida": {
@@ -4544,16 +4544,16 @@
    "valor": 70.6,
    "detalle": "17252 de 24446 reseñas con frase; 107 empiezan a medias",
    "ejemplos": [
-    "None: shame thrive when they can be versatile. They can write a cl",
-    "None: are one of the most politically outspoken punk bands today. ",
-    "None: no floor by more eaze & claire rousay Longtime collaborators",
+    "None: primarily known for his involvement with à;Grumh…-has been q",
+    "None: the band and the man – are one of the legendary names for my",
+    "None: claire rousay’s “on holding” pairs dusty piano with field re",
+    "None: he year was 2008. The place is Gelsenkirchen, Germany. Four ",
     "None: there can’t be many music fans out there who haven’t heard o",
-    "None: late night drive home are a distinctly and self-consciously ",
-    "None: album review The Lovely Basement Lowlands Precious Recording",
-    "None: 'Tis the season. No, not the holidays. 'Tis the season for d",
     "None: that’s Matthew Murphy, Tord Øverland Knudsen, and Dan Haggis",
-    "None: spill tab Exists in Extremes on ANGIE",
-    "None: first thoughts José González is a Swedish indie-folk singer "
+    "None: folk music’s errant prince — returns with Gallants, his eigh",
+    "None: have been on an upwards trajectory their entire career, with",
+    "None: 'I know you're hurting, everyone is hurting, everyone is try",
+    "None: mgk’s newest jump in genre takes him to heartland-pop earnes"
    ]
   },
   "canciones": {
@@ -4857,7 +4857,7 @@
   "modelo_de_datos": {
    "estado": "fallo",
    "valor": 130,
-   "detalle": "datos que no cumplen data/modelo.yaml, de 909687 guardados (27 entidades) y 208694 de los que recibe el navegador (10 clases de fichero); discos sin artista 1271, con un artista aún sin ficha 5; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 95.3 %, idioma 86.6 %, pistas 85.3 %, canciones 100.0 %, portada 100.0 %",
+   "detalle": "datos que no cumplen data/modelo.yaml, de 910577 guardados (27 entidades) y 208694 de los que recibe el navegador (10 clases de fichero); discos sin artista 1260, con un artista aún sin ficha 5; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 97.7 %, idioma 98.6 %, pistas 99.6 %, canciones 100.0 %, portada 100.0 %",
    "ejemplos": [
     "fila · f-blues-reciente/desde: entero: '2026-10-01' is not of type 'object'",
     "fila · f-blues-reciente/discos: entero: [{'id': 'cinelli-brothers-fresco', 'artista': 'The Cinelli Brothers', 'titulo': 'Fresco', 'fecha': '2026-10-01', 'sello'",
@@ -4885,8 +4885,8 @@
   },
   "fama_cobertura": {
    "estado": "ok",
-   "valor": 96.8,
-   "detalle": "21302 de 21996 discos con alguna medida de fama (mínimo 95.0 %)",
+   "valor": 96.9,
+   "detalle": "21305 de 21996 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Iain Doyle – The Power and The Prophecy",
@@ -4922,13 +4922,13 @@
      "max_semana_pct": 12.4
     },
     "parecidos": {
-     "con_fecha": 16478,
+     "con_fecha": 16479,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.2
     },
     "discografias_sin_total": 248,
-    "discos_sin_artista_pct": 5.7
+    "discos_sin_artista_pct": 5.6
    },
    "detalle": "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)",
    "ejemplos": []
@@ -4959,8 +4959,8 @@
      "tasa_pct": 86.2
     },
     "listenbrainz": {
-     "consultas": 16673,
-     "aciertos": 15343,
+     "consultas": 16674,
+     "aciertos": 15344,
      "tasa_pct": 92.0
     },
     "deezer": {
@@ -5001,7 +5001,7 @@
   },
   "tamano_ficheros": {
    "estado": "ok",
-   "valor": 39.6,
+   "valor": 39.7,
    "detalle": "el fichero más grande ocupa el 40 % de 100 MiB (aviso 85 %, fallo 95 %)",
    "ejemplos": []
   },
@@ -5024,7 +5024,7 @@
   "portadas_de_casa": {
    "estado": "ok",
    "valor": 100.0,
-   "detalle": "100.0 % de 21542 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3715, otras webs 3, Cover Art Archive 1; 791 discos sin portada",
+   "detalle": "100.0 % de 21538 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3748, otras webs 3, Cover Art Archive 1; 795 discos sin portada",
    "ejemplos": [
     "GBSR Duo / Taylor MacLennan – Morton Feldman: Trios",
     "Aidan Baker & J. Zunz – Dilated Time",
@@ -5402,8 +5402,8 @@
  },
  "peticiones": {
   "total": 337,
-  "cumplida": 231,
-  "pendiente": 79,
+  "cumplida": 243,
+  "pendiente": 67,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -6591,10 +6591,8 @@
     "id": "Q166",
     "mensaje": 335,
     "pide": "La web nueva: ¿está terminada y en main? Siguen tardando las imágenes en listados, ficha (álbumes similares), artistas, y al recargar sigue el parpadeo",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.104"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q167",
@@ -6621,10 +6619,8 @@
     "id": "Q170",
     "mensaje": 362,
     "pide": "En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes similares salen tarde, lentos y pequeños; la foto redonda del artista y la discografía salen muy pequeñas; hay parpadeo y la navegación no es fluida",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.120"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q171",
@@ -6637,10 +6633,8 @@
     "id": "Q172",
     "mensaje": 374,
     "pide": "Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hecho ya está subido",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.120"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q173",
@@ -6894,10 +6888,8 @@
     "id": "Q208",
     "mensaje": 460,
     "pide": "Revisar los pantallazos y las webs accesibles y resolver el tema de las imágenes al completo, de una vez",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.503"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q209",
@@ -6917,10 +6909,8 @@
     "id": "Q211",
     "mensaje": 464,
     "pide": "Revisar código, pantallas propias, webs accesibles y pantallazos, mezclarlo todo y cerrar la carga de imágenes. Su móvil: Google Pixel 9a, Chrome o Brave, 5G o WiFi",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.503"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q212",
@@ -6947,37 +6937,29 @@
     "id": "Q215",
     "mensaje": 469,
     "pide": "Nada a medias: si GitHub no puede guardar todos los ficheros al crecer, buscar otra solución",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.503"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q216",
     "mensaje": 470,
     "pide": "Sí a los repositorios de portadas de 2025 y 2026; y saber si Deezer deja copiar sus portadas a una web sin ánimo de lucro",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.503"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q217",
     "mensaje": 476,
     "pide": "Sí a la copia completa; qué queda para cerrar las imágenes, si se usa lo más moderno o algo hecho a mano, si se puede acelerar y si se han mirado todas las alternativas",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.503"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q218",
     "mensaje": 477,
     "pide": "Lanzar en paralelo todas las tareas del bloque de imágenes, si se puede",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.503"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q219",
@@ -6990,10 +6972,8 @@
     "id": "Q220",
     "mensaje": 479,
     "pide": "No trabajar en más años que los del catálogo: no lo ha pedido",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.503"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q221",
@@ -7073,10 +7053,8 @@
     "id": "Q231",
     "mensaje": 505,
     "pide": "Que un año futuro (2027) avise pero no impida publicar la web; los años ya llegados siguen parando. Y saber por qué no se cargan más portadas",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.503"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q232",
@@ -7874,8 +7852,7 @@
     "pide": "En todas las pantallas, vistas y fichas: revisar a qué enlaza cada una, preparar antes esos datos y fotos (también las nuestras), no volver a pedir lo guardado, usar herramientas ya hechas y probarlo todo",
     "estado": "pendiente",
     "faltan": [
-     "N9.691",
-     "N9.693"
+     "N9.691"
     ]
    },
    {
@@ -7923,12 +7900,8 @@
     "id": "Q336",
     "mensaje": 710,
     "pide": "Que al bajar o subir deprisa no se vea el fondo vacío; que el final y el principio de las listas no se queden sin mostrar nada; que las fichas de álbum y de artista abran al momento, siempre; y nada de esperas puestas en el código",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.700",
-     "N9.701",
-     "N9.702"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q337",
@@ -7936,10 +7909,7 @@
     "pide": "Hasta las 10:00, cerrar solo las tareas de fallos, mejoras y bloques; dar por buena una tarea únicamente con todas las pruebas en verde y comprobada en la web de verdad; no inventar nada",
     "estado": "pendiente",
     "faltan": [
-     "N9.699",
-     "N9.700",
-     "N9.701",
-     "N9.702"
+     "N9.699"
     ]
    }
   ]
@@ -9084,7 +9054,5 @@
    "acuerdo": null
   }
  },
- "avisos_historial": [
-  "motivo «no es un disco»: 66 → 119"
- ]
+ "avisos_historial": []
 }
