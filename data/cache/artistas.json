@@ -774178,6 +774178,7 @@
 "wd_visto": 4
 },
 "51806e62-f1ff-4499-83dc-059c991de2e0": {
+"copia_discografia": "20261226-001001",
 "discografia": [
 {
 "a": "2025",
@@ -774192,9 +774193,10 @@
 "tipo": "EP"
 }
 ],
-"fecha_discografia": "2026-12-23",
-"fecha_ficha": "2026-10-01",
+"fecha_discografia": "2026-12-28",
+"fecha_ficha": "2026-12-28",
 "fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Caitlyn Cannon",
 "origen": {
 "genero": [
@@ -774204,7 +774206,7 @@
 },
 "rg_leidos": 2,
 "rg_total": 2,
-"wd_visto": 2
+"wd_visto": 4
 },
 "5182c1d9-c7d2-4dad-afa0-ccfeada921a8": {
 "copia_discografia": "20261226-001001",
