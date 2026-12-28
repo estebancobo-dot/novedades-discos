@@ -5312,20 +5312,10 @@
  "etiquetas_extra": {
   "discos_sin_subgenero": 10606,
   "con_subgenero_tras_extra": 0,
-  "consultas": {
-   "deezer": 4,
-   "tidal": 1,
-   "theaudiodb": 1
-  },
+  "consultas": {},
   "omitidas": {},
-  "llamadas_reales": {
-   "deezer": 3,
-   "tidal": 1,
-   "theaudiodb": 1
-  },
-  "desde_cache": {
-   "deezer": 1
-  },
+  "llamadas_reales": {},
+  "desde_cache": {},
   "bloqueos": {},
   "avisos": [],
   "discos_con_error": 0,
