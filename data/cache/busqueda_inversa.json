@@ -158,11 +158,43 @@
 "_vetada|backseatmafia": {
 "fecha": "2026-12-23"
 },
+"_vetada|bluesrockreview": {
+"fecha": "2026-12-28",
+"motivo": "Bloqueado: bluesrockreview.com: página de verificación (one moment, please...)"
+},
+"_vetada|louderthanwar": {
+"fecha": "2026-12-28",
+"motivo": "Bloqueado: louderthanwar.com: página de verificación (/.well-known/sgcaptcha/)"
+},
+"_vetada|musicomh": {
+"fecha": "2026-12-28",
+"motivo": "Bloqueado: musicomh.com: página de verificación (/.well-known/sgcaptcha/)"
+},
+"_vetada|northerntransmissions": {
+"fecha": "2026-12-28",
+"motivo": "Bloqueado: northerntransmissions.com: página de verificación (/.well-known/sgcaptcha/)"
+},
 "_vetada|outofrage": {
 "fecha": "2026-12-25"
 },
+"_vetada|rocksins": {
+"fecha": "2026-12-28",
+"motivo": "Bloqueado: rocksins.com: página de verificación (one moment, please...)"
+},
 "_vetada|sideline": {
 "fecha": "2026-12-23"
+},
+"_vetada|v13": {
+"fecha": "2026-12-28",
+"motivo": "Bloqueado: v13.net: página de verificación (one moment, please...)"
+},
+"_vetada|velvetthunder": {
+"fecha": "2026-12-28",
+"motivo": "Bloqueado: velvetthunder.co.uk: página de verificación (/.well-known/sgcaptcha/)"
+},
+"_vetada|xsnoize": {
+"fecha": "2026-12-28",
+"motivo": "Bloqueado: xsnoize.com: HTTP 403"
 },
 "aaa-gripper-we-invented-work-for-the-common-good|echoesanddust": {
 "fecha_resena": "2025-05-20",
