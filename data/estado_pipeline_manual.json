@@ -46,10 +46,31 @@
    "peticiones": 6
   },
   "recoger": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-28T06:18:48+00:00",
-   "segundos": 0,
-   "estimado_seg": 42
+   "segundos": 47,
+   "estimado_seg": 42,
+   "fin": "2026-12-28T06:19:38+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 11.9,
+   "unidades": {
+    "hechas": 388,
+    "total": 388,
+    "muestras": [
+     [
+      5.4,
+      1
+     ],
+     [
+      28.7,
+      2
+     ],
+     [
+      28.7,
+      388
+     ]
+    ]
+   }
   }
  },
  "ejecucion": {
@@ -105,5 +126,5 @@
    "bytes": 3440
   }
  },
- "renovada": "2026-12-28T06:18:45+00:00"
+ "renovada": "2026-12-28T06:19:38+00:00"
 }
