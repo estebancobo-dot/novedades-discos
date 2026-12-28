@@ -36,7 +36,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 - **Q073** (mensaje 88): Adelante con la propuesta de géneros tal cual (y de dónde la he sacado)
   - R46 · sin ninguna comprobación
 - **Q245** (mensaje 524): Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales, relaciones, casos de uso, requisitos y flujos de usuario
-  - P18 · modelo_de_datos: fallo
+  - P18 · sellos_revisados: aviso
 - **Q291** (mensaje 610): Sí, quitar los discos que son otra versión de uno que ya existía (ediciones especiales, sin voz y sesiones de radio); y decir el estado actual
   - R41 · titulos_de_noticia: aviso
 
