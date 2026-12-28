@@ -435,7 +435,7 @@ def enlaces_muertos(config: dict) -> set[str]:
 
 
 def quitar_enlaces_muertos(discos: list[dict], muertos: set[str]) -> int:
-    """Se quitan aquí, ya junto lo de hoy con lo guardado: quitados antes, volvían con el disco guardado (28-dic: 202 de Bandcamp y 28 de Tidal)."""
+    """Un enlace que se sabe muerto no se publica, venga de donde venga: MusicBrainz lo vuelve a dar en cada lectura y `enriquecer` solo mira Tidal en los discos sin género (28-dic: 28 seguían)."""
     quitados = 0
     for d in discos:
         malos = [k for k, u in (d.get("enlaces") or {}).items() if u in muertos]

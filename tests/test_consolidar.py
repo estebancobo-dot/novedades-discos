@@ -583,7 +583,7 @@ def test_al_unir_dos_fichas_queda_el_titulo_del_disco_y_no_el_de_la_edicion():
         assert n == 1 and r[0]["titulo"] == "Kintsugi" and motivo_no_nuevo(r[0], REGLAS) is None
 
 
-def test_un_enlace_a_una_pagina_que_ya_no_existe_no_vuelve_con_el_disco_guardado(tmp_path):
+def test_un_enlace_a_una_pagina_que_ya_no_existe_no_se_publica(tmp_path):
     from scraper.consolidar import enlaces_muertos, quitar_enlaces_muertos
     (tmp_path / "b.json").write_text(json.dumps({"https://a.bandcamp.com/album/ido": {"_no_existe": "2026-12-28"}, "https://a.bandcamp.com/album/vivo": {"pistas": 3}, "https://a.bandcamp.com/album/vacio": {}}))
     (tmp_path / "e.json").write_text(json.dumps({"tidal:https://tidal.com/album/1": {"vivo": False, "hasta": "2027-01-01"}, "tidal:https://tidal.com/album/2": {"vivo": True, "hasta": "2027-01-01"}, "dz:tidal": {"_no": "x"}}))
