@@ -826,10 +826,13 @@
    "peticiones": 81
   },
   "informe": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-28T03:19:10+00:00",
-   "segundos": 0,
-   "estimado_seg": 3
+   "segundos": 3,
+   "estimado_seg": 3,
+   "fin": "2026-12-28T03:19:16+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 0.0
   }
  },
  "ejecucion": {
@@ -1112,5 +1115,5 @@
    "hallados": 3
   }
  },
- "renovada": "2026-12-28T03:19:07+00:00"
+ "renovada": "2026-12-28T03:19:16+00:00"
 }
