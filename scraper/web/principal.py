@@ -29,7 +29,7 @@ from .fichas import _fichas_por_disco, _paginas_disco
 from .niveles import ids_con, normalizar
 from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
-from .portadas import _portadas, compactar, compactar_portada, con_tono, es_nuestra, portada_nitida, portada_permitida
+from .portadas import _portadas, compactar, compactar_portada, con_tono, es_nuestra, portada_nitida, portada_permitida, sin_lo_que_se_calcula
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, marcar_publicada, regenerar_previa
 from ..resenas import cargar_medios, deduplicar_medios
 from .listas import apuntar_en_discos, ficheros_listas, listas_de_otro_anio, quitar_repetidas, titulos_propios
@@ -77,9 +77,9 @@ def sin_familias(discos: list[dict], familias: dict) -> list[dict]:
     return [{k: v for k, v in d.items() if k != "familias"} if sobran(d) else d for d in discos]
 
 
-def ficheros_por_fecha(base: str, indice: list[dict], familias: dict) -> tuple[dict, dict]:
+def ficheros_por_fecha(base: str, indice: list[dict], familias: dict, corto: bool = False) -> tuple[dict, dict]:
     """data/anio/AAAA.json y data/mes/AAAA-MM.json. N9.115: por meses (unos 60 KB comprimidos), un año por fechas se ve con el último mes, sin bajar los 700 KB del año.
-    Sin los géneros grandes que ya dicen los subgéneros: 2025 iba al 88 % de su tope (27-dic)."""
+    Sin los géneros grandes que ya dicen los subgéneros y, con `corto` (web.datos_cortos_desde), sin nada de lo que la web sabe calcular: 2025 iba al 88 % de su tope (27-dic)."""
     por_anio, por_mes = {}, {}
     for x in indice:
         por_anio.setdefault(x["fecha"][:4], []).append(x)
@@ -88,7 +88,7 @@ def ficheros_por_fecha(base: str, indice: list[dict], familias: dict) -> tuple[d
         carpeta = _carpeta_nueva(base, rel)
         for clave, xs in trozos.items():
             with escribir(os.path.join(carpeta, f"{clave}.json")) as f:
-                f.write(json.dumps(con_esquema({"discos": sin_familias(xs, familias)}), ensure_ascii=False, separators=(",", ":")))
+                f.write(json.dumps(con_esquema({"discos": [sin_lo_que_se_calcula(x) if corto else x for x in sin_familias(xs, familias)]}), ensure_ascii=False, separators=(",", ":")))
     return por_anio, por_mes
 
 
@@ -112,6 +112,15 @@ def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maxi
     return n
 
 
+def no_se_da_por_salido(d: dict, hoy: str) -> dict:
+    """N9.704: un disco que MusicBrainz anuncia solo como «2027» se guarda como 1 de enero y ese día la web lo daba por publicado. Mientras no acabe el año y nadie lo
+    haya reseñado ni puesto en una lista, sale «a más tardar» el 31 de diciembre; se sigue enseñando solo el año.
+    En noviembre y diciembre ya no: el 31 caería en «Esta semana» sin saberse que salió esos días."""
+    solo_anio = d.get("fecha_exacta") is False and d.get("fecha_origen") == "musicbrainz" and d["fecha"].endswith("-01-01")
+    fin = d["fecha"][:4] + "-12-31"
+    return {**d, "fecha": fin} if solo_anio and hoy < fin[:4] + "-11" and not d.get("resenas") and not d.get("listas_anuales") else d
+
+
 def main():
     if "--publicada" in sys.argv:
         return print("web publicada:", marcar_publicada())
@@ -122,6 +131,7 @@ def main():
     discos = candidatos_io.leer(comun.ruta(config["rutas"]["discos"]))
     if not discos:                                     # N9.106-B4: con cero discos la web anterior se queda como está
         raise SystemExit("Web: data/discos.json no tiene ningún disco; no se toca la web")
+    discos = [no_se_da_por_salido(d, dt.date.today().isoformat()) for d in discos]
     discos.sort(key=lambda d: (d["fecha"], d["id"]))      # N9.658: el mismo resultado venga el fichero en el orden que venga
     comun._ATOMICO = True
     comun._PENDIENTES.clear()
@@ -288,7 +298,8 @@ def main():
     hoy_n = dt.date.fromisoformat(actualizado)
     _fichas_por_disco(base, salida, indice, fichas, int((cfg_web.get("ficha_relacionados") or {}).get("parecidos", 6)),
                       int((cfg_web.get("ficha_relacionados") or {}).get("mismo_artista", 20)), ids_con(salida, hoy_n, niv, "ficha_json"))
-    buscador = ficheros_buscar(base, indice, cfg_web.get("buscar"))
+    corto = actualizado >= str(cfg_web.get("datos_cortos_desde") or "9999")
+    buscador = ficheros_buscar(base, [sin_lo_que_se_calcula(x) for x in sin_familias(indice, familias)] if corto else indice, cfg_web.get("buscar"))
     ficheros_nombres(base, salida, senales, famas, buscador["letras"])          # N9.491
     p_si = comun.ruta(config["rutas"].get("sellos_info", "data/sellos_info.json"))
     logos = ficheros_sellos(base, json.load(open(p_si, encoding="utf-8")) if os.path.exists(p_si) else {}, sellos, finales_de(cfg_sellos))      # N9.644
@@ -319,7 +330,7 @@ def main():
     with open(os.path.join(base, "data/discos.json"), encoding="utf-8") as f:
         completo = json.load(f)
     # P1: el resto, un archivo por año (data/anio/AAAA.json); la web pide solo los años que necesita lo que se ve
-    por_anio, por_mes = ficheros_por_fecha(base, completo["discos"], completo["familias"])
+    por_anio, por_mes = ficheros_por_fecha(base, completo["discos"], completo["familias"], corto)
     # N9.102-4.9: la primera pantalla baja solo lo de las últimas semanas y lo próximo (`inicio.json`, ≤ 150 KB comprimidos); el resto de la
     # ventana de inicio va en `inicio_resto.json`, que la web pide ya con la portada pintada (o antes, si lo que se abre lo necesita)
     hoy_i = dt.date.fromisoformat(actualizado)

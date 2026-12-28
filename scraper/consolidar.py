@@ -153,6 +153,10 @@ def _mismos_nombres(a: str | None, b: str | None) -> bool:
 def _mismo_con_subtitulo(d: dict, q: dict, entre: int | None, dias: int, equivalentes: dict | None = None) -> bool:
     """N9.606: el mismo disco escrito con el nombre del grupo delante («The Members at the Coach House»), con subtítulo o con el nombre de la serie
     («Fire & Dust: A Woody Guthrie Story»). El subtítulo va detrás de dos puntos, guion o paréntesis: «Lightspheres on Their Way» no se toca."""
+    en_partes = lambda x: [c for c in (canon(y, equivalentes) for y in re.split(r"\s*[:–—(\[]\s*|\s+-\s+", x.get("titulo") or "")) if c]
+    # el título y el subtítulo al revés («Every Flick in the Book: The Silver Scream 3», solo «2027», y «The Silver Scream 3: Every Flick in the Book», 4-jun; 28-dic)
+    if len(en_partes(d)) > 1 and sorted(en_partes(d)) == sorted(en_partes(q)) and (entre is None or entre <= dias or _sin_dia_el_mismo_anio(d, q)):
+        return True
     if entre is not None and entre > dias:
         return False
     sueltos = []
@@ -166,8 +170,7 @@ def _mismo_con_subtitulo(d: dict, q: dict, entre: int | None, dias: int, equival
     if sueltos[0] and sueltos[0] == sueltos[1]:
         return True
     breve, largo = sorted((d, q), key=lambda x: len(canon(x.get("titulo"), equivalentes)))
-    b, partes = canon(breve.get("titulo"), equivalentes), [canon(x, equivalentes) for x in re.split(r"\s*[:–—(\[]\s*|\s+-\s+", largo.get("titulo") or "")]
-    partes = [x for x in partes if x]
+    b, partes = canon(breve.get("titulo"), equivalentes), en_partes(largo)
     if len(partes) > 1 and len(b.split()) >= 2 and len(b) >= 8 and not _solo_cambia_el_numero(breve.get("titulo") or "", largo.get("titulo") or "") \
             and b in (partes[0], partes[-1], " ".join(partes[:-1]), " ".join(partes[1:])):
         return True

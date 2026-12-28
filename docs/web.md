@@ -345,7 +345,7 @@ en la caché de GitHub; si falta, se pregunta en directo.
 | `dz`, `commons` (fuera de `origen`) | Deezer: `{id, fans, foto}` (sin MusicBrainz, fuera de `artistas`); si no hay foto, fichero de Wikimedia Commons, con su autoría | `fama_artistas.json` |
 | `alias[]` | nombres con que aparece el artista en discos sin MBID («Pretenders» → «The Pretenders»; sin «The», sin acentos, «&» = «and»); con dos candidatos no se adivina | `artistas.conciliar_nombres`. **La web debe unir esos discos al artista** por este nombre |
 
-El índice de artistas (`site/data/artistas/indice.json`) lo genera la propia web.
+Los nombres que sugiere el buscador salen de `site/data/nombres.json`.
 
 ## Pruebas de navegador
 

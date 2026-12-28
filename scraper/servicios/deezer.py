@@ -85,6 +85,18 @@ def quitar_deezer(d: dict) -> None:
         d["fecha_exacta"] = False
 
 
+def sello_de_deezer(discos: list[dict], cache: dict) -> int:
+    """N9.692: un sello que no se sabe de dónde salió es el de su ficha de Deezer si ya la leímos entera; si allí se escribe de otra forma, vale la de allí, que sí tiene
+    dueño. Sin pedir nada. → cuántos."""
+    n = 0
+    for d in discos:
+        suyo = (cache.get(f"dza:{(d.get('deezer') or {}).get('id')}") or {}).get("sello")
+        if suyo and origenes.sin_dueno(d, "sello"):
+            origenes.poner(d, "sello", suyo, "deezer")
+            n += 1
+    return n
+
+
 def quitar_deezer_ajeno(discos: list[dict]) -> int:
     """N9.672: un álbum de Deezer no puede ser de dos discos nuestros (lo que es el mismo disco ya lo ha juntado consolidar.py). Es del que anunció la propia Deezer; el otro
     se unió por el parecido del nombre («Live: Waves From The Underground» llevaba la portada del de estudio). Si no se sabe de cuál es, no se toca."""

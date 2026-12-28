@@ -15,22 +15,22 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 
 ### Fases, en orden (`data/fases.yaml`, orden calculado por `scraper/fases.py`)
 
-| Fase | Qué hace | Segundos, larga del 21-dic (última pasada) | Segundos, corta del 24-dic |
-|---|---|---:|---:|
-| titulares | baja los titulares nuevos de las revistas (de ellos salen discos) | — | — |
-| recoger | lee las fuentes, une repetidos, busca en MusicBrainz y Bandcamp | 8.763 | 678 |
-| enriquecer | Deezer, Wikidata, Discogs, TheAudioDB | 3.429 | 97 |
-| criticas | tabla de críticas de Wikipedia | 17 | 15 |
-| busqueda_inversa | busca cada disco en esos titulares | — | 43 |
-| clasificar | subgéneros | 25 | 47 |
-| artistas | origen, discografía, fama, parecidos, biografía | 2.283 | 247 |
-| sellos | ficha de cada sello (país, años, dueño, logotipo) | — | 3 |
-| informe | `docs/informe.md` | 4 | 5 |
-| portadas | copia imágenes a la web | 3.134 | 117 |
-| web | genera `site/` | 35 | 56 |
-| referencias | compara con otras webs | 646 | 31 |
-| validar | comprobaciones | 21 | 41 |
-| auditoria | cruza mensajes y requisitos | 1 | 1 |
+| Fase | Qué hace | Segundos, larga del 21-dic (última pasada) | Segundos, corta del 24-dic | 27-dic |
+|---|---|---:|---:|---:|
+| titulares | baja los titulares nuevos de las revistas (de ellos salen discos) | — | — | — |
+| recoger | lee las fuentes, une repetidos, busca en MusicBrainz y Bandcamp | 8.763 | 678 | — |
+| enriquecer | Deezer, Wikidata, Discogs, TheAudioDB | 3.429 | 97 | 1.703 |
+| criticas | tabla de críticas de Wikipedia | 17 | 15 | — |
+| busqueda_inversa | busca cada disco en esos titulares | — | 43 | — |
+| clasificar | subgéneros | 25 | 47 | 16 |
+| artistas | origen, discografía, fama, parecidos, biografía | 2.283 | 247 | 290 |
+| sellos | ficha de cada sello (país, años, dueño, logotipo) | — | 3 | 453 |
+| informe | `docs/informe.md` | 4 | 5 | — |
+| portadas | copia imágenes a la web | 3.134 | 117 | — |
+| web | genera `site/` | 35 | 56 | 36 |
+| referencias | compara con otras webs | 646 | 31 | 137 |
+| validar | comprobaciones | 21 | 41 | 25 |
+| auditoria | cruza mensajes y requisitos | 1 | 1 | — |
 
 - `titulares`, `artistas`, `sellos`, `informe`, `portadas`, `referencias` y `auditoria` no son críticas: si fallan se apunta un aviso, la carga sigue y **no se reintentan** al reanudar.
 - Añadir una fase = un módulo con `main()` + una entrada en `data/fases.yaml` + su contrato en `data/contratos.yaml`.

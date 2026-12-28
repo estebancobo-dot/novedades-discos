@@ -430,6 +430,9 @@ function reintentarCarga() {
   FALLOS.clear(); TOP_FALLA.clear(); GENERO_FALLA = MES_FALLA = MIAS_FALLA = false;
   avisarFallo(); actualizar();
 }
+// N9.668: lo que se sabe por el resto del disco no viaja (scraper/web/portadas.py, `sin_lo_que_se_calcula`): su identificador y el año de su portada. Un año entero baja un 19 % menos
+const idDe = d => `${claveEtiqueta(d.artista)}-${claveEtiqueta(d.titulo)}`.replace(/ /g, "-");
+const completar = ds => { for (const d of ds) { d.id ??= idDe(d); if (d.portada?.[0] === "/") d.portada = "pa:" + d.fecha.slice(0, 4) + d.portada; } return ds; };
 function normalizar(ds) {          // índice ligero (U6): portadas abreviadas y valores por defecto omitidos
   for (const d of ds) {
     d.portada = imagenPermitida(expandirPortada(d.portada)); d.portada_alt = imagenPermitida(expandirPortada(d.portada_alt));
@@ -460,7 +463,7 @@ function leerAnio(a, alLlegar) {
 function cargarAnios(anios) {
   const faltan = anios.filter(a => !anioCargado(a) && !FALLOS.has(a));
   return Promise.all(faltan.map(a => pedirDatos(urlAnio(a), { leer: () => leerAnio(a, ds => {
-      normalizar(ds.filter(d => !POR_ID[d.id]));
+      normalizar(completar(ds).filter(d => !POR_ID[d.id]));
       for (const d of ds) sumarDisco(d);   // se conservan los ya cargados
     }) }).then(() => {
       COMPLETO = todosLosAnios().every(anioCargado);
@@ -636,7 +639,7 @@ function sumarDisco(d0, resto = false) {
   const d = v || d0; RADAR_PEND.delete(d); POR_ID[d.id] = d; DATOS.discos.push(d); if (!resto) VISTAS.nuevos.push(d);
 }
 function mezclarDiscos(ds, resto = false) {
-  normalizar(ds.filter(d => faltaDisco(d.id)));
+  normalizar(completar(ds).filter(d => faltaDisco(d.id)));
   for (const d of ds) sumarDisco(d, resto);
 }
 function cargarInicio() {

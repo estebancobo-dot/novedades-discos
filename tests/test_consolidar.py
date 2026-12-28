@@ -379,6 +379,9 @@ def test_el_mismo_disco_con_el_artista_o_el_titulo_escrito_de_otra_manera():
     assert une(("Horslips", "Horslips at the BBC", "2025-07-04"), ("HORSLIPS", "At The BBC", "2025-06-12"))
     assert une(("Reg Meuross", "Fire & Dust", "2025-03-06"), ("Reg Meuross", "Fire & Dust: A Woody Guthrie Story", "2025-03-23"))
     assert une(("Coheed and Cambria", "Vaxis – Act III: The Father of Make Believe", "2025-03-14"), ("Coheed And Cambria", "Vaxis III: The Father of Make Believe", "2025-03-01"))
+    (r,), n = unir_duplicados([{**disco("a", "Ice Nine Kills", "Every Flick in the Book: The Silver Scream 3", "2027-01-01", mbid="m1"), "fecha_exacta": False}, disco("b", "Ice Nine Kills", "The Silver Scream 3: Every Flick in the Book", "2027-06-04")])
+    assert (n, r["fecha"], r["mbid"]) == (1, "2027-06-04", "m1")          # título y subtítulo al revés; manda la fecha que tiene día
+    assert not une(("Waldo", "Songs: Part One", "2027-01-01"), ("Waldo", "Part One: Songs", "2027-06-04"))          # con las dos fechas sabidas y cinco meses en medio, son dos
     # discos distintos: otro volumen, instrumental, sin separador, otro artista, o demasiado lejos
     assert not une(("AWITW", "Lifetime OS: One", "2026-10-16"), ("AWITW", "Lifetime OS: Two", "2026-11-18"))
     assert not une(("Idle Heirs", "Life is Violence", "2025-04-11"), ("Idle Heirs", "Life is Violence - The Instrumentals", "2025-05-10"))

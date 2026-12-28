@@ -153,7 +153,7 @@ function eventosVista() {
   $("#contenido").addEventListener("click", e => {
     const q = e.target.closest("[data-buscar]"); if (q) { nuevoPaso(); Object.assign(estado, sinFiltros(), { q: q.dataset.buscar, orden: "fecha" }); mostrar(); }
   });
-  $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { pasoFiltro(); estado.anio = e.target.value; estado.listaClase = ""; mostrar(); } });
+  $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { pasoFiltro(); estado.anio = e.target.value; estado.listaClase = estado.lista = ""; mostrar(); } });
   document.addEventListener("click", e => { if (e.target.closest("[data-reintentar-carga]")) reintentarCarga(); });      // N9.533: en el aviso fijo o dentro de una pantalla vacía
   $("#contenido").addEventListener("click", e => {       // N9.4: salida del estado vacío
     const b = e.target.closest("[data-vacio-salida]"); if (!b) return;

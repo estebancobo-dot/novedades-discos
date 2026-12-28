@@ -90,7 +90,7 @@ def _calendario(nombre: str, discos: list[dict], actualizado: str, sello: str) -
               "X-WR-CALNAME:" + _ics_txt(nombre),
               f"REFRESH-INTERVAL;VALUE=DURATION:{REFRESCO_ICS}", f"X-PUBLISHED-TTL:{REFRESCO_ICS}"]
     for d in discos:
-        if d["fecha"] < actualizado:
+        if d["fecha"] < actualizado or d.get("fecha_exacta") is False:      # sin día conocido no hay cita que poner (N9.704)
             continue
         dia = d["fecha"].replace("-", "")
         fin = (dt.date.fromisoformat(d["fecha"]) + dt.timedelta(days=1)).strftime("%Y%m%d")
@@ -113,7 +113,7 @@ def _ics(base, discos, familias, actualizado):
     # N9.106-C10: un calendario por artista, solo si tiene algún disco por salir (`cal/a/<clave>.ics`)
     por_artista: dict[str, list[dict]] = {}
     for d in discos:
-        if d["fecha"] >= actualizado and d.get("artista"):
+        if d["fecha"] >= actualizado and d.get("artista") and d.get("fecha_exacta") is not False:
             por_artista.setdefault(comun.clave_archivo(d["artista"]), []).append(d)
     carpeta = comun._carpeta_nueva(base, "cal/a")          # N9.548: nueva cada vez; el artista que ya no tiene nada por salir pierde su calendario
     for clave, lista in sorted(por_artista.items()):

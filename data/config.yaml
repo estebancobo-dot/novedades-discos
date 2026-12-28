@@ -479,7 +479,7 @@ rutas:
   parecidos_artistas: data/parecidos_artistas.json   # artistas parecidos (ListenBrainz)
   cache_bio_artistas: data/cache/bio_artistas.json   # biografía corta de cada artista (Wikidata → Wikipedia)
   metricas_artistas: data/metricas_artistas.json   # N9.103-5.12: segundos, peticiones, caché y errores de cada trabajo de la fase artistas
-  indice_artistas: data/artistas_indice.json         # A–Z ligero de artistas (la web lo copia a site/data/artistas/indice.json)
+  indice_artistas: data/artistas_indice.json         # A–Z ligero de artistas (lo usa la validación)
   estado_artistas: data/estado_artistas.json   # N9.313: qué subpasos de la fase artistas terminaron hoy (huella, peticiones, pendientes)
   sellos_info: data/sellos_info.json         # N9.644: país, años, dueño, fundadores, web, logotipo y texto de cada sello (scraper/sellos.py)
   fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
@@ -616,6 +616,7 @@ validacion:
   # N9.84/A12: un fichero de git pesa como mucho `limite_mib` (aviso de GitHub a 50 MiB, bloqueo a 100 MiB)
   tamano_ficheros: {limite_mib: 100, aviso_pct: 85, fallo_pct: 95}   # N9.309: el límite duro de GitHub es 100 MB (el aviso de 50 MiB es solo de empuje); alarma a 85 MiB
   # N9.308: el sitio publicado (site/) no pasa de 1 GB en GitHub Pages; aviso al 85 %, fallo al 95 %
+  procedencia_pct_min: 98.5         # N9.692: en qué parte de los discos se sabe de qué fuente es cada dato; por debajo, fallo. 28-dic: el que menos, el idioma, 98,7 % (265 de antes de apuntarlo, sin forma de demostrarlo)
   portadas_de_casa_pct_min: 98      # N9.527: parte de las portadas que sale de copias propias; por debajo, aviso
   tamano_sitio: {limite_mib: 1024, aviso_pct: 70, fallo_pct: 90}
   generos_apoyados: {etiqueta_sola_max_pct: 3, minimo: 100, sin_subgenero_max_pct: 8}      # N9.542
@@ -722,6 +723,9 @@ web:
   aviso_datos_dias: 4
   # N9.102-4.9: días hacia atrás (desde el lunes) que lleva `inicio.json`, lo que baja la primera pantalla (≤ 150 KB comprimidos); el resto de la ventana va en `inicio_resto.json`
   inicio_primera_dias: 45
+  # N9.668: desde este día, los ficheros por año, por mes y del buscador van sin lo que la web calcula sola (id, año de la portada): un 19 % menos. No antes: un móvil abre con el
+  # código que guardó en la última visita, y el que lo entiende se publicó el 28-dic. Quien no haya entrado desde entonces vería mal las listas largas la primera vez
+  datos_cortos_desde: '2027-01-04'
   genero_reciente: {discos: 90, margen_dias: 7, mejores: 16, meses: 5}      # N9.633: lo primero que se baja de un género: sus últimos meses, hasta juntar estos discos (tres tandas de la lista), y los mejores de los últimos 5 («Lo mejor de los últimos meses»); el año entero, después
   # Idiomas de la web: el primero es el de la taxonomía (nombre, descripcion); los demás leen nombre_en,
   # descripcion_en… y sus textos de site/i18n/<idioma>.json. Idioma para móviles en otro idioma:

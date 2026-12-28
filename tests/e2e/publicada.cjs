@@ -123,12 +123,13 @@ const PARTES = {
   },
   async artista(b) {
     // el artista con más discos de los que tienen discografía larga, foto y Deezer: sale de los datos publicados
-    const p = await abrir(b); const ind = await (await p.request.get(U + 'data/artistas/indice.json')).json();
+    const p = await abrir(b); const { a: nombres } = await (await p.request.get(U + 'data/nombres.json')).json();
+    const clave = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     let ficha = null;
-    for (const x of [{ k: 'pretenders' }, ...ind.sort((a, c) => c.d - a.d).slice(0, 25)]) {
-      const r = await p.request.get(`${U}data/artistas/${x.k}.json`); if (!r.ok()) continue;
+    for (const k of ['pretenders', ...nombres.filter(Array.isArray).sort((a, c) => c[1] - a[1]).slice(0, 25).map(x => clave(x[0]))]) {
+      const r = await p.request.get(`${U}data/artistas/${k}.json`); if (!r.ok()) continue;
       const f = await r.json(), a = f.artistas.length === 1 && f.artistas[0];
-      if (a && a.dz && (a.discografia || []).length > 12) { ficha = { ...f, k: x.k }; break; }
+      if (a && a.dz && (a.discografia || []).length > 12) { ficha = { ...f, k }; break; }
     }
     if (!ficha) { di('artista', false, 'ningún artista publicado tiene foto y discografía larga'); return p.context().close(); }
     // 22-dic: Deezer respondió 403 a los ordenadores de GitHub y esta medida dio en rojo una web que se veía bien: si es Deezer quien no contesta, se dice y no cuenta
@@ -149,9 +150,9 @@ const PARTES = {
     p.datos.length = 0; await p.goto(`${U}?artista=Zzzz%20Nadie%20Existe`); await p.waitForSelector('[data-seccion="artista-no-encontrado"]', { timeout: 25000 });
     di('N9.96', kb(p) <= MAX.artistaKB, `un artista que no existe pide ${kb(p)} KB`);
     // N9.478: nadie con identificador de MusicBrainz sale como desconocido
-    const pend = [], paso = Math.max(1, Math.floor(ind.length / 200)), muestra = ind.filter((_, i) => i % paso === 0);       // repartidos por todo el índice, de 20 en 20, hasta dar con uno
-    for (let i = 0; i < muestra.length && !pend.length; i += 20) await Promise.all(muestra.slice(i, i + 20).map(async x => {
-      const r = await p.request.get(`${U}data/artistas/${x.k}.json`); if (r.ok() && (await r.json()).artistas.some(a => a.pendiente)) pend.push(x.n); }));
+    const pend = [], paso = Math.max(1, Math.floor(nombres.length / 200)), muestra = nombres.filter((_, i) => i % paso === 0).map(x => [x].flat()[0]);       // repartidos por todo el índice, de 20 en 20, hasta dar con uno
+    for (let i = 0; i < muestra.length && !pend.length; i += 20) await Promise.all(muestra.slice(i, i + 20).map(async n => {
+      const r = await p.request.get(`${U}data/artistas/${clave(n)}.json`); if (r.ok() && (await r.json()).artistas.some(a => a.pendiente)) pend.push(n); }));
     if (!pend.length) console.log(`– N9.478: sin comprobar, ningún artista sin ficha recogida entre ${muestra.length} mirados`);
     if (pend.length) { await p.goto(`${U}?artista=${encodeURIComponent(pend[0])}`); await p.waitForSelector('#aCompartir'); await p.waitForTimeout(2500);
       di('N9.478', await p.evaluate(() => !document.querySelector('.a-sin-mb') && !!document.querySelector('[data-seccion=a-sin-disc]')), `«${pend[0]}», sin ficha recogida: el aviso es cierto`); }

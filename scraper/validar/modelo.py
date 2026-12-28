@@ -63,8 +63,7 @@ class Lector:
     def ficheros(self, patron: str) -> list[str]:
         if "*" not in patron:
             return [patron]
-        con_nombre = {ruta(c.partition("#")[0]) for e in modelo()["ficheros_web"].values() for c in e.get("en") or [] if "*" not in c.partition("#")[0]}      # «artistas/indice.json» no es la página de un artista
-        return sorted(f for f in glob.glob(ruta(patron)) if f not in con_nombre)      # todos (28-dic): son 12 s, y mirando 400 de cada clase se escapaba un dato de 5 discos
+        return sorted(glob.glob(ruta(patron)))      # todos (28-dic): son 12 s, y mirando 400 de cada clase se escapaba un dato de 5 discos
 
     def raices(self, patron: str):
         if patron == "disco":
@@ -137,16 +136,16 @@ def uniones_rotas(ent: dict, lector: Lector) -> list[str]:
     return [f"{k}: no existe (en {n})" for k, n in rotas.most_common(50)]
 
 
-def procedencia(discos: list[dict], props: dict) -> dict[str, str]:
+def procedencia(discos: list[dict], props: dict) -> dict[str, float]:
     """De cada dato que puede venir de varios sitios, en qué parte de los discos que lo tienen está apuntado de cuál vino."""
     res = {}
     for campo, p in props.items():
         en = p.get("apunta")
         if en and (con := [d for d in discos if d.get(campo)]):
-            res[campo] = f"{100 * sum(bool(d.get(en)) for d in con) / len(con):.1f} %"
+            res[campo] = 100 * sum(bool(d.get(en)) for d in con) / len(con)
     fotos = [d["portada"] for d in discos if d.get("portada")]
     if fotos:
-        res["portada"] = f"{100 * sum(imagenes.origen(u) is not None for u in fotos) / len(fotos):.1f} %"
+        res["portada"] = 100 * sum(imagenes.origen(u) is not None for u in fotos) / len(fotos)
     return res
 
 
@@ -162,7 +161,9 @@ def modelo_de_datos(c):
     malos += malos_web + uniones_rotas(ent, lector)
     artistas = _claves(ent, "artista", lector)
     solos = sum(1 for d in c.discos if d.get("mbid_artistas") and artistas.isdisjoint(d["mbid_artistas"]))
-    origen = ", ".join(f"{k} {v}" for k, v in procedencia(c.discos, ent["disco"]["esquema"]["properties"]).items())
+    de_quien, minimo = procedencia(c.discos, ent["disco"]["esquema"]["properties"]), float(c.umb.get("procedencia_pct_min", 99))
+    malos += [f"{k}: solo se sabe de dónde sale en el {v:.1f} % de los discos (mínimo {minimo:g} %)" for k, v in de_quien.items() if v < minimo]
+    origen = ", ".join(f"{k} {v:.1f} %" for k, v in de_quien.items())
     return R("fallo" if malos else "ok", len(malos),
              f"datos que no cumplen data/modelo.yaml, de {sum(n.values())} guardados ({len(n)} entidades) y {sum(web.values())} de los que recibe el navegador ({len(web)} clases de "
              f"fichero); discos sin artista {sum(not d.get('mbid_artistas') for d in c.discos)}, con un artista aún sin ficha {solos}; se sabe de quién es cada dato: {origen or 'sin datos'}", malos[:50])

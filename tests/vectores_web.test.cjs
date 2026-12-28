@@ -31,6 +31,7 @@ function caso(grupo, entrada, obtenido, v) {
 for (const v of V.clave_archivo) caso('clave_archivo', v.entrada, js('claveArtista', v.entrada), v);
 for (const v of V.clave_respaldo) caso('clave_respaldo', v.entrada, js('claveRespaldo', v.entrada), v);
 for (const v of V.clave_etiqueta) caso('clave_etiqueta', v.entrada, js('claveEtiqueta', v.entrada), v);
+for (const v of V.disco_corto) { const d = js('d => completar([{ ...d }])[0]', v.entrada); d.portada ??= null; caso('disco_corto', v.entrada, JSON.stringify(d, Object.keys(d).sort()), { esperado: JSON.stringify(JSON.parse(v.esperado)) }); }
 for (const v of V.norma) caso('norma', v.entrada, js('norm', v.entrada), v);
 for (const v of V.trozo_sello) caso('trozo_sello', v.entrada, js('trozoSello', v.entrada), v);
 for (const v of V.clave_sello) caso('clave_sello', v.entrada, js('claveSello', v.entrada, v.finales), v);

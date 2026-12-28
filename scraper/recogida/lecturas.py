@@ -3,13 +3,16 @@ from __future__ import annotations
 
 import dataclasses
 import datetime as dt
+import glob
 import hashlib
 import json
 import os
 from collections import Counter, defaultdict
 
+from .. import origenes
 from ..http import guardar_json
 from ..lectores import Item, ResultadoFuente
+from ..util import clave_nombre
 
 
 def log(*a):
@@ -188,6 +191,18 @@ def caidas_para_parcial(n: int, config: dict) -> bool:
     """A18: ¿hay tantas fuentes sin respuesta (red caída) que la recogida debe acabar parcial?"""
     tope = int((config.get("recogida") or {}).get("fuentes_caidas_para_parcial", 3))
     return tope > 0 and n >= tope
+
+
+def sellos_de_lo_leido(discos: list[dict], carpeta: str) -> int:
+    """N9.692: el sello que se guardó antes de apuntar de dónde salía es de una fuente si está, igual y para ese disco, en lo que leímos de alguna. → cuántos."""
+    clave = lambda x: (clave_nombre(x.get("artista") or ""), clave_nombre(x.get("titulo") or ""))
+    faltan = {clave(d): d for d in discos if origenes.sin_dueno(d, "sello")}
+    for p in sorted(glob.glob(os.path.join(glob.escape(carpeta), "*.json"))) if faltan else []:
+        for i in (_leer(p) or {}).get("items") or []:
+            d = i.get("sello") and faltan.get(clave(i))
+            if d and d["sello"] == i["sello"]:
+                d["sello_origen"] = "fuente"
+    return sum(bool(d.get("sello_origen")) for d in faltan.values())
 
 
 def _leer(p: str):

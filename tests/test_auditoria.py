@@ -138,7 +138,7 @@ def test_la_auditoria_y_la_validacion_dan_la_misma_cifra_de_cumplidas(monkeypatc
     monkeypatch.setattr(auditoria, "cargar", lambda: (pet, reqs, val, {c[4:]: b for c, b in bien.items() if c.startswith("web:")}))
     res = {i: {"estado": "ok" if r.get("comprobaciones") and all(bien.get(c, True) for c in r["comprobaciones"]) else "fallo"} for i, r in reqs.items()}
     cumplidas = {x["id"] for x in validar.estado_peticiones(res)["lista"] if x["estado"] == "cumplida"}
-    assert 20 < len(cumplidas) < 200
+    assert .1 < len(cumplidas) / len(pet["peticiones"]) < .75          # ni casi ninguna ni casi todas (hasta el 28-dic, menos de 200: eran 230 peticiones y ya son 337)
     assert cumplidas == {f["id"] for f in auditoria.auditar()[0] if f["nivel"] in ("datos", "navegador")}
 
 

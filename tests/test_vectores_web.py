@@ -36,7 +36,7 @@ def _lunes(f):
 def generar() -> dict:
     from scraper import imagenes
     from scraper.util import normalizar
-    from scraper.web.portadas import es_ligera, portada_permitida
+    from scraper.web.portadas import es_ligera, id_calculado, portada_permitida, sin_lo_que_se_calcula
     from scraper.web.buscar import norma
     from scraper.web.comun import clave_archivo, clave_respaldo
     from scraper.web.sellos import clave_sello, finales_de, trozo_sello
@@ -47,11 +47,15 @@ def generar() -> dict:
         ponder.append({"notas": notas, "media": media, "peso": peso, "n": n,
                        "nota_redondeada": round(sum(notas) / n, 1),            # lo que escribe principal.py en d.nota
                        "esperado": (sum(notas) + media * peso) / (n + peso)})   # scraper.web.resenas.es_destacado / puntuacion
+    discos = [{"artista": a, "titulo": t, "fecha": "2026-03-06", "portada": p} for (a, t), p in zip([("Ye Vagabonds", "All Tied Together"), ("The Band", "A Night & a Day"), ("Björk", "Rock’n’Roll + Más"),
+              ("Røry", "Título"), ("名前", "7"), ("Кино", "B/W (Live)"), ("Uno", "The")], (f"pa:2026/{_CAA}", f"pa:2025/{_CAA}", f"caa:{_CAA}", None, f"dz:{_DZ}", None, f"pa:2026/{_CAA}"), strict=True)]
+    enteros = [{**d, "id": i} for d in discos for i in (id_calculado(d["artista"], d["titulo"]), "otro-id")]
     return {
         "_": "Generado por tests/test_vectores_web.py (--generar) con la implementación de Python. No editar a mano.",
         "clave_archivo": [{"entrada": s, "esperado": clave_archivo(s)} for s in NOMBRES],
         "clave_respaldo": [{"entrada": s, "esperado": clave_respaldo(s)} for s in NOMBRES + ["x", "日本語 ", "😀"]],
         "clave_etiqueta": [{"entrada": s, "esperado": normalizar(s)} for s in ETIQUETAS],
+        "disco_corto": [{"entrada": sin_lo_que_se_calcula(d), "esperado": json.dumps(d, ensure_ascii=False, sort_keys=True)} for d in enteros],
         "norma": [{"entrada": s, "esperado": norma(s)} for s in NORMA],
         "trozo_sello": [{"entrada": (k := clave_sello(s, finales)), "esperado": trozo_sello(k)} for s in SELLOS],
         "clave_sello": [{"entrada": s, "esperado": clave_sello(s, finales), "finales": finales} for s in SELLOS],

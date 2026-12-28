@@ -26,7 +26,7 @@ from .portada_buscada import portada_de_bandcamp, portada_de_resena, revisar_la_
 from .portadas import es_de_deezer
 from .punto_control import registrar, volcar_unidades
 from .resenas import fusionar_resenas, leer_agregador
-from .servicios import Extras, aplicar_intervalo_con_clave, completar_con_deezer, poner_deezer, quitar_deezer, quitar_deezer_ajeno
+from .servicios import Extras, aplicar_intervalo_con_clave, completar_con_deezer, poner_deezer, quitar_deezer, quitar_deezer_ajeno, sello_de_deezer
 from .util import normalizar
 
 
@@ -79,6 +79,10 @@ class Enriquecedor:
         self.poner_agregadores(d)
         if self.usar_deezer:                          # a todos: enlace, tipo, reproductor y portada
             self.poner_de_deezer(d)
+        if self.bc and "/album/" in (u := (d.get("enlaces") or {}).get("bandcamp") or ""):
+            with self.candado_bc:
+                if not self.bc.vive(d["titulo"], u):
+                    del d["enlaces"]["bandcamp"]
         self.buscar_portada(d)
         if self.tiene_genero(d) and not self.cfg.get("todos"):
             return 0, 0
@@ -216,7 +220,7 @@ def main():
     en.precargar_wikidata(candidatos)
     pendientes, resueltos, errores_disco = recorrer(en, candidatos, config)
     en.guardar()
-    print(f"fichas de Deezer que eran de otro disco: {quitar_deezer_ajeno(candidatos)}")
+    print(f"fichas de Deezer que eran de otro disco: {quitar_deezer_ajeno(candidatos)} · sellos que resultan ser los de Deezer: {sello_de_deezer(candidatos, en.ex.cache)}")
     datos_io.escribir(config, "candidato", candidatos)   # atómico (R2/E5); almacén: solo los meses que cambian
     datos_io.terminar(config, "enriquecer")
     anotar_estado(config, en.ex, pendientes, resueltos, errores_disco)

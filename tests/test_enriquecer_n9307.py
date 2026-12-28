@@ -137,6 +137,19 @@ def test_bandcamp_las_lecturas_de_cache_no_gastan_el_tope(tmp_path):
     assert bc2.abiertas == 1 and bc2.disco("U", URL + "2", None) is None          # las de red sí cuentan
 
 
+def test_bandcamp_una_pagina_apuntada_vacia_se_lee_una_vez_mas_y_dice_por_que(tmp_path):
+    """28-dic: 242 discos enlazaban a una página apuntada vacía, sin saber si no existía o si aquel día no se pudo leer."""
+    casos = {URL + "1": (Resp(200, LD), "url"), URL + "2": (Resp(404), "_no_existe"), URL + "3": (Resp(200, "<html>sin datos</html>"), "_sin_datos"), URL + "4": (Resp(503), "_no")}
+    bc = Bandcamp(Nav(lambda u: casos[u][0]), str(tmp_path / "b.json"))
+    bc.cache = {u: {} for u in casos} | {"https://a.bandcamp.com/|T": {}}
+    for _ in range(2):
+        for u in casos:
+            assert (bc.disco("T", u, None) is not None) == (casos[u][1] == "url")
+        assert bc.disco("T", None, "https://a.bandcamp.com/") is None          # buscado en la página del artista y no estaba: no se repite
+    assert sorted(bc.nav.urls) == sorted(casos) and all(k in bc.cache[u] for u, (_, k) in casos.items())
+    assert [u for u in [*casos, "https://sin.bandcamp.com/album/leer"] if not bc.vive("T", u)] == [URL + "2"] and len(bc.nav.urls) == 4          # ni repite ni abre páginas nuevas
+
+
 def test_bandcamp_error_pasajero_caduca_y_el_404_es_definitivo(tmp_path):
     respuestas = [Resp(500)]
     bc = Bandcamp(Nav(lambda u: respuestas[0]), str(tmp_path / "b.json"), reintento_error_dias=30)
@@ -146,7 +159,8 @@ def test_bandcamp_error_pasajero_caduca_y_el_404_es_definitivo(tmp_path):
     bc.cache[URL]["_no"] = (dt.date.today() - dt.timedelta(days=31)).isoformat()   # caducó
     assert bc.disco("T", URL, None)["pistas"] == 3 and len(bc.nav.urls) == 2
     bc404 = Bandcamp(Nav(lambda u: Resp(404)), str(tmp_path / "c.json"))
-    assert bc404.disco("T", URL, None) is None and bc404.cache[URL] == {}          # 404: definitivo, como antes
+    assert bc404.disco("T", URL, None) is None and "_no_existe" in bc404.cache[URL]          # 404: definitivo
+    assert bc404.disco("T", URL, None) is None and len(bc404.nav.urls) == 1
     bcc = Bandcamp(Nav(lambda u: ConnectionError("timeout")), str(tmp_path / "d.json"))
     bcc.disco("T", URL, None)
     assert "_no" in bcc.cache[URL]

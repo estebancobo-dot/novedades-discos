@@ -99,6 +99,17 @@ def test_el_artista_se_reconoce_por_otros_discos_suyos(crear):
     assert crear().por_nombre["ruby hollow"] == ["a1"]                                   # es una copia: no ensucia lo guardado
 
 
+def test_se_quita_el_enlace_de_bandcamp_de_una_pagina_que_ya_no_existe(crear, monkeypatch):
+    monkeypatch.setattr(E, "portada_de_bandcamp", lambda *a: None)
+    en, preguntadas = crear(bandcamp={"activo": True}), []
+    en.bc.vive = lambda titulo, url: preguntadas.append((titulo, url)) or "viva" in url
+    muerta, viva, artista = (disco(enlaces={"bandcamp": u, "tidal": "t"}) for u in ("https://r.bandcamp.com/album/m", "https://r.bandcamp.com/album/viva", "https://r.bandcamp.com"))
+    for d in (muerta, viva, artista, disco()):
+        en.procesar(d)
+    assert [list(d["enlaces"]) for d in (muerta, viva, artista)] == [["tidal"], ["bandcamp", "tidal"], ["bandcamp", "tidal"]]
+    assert preguntadas == [("Long Gone", "https://r.bandcamp.com/album/m"), ("Long Gone", "https://r.bandcamp.com/album/viva")]          # la página del artista no es la de un disco
+
+
 def test_solo_se_piden_etiquetas_a_los_discos_sin_genero(crear):
     w = dict(wikidata={"activo": True}, dice={"wikidata": ["honky-tonk"]})
     con = disco(etiquetas_originales=["honky-tonk"])
@@ -272,9 +283,9 @@ def test_el_estado_guarda_consultas_errores_y_lo_de_las_demas_fases(tmp_path, mo
 
 
 def test_main_une_artistas_precarga_recorre_y_guarda_en_ese_orden(crear, monkeypatch, capsys):
-    pasos, ds = [], [disco()]
+    pasos, ds = [], [{**disco(), "sello": "S", "sello_origen": None, "deezer": {"id": 7}}]
     monkeypatch.setattr(E, "cargar_config", lambda: {"rutas": {}})
-    ex = SimpleNamespace(avisos=lambda: ["Discogs vacío"], consultas={"w": 1})
+    ex = SimpleNamespace(cache={"dza:7": {"sello": "S"}}, avisos=lambda: ["Discogs vacío"], consultas={"w": 1})
     en = SimpleNamespace(ex=ex, precargar_wikidata=lambda c: pasos.append(("precargar", c)), guardar=lambda: pasos.append("guardar"))
     monkeypatch.setattr(E, "Enriquecedor", lambda config: en)
     for n in ("preparar", "terminar"):
@@ -289,5 +300,6 @@ def test_main_une_artistas_precarga_recorre_y_guarda_en_ese_orden(crear, monkeyp
     assert pasos == [("preparar", "enriquecer"), ("leer", "candidato"), ("unir", ds, "n1", "n2"), ("precargar", ds), ("recorrer", True, ds), "guardar", ("escribir", "candidato", ds),
                      ("terminar", "enriquecer"), ("estado", True, 5, 2, [{"disco": "X"}])]
     salida = capsys.readouterr().out
+    assert ds[0]["sello_origen"] == "deezer" and "ser los de Deezer: 1" in salida
     assert "artistas unidos por su nombre: 3" in salida and "servicio caído): Discogs vacío" in salida and "1 discos apartados por error" in salida
     assert "Sin subgénero: 5 · resueltos con etiquetas extra: 2 · consultas {'w': 1}" in salida
