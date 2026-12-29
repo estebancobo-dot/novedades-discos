@@ -1,4 +1,4 @@
-# Validación automática · 2026-12-28
+# Validación automática · 2026-12-29
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -45,7 +45,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - «soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
 - 🟡 **generos_apoyados**: etiquetas que sostienen solas demasiados discos; 8.3 % sin subgénero — 0
     - 8.3 % de los discos sin subgénero (tope 8 %)
-- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-29) — scm_radar [165, 49], scm_resenas [19, 0], scm_noticias [1, 0], whiskeyriff [7, 0], americanauk [96, 17], twangville [8, 0], cst [15, 0], nodepression [20, 0]
+- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-30) — scm_radar [165, 49], scm_resenas [19, 0], scm_noticias [1, 0], whiskeyriff [7, 0], americanauk [95, 16], twangville [8, 0], cst [15, 0], nodepression [20, 0]
     - scm_resenas: 19 discos, 0 únicos
     - scm_noticias: 1 discos, 0 únicos
     - whiskeyriff: 7 discos, 0 únicos
@@ -58,11 +58,11 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - razorsedge: su fecha más antigua es 2026-12-03, inicio de ventana 2025-01-01
     - atthebarrier: su fecha más antigua es 2026-12-03, inicio de ventana 2025-01-01
 - 🟡 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 8
-    - scm_noticias: último item 2026-10-06 (83 días; su cadencia es de 14 días y el umbral 44)
-    - whiskeyriff: último item 2026-11-16 (42 días; su cadencia es de 6 días y el umbral 30)
-    - melodicrock: último item 2026-06-23 (188 días; su cadencia es de 14 días y el umbral 42); mirada el 2026-12-23: sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun
-    - fireworks: último item 2026-10-23 (66 días; su cadencia es de 18 días y el umbral 52)
-    - anydecentmusic: último item 2026-11-13 (45 días; su cadencia es de 7 días y el umbral 30)
+    - scm_noticias: último item 2026-10-06 (84 días; su cadencia es de 14 días y el umbral 44)
+    - whiskeyriff: último item 2026-11-16 (43 días; su cadencia es de 6 días y el umbral 30)
+    - melodicrock: último item 2026-06-23 (189 días; su cadencia es de 14 días y el umbral 42); mirada el 2026-12-23: sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun
+    - fireworks: último item 2026-10-23 (67 días; su cadencia es de 18 días y el umbral 52)
+    - anydecentmusic: último item 2026-11-13 (46 días; su cadencia es de 7 días y el umbral 30)
 - 🟡 **acierto_por_fuente**: fuentes con acierto casi nulo (items / entradas leídas) — 3
     - scm_noticias: 0 items de 29 entradas leídas (0%; mínimo 10%)
     - whiskeyriff: 1 items de 83 entradas leídas (1%; mínimo 10%)
@@ -79,8 +79,8 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - The Wave Music Group | Wave Records
 - 🟡 **perdidos_reportados**: 2 de 3 en la web; 1 con causa apuntada — 2
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
-- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 82 % (aviso 70 %, fallo 90 %) — 81.9
-    - anio: 3.28 MB de 4.00 (82 %)
+- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 82 % (aviso 70 %, fallo 90 %) — 81.8
+    - anio: 3.27 MB de 4.00 (82 %)
     - buscar: 2.43 MB de 3.00 (81 %)
 
 ## Tus peticiones (`data/peticiones.yaml`)

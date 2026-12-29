@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-28T09:58:39+00:00",
+ "fecha": "2026-12-29T09:44:18+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -311,7 +311,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 68
+   "rojo_seguidas": 69
   },
   "R27": {
    "estado": "ok",
@@ -4037,8 +4037,8 @@
      0
     ],
     "americanauk": [
-     96,
-     17
+     95,
+     16
     ],
     "twangville": [
      8,
@@ -4065,8 +4065,8 @@
      31
     ],
     "heavyharmonies": [
-     90,
-     29
+     88,
+     27
     ],
     "fireworks": [
      1,
@@ -4117,8 +4117,8 @@
      0
     ],
     "bluesblast": [
-     31,
-     16
+     30,
+     15
     ],
     "bluesrockreview": [
      21,
@@ -4181,20 +4181,20 @@
      35
     ],
     "radar_musicbrainz": [
-     1653,
+     1646,
      5
     ],
     "titulares_revistas": [
-     134,
+     133,
      17
     ],
     "radar_listenbrainz": [
-     1752,
+     1745,
      67
     ],
     "radar_deezer": [
-     1526,
-     261
+     1524,
+     260
     ],
     "newwest": [
      4,
@@ -4233,7 +4233,7 @@
      2
     ]
    },
-   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-29)",
+   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-30)",
    "ejemplos": [
     "scm_resenas: 19 discos, 0 únicos",
     "scm_noticias: 1 discos, 0 únicos",
@@ -4274,14 +4274,14 @@
    "valor": 8,
    "detalle": "fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días)",
    "ejemplos": [
-    "scm_noticias: último item 2026-10-06 (83 días; su cadencia es de 14 días y el umbral 44)",
-    "whiskeyriff: último item 2026-11-16 (42 días; su cadencia es de 6 días y el umbral 30)",
-    "melodicrock: último item 2026-06-23 (188 días; su cadencia es de 14 días y el umbral 42); mirada el 2026-12-23: sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun",
-    "fireworks: último item 2026-10-23 (66 días; su cadencia es de 18 días y el umbral 52)",
-    "anydecentmusic: último item 2026-11-13 (45 días; su cadencia es de 7 días y el umbral 30)",
-    "dyingscene: último item 2026-09-07 (112 días; su cadencia es de 16 días y el umbral 46)",
-    "punktastic: último item 2026-11-27 (31 días; su cadencia es de 3 días y el umbral 30)",
-    "newwest: último item 2026-09-09 (110 días; su cadencia es de 14 días y el umbral 42)"
+    "scm_noticias: último item 2026-10-06 (84 días; su cadencia es de 14 días y el umbral 44)",
+    "whiskeyriff: último item 2026-11-16 (43 días; su cadencia es de 6 días y el umbral 30)",
+    "melodicrock: último item 2026-06-23 (189 días; su cadencia es de 14 días y el umbral 42); mirada el 2026-12-23: sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun",
+    "fireworks: último item 2026-10-23 (67 días; su cadencia es de 18 días y el umbral 52)",
+    "anydecentmusic: último item 2026-11-13 (46 días; su cadencia es de 7 días y el umbral 30)",
+    "dyingscene: último item 2026-09-07 (113 días; su cadencia es de 16 días y el umbral 46)",
+    "punktastic: último item 2026-11-27 (32 días; su cadencia es de 3 días y el umbral 30)",
+    "newwest: último item 2026-09-09 (111 días; su cadencia es de 14 días y el umbral 42)"
    ]
   },
   "caida_de_items": {
@@ -4362,7 +4362,7 @@
   "criticas_de_wikipedia": {
    "estado": "ok",
    "valor": 72.1,
-   "detalle": "1762 artículos, 72.1 % con críticas; el último, leído hace 0 días",
+   "detalle": "1762 artículos, 72.1 % con críticas; el último, leído hace 1 días",
    "ejemplos": []
   },
   "radares_activos": {
@@ -4856,7 +4856,7 @@
   "modelo_de_datos": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "datos que no cumplen data/modelo.yaml, de 911034 guardados (27 entidades) y 864749 de los que recibe el navegador (11 clases de fichero); discos sin artista 1263, con un artista aún sin ficha 5; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 99.7 %, idioma 98.7 %, pistas 99.9 %, canciones 100.0 %, portada 100.0 %",
+   "detalle": "datos que no cumplen data/modelo.yaml, de 911579 guardados (27 entidades) y 864749 de los que recibe el navegador (11 clases de fichero); discos sin artista 1263, con un artista aún sin ficha 5; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 99.7 %, idioma 98.7 %, pistas 99.9 %, canciones 100.0 %, portada 100.0 %",
    "ejemplos": []
   },
   "origen_artistas": {
@@ -4995,29 +4995,25 @@
   },
   "presupuesto_web": {
    "estado": "aviso",
-   "valor": 81.9,
+   "valor": 81.8,
    "detalle": "el que más se acerca a su tope es «anio», al 82 % (aviso 70 %, fallo 90 %)",
    "ejemplos": [
-    "anio: 3.28 MB de 4.00 (82 %)",
+    "anio: 3.27 MB de 4.00 (82 %)",
     "buscar: 2.43 MB de 3.00 (81 %)"
    ]
   },
   "tamano_sitio": {
    "estado": "ok",
    "valor": 37.5,
-   "detalle": "site/ ocupa 403 MB, el 37 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "detalle": "site/ ocupa 402 MB, el 37 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
    "estado": "ok",
    "valor": 100.0,
-   "detalle": "100.0 % de 21553 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3505, otras webs 4, Cover Art Archive 1; 785 discos sin portada",
+   "detalle": "100.0 % de 21557 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3031, Cover Art Archive 1; 781 discos sin portada",
    "ejemplos": [
-    "GBSR Duo / Taylor MacLennan – Morton Feldman: Trios",
-    "Aidan Baker & J. Zunz – Dilated Time",
-    "Praxis – Switzerland I",
-    "Flamin’ Groovies – She Said Yeah",
-    "Entropic Rot – A Rapture of Dust and Viscera"
+    "GBSR Duo / Taylor MacLennan – Morton Feldman: Trios"
    ]
   },
   "mejores_del_anio": {
@@ -5035,12 +5031,12 @@
   "rendimiento_movil": {
    "estado": "ok",
    "valor": 96,
-   "detalle": "Lighthouse móvil 96 (mínimo 90) · 2026-12-28 · LCP 2.8 s · bloqueo 20 ms · 1185 elementos",
+   "detalle": "Lighthouse móvil 96 (mínimo 90) · 2026-12-29 · LCP 2.8 s · bloqueo 60 ms · 1185 elementos",
    "ejemplos": [
-    "fecha: 2026-12-28",
+    "fecha: 2026-12-29",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
     "lcp: 2.8 s",
-    "tbt: 20 ms",
+    "tbt: 60 ms",
     "cls: 0",
     "fcp: 1.0 s",
     "elementos: 1185",
@@ -5151,7 +5147,7 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 30,
+   "valor": 31,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
@@ -5163,8 +5159,8 @@
   },
   "datos_al_dia": {
    "estado": "ok",
-   "valor": 1,
-   "detalle": "última recogida de todas las fuentes el 2026-12-27 (hace 1 días; máximo 8)",
+   "valor": 2,
+   "detalle": "última recogida de todas las fuentes el 2026-12-27 (hace 2 días; máximo 8)",
    "ejemplos": []
   },
   "respuesta_r25": {
