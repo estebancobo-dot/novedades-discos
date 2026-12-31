@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-29T09:44:18+00:00",
+ "fecha": "2026-12-31T09:35:48+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -47,8 +47,9 @@
    "ok": 3
   },
   "web": {
-   "ok": 272,
-   "sin_comprobar": 1
+   "ok": 271,
+   "sin_comprobar": 1,
+   "fallo": 1
   }
  },
  "requisitos": {
@@ -311,7 +312,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 69
+   "rojo_seguidas": 70
   },
   "R27": {
    "estado": "ok",
@@ -3529,14 +3530,15 @@
    "fase_duena": "web"
   },
   "X299": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Al recargar la portada se ve ya la pantalla entera (destinos, familias, fechas y tarjetas), sin partes que aparezcan de golpe después",
    "comprobaciones": [
     "web:X299"
    ],
    "severidad": "vigila",
-   "fase_duena": "web"
+   "fase_duena": "web",
+   "rojo_seguidas": 1
   },
   "X300": {
    "estado": "ok",
@@ -4073,12 +4075,12 @@
      0
     ],
     "angelicwarlord": [
-     5,
-     1
+     4,
+     0
     ],
     "getreadytorock": [
-     52,
-     8
+     51,
+     7
     ],
     "loudwire": [
      198,
@@ -4089,11 +4091,11 @@
      0
     ],
     "pauseandplay": [
-     288,
+     286,
      4
     ],
     "wikipedia": [
-     542,
+     540,
      48
     ],
     "pitchfork_proximos": [
@@ -4121,8 +4123,8 @@
      15
     ],
     "bluesrockreview": [
-     21,
-     3
+     19,
+     2
     ],
     "punktastic": [
      11,
@@ -4137,11 +4139,11 @@
      0
     ],
     "sideline": [
-     79,
+     78,
      6
     ],
     "angrymetalguy": [
-     119,
+     116,
      1
     ],
     "distortedsound": [
@@ -4149,7 +4151,7 @@
      1
     ],
     "louderthanwar": [
-     37,
+     36,
      2
     ],
     "psychedelicbaby": [
@@ -4181,20 +4183,20 @@
      35
     ],
     "radar_musicbrainz": [
-     1646,
+     1617,
      5
     ],
     "titulares_revistas": [
-     133,
+     131,
      17
     ],
     "radar_listenbrainz": [
-     1745,
-     67
+     1715,
+     66
     ],
     "radar_deezer": [
-     1524,
-     260
+     1504,
+     256
     ],
     "newwest": [
      4,
@@ -4233,7 +4235,7 @@
      2
     ]
    },
-   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-30)",
+   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-10-02)",
    "ejemplos": [
     "scm_resenas: 19 discos, 0 únicos",
     "scm_noticias: 1 discos, 0 únicos",
@@ -4243,8 +4245,8 @@
     "nodepression: 20 discos, 0 únicos",
     "glide: 50 discos, 0 únicos",
     "fireworks: 1 discos, 0 únicos",
-    "louder: 15 discos, 0 únicos",
-    "pitchfork_proximos: 28 discos, 0 únicos"
+    "angelicwarlord: 4 discos, 0 únicos",
+    "louder: 15 discos, 0 únicos"
    ]
   },
   "intervalo_y_crawl_delay": {
@@ -4274,14 +4276,14 @@
    "valor": 8,
    "detalle": "fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días)",
    "ejemplos": [
-    "scm_noticias: último item 2026-10-06 (84 días; su cadencia es de 14 días y el umbral 44)",
-    "whiskeyriff: último item 2026-11-16 (43 días; su cadencia es de 6 días y el umbral 30)",
-    "melodicrock: último item 2026-06-23 (189 días; su cadencia es de 14 días y el umbral 42); mirada el 2026-12-23: sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun",
-    "fireworks: último item 2026-10-23 (67 días; su cadencia es de 18 días y el umbral 52)",
-    "anydecentmusic: último item 2026-11-13 (46 días; su cadencia es de 7 días y el umbral 30)",
-    "dyingscene: último item 2026-09-07 (113 días; su cadencia es de 16 días y el umbral 46)",
-    "punktastic: último item 2026-11-27 (32 días; su cadencia es de 3 días y el umbral 30)",
-    "newwest: último item 2026-09-09 (111 días; su cadencia es de 14 días y el umbral 42)"
+    "scm_noticias: último item 2026-10-06 (86 días; su cadencia es de 14 días y el umbral 44)",
+    "whiskeyriff: último item 2026-11-16 (45 días; su cadencia es de 6 días y el umbral 30)",
+    "melodicrock: último item 2026-06-23 (191 días; su cadencia es de 14 días y el umbral 42); mirada el 2026-12-23: sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun",
+    "fireworks: último item 2026-10-23 (69 días; su cadencia es de 18 días y el umbral 52)",
+    "anydecentmusic: último item 2026-11-13 (48 días; su cadencia es de 7 días y el umbral 30)",
+    "dyingscene: último item 2026-09-07 (115 días; su cadencia es de 16 días y el umbral 46)",
+    "punktastic: último item 2026-11-27 (34 días; su cadencia es de 3 días y el umbral 30)",
+    "newwest: último item 2026-09-09 (113 días; su cadencia es de 14 días y el umbral 42)"
    ]
   },
   "caida_de_items": {
@@ -4362,7 +4364,7 @@
   "criticas_de_wikipedia": {
    "estado": "ok",
    "valor": 72.1,
-   "detalle": "1762 artículos, 72.1 % con críticas; el último, leído hace 1 días",
+   "detalle": "1762 artículos, 72.1 % con críticas; el último, leído hace 3 días",
    "ejemplos": []
   },
   "radares_activos": {
@@ -4459,7 +4461,7 @@
     "subgenero": 82.5,
     "enlace_escucha": 92.4
    },
-   "detalle": "22002 discos ya publicados",
+   "detalle": "22004 discos ya publicados",
    "ejemplos": []
   },
   "cobertura_portadas": {
@@ -4470,17 +4472,13 @@
   },
   "portadas_primera_pantalla": {
    "estado": "ok",
-   "valor": 75,
-   "detalle": "9 de los 12 primeros (mínimo 75 %)",
-   "ejemplos": [
-    "BABYMETAL – LEGEND - METAL FORTH",
-    "John Waite – Live in 25",
-    "NEEDTOBREATHE – Insiders LP, Vol. XIII"
-   ]
+   "valor": 100,
+   "detalle": "2 de los 2 primeros (mínimo 75 %)",
+   "ejemplos": []
   },
   "enlace_directo": {
    "estado": "ok",
-   "valor": "tidal 34.5 % · spotify 38.8 % · apple 45.5 %",
+   "valor": "tidal 34.4 % · spotify 38.8 % · apple 45.5 %",
    "detalle": "enlace directo por servicio",
    "ejemplos": []
   },
@@ -4538,7 +4536,7 @@
   "resenas_cobertura": {
    "estado": "fallo",
    "valor": 44.8,
-   "detalle": "9862 de 22002 discos publicados tienen reseña = 44.8 % (mínimo 30.0 %); tres o más: 11.8 %; por familia: blues 75.7 %; country 54.8 %; folk 52.6 %; hardrock 55.8 %; indiepop 37.9 %; metal 58.3 %; punkgarage 44.3 %; rock 44.0 %; synthdark 17.9 %; 9394 discos solo de radar = 42.7 % (máximo 40.0 %)",
+   "detalle": "9863 de 22004 discos publicados tienen reseña = 44.8 % (mínimo 30.0 %); tres o más: 11.8 %; por familia: blues 75.7 %; country 54.8 %; folk 52.6 %; hardrock 55.8 %; indiepop 37.9 %; metal 58.3 %; punkgarage 44.3 %; rock 44.0 %; synthdark 17.9 %; 9394 discos solo de radar = 42.7 % (máximo 40.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
@@ -4594,7 +4592,8 @@
      "2026-07": 78.6,
      "2026-08": 88.9,
      "2026-09": 75.0,
-     "2026-10": 74.1
+     "2026-10": 74.1,
+     "2026-11": 72.4
     },
     "country": {
      "2025-01": 64.1,
@@ -4618,7 +4617,8 @@
      "2026-07": 50.0,
      "2026-08": 48.5,
      "2026-09": 61.9,
-     "2026-10": 58.6
+     "2026-10": 58.6,
+     "2026-11": 46.7
     },
     "folk": {
      "2025-01": 56.6,
@@ -4642,7 +4642,8 @@
      "2026-07": 53.8,
      "2026-08": 55.0,
      "2026-09": 61.1,
-     "2026-10": 50.6
+     "2026-10": 50.6,
+     "2026-11": 50.4
     },
     "hardrock": {
      "2025-01": 62.3,
@@ -4666,7 +4667,8 @@
      "2026-07": 50.0,
      "2026-08": 31.3,
      "2026-09": 50.9,
-     "2026-10": 48.1
+     "2026-10": 48.1,
+     "2026-11": 43.0
     },
     "indiepop": {
      "2025-01": 31.0,
@@ -4690,7 +4692,8 @@
      "2026-07": 42.3,
      "2026-08": 36.4,
      "2026-09": 39.1,
-     "2026-10": 32.9
+     "2026-10": 32.9,
+     "2026-11": 38.5
     },
     "metal": {
      "2025-01": 63.7,
@@ -4714,7 +4717,8 @@
      "2026-07": 58.7,
      "2026-08": 61.4,
      "2026-09": 60.9,
-     "2026-10": 58.9
+     "2026-10": 58.9,
+     "2026-11": 64.1
     },
     "punkgarage": {
      "2025-01": 52.4,
@@ -4738,7 +4742,8 @@
      "2026-07": 52.7,
      "2026-08": 51.2,
      "2026-09": 44.1,
-     "2026-10": 40.8
+     "2026-10": 40.8,
+     "2026-11": 47.6
     },
     "rock": {
      "2025-01": 34.5,
@@ -4762,7 +4767,8 @@
      "2026-07": 47.4,
      "2026-08": 53.8,
      "2026-09": 56.8,
-     "2026-10": 49.4
+     "2026-10": 49.4,
+     "2026-11": 41.9
     },
     "synthdark": {
      "2025-01": 7.3,
@@ -4786,7 +4792,8 @@
      "2026-07": 13.7,
      "2026-08": 14.5,
      "2026-09": 24.8,
-     "2026-10": 18.5
+     "2026-10": 18.5,
+     "2026-11": 21.7
     }
    },
    "detalle": "% de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media",
@@ -4856,7 +4863,7 @@
   "modelo_de_datos": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "datos que no cumplen data/modelo.yaml, de 911579 guardados (27 entidades) y 864749 de los que recibe el navegador (11 clases de fichero); discos sin artista 1263, con un artista aún sin ficha 5; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 99.7 %, idioma 98.7 %, pistas 99.9 %, canciones 100.0 %, portada 100.0 %",
+   "detalle": "datos que no cumplen data/modelo.yaml, de 911750 guardados (27 entidades) y 864749 de los que recibe el navegador (11 clases de fichero); discos sin artista 1263, con un artista aún sin ficha 5; se sabe de quién es cada dato: fecha 100.0 %, subgeneros 100.0 %, sello 99.7 %, idioma 98.7 %, pistas 99.9 %, canciones 100.0 %, portada 100.0 %",
    "ejemplos": []
   },
   "origen_artistas": {
@@ -4874,7 +4881,7 @@
   "fama_cobertura": {
    "estado": "ok",
    "valor": 96.9,
-   "detalle": "21309 de 22002 discos con alguna medida de fama (mínimo 95.0 %)",
+   "detalle": "21311 de 22004 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Iain Doyle – The Power and The Prophecy",
@@ -4924,7 +4931,7 @@
   "discografias_vacias": {
    "estado": "ok",
    "valor": 0.11,
-   "detalle": "16 de 14349 artistas con un disco en MusicBrainz tienen la discografía a cero (máximo 0.2 %)",
+   "detalle": "16 de 14350 artistas con un disco en MusicBrainz tienen la discografía a cero (máximo 0.2 %)",
    "ejemplos": [
     "Alick Nkhata",
     "Annie A",
@@ -5011,7 +5018,7 @@
   "portadas_de_casa": {
    "estado": "ok",
    "valor": 100.0,
-   "detalle": "100.0 % de 21557 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3031, Cover Art Archive 1; 781 discos sin portada",
+   "detalle": "100.0 % de 21557 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 2895, Cover Art Archive 1; 781 discos sin portada",
    "ejemplos": [
     "GBSR Duo / Taylor MacLennan – Morton Feldman: Trios"
    ]
@@ -5030,17 +5037,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 96,
-   "detalle": "Lighthouse móvil 96 (mínimo 90) · 2026-12-29 · LCP 2.8 s · bloqueo 60 ms · 1185 elementos",
+   "valor": 100,
+   "detalle": "Lighthouse móvil 100 (mínimo 90) · 2026-12-31 · LCP 1.3 s · bloqueo 30 ms · 1060 elementos",
    "ejemplos": [
-    "fecha: 2026-12-29",
+    "fecha: 2026-12-31",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.8 s",
-    "tbt: 60 ms",
+    "lcp: 1.3 s",
+    "tbt: 30 ms",
     "cls: 0",
     "fcp: 1.0 s",
-    "elementos: 1185",
-    "peso: Total size was 941 KiB"
+    "elementos: 1060",
+    "peso: Total size was 796 KiB"
    ]
   },
   "web_publicada": {
@@ -5147,7 +5154,7 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 31,
+   "valor": 33,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
@@ -5159,8 +5166,8 @@
   },
   "datos_al_dia": {
    "estado": "ok",
-   "valor": 2,
-   "detalle": "última recogida de todas las fuentes el 2026-12-27 (hace 2 días; máximo 8)",
+   "valor": 4,
+   "detalle": "última recogida de todas las fuentes el 2026-12-27 (hace 4 días; máximo 8)",
    "ejemplos": []
   },
   "respuesta_r25": {
@@ -5353,9 +5360,11 @@
   },
   "W27": {
    "total": 22,
-   "ok": 22,
-   "faltan": [],
-   "lista": true
+   "ok": 21,
+   "faltan": [
+    "X299"
+   ],
+   "lista": false
   },
   "W18": {
    "total": 3,
@@ -5365,9 +5374,9 @@
   }
  },
  "totales": {
-  "ok": 348,
+  "ok": 347,
   "aviso": 7,
-  "fallo": 1,
+  "fallo": 2,
   "sin_comprobar": 5
  },
  "por_severidad": {
@@ -5375,9 +5384,9 @@
    "ok": 142
   },
   "vigila": {
-   "ok": 206,
+   "ok": 205,
    "aviso": 7,
-   "fallo": 1,
+   "fallo": 2,
    "sin_comprobar": 1
   },
   "info": {

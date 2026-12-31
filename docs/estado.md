@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-31 09:28 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-29T09:44:18+00:00.
+Escrito solo el 2026-12-31 09:35 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-31T09:35:48+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 348 de 361 en verde (**96 %**) · 🟡 aviso 7 · 🔴 fallo 1 · ⚫ sin comprobar 5
+- **Requisitos**: 347 de 361 en verde (**96 %**) · 🟡 aviso 7 · 🔴 fallo 2 · ⚫ sin comprobar 5
 - **Tus peticiones del chat**: 262 de 336 cumplidas (**78 %**); 48 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
+- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 21/22
 - **Tareas cerradas**: 729 hechas · 689 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
 ## Publicado, a la espera de que digas si vale
@@ -37,7 +37,8 @@ Escrito solo el 2026-12-31 09:28 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 69 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 70 validaciones seguidas en rojo)
+- 🔴 X299: Al recargar la portada se ve ya la pantalla entera (destinos, familias, fechas y tarjetas), sin partes que aparezcan de golpe después — **sin tarea que lo arregle**
 
 ## Fuentes de artistas
 
