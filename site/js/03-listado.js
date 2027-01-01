@@ -317,7 +317,7 @@ function seccionSellosInicio(publ) {
   for (const d of publ) if (d.sello && d.fecha >= desde && d.portada) { const k = claveSello(d.sello); if (!de.has(k)) de.set(k, []); de.get(k).push(d); }
   const l = [...de.values()].filter(ds => ds.length >= 2).map(ds => ordenFama(ds)).sort((a, b) => b.length - a.length || (b[0].fama || 0) - (a[0].fama || 0) || a[0].sello.localeCompare(b[0].sello)).slice(0, 12);
   return l.length < 3 ? "" : `<section class="bloque" data-seccion="sellos-inicio"><h2><span>${esc(t("inicio.sellos"))}</span>${verTodo({ generos: "sellos" }, t("inicio.ver_sellos"))}</h2>
-    ${carril(l.map(ds => `<button class="sello-ficha" data-ir-sello="${esc(ds[0].sello)}">${mosaico(ds)}<b${LE()}>${esc(ds[0].sello)}</b><small>${t("discos.n", { n: ds.length })}</small></button>`), "carril sellos-carril")}</section>`;
+    ${carril(l.map(ds => `<button class="sello-ficha" data-ir-sello="${esc(ds[0].sello)}">${mosaico(ds, undefined, VISTA === "lista" ? "88px" : undefined)}<b${LE()}>${esc(ds[0].sello)}</b><small>${t("discos.n", { n: ds.length })}</small></button>`), "carril sellos-carril")}</section>`;
 }
 // N9.629: UNA cabecera para todo lo que es una página (artista, sello, género): su foto, qué es, su nombre en grande, sus datos en rejilla (los mismos huecos que la ficha del disco) y sus botones, sobre el color de la foto
 const dato = (k, v) => v ? `<div><dt>${esc(t("dato." + k))}</dt><dd>${v}</dd></div>` : "";
