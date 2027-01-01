@@ -720,7 +720,8 @@ web:
   # N9.102-4.4: tarjetas de «Esta semana» ya escritas en index.html (título, artista, nota y portada propia): la primera pantalla se ve completa sin esperar a JavaScript ni a inicio.json
   previa_tarjetas: 24
   # N9.118: si los datos publicados (`actualizado`) tienen más de N días, la web avisa discretamente «Datos del <fecha>» (llega en datos.aviso_datos_dias)
-  aviso_datos_dias: 4
+  # La recogida completa es cada sábado: con 4 el aviso salía todas las semanas sin que fallara nada; con 8 sale solo si un sábado no se ha recogido
+  aviso_datos_dias: 8
   # N9.102-4.9: días hacia atrás (desde el lunes) que lleva `inicio.json`, lo que baja la primera pantalla (≤ 150 KB comprimidos); el resto de la ventana va en `inicio_resto.json`
   inicio_primera_dias: 45
   # N9.668: desde este día, los ficheros por año, por mes y del buscador van sin lo que la web calcula sola (id, año de la portada): un 19 % menos. No antes: un móvil abre con el

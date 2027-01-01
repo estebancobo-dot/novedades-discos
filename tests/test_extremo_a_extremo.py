@@ -20,10 +20,17 @@ def _rss_fecha(d):
     return d.strftime("%a, %d %b %Y 10:00:00 +0000")
 
 
+def fuera_de_ventana(mes=3, dia=1):
+    """Una fecha anterior a todo lo que se recoge. Con «hace dos años» la prueba fallaba sola al cambiar de año: en 2027 eso es 2025, que se recoge entero."""
+    with open(os.path.join(RAIZ, "data/config.yaml"), encoding="utf-8") as f:
+        enteros = yaml.safe_load(f)["ventana"].get("anios_completos") or []
+    return dt.date(min([*enteros, dt.date.today().year - 1]) - 1, mes, dia)
+
+
 def _montar(tmp):
     hoy = dt.date.today()
     reciente = hoy - dt.timedelta(days=10)
-    antiguo = dt.date(hoy.year - 2, 3, 1)
+    antiguo = fuera_de_ventana()
     for rel in ("data/config.yaml", "data/taxonomia.yaml", "data/clasificacion.yaml", "data/generos_musicbrainz.txt", "data/sellos.yaml", "data/listas_fin_de_anio.yaml", "data/fases.yaml", "data/contratos.yaml", "data/mapeo_etiquetas.csv", "data/medios.yaml"):
         os.makedirs(os.path.join(tmp, os.path.dirname(rel)), exist_ok=True)
         shutil.copy(os.path.join(RAIZ, rel), os.path.join(tmp, rel))

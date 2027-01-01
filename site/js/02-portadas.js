@@ -123,10 +123,16 @@ function reservar() {
 }
 const primerHueco = (y, l = SIN_ESCRIBIR) => { let a = 0, b = l.length; while (a < b) { const m = (a + b) >> 1; if (l[m].getBoundingClientRect().bottom > y) b = m; else a = m + 1; } return a; };
 // Lo que no mide lo calculado se lo queda un hueco o, si no hay, lo que falta por bajar (`#mas`): la página no cambia de alto
-function cederAlto(vecino, dif) {
+// Si el hueco es más pequeño que la diferencia, el resto pasa al siguiente en la misma dirección: antes se perdía y la página crecía de golpe (country, 1-ene) Nunca a cero: un bloque sin alto junta sus dos márgenes y la página encogía 14 px
+function cederAlto(vecino, dif, paso = 1) {
+  for (let v = vecino, i = -1; v && Math.abs(dif) > .05; v = SIN_ESCRIBIR[i]) {
+    const h = parseFloat(v.style.height) || 0, queda = Math.max(1, h - dif); v.style.height = `${queda}px`; dif -= h - queda;
+    if (Math.abs(dif) <= .05) return;
+    if (i < 0) { i = [...SIN_ESCRIBIR].indexOf(v); if (i < 0) break; }
+    i += paso;
+  }
   if (Math.abs(dif) <= .05) return;
-  if (vecino) vecino.style.height = `${Math.max(0, parseFloat(vecino.style.height) - dif)}px`;
-  else if (FILA && $("#mas")) { FILA.cedido = (FILA.cedido || 0) + dif; reservar(); }
+  if (FILA && $("#mas")) { FILA.cedido = (FILA.cedido || 0) + dif; reservar(); }
 }
 // El hueco que absorbe la diferencia de alto: el de al lado o, en la portada, la semana que aún no ha llegado
 function vecinoDe(els, i, arriba) {      // `i`: el primero de `els` en SIN_ESCRIBIR. Si por su lado ya no queda ninguno (el final de la portada), el del otro: sin él la página encogía
@@ -141,7 +147,7 @@ function nodosDeHueco(el) { const h = deHueco(el), nuevo = h && plantilla(h.html
 function escribirHueco(i, arriba) {
   const el = SIN_ESCRIBIR[i], vecino = vecinoDe([el], i, arriba), antes = el.getBoundingClientRect().height, n = nodosDeHueco(el); el.replaceWith(...n);
   const dif = n.length ? n.at(-1).getBoundingClientRect().bottom - n[0].getBoundingClientRect().top - antes : -antes;
-  cederAlto(vecino, dif);
+  cederAlto(vecino, dif, arriba ? -1 : 1);
 }
 // Varios huecos seguidos de una vez: se miden todos, se escriben todos y se mide el resultado una sola vez. De uno en uno, el navegador recalculaba la página cinco veces por trozo y bajando
 // deprisa cada imagen de la pantalla tardaba 67 ms en vez de 17: no llegaba y se veía el fondo (mensaje 710)
@@ -150,7 +156,7 @@ function escribirHuecos(els, arriba) {
   const i = primerHuecoDe(els[0]), vecino = vecinoDe(els, i, arriba), antes = els.at(-1).getBoundingClientRect().bottom - els[0].getBoundingClientRect().top, puestos = [];
   for (const el of els) { const n = nodosDeHueco(el); el.replaceWith(...n); puestos.push(...n); }
   const dif = puestos.length ? puestos.at(-1).getBoundingClientRect().bottom - puestos[0].getBoundingClientRect().top - antes : -antes;
-  cederAlto(vecino, dif);
+  cederAlto(vecino, dif, arriba ? -1 : 1);
 }
 function rellenar() {      // lo que se ve, ya; lo que viene, con el móvil libre y empezando por lo más cercano
   const alto = innerHeight, deprisa = FOTOS.ritmo > DEPRISA, abajo = alto * (deprisa ? 4 : 1.5), quitar = [];
@@ -240,7 +246,7 @@ function pintarMas() {
   const sinBajar = +$("#mas")?.dataset.faltan;      // un año que no se pudo bajar: su sitio sobra
   a.tandas = estado.tandas; if (!quedan) { observadorMas?.disconnect(); $("#mas")?.remove(); }
   // con los discos de otro año entran los títulos de sus meses, que lo reservado no cuenta: country cambiaba 1.100 px de golpe con el dedo puesto (28-dic)
-  reservar(); if (quedan || !sinBajar) cederAlto(quedan ? null : SIN_ESCRIBIR[SIN_ESCRIBIR.length - 1], alto() - antes);
+  reservar(); if (quedan || !sinBajar) cederAlto(quedan ? null : SIN_ESCRIBIR[SIN_ESCRIBIR.length - 1], alto() - antes, -1);
   if (quedan) conectarMas(); else { rellenar(); alVagar(medirTrozos); }
 }
 // lo que se añade al final de una pantalla (el resto de la portada, tras las primeras tarjetas) reutiliza igual las imágenes
