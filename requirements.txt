@@ -8,7 +8,7 @@ lxml==6.2.1
 PyYAML==6.0.5
 python-dateutil==4.0.0
 Pillow==13.0.0
-rapidfuzz==3.14.7
+rapidfuzz==4.0.1
 mwparserfromhell==0.7.3
 py3langid==0.4.0
 Protego==0.7.0
