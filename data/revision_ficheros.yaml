@@ -199,7 +199,7 @@ bloques:
     .github/workflows/semanal.yml: {leido: 2026-12-26, huella: "da60265543", veredicto: se_queda, alternativa: "GitHub Actions ya es el producto; quitado el 22-dic el paso de Claude. Lo repetido con el ensayo son dos pasos cortos"}
     .github/workflows/vigilante.yml: {leido: 2026-12-26, huella: "4288cc6673", veredicto: se_queda, alternativa: "GitHub Actions; revisión diaria. Sale en rojo cada vez que hay algo que avisar, a propósito", tareas: []}
     .github/workflows/recorrer.yml: {leido: 2026-12-28, huella: "bf91063923", veredicto: se_queda, alternativa: "Cada noche, sobre la web publicada y con otras mezclas; con cada cambio corre en pruebas.yml", tareas: [N9.699]}
-    .github/workflows/movil.yml: {leido: 2027-01-01, huella: "e89807082d", veredicto: se_queda, alternativa: "El emulador oficial de Android en la máquina de GitHub; los servicios de móviles reales (BrowserStack, Firebase Test Lab) piden cuenta nueva", tareas: [N9.705]}
+    .github/workflows/movil.yml: {leido: 2027-01-01, huella: "759b0955e8", veredicto: se_queda, alternativa: "El emulador oficial de Android en la máquina de GitHub; los servicios de móviles reales (BrowserStack, Firebase Test Lab) piden cuenta nueva", tareas: [N9.705]}
     .github/workflows/volcados.yml: {leido: 2026-12-27, huella: "8b6a338736", veredicto: se_queda, alternativa: "GitHub Actions; baja el volcado de MusicBrainz cada domingo", tareas: []}
   "14. Documentos":
     CLAUDE.md: {leido: 2026-12-27, huella: "cd78093d1d", veredicto: se_queda, alternativa: "Reglas de trabajo; corregidas el 22-dic las que se pisaban", tareas: []}

@@ -36,7 +36,9 @@ jobs:
           timeout 240 sudo apt-get install -y -qq ffmpeg python3-numpy
       - name: Arrancar Android
         timeout-minutes: 12
-        run: tests/e2e/android.sh
+        run: |
+          tests/e2e/android.sh
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
       - name: Bajar por las listas y abrir fichas, grabando la pantalla
         timeout-minutes: 12
         env:
