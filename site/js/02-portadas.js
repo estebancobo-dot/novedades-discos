@@ -284,10 +284,11 @@ const MARGEN_LISTA = 3000;      // cuánto antes se piden las fotos y se escribe
 const pedirDe = (bloque, hasta) => { for (const i of bloque.getElementsByTagName("img")) if (i.loading === "lazy" && (hasta === Infinity || i.getBoundingClientRect().left < hasta)) i.loading = "eager"; };
 const CERCA = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { CERCA.unobserve(e.target); const tira = e.target.matches(".carril"); pedirDe(e.target, tira ? innerWidth : Infinity); if (tira) A_LA_VISTA_TIRA.observe(e.target); } }, { rootMargin: `${MARGEN_LISTA}px 0px` });
 const A_LA_VISTA_TIRA = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { A_LA_VISTA_TIRA.unobserve(e.target); pedirDe(e.target, Infinity); } });
-const BLOQUES = ".carril, .rejilla, tbody, .ranking-lista > li, .portada";
+const CERCA_FILA = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { CERCA_FILA.unobserve(e.target); pedirDe(e.target, Infinity); } }, { rootMargin: `${MARGEN_LISTA * 2 / 3}px 0px` });      // en la tabla caben el triple de discos en el mismo sitio: con el margen de las tarjetas, las que se ven esperaban detrás de otras cien
+const BLOQUES = ".carril, .rejilla, tr, .ranking-lista > li, .portada";
 function vigilarFotos(nodo) {
   if (!ABIERTA || redLenta() || document.documentElement.classList.contains("abriendo") || !nodo.querySelectorAll) return;
-  for (const x of [...nodo.matches(BLOQUES) ? [nodo] : [], ...nodo.querySelectorAll(BLOQUES)]) if (!x.parentElement?.closest(BLOQUES)) CERCA.observe(x);
+  for (const x of [...nodo.matches(BLOQUES) ? [nodo] : [], ...nodo.querySelectorAll(BLOQUES)]) if (!x.parentElement?.closest(BLOQUES)) (x.matches("tr") ? CERCA_FILA : CERCA).observe(x);
 }
 // Lo que se ve y casa con `sel`. Se baja por la página solo por donde se ve: preguntar el sitio de todos los elementos obligaba a colocar también lo que está lejos
 function aLaVista(sel, raiz = $("#contenido"), debajo = 0, l = []) {
@@ -299,7 +300,7 @@ function aLaVista(sel, raiz = $("#contenido"), debajo = 0, l = []) {
 }
 // Las demás (las de las pantallas a las que se puede ir, 07b-destinos.js) se bajan aparte y pocas a la vez, para no quitar sitio a las de la lista
 const POR_SI_ACASO = 6;
-const POR_DELANTE = 15000, A_LA_VEZ = 40;      // al bajar: hasta dónde se adelantan las fotos de los trozos que aún no están puestos (unas dieciocho pantallas) y cuántas a la vez
+const POR_DELANTE = 7000, A_LA_VEZ = 40;      // al bajar: hasta dónde se adelantan las fotos de los trozos que aún no están puestos (unas ocho pantallas) y cuántas a la vez
 let ABIERTA = false, LISTO_LO_VISTO = false;      // LISTO_LO_VISTO: hasta que se ha preparado lo que se ve (07b-destinos.js), de la lista solo las fotos que vienen justo detrás
 const FOTOS = { ritmo: 0, previas: [], grandes: [], pausa: 0, listas: new Map(), enCurso: new Set(), cola: [], tic: 0, movida: false };
 const alVagar = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
@@ -343,7 +344,7 @@ function pedirFotos() {
 // Mientras se baja, los trozos que vienen se preparan fuera de la página, uno cada vez que el móvil está libre, y se piden sus fotos. Al llegar se pone ese mismo trozo, ya hecho: nada se
 // calcula dos veces. Con 20 Mbit/s y a 9.000 px/s, pedirlas solo a tres pantallas dejaba la mitad sin llegar
 function adelantar() {
-  FOTOS.turno = 0; if (!FOTOS.movida || !ABIERTA || document.hidden || $("#ficha").open || performance.now() < FOTOS.pausa || redLenta()) return;
+  FOTOS.turno = 0; if (!FOTOS.movida || !ABIERTA || document.hidden || $("#ficha").open || performance.now() < FOTOS.pausa || performance.now() - PASO[0] > 300 || redLenta()) return;      // parado, basta con lo que ya hay a tres pantallas
   for (let i = primerHueco(0), el; el = SIN_ESCRIBIR[i]; i++) {
     const h = deHueco(el); if (!h || h.hecho) continue; if (FOTOS.enCurso.size >= A_LA_VEZ || el.getBoundingClientRect().top > innerHeight + POR_DELANTE) return;
     h.hecho = plantilla(h.html()); for (const x of h.hecho.querySelectorAll("img")) prepararFoto({ src: x.getAttribute("src"), srcset: x.getAttribute("srcset") || "", sizes: x.sizes });

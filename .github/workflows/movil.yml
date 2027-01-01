@@ -1,7 +1,7 @@
 name: En un Android de verdad
 
 # Mensaje 724: un Android entero con su Chrome usa la web PUBLICADA; se graba la pantalla y los huecos se cuentan en el vídeo. Con cada cambio de la web se mide además la versión nueva, detrás de la publicada y en la misma
-# máquina; en tres máquinas, porque una sola vez engaña. Cada noche, la publicada.
+# máquina; en cuatro máquinas, porque una sola vez engaña. Cada noche, la publicada.
 on:
   workflow_dispatch:
     inputs:
@@ -33,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        maquina: ${{ github.event_name == 'schedule' && fromJSON('[1]') || fromJSON('[1, 2, 3]') }}
+        maquina: ${{ github.event_name == 'schedule' && fromJSON('[1]') || fromJSON('[1, 2, 3, 4]') }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -77,6 +77,7 @@ jobs:
         timeout-minutes: 18
         env:
           PAGINA: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          NUEVA_ANTES: ${{ (matrix.maquina == 2 || matrix.maquina == 4) && '1' || '' }}
         run: |
           set -o pipefail
           if [ -d /tmp/fotos ]; then export FOTOS=/tmp/fotos; fi

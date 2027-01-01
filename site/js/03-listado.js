@@ -15,6 +15,7 @@ function centrar(nav, b) {
 // se mide al ir a dibujar, con todo ya escrito: medir en medio obligaba al navegador a colocar la página entera dos veces más en cada toque
 let CENTRAR = 0;
 const centrarPestana = () => { CENTRAR ||= requestAnimationFrame(() => { CENTRAR = 0; const nav = $("#familias"); centrar(nav, nav.querySelector('[aria-selected="true"]')); nav.onscroll?.(); }); };
+document.fonts?.ready.then(centrarPestana);      // con la letra propia los nombres miden otra cosa. Una sola vez: preguntarlo obliga al navegador a recalcular la página
 function pintarFamilias() {
   const nav = $("#familias");
   const opciones = [["todas", t("cab.todo")], ...Object.entries(DATOS.familias).map(([k, f]) => [k, tx(f, "corto") || tx(f, "nombre")])], texto = JSON.stringify(opciones);
@@ -33,7 +34,6 @@ function pintarFamilias() {
     if (nav.dataset.mas !== mas) nav.dataset.mas = mas;
   };
   nav.onscroll = avisar; centrarPestana();
-  document.fonts?.ready.then(centrarPestana);      // con la letra propia los nombres miden otra cosa
 }
 
 // Nota en cuadro de color, como Metacritic: verde ≥ 8, amarillo 6–7,9, rojo < 6.

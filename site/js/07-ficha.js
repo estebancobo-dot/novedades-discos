@@ -538,10 +538,9 @@ function pintarFicha(d, dlg, { id, nivel, alto, entera }) {
   dlg.onclose = alCerrarFicha;
   dlg.onclick = e => { if (e.target === dlg) cerrarFicha(); };
   if (!dlg.open) mostrarFicha(dlg);
-  $(".saltos", dlg)?.marcar?.();      // en qué parte se está: sin abrir, todo mide 0
   if (!deEsqueleto || alto) dlg.scrollTop = alto; dlg.querySelectorAll(".f-cuerpo").forEach(x => { x.scrollTop = 0; });   // N8.5: cada disco empieza arriba (antes heredaba el scroll del anterior)
   if (!nivel) pasoFicha(id);
-  if (entera) dlg.removeAttribute("aria-busy");
+  if (entera) { dlg.removeAttribute("aria-busy"); adelantarArtista(d.artista); }
   // al volver, por donde se iba leyendo; «Parecidos» llega después y hasta entonces puede no haber bastante página
   if (alto) { const fin = new AbortController(), crece = new ResizeObserver(() => { if (!dlg.open || FICHA_ABIERTA !== id) return fin.abort(); if (dlg.scrollTop < alto) dlg.scrollTop = alto; });
     fin.signal.addEventListener("abort", () => crece.disconnect()); for (const ev of ["wheel", "touchmove", "keydown", "close"]) dlg.addEventListener(ev, () => fin.abort(), { passive: true, signal: fin.signal });

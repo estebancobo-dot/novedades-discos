@@ -77,7 +77,8 @@ async function preparar(donde, visto = false) {
   const n = EN_MOVIL.matches ? 6 : 12, l = fotosDe(comoSi(a, () => loPrimero(n)), n / 2);
   // quieta, solo lo que se vería al abrir (ocho, y las de menos de 120 px cuentan la cuarta parte): con 48 por página, la de sellos bajaba 8 MB de fotos sin tocar nada (27-dic)
   // Las pestañas del menú y las de arriba son pocas y es lo que más se toca: todo lo que se verá (el calendario de Próximos son 30 miniaturas y sus dos primeros discos)
-  let caben = !visto ? 8 * n : donde.closest(PESTANAS_DE_IR) ? 12 : 8; l.splice(l.findIndex(f => (caben -= parseInt(f.sizes) < 120 && f.sizes.endsWith("px") ? .25 : 1) < 0) >>> 0);
+  let caben = !visto ? 8 * n : donde.closest(PESTANAS_DE_IR) ? 12 : FOTOS.movida ? 1 : 8;      // quien ya va bajando, las fotos de «Ver todo» al apoyar el dedo: por cada semana que pasaba se bajaban ocho que casi nadie ve
+  l.splice(l.findIndex(f => (caben -= parseInt(f.sizes) < 120 && f.sizes.endsWith("px") ? .25 : 1) < 0) >>> 0);
   // la foto de un artista o de una discográfica es grande: a la cola de dos en dos. De ocho en ocho, las de la lista esperaban detrás al bajar
   if (visto && l.length && comoSi(a, () => estado.artista || estado.sello)) { FOTOS.grandes.push({ ...l.shift(), k }); pedirGrandes(); }
   if (visto) { FOTOS.previas.push(...l.map(f => ({ ...f, k }))); revisarFotos(); } else l.forEach(prepararFoto);
@@ -90,6 +91,13 @@ for (const ev of ["pointerdown", "mouseover", "focusin"]) document.addEventListe
 document.addEventListener("pointercancel", () => clearTimeout(esperaToque), { passive: true });
 // Con la pantalla quieta, lo que se ve: el detalle de los discos, los datos y la foto de los artistas, las primeras fotos de cada pestaña… sin quitar sitio a las fotos de la pantalla.
 // Con mala conexión o ahorro de datos, nada: solo al tocar
+// Los nombres de artistas y sellos, sin tildes ni signos, para encontrar los discos de uno: una vez por disco y con el móvil libre. Se hacía al tocar un artista, con los 7.000 discos, antes de enseñar nada
+let CON_NOMBRES = 0;
+function adelantarNombres(plazo) {
+  const l = DATOS.discos; if (CON_NOMBRES > l.length) CON_NOMBRES = 0;
+  do { for (const fin = Math.min(l.length, CON_NOMBRES + 50); CON_NOMBRES < fin; CON_NOMBRES++) { const d = l[CON_NOMBRES]; normArtista(d); if (d.sello) claveSello(d.sello); } } while (CON_NOMBRES < l.length && plazo?.timeRemaining?.() > 8);
+  if (CON_NOMBRES < l.length) alVagar(adelantarNombres);
+}
 const A_LA_VISTA = 24;      // como mucho en cada parada
 let QUIETA = 0, VUELTA = 0;
 const alQuedarQuieta = () => { VUELTA++; for (const f of [...FOTOS.previas, ...FOTOS.grandes]) PREPARADOS.delete(f.k); FOTOS.previas = []; FOTOS.grandes = [];      // se ha movido o ha cambiado de pantalla: lo que no dio tiempo ya no va delante
@@ -104,7 +112,7 @@ async function prepararLoVisto() {
   const l = []; for (const e of aLaVista(QUE_SE_TOCA, $("#ficha").open ? $("#ficha") : document.body, innerHeight / 2)) l.push([e.getBoundingClientRect().top > innerHeight ? 1 : 0, e]);
   l.sort((a, b) => a[0] - b[0]); const tope = PREPARADOS.size + A_LA_VISTA;
   while (l.length && PREPARADOS.size < tope) { await Promise.all(l.splice(0, FOTOS.movida ? 1 : 4).map(([, e]) => preparar(e, true).catch(() => {}))); await new Promise(alVagar); if (v !== VUELTA) return; }
-  LISTO_LO_VISTO = true; revisarFotos(); seguirLista();
+  LISTO_LO_VISTO = true; revisarFotos(); seguirLista(); alVagar(adelantarNombres);
 }
 addEventListener("scroll", alQuedarQuieta, { passive: true, capture: true });
 for (const caja of ["#contenido", "#ficha", "#sugerencias"]) new MutationObserver(alQuedarQuieta).observe($(caja), { childList: true });

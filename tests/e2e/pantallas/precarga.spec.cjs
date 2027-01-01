@@ -28,7 +28,7 @@ test('lo que se ve en una pantalla quieta se abre sin pedir nada: sus datos y su
     const pedidos = [], ver = r => { if (/\/data\//.test(r.url())) pedidos.push(r.url().split('/data/')[1]); }; page.on('request', ver);
     const r = await page.evaluate(async que => { const e = [...document.querySelectorAll(que)].find(x => { const r = x.getBoundingClientRect(); return r.width && r.top >= 0 && r.top < innerHeight * 1.5 && r.left < innerWidth; }); if (!e) return { falta: true };
       const url = location.href, ya = new Set(performance.getEntriesByType('resource').map(x => x.name)), $f = document.querySelector('#ficha'), id = FICHA_ABIERTA;
-      prepararLoVisto = async () => {};      // lo que se prepara después desde la pantalla nueva no es de este toque
+      prepararLoVisto = async () => {}; if (que !== '#fichaArtista') adelantarArtista = () => {};      // lo que se prepara después desde la pantalla nueva no es de este toque
       e.click(); for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
       const caja = $f.open ? $f : document.querySelector('#contenido'), vistas = [...caja.querySelectorAll('img')].filter(i => { const r = i.getBoundingClientRect(); return r.width > 60 && r.top < innerHeight / 2 && r.left < innerWidth && r.bottom > 0; });
       return { ficha: $f.open && FICHA_ABIERTA, va: location.href !== url || FICHA_ABIERTA !== id, espera: caja.getAttribute('aria-busy') === 'true' || !!caja.querySelector('.a-foto-espera'), sin: vistas.slice(0, 2).map(i => i.currentSrc || i.src).filter(u => !ya.has(u)) }; }, que);
@@ -124,4 +124,21 @@ test('con mala conexión, los datos que nadie ha pedido no quitan sitio a las fo
   await page.evaluate(async () => { for (let i = 0; i < 90; i++) { scrollBy(0, 40); await new Promise(requestAnimationFrame); } });
   await page.waitForFunction(() => scrollY > 2000 && !FOTOS.enCurso.size, null, { timeout: 15000 }); expect(resto, 'al bajar por la portada').toBe(0);
   await page.goto('./?familia=metal'); await lista(page); await page.evaluate(() => cargarInicio()); expect(await page.evaluate(() => RESTO_PENDIENTE)).toBe(false); expect(resto, 'cuando hace falta').toBeGreaterThan(0);
+});
+// N9.705: si se tocaba el artista antes de que llegara lo suyo, la página salía por partes: un dato cambiaba por otro y se movía todo, y la foto entraba por franjas
+const conArtista = () => DATOS.discos.find(d => d.portada && d.fecha <= HOY && d.sello && d._detalle !== null && d.nota != null && claveArtista(d.artista) && /^[a-z ]+$/i.test(d.artista)).id;
+test('al abrir un disco se pide ya lo de su artista, sin tocarlo', async ({ page }) => {
+  const pedido = []; page.on('request', r => { if (r.url().includes('/data/artistas/')) pedido.push(r.url()); });
+  await preparar(page); await page.goto('./'); await lista(page); await page.evaluate(() => { prepararLoVisto = async () => {}; }); pedido.length = 0;      // sin lo que se prepara con la pantalla quieta
+  await page.evaluate(f => abrirFicha(new Function('return (' + f + ')()')()), conArtista.toString()); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true');
+  await expect.poll(() => pedido.length).toBe(1);
+});
+test('el artista que aún no ha llegado deja el sitio de lo que falta y no enseña otra cosa; su foto, solo entera', async ({ page }) => {
+  let suelta; const espera = new Promise(r => { suelta = r; }); await page.route('**/data/artistas/*.json', async r => { await espera; await r.continue(); });
+  await preparar(page); await page.goto('./'); await lista(page); const id = await page.evaluate(f => new Function('return (' + f + ')()')(), conArtista.toString());
+  await page.evaluate(id => irArtista(POR_ID[id].artista), id); const datos = page.locator('.artista-cab .f-datos dt'); await expect(datos).toHaveCount(3);
+  const antes = (await datos.allTextContents()).map(x => x.trim()), alto = (await page.locator('.artista-cab .f-datos').boundingBox()).height; expect(antes[2]).toBe('');
+  suelta(); await expect(page.locator('.a-cargando')).toHaveCount(0); const luego = (await datos.allTextContents()).map(x => x.trim()); expect(luego.slice(0, 2)).toEqual(antes.slice(0, 2)); expect((await page.locator('.artista-cab .f-datos').boundingBox()).height).toBeCloseTo(alto, 0);
+  const foto = await page.evaluate(async () => { const c = document.createElement('div'); c.innerHTML = '<img src="./img/no-ha-llegado.png?1">'; const i = c.firstChild; entraEntera(i); const antes = i.style.opacity; await i.decode().catch(() => {}); await new Promise(r => setTimeout(r)); return [antes, i.style.opacity]; });
+  expect(foto).toEqual(['0', '']);
 });

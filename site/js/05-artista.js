@@ -235,6 +235,17 @@ function pedirFotoArtista(nombre, discos = [], tocado = false) {
   prepararFoto(foto);
   return FOTOS.listas.get(claveFoto(foto))?.decode().catch(() => {});
 }
+// Con un disco abierto, lo siguiente que se toca es su artista: sus datos (unos KB) y su foto, desde el primer momento (N9.705)
+function adelantarArtista(nombre) {
+  if (!nombre || !DATOS || !conexionRapida() || redLenta()) return;
+  const foto = () => { if (artistaDe(nombre)) pedirFotoArtista(nombre, DATOS.discos.filter(d => d.artista === nombre).sort((a, b) => b.fecha.localeCompare(a.fecha))); };
+  if (artistaDe(nombre) === undefined) datosArtista(nombre).then(foto); else foto();
+}
+// La foto que aún se está bajando se enseña cuando está entera: entraba por franjas, media foto y luego la otra media
+function entraEntera(img) {
+  if (!img || img.complete || FOTOS.listas.get(claveFoto({ src: img.getAttribute("src"), srcset: img.getAttribute("srcset") || "", sizes: img.sizes }))?.complete) return;
+  img.style.opacity = 0; img.decode().catch(() => {}).then(() => { img.style.opacity = ""; });
+}
 // Se ha tocado su nombre: su foto, delante de todo lo que se estaba bajando
 function pedirArtista(nombre) {
   const suya = () => pedirFotoArtista(nombre, DATOS.discos.filter(d => d.artista === nombre).sort((a, b) => b.fecha.localeCompare(a.fecha)), true);
@@ -269,7 +280,7 @@ function pintarArtista(lista, main) {
     <div class="a-titulo"><h1 class="a-nombre" tabindex="-1"${LE()}>${esc(nombre)}</h1>
     ${!cargada ? `<p class="a-origen a-cargando" aria-busy="true"><span class="sr">${t("artista.cargando_ficha")}</span></p>`
       : unico ? lineaOrigen(unico, true) : homonimos.length > 1 ? `<p class="a-origen">${t("artista.homonimos", { n: homonimos.length })}</p>` : ""}</div>
-    ${falloFicha && !ds.length ? "" : datosPagina([dato("cara_a", FMT.num.format(ds.length)), dato("nota", media != null && nota1(media)), dzA?.fans > 0 ? dato("fans", `<span class="a-fans" title="${esc(t("artista.fans_tip"))}">${FMT.num.format(dzA.fans)}</span>`) : unico?.lb > 0 ? dato("oyentes", FMT.num.format(unico.lb)) : dato("sello", esc(sellos[0] || ""))])}
+    ${falloFicha && !ds.length ? "" : datosPagina([dato("cara_a", FMT.num.format(ds.length)), dato("nota", media != null && nota1(media)), !cargada ? `<div aria-hidden="true"><dt>&nbsp;</dt><dd>&nbsp;</dd></div>` : dzA?.fans > 0 ? dato("fans", `<span class="a-fans" title="${esc(t("artista.fans_tip"))}">${FMT.num.format(dzA.fans)}</span>`) : unico?.lb > 0 ? dato("oyentes", FMT.num.format(unico.lb)) : dato("sello", esc(sellos[0] || ""))])}
     <div class="a-acciones f-acciones">${botonSeguir(nombre, "seguirArtista")}
       <button class="b-compartir" id="aCompartir">${t("ficha.compartir")}</button></div></div></section>
     <nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav>
@@ -300,7 +311,7 @@ function pintarArtista(lista, main) {
   html += parecidos() + (cargada ? parte("a-datos", t("artista.en_datos"), resumenArtista(ds, unico)) : "")
     + (redArtista(unico) ? parte("a-red", t("artista.en_la_red"), redArtista(unico)) : "")
     + parte("a-fuentes", t("ficha.fuentes"), otrasWebs(nombre, dzA) + (homonimos.length || info?.parecidos?.length ? `<p class="aviso">${t("artista.fuentes_txt")}${unico?.commons ? ` ${t("artista.foto_commons")} <a href="${esc(paginaCommons(unico.commons))}" target="_blank" rel="noopener">Wikimedia Commons</a>.` : ""}</p>` : "") + enlacesArtista(unico, avisar));      // al final, como el «Submit corrections» de AllMusic (N9.567)
-  main.innerHTML = html;
+  main.innerHTML = html; entraEntera($(".artista-cab .a-foto img", main));
   ponerSaltos(main, homonimos.length > 1 ? [] : [["[data-seccion=artista-discos]", t("artista.en_cara_a")], ["[data-seccion=a-canciones]", t("ficha.canciones")], ["[data-seccion=a-bio]", t(unico?.bio ? "salto.bio" : "artista.sobre")],
     ["[data-seccion=a-miembros]", t("artista.miembros")], ["[data-seccion=a-parecidos]", t("salto.parecidos")]]);
   if (cargada) anunciar(main.querySelector(".vacio-disco") ? main.querySelector(".vacio-disco").textContent.trim() : t("artista.n_cara_a", { n: ds.length }) + (estado.discoQ || estado.discoTipo ? " · " + [...main.querySelectorAll("[data-disco-n]")].map(e => e.textContent).join(" + ") : ""));

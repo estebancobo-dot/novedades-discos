@@ -8,7 +8,8 @@ const [, , PAGINA, SALIDA = '/tmp/android', WEB = ''] = process.argv, adb = (...
 // dibujar: sin fotos, con cada formato y con todas ya descomprimidas antes de bajar
 const FOTOS = process.env.FOTOS || '', FORMATOS = FOTOS ? fs.readdirSync(FOTOS).filter(x => fs.statSync(path.join(FOTOS, x)).isDirectory()).sort() : [];
 const NUEVA = 'http://localhost:8123/novedades-discos/', VISTAS = [['country', '?familia=country', 'revista'], ['fanzine', '?familia=country', 'fanzine'], ['portada', '', 'fanzine']];
-const CASOS = [...VISTAS.flatMap(([n, r, e]) => [[`web-${n}`, PAGINA + r, e], ...WEB ? [[`nueva-${n}`, NUEVA + r, e]] : []]), ['sin-codigo', null, ''],
+const CASOS = [...VISTAS.flatMap(([n, r, e]) => { const par = [[`web-${n}`, PAGINA + r, e], ...WEB ? [[`nueva-${n}`, NUEVA + r, e]] : []]; return process.env.NUEVA_ANTES ? par.reverse() : par; })      // la que va primero encuentra el móvil más frío: en la mitad de las máquinas, la nueva
+  , ['sin-codigo', null, ''],
   ...FORMATOS.length ? [['causa-sin-fotos', 'sin', ''], ...FORMATOS.map(f => [`causa-${f}`, f, '']), ["causa-avif-800-descomprimidas", "avif-800", "", true]].map(([n, f, e, d]) => [n, null, e, { formato: f, ya: d }]) : []];
 const sencilla = (l, ya) => `<!doctype html><meta name=viewport content="width=device-width"><style>body{margin:0;font:14px sans-serif}#contenido{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;padding:16px}img,.l{width:100%;aspect-ratio:1;display:block;background:#ffd400;overflow:hidden}p{height:56px;margin:6px 0 0;overflow:hidden}</style><div id=contenido>${
   l.map(x => `<div>${x.src ? `<img ${ya ? '' : 'loading=lazy '}decoding=async src="${x.src}"${x.srcset ? ` srcset="${x.srcset}" sizes="46vw"` : ''}>` : `<div class=l>${(x.t + ' ').repeat(40).slice(0, 300)}</div>`}<p>${x.t}</p></div>`).join('')}</div>`;
