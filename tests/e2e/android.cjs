@@ -4,28 +4,36 @@
 //   node tests/e2e/android.cjs <página> <carpeta de salida>
 const { _android } = require('playwright'), { execFileSync, spawn } = require('child_process'), fs = require('fs'), http = require('http'), path = require('path');
 const [, , PAGINA, SALIDA = '/tmp/android'] = process.argv, adb = (...a) => execFileSync('adb', a, { encoding: 'utf8' }), espera = ms => new Promise(r => setTimeout(r, ms));
-const CASOS = [['web-country', '?familia=country', 'revista'], ['web-fanzine', '?familia=country', 'fanzine'], ['web-portada', '', 'fanzine'], ['sin-codigo', null, '']];
-const sencilla = l => `<!doctype html><meta name=viewport content="width=device-width"><style>body{margin:0;font:14px sans-serif}#contenido{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;padding:16px}img{width:100%;aspect-ratio:1;display:block;background:#ffd400}p{height:56px;margin:6px 0 0;overflow:hidden}</style><div id=contenido>${
-  l.map(x => `<div><img loading=lazy decoding=async src="${x.src}"${x.srcset ? ` srcset="${x.srcset}" sizes="46vw"` : ''}><p>${x.t}</p></div>`).join('')}</div>`;
+// Las `causa-…` son la misma lista sin nuestro código y con las fotos servidas desde esta máquina (carpeta FOTOS, una por formato: android_fotos.py), para saber qué es lo que no da tiempo a
+// dibujar: sin fotos, con cada formato y con todas ya descomprimidas antes de bajar
+const FOTOS = process.env.FOTOS || '', FORMATOS = FOTOS ? fs.readdirSync(FOTOS).filter(x => fs.statSync(path.join(FOTOS, x)).isDirectory()).sort() : [];
+const CASOS = [['web-country', '?familia=country', 'revista'], ['web-fanzine', '?familia=country', 'fanzine'], ['web-portada', '', 'fanzine'], ['sin-codigo', null, ''],
+  ...FORMATOS.length ? [['causa-sin-fotos', 'sin', ''], ...FORMATOS.map(f => [`causa-${f}`, f, '']), ["causa-avif-800-descomprimidas", "avif-800", "", true]].map(([n, f, e, d]) => [n, null, e, { formato: f, ya: d }]) : []];
+const sencilla = (l, ya) => `<!doctype html><meta name=viewport content="width=device-width"><style>body{margin:0;font:14px sans-serif}#contenido{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;padding:16px}img,.l{width:100%;aspect-ratio:1;display:block;background:#ffd400;overflow:hidden}p{height:56px;margin:6px 0 0;overflow:hidden}</style><div id=contenido>${
+  l.map(x => `<div>${x.src ? `<img ${ya ? '' : 'loading=lazy '}decoding=async src="${x.src}"${x.srcset ? ` srcset="${x.srcset}" sizes="46vw"` : ''}>` : `<div class=l>${(x.t + ' ').repeat(40).slice(0, 300)}</div>`}<p>${x.t}</p></div>`).join('')}</div>`;
 (async () => {
   fs.mkdirSync(SALIDA, { recursive: true }); const [movil] = await _android.devices(); if (!movil) throw new Error('no hay ningún Android'); movil.setDefaultTimeout(60000);
-  let pagina = ''; const servidor = http.createServer((q, r) => { r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); r.end(pagina); }).listen(8123); adb('reverse', 'tcp:8123', 'tcp:8123');
+  let pagina = '', discos = []; const servidor = http.createServer((q, r) => { const f = path.join(FOTOS, path.normalize(q.url)); if (q.url.length > 1 && FOTOS && fs.existsSync(f)) { r.writeHead(200, { 'content-type': `image/${path.extname(f).slice(1).replace('jpg', 'jpeg')}`, 'cache-control': 'max-age=600' }); return r.end(fs.readFileSync(f)); }
+    r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); r.end(pagina); }).listen(8123); adb('reverse', 'tcp:8123', 'tcp:8123');
   const c = await movil.launchBrowser(), p = await c.newPage(), cdp = await c.newCDPSession(p), todo = [];
   const t = (type, y, x = 200) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
   // gestos del sistema, con su inercia: los que da el navegador arrastran y se paran en seco. Todos en una orden: cada `adb` tarda en arrancar
-  const dedo = (veces, de, a) => adb('shell', `for i in $(seq ${veces}); do input swipe 540 ${de} 540 ${a} 90; sleep 0.25; done`);
-  for (const [nombre, ruta, estilo] of CASOS) {
+  const dedo = (veces, de, a, ms, pausa) => adb('shell', `for i in $(seq ${veces}); do input swipe 707 ${de} 707 ${a} ${ms}; sleep ${pausa}; done`);
+  for (const [nombre, ruta, estilo, causa] of CASOS.filter(([n]) => new RegExp(process.env.SOLO || '').test(n))) {
+    if (causa) { const l = causa.formato === 'sin' ? [] : fs.readdirSync(path.join(FOTOS, causa.formato)).map(f => `/${causa.formato}/${f}`); pagina = sencilla(discos.map((d, i) => ({ t: d.t, src: l[i % l.length] })), causa.ya); }
     const url = ruta === null ? 'http://localhost:8123/' : PAGINA + ruta;
     if (estilo) { await p.goto(PAGINA); await p.evaluate(e => localStorage.setItem('nd:estilo', JSON.stringify(e)), estilo); }
-    await p.goto(url); await p.waitForSelector('#contenido img'); await espera(5000);
-    if (nombre === 'web-country') pagina = sencilla(await p.evaluate(() => DATOS.discos.filter(d => pasa(d) && !esFuturo(d)).sort((a, b) => b.fecha.localeCompare(a.fecha)).map(d => { const x = document.createElement('template'); x.innerHTML = tarjeta(d); const i = x.content.querySelector('img'); return i && { src: i.src, srcset: i.getAttribute('srcset'), t: d.titulo.replace(/[<&]/g, '') }; }).filter(Boolean)));
+    await p.goto(url); await p.waitForSelector('#contenido > *'); await espera(5000);
+    if (causa?.ya) await p.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => 0))));
+    if (nombre === 'web-country') pagina = sencilla(discos = await p.evaluate(() => DATOS.discos.filter(d => pasa(d) && !esFuturo(d)).sort((a, b) => b.fecha.localeCompare(a.fecha)).map(d => { const x = document.createElement('template'); x.innerHTML = tarjeta(d); const i = x.content.querySelector('img'); return i && { src: i.src, srcset: i.getAttribute('srcset'), t: d.titulo.replace(/[<&]/g, '') }; }).filter(Boolean)));
     // lo que dice la página, para compararlo con el vídeo: fotos a la vista sin llegar y ritmo de dibujo
-    await p.evaluate(() => { window.__m = { f: [], v: 0, n: 0, sigue: true }; let a = performance.now(); (function f() { const t = performance.now(); __m.f.push(t - a); a = t; for (const i of document.querySelectorAll('#contenido img')) { const r = i.getBoundingClientRect(); if (r.top > 2 * innerHeight) break; if (r.width < 60 || r.bottom < 60 || r.top > innerHeight - 60 || r.left > innerWidth) continue; __m.n++; if (!(i.complete && i.naturalWidth)) __m.v++; } if (__m.sigue) requestAnimationFrame(f); })(); });
-    const graba = spawn('adb', ['shell', 'screenrecord', '--size', '540x1200', '--bit-rate', '8000000', '--time-limit', '60', `/sdcard/${nombre}.mp4`]), fin = new Promise(r => graba.on('exit', r)); await espera(1500);
-    dedo(20, 1900, 500); await espera(3000); const abajo = await p.evaluate(() => Math.round(scrollY));
-    dedo(10, 600, 2000); await espera(3000);
-    adb('shell', 'pkill -INT screenrecord || true'); await fin; await espera(800); adb('pull', `/sdcard/${nombre}.mp4`, path.join(SALIDA, `${nombre}.mp4`));
-    const x = await p.evaluate(() => { __m.sigue = false; __m.f.sort((a, b) => a - b); return { sin_llegar_pct: +(100 * __m.v / Math.max(1, __m.n)).toFixed(1), dibujo_ms: Math.round(__m.f[__m.f.length >> 1]), dibujo_peor: Math.round(__m.f[Math.floor(__m.f.length * .99)]), dpr: devicePixelRatio, ancho: innerWidth, elementos: document.querySelectorAll('*').length }; });
+    await p.evaluate(() => { window.__m = { f: [], v: 0, n: 0, sigue: true, r: {} }; let a = performance.now(); (function f() { const t = performance.now(); __m.f.push(t - a); a = t; for (const i of document.querySelectorAll('#contenido img')) { const r = i.getBoundingClientRect(); if (r.top > 2 * innerHeight) break; if (r.width < 60 || r.bottom < 60 || r.top > innerHeight - 60 || r.left > innerWidth) continue; __m.n++; if (!(i.complete && i.naturalWidth)) __m.v++; } const R = __m.r[__m.ritmo]; if (R) { R[0]++; const h = [...document.querySelectorAll('#contenido .hueco')].some(x => { const r = x.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight - 60; }); if (h) R[1]++; } if (__m.sigue) requestAnimationFrame(f); })(); });
+    // dos ritmos, cada uno en su vídeo: como se mira una lista y a toda prisa, bajando y subiendo
+    const graba = async (ritmo, gestos) => { const v = `${nombre}-${ritmo}.mp4`, g = spawn('adb', ['shell', 'screenrecord', '--size', '360x800', '--bit-rate', '4000000', '--time-limit', '60', `/sdcard/${v}`]), fin = new Promise(r => g.on('exit', r)); await espera(1500); await p.evaluate(r => { __m.ritmo = r; __m.r[r] = [0, 0, 0]; }, ritmo);
+      await gestos(); const y = await p.evaluate(() => { __m.ritmo = ''; return Math.round(scrollY); }); adb('shell', 'pkill -INT screenrecord || true'); await fin; await espera(600); adb('pull', `/sdcard/${v}`, path.join(SALIDA, v)); return y; };
+    const abajo = [await graba('normal', async () => { dedo(12, 1100, 600, 200, .5); await espera(1000); }), await graba('deprisa', async () => { dedo(12, 1270, 340, 120, .1); await espera(800); dedo(8, 400, 1330, 120, .1); await espera(800); })];
+    const x = await p.evaluate(() => { __m.sigue = false; __m.f.sort((a, b) => a - b); return { trozo_sin_escribir_pct: Object.fromEntries(Object.entries(__m.r).map(([k, [n, h]]) => [k, +(100 * h / Math.max(1, n)).toFixed(1)])), sin_llegar_pct: +(100 * __m.v / Math.max(1, __m.n)).toFixed(1), dibujo_ms: Math.round(__m.f[__m.f.length >> 1]), dibujo_peor: Math.round(__m.f[Math.floor(__m.f.length * .99)]), dpr: devicePixelRatio, ancho: innerWidth, elementos: document.querySelectorAll('*').length, abrio_sin_querer: !!document.querySelector('#ficha[open]') }; });
+    if (x.abrio_sin_querer) { await p.goBack(); await espera(1500); }
     const r = { nombre, bajo_px: abajo, ...x };
     if (estilo) {      // parar y tocar un disco; después, su artista
       const mira = async (tocar, caja) => { const xy = await p.evaluate(tocar); if (!xy) return null; await p.evaluate(caja => { window.__o = []; const t0 = performance.now(); let u = ''; (function f() { const d = document.querySelector(caja), v = d && [...d.querySelectorAll('img')].filter(i => { const r = i.getBoundingClientRect(); return r.width > 60 && r.top < innerHeight && r.bottom > 0 && r.left < innerWidth; }), s = !d ? 'nada' : `${Math.round(d.innerText.length / 50) * 50} letras, ${v.filter(i => i.complete && i.naturalWidth).length}/${v.length} fotos`; if (s !== u) { __o.push([Math.round(performance.now() - t0), s]); u = s; } if (performance.now() - t0 < 6000) requestAnimationFrame(f); })(); }, caja); await t('touchStart', xy[1], xy[0]); await espera(50); await t('touchEnd'); await espera(6300); return p.evaluate(() => __o); };
@@ -36,5 +44,7 @@ const sencilla = l => `<!doctype html><meta name=viewport content="width=device-
     }
     todo.push(r); console.log(JSON.stringify(r));
   }
+  // el contador del propio Chrome de zonas que se vieron sin dibujar
+  const h = await cdp.send('Browser.getHistograms', { query: 'heckerboard' }).catch(e => ({ histograms: [], e: e.message })); console.log(h.e || '', h.histograms.filter(x => x.count).map(x => `${x.name}: ${x.count} veces, media ${(x.sum / x.count).toFixed(1)}`).join('\n'));
   fs.writeFileSync(path.join(SALIDA, 'medidas.json'), JSON.stringify(todo, null, 1)); servidor.close(); await c.close(); await movil.close(); process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
