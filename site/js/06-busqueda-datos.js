@@ -595,7 +595,7 @@ const enVentana = d => !DATOS.desde_primera || d.fecha >= DATOS.desde_primera;  
 let SIN_ESPERAR = null;      // quien llega abajo del todo ya quiere el resto: no espera a las fotos
 const fotosVistas = (cortar = true) => {      // `cortar`: quien espera al resto del índice puede dejar de esperar (SIN_ESPERAR); las filas no, y pisaban su aviso
   const fondo = EN_MOVIL.matches ? $("#secciones").getBoundingClientRect().top : innerHeight;      // lo que asoma unos píxeles por encima de la barra no retrasa los datos: «Próximos» salía medio segundo más tarde
-  const v = pideResto() ? [] : [...document.querySelectorAll("#contenido img")].filter(i => { if (i.complete) return false; const r = i.getBoundingClientRect(); return r.top + r.height / 4 < fondo; });
+  const v = pideResto() ? [] : aLaVista("img").filter(i => { if (i.complete) return false; const r = i.getBoundingClientRect(); return r.top + r.height / 4 < fondo; });
   return v.length ? Promise.race([new Promise(r => { if (cortar) SIN_ESPERAR = r; }), Promise.all(v.map(i => new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }))), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve(); };
 function cargarResto(ya) {
   if (!RESTO_PENDIENTE) return Promise.resolve();

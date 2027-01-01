@@ -1,16 +1,17 @@
 name: En un Android de verdad
 
-# Mensaje 724: un Android entero con su Chrome usa la web PUBLICADA; se graba la pantalla y los huecos se cuentan en el vídeo. Con cada cambio de esta prueba y cada noche.
+# Mensaje 724: un Android entero con su Chrome usa la web PUBLICADA; se graba la pantalla y los huecos se cuentan en el vídeo. Con cada cambio de la web se mide además la versión nueva, detrás de la publicada y en la misma
+# máquina; en tres máquinas, porque una sola vez engaña. Cada noche, la publicada.
 on:
   workflow_dispatch:
     inputs:
       causas:
         description: Medir también la misma lista sin fotos y con las fotos en varios formatos
         type: boolean
-        default: true
+        default: false
   push:
     branches: ["claude/discografia-country-rock-web-a98s2b"]
-    paths: ["tests/e2e/android*", ".github/workflows/movil.yml"]
+    paths: ["tests/e2e/android*", ".github/workflows/movil.yml", "site/js/**", "site/styles.css"]
   schedule:
     - cron: "37 3 * * *"
 
@@ -27,7 +28,12 @@ env:
 
 jobs:
   android:
+    name: android (${{ matrix.maquina }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        maquina: ${{ github.event_name == 'schedule' && fromJSON('[1]') || fromJSON('[1, 2, 3]') }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -40,16 +46,28 @@ jobs:
           sudo apt-get update -qq
           timeout 240 sudo apt-get install -y -qq ffmpeg python3-numpy
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
-        if: github.event_name == 'push' || inputs.causas
-        with: {python-version: "3.12"}
+        if: github.event_name != 'schedule'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
       - name: Las mismas fotos en varios formatos
-        if: github.event_name == 'push' || inputs.causas
+        if: inputs.causas
         env:
           FOTOS_DE: https://${{ github.repository_owner }}.github.io/portadas-2026/
         run: |
           pip install -q "$(grep -i '^pillow==' requirements.txt)"
           python tests/e2e/android_fotos.py "$FOTOS_DE" /tmp/fotos
           du -sh /tmp/fotos/*
+      - name: La web con el código de esta rama
+        if: github.event_name != 'schedule'
+        run: |
+          pip install -q -r requirements.txt
+          baja() { GIT_HTTP_LOW_SPEED_LIMIT=300000 git fetch -q --depth=1 origin datos; }; baja || baja
+          python -m scraper.ramas superponer --excluir=data/cache/http/
+          python -m scraper.portadas_anio --listas
+          python -m scraper.web
+          scripts/comprimir_codigo.sh
       - name: Arrancar Android
         timeout-minutes: 12
         run: |
@@ -62,7 +80,8 @@ jobs:
         run: |
           set -o pipefail
           if [ -d /tmp/fotos ]; then export FOTOS=/tmp/fotos; fi
-          node tests/e2e/android.cjs "$PAGINA" /tmp/android | tee /tmp/android.txt
+          if [ -d site/data/semanas ]; then export WEB=site; fi
+          node tests/e2e/android.cjs "$PAGINA" /tmp/android ${WEB:+"$WEB"} | tee /tmp/android.txt
       - name: Contar los huecos en el vídeo
         if: ${{ !cancelled() }}
         run: |
@@ -72,6 +91,6 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: always()
         with:
-          name: android
+          name: android-${{ matrix.maquina }}
           path: /tmp/android
           if-no-files-found: ignore

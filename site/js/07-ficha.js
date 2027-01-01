@@ -282,6 +282,7 @@ const guardadosAhora = () => Object.keys(MI_LISTA).join();
 // N9.635: guardar o quitar un disco solo cambia su marca en la tarjeta; fuera de Mi música la lista no se rehace (con cientos de discos a la vista eran cientos de tarjetas por una marca)
 function ponerMarcas() {
   if (GUARDADOS_AL_ABRIR === guardadosAhora()) return;
+  for (const h of HUECOS.values()) h.hecho = null;      // los trozos preparados por adelantado, sin la marca nueva
   for (const c of document.querySelectorAll("#contenido .tarjeta[data-id]")) {
     const b = c.querySelector(".lista-badge"); if (!!b === !!MI_LISTA[c.dataset.id]) continue;
     if (b) b.remove(); else c.querySelector(".t-img")?.insertAdjacentHTML("beforeend", marcaLista(c.dataset.id));

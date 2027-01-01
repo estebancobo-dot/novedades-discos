@@ -1,19 +1,23 @@
 // La web publicada en un Android de verdad: se abre, se baja deprisa con el dedo grabando la pantalla y se abren un disco y su artista. Mensaje 724: hasta ahora se probaba con un
 // navegador de ordenador que imita el tamaño de un móvil. Los huecos se cuentan después en los píxeles del vídeo (android_huecos.py), no en lo que dice la página.
 // Al lado, los mismos discos y las mismas fotos en una página sin nada de nuestro código: si los huecos salen en las dos, no los pone el código.
-//   node tests/e2e/android.cjs <página> <carpeta de salida>
-const { _android } = require('playwright'), { execFileSync, spawn } = require('child_process'), fs = require('fs'), http = require('http'), path = require('path');
-const [, , PAGINA, SALIDA = '/tmp/android'] = process.argv, adb = (...a) => execFileSync('adb', a, { encoding: 'utf8' }), espera = ms => new Promise(r => setTimeout(r, ms));
+//   node tests/e2e/android.cjs <página> <carpeta de salida> [carpeta de la web nueva: se mide detrás de la publicada, en la misma máquina]
+const { _android } = require('playwright'), { execFileSync, spawn } = require('child_process'), fs = require('fs'), http = require('http'), path = require('path'), zlib = require('zlib');
+const [, , PAGINA, SALIDA = '/tmp/android', WEB = ''] = process.argv, adb = (...a) => execFileSync('adb', a, { encoding: 'utf8' }), espera = ms => new Promise(r => setTimeout(r, ms));
 // Las `causa-…` son la misma lista sin nuestro código y con las fotos servidas desde esta máquina (carpeta FOTOS, una por formato: android_fotos.py), para saber qué es lo que no da tiempo a
 // dibujar: sin fotos, con cada formato y con todas ya descomprimidas antes de bajar
 const FOTOS = process.env.FOTOS || '', FORMATOS = FOTOS ? fs.readdirSync(FOTOS).filter(x => fs.statSync(path.join(FOTOS, x)).isDirectory()).sort() : [];
-const CASOS = [['web-country', '?familia=country', 'revista'], ['web-fanzine', '?familia=country', 'fanzine'], ['web-portada', '', 'fanzine'], ['sin-codigo', null, ''],
+const NUEVA = 'http://localhost:8123/novedades-discos/', VISTAS = [['country', '?familia=country', 'revista'], ['fanzine', '?familia=country', 'fanzine'], ['portada', '', 'fanzine']];
+const CASOS = [...VISTAS.flatMap(([n, r, e]) => [[`web-${n}`, PAGINA + r, e], ...WEB ? [[`nueva-${n}`, NUEVA + r, e]] : []]), ['sin-codigo', null, ''],
   ...FORMATOS.length ? [['causa-sin-fotos', 'sin', ''], ...FORMATOS.map(f => [`causa-${f}`, f, '']), ["causa-avif-800-descomprimidas", "avif-800", "", true]].map(([n, f, e, d]) => [n, null, e, { formato: f, ya: d }]) : []];
 const sencilla = (l, ya) => `<!doctype html><meta name=viewport content="width=device-width"><style>body{margin:0;font:14px sans-serif}#contenido{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;padding:16px}img,.l{width:100%;aspect-ratio:1;display:block;background:#ffd400;overflow:hidden}p{height:56px;margin:6px 0 0;overflow:hidden}</style><div id=contenido>${
   l.map(x => `<div>${x.src ? `<img ${ya ? '' : 'loading=lazy '}decoding=async src="${x.src}"${x.srcset ? ` srcset="${x.srcset}" sizes="46vw"` : ''}>` : `<div class=l>${(x.t + ' ').repeat(40).slice(0, 300)}</div>`}<p>${x.t}</p></div>`).join('')}</div>`;
 (async () => {
   fs.mkdirSync(SALIDA, { recursive: true }); const [movil] = await _android.devices(); if (!movil) throw new Error('no hay ningún Android'); movil.setDefaultTimeout(60000);
-  let pagina = '', discos = []; const servidor = http.createServer((q, r) => { const f = path.join(FOTOS, path.normalize(q.url)); if (q.url.length > 1 && FOTOS && fs.existsSync(f)) { r.writeHead(200, { 'content-type': `image/${path.extname(f).slice(1).replace('jpg', 'jpeg')}`, 'cache-control': 'max-age=600' }); return r.end(fs.readFileSync(f)); }
+  let pagina = '', discos = []; const servidor = http.createServer((q, r) => { const web = WEB && q.url.startsWith('/novedades-discos/'), f = web ? path.join(WEB, path.normalize(decodeURIComponent(q.url.split('?')[0].slice(17))) + (/\/(\?|$)/.test(q.url) ? 'index.html' : '')) : path.join(FOTOS, path.normalize(q.url));
+    if (web) { const t = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', json: 'application/json', webmanifest: 'application/json', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' }[path.extname(f).slice(1)] || 'application/octet-stream', hay = fs.existsSync(f);
+      r.writeHead(hay ? 200 : 404, { 'content-type': t, 'cache-control': 'max-age=600', 'content-encoding': 'gzip' }); return r.end(zlib.gzipSync(hay ? fs.readFileSync(f) : '')); }
+    if (q.url.length > 1 && FOTOS && fs.existsSync(f)) { r.writeHead(200, { 'content-type': `image/${path.extname(f).slice(1).replace('jpg', 'jpeg')}`, 'cache-control': 'max-age=600' }); return r.end(fs.readFileSync(f)); }
     r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); r.end(pagina); }).listen(8123); adb('reverse', 'tcp:8123', 'tcp:8123');
   const c = await movil.launchBrowser(), p = await c.newPage(), cdp = await c.newCDPSession(p), todo = [];
   const t = (type, y, x = 200) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
@@ -21,8 +25,8 @@ const sencilla = (l, ya) => `<!doctype html><meta name=viewport content="width=d
   const dedo = (veces, de, a, ms, pausa) => adb('shell', `for i in $(seq ${veces}); do input swipe 707 ${de} 707 ${a} ${ms}; sleep ${pausa}; done`);
   for (const [nombre, ruta, estilo, causa] of CASOS.filter(([n]) => new RegExp(process.env.SOLO || '').test(n))) {
     if (causa) { const l = causa.formato === 'sin' ? [] : fs.readdirSync(path.join(FOTOS, causa.formato)).map(f => `/${causa.formato}/${f}`); pagina = sencilla(discos.map((d, i) => ({ t: d.t, src: l[i % l.length] })), causa.ya); }
-    const url = ruta === null ? 'http://localhost:8123/' : PAGINA + ruta;
-    if (estilo) { await p.goto(PAGINA); await p.evaluate(e => localStorage.setItem('nd:estilo', JSON.stringify(e)), estilo); }
+    const url = ruta === null ? 'http://localhost:8123/' : ruta;
+    if (estilo) { await p.goto(ruta.split('?')[0]); await p.evaluate(e => localStorage.setItem('nd:estilo', JSON.stringify(e)), estilo); }
     await p.goto(url); await p.waitForSelector('#contenido > *'); await espera(5000);
     if (causa?.ya) await p.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => 0))));
     if (nombre === 'web-country') pagina = sencilla(discos = await p.evaluate(() => DATOS.discos.filter(d => pasa(d) && !esFuturo(d)).sort((a, b) => b.fecha.localeCompare(a.fecha)).map(d => { const x = document.createElement('template'); x.innerHTML = tarjeta(d); const i = x.content.querySelector('img'); return i && { src: i.src, srcset: i.getAttribute('srcset'), t: d.titulo.replace(/[<&]/g, '') }; }).filter(Boolean)));

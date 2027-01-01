@@ -143,7 +143,7 @@ function vecinoDe(els, i, arriba) {      // `i`: el primero de `els` en SIN_ESCR
   return de(arriba) || de(!arriba);
 }
 const primerHuecoDe = el => { const y = el.getBoundingClientRect().bottom; let i = primerHueco(y - .5); while (SIN_ESCRIBIR[i] && SIN_ESCRIBIR[i] !== el) i++; return i; };
-function nodosDeHueco(el) { const h = deHueco(el), nuevo = h && plantilla(h.html()); HUECOS.delete(+el.dataset.hueco); return nuevo ? [...nuevo.children] : []; }
+function nodosDeHueco(el) { const h = deHueco(el), nuevo = h && (h.hecho || plantilla(h.html())); HUECOS.delete(+el.dataset.hueco); return nuevo ? [...nuevo.children] : []; }
 function escribirHueco(i, arriba) {
   const el = SIN_ESCRIBIR[i], vecino = vecinoDe([el], i, arriba), antes = el.getBoundingClientRect().height, n = nodosDeHueco(el); el.replaceWith(...n);
   const dif = n.length ? n.at(-1).getBoundingClientRect().bottom - n[0].getBoundingClientRect().top - antes : -antes;
@@ -175,7 +175,7 @@ function rellenar() {      // lo que se ve, ya; lo que viene, con el móvil libr
 function seguirRellenando(plazo) {
   RELLENO = 0; let hecho = 0; if (FOTOS.ritmo > DEPRISA) return mirarFrenada();      // en marcha, solo lo que se va a ver (`rellenar`); al frenar se sigue
   do {
-    const i = primerHueco(0), abajo = SIN_ESCRIBIR[i], encima = SIN_ESCRIBIR[i - 1], hasta = (abajo || encima)?.dataset.semana ? innerHeight * 2 : MARGEN_LISTA;      // una semana de la portada son 50 elementos y se escribe en nada: basta con dos pantallas
+    const i = primerHueco(0), abajo = SIN_ESCRIBIR[i], encima = SIN_ESCRIBIR[i - 1], hasta = (abajo || encima)?.dataset.semana ? innerHeight * 3 : MARGEN_LISTA;
     if (abajo && abajo.getBoundingClientRect().top < innerHeight + hasta) escribirHueco(i, false); else if (encima && encima.getBoundingClientRect().bottom > -hasta) escribirHueco(i - 1, true); else { if (hecho) alVagar(medirTrozos); return; }
     hecho++;
   } while (plazo?.timeRemaining?.() > 8);
@@ -276,24 +276,37 @@ function anadirHTML(main, html) { main.append(plantilla(html)); }
     }, 1200);
   }).observe(main, { attributes: true, attributeFilter: ["aria-busy"] });
 }
-// N9.635 (mensajes 534 y 542): UNA reserva de fotos para toda la web. La foto se baja antes de llegar a ella: primero las que se ven, luego las que vienen al bajar (las que ya están
-// escritas y las del trozo siguiente de la lista), y después las que se han dejado atrás. Las de las pantallas a las que se puede ir, en 07b-destinos.js. Siempre la misma foto que se
-// va a enseñar (mismo `srcset` y `sizes`, no otra más pequeña). Sustituye al vigilante de «3.000 px antes», que al bajar deprisa se quedaba corto, y a los `new Image()` sueltos.
-// FOTOS_A_LA_VEZ: de cada web. Con un solo cupo para todas, una web lenta (Deezer) lo llenaba con las suyas y también faltaban las nuestras: 46-68 % sin pintar el 27-dic (mensaje 678)
-const FOTOS_A_LA_VEZ = 24, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto antes del final se añade el trozo siguiente.
-// Cuántas fotos por delante: al abrir, desde que se empieza a bajar y con mala conexión (solo al bajar). Con el dedo sin parar pasan de 50 a 75 por segundo: con 120 por delante y 20
-// a la vez, a los 8 segundos faltaba la mitad (N9.637, mensaje 546: Country, todos los años)
-const RESERVA = { primero: 12, quieto: 90, bajando: 360, lenta: 12 };
+// N9.635, N9.705: cada foto de la lista se pide al acercarse, unas tres pantallas antes. Lo avisa el navegador (IntersectionObserver), que no ocupa el procesador; en qué orden bajan lo decide
+// también él: primero las que se ven. Hasta el 1-ene se recorría la página entera con cada foto que llegaba y se pedían hasta 360 por delante: en un Android de verdad eso paraba la página y,
+// al bajar a ritmo normal, la portada se quedaba del color del fondo el 30 % del tiempo (mensajes 719 y 720). Con mala conexión, lo que haga el navegador por su cuenta.
+const MARGEN_LISTA = 3000;      // cuánto antes se piden las fotos y se escribe el trozo siguiente de una lista
+// Se vigila cada bloque (un trozo, una tira…) y no cada foto: vigilar mil fotos costaba más que pedirlas. De una tira, primero las que caben; el resto, cuando la tira ya se ve
+const pedirDe = (bloque, hasta) => { for (const i of bloque.getElementsByTagName("img")) if (i.loading === "lazy" && (hasta === Infinity || i.getBoundingClientRect().left < hasta)) i.loading = "eager"; };
+const CERCA = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { CERCA.unobserve(e.target); const tira = e.target.matches(".carril"); pedirDe(e.target, tira ? innerWidth : Infinity); if (tira) A_LA_VISTA_TIRA.observe(e.target); } }, { rootMargin: `${MARGEN_LISTA}px 0px` });
+const A_LA_VISTA_TIRA = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { A_LA_VISTA_TIRA.unobserve(e.target); pedirDe(e.target, Infinity); } });
+const BLOQUES = ".carril, .rejilla, tbody, .ranking-lista > li, .portada";
+function vigilarFotos(nodo) {
+  if (!ABIERTA || redLenta() || document.documentElement.classList.contains("abriendo") || !nodo.querySelectorAll) return;
+  for (const x of [...nodo.matches(BLOQUES) ? [nodo] : [], ...nodo.querySelectorAll(BLOQUES)]) if (!x.parentElement?.closest(BLOQUES)) CERCA.observe(x);
+}
+// Lo que se ve y casa con `sel`. Se baja por la página solo por donde se ve: preguntar el sitio de todos los elementos obligaba a colocar también lo que está lejos
+function aLaVista(sel, raiz = $("#contenido"), debajo = 0, l = []) {
+  for (const x of raiz.children) {
+    const r = x.getBoundingClientRect(); if ((r.width || r.height) && (r.bottom <= 0 || r.top >= innerHeight + debajo || r.right <= 0 || r.left >= innerWidth)) continue;
+    if (x.matches(sel)) l.push(x); aLaVista(sel, x, debajo, l);
+  }
+  return l;
+}
+// Las demás (las de las pantallas a las que se puede ir, 07b-destinos.js) se bajan aparte y pocas a la vez, para no quitar sitio a las de la lista
+const POR_SI_ACASO = 6;
+const POR_DELANTE = 15000, A_LA_VEZ = 40;      // al bajar: hasta dónde se adelantan las fotos de los trozos que aún no están puestos (unas dieciocho pantallas) y cuántas a la vez
 let ABIERTA = false, LISTO_LO_VISTO = false;      // LISTO_LO_VISTO: hasta que se ha preparado lo que se ve (07b-destinos.js), de la lista solo las fotos que vienen justo detrás
-const FOTOS = { ritmo: 0, previas: [], grandes: [], pausa: 0, listas: new Map(), enCurso: new Set(), porWeb: {}, cola: [], tic: 0, movida: false };
+const FOTOS = { ritmo: 0, previas: [], grandes: [], pausa: 0, listas: new Map(), enCurso: new Set(), cola: [], tic: 0, movida: false };
 const alVagar = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
-const revisarFotos = () => { FOTOS.tic ||= alVagar(() => { FOTOS.tic = 0; pedirFotos(); }); };
-const webDe = src => /^https?:\/\/([^/]+)/.exec(src || "")?.[1] || location.host;
-const hayTurno = src => (FOTOS.porWeb[webDe(src)] || 0) < FOTOS_A_LA_VEZ;
+const revisarFotos = () => { if (FOTOS.cola.length || FOTOS.previas.length || document.documentElement.classList.contains("abriendo")) FOTOS.tic ||= alVagar(() => { FOTOS.tic = 0; pedirFotos(); }); };
 function enCurso(img) {
   if (img.complete || FOTOS.enCurso.has(img)) return;
-  const web = webDe(img.src); FOTOS.porWeb[web] = (FOTOS.porWeb[web] || 0) + 1;
-  const fin = img.acabar = () => { clearTimeout(plazo); if (FOTOS.enCurso.delete(img)) FOTOS.porWeb[web]--; pedirGrandes(); revisarFotos(); }, plazo = setTimeout(fin, 8000);      // una que no contesta no ocupa el sitio para siempre
+  const fin = img.acabar = () => { clearTimeout(plazo); FOTOS.enCurso.delete(img); pedirGrandes(); revisarFotos(); seguirAdelantando(); }, plazo = setTimeout(fin, 8000);      // una que no contesta no ocupa el sitio para siempre
   FOTOS.enCurso.add(img); img.addEventListener("load", fin, { once: true }); img.addEventListener("error", fin, { once: true });
 }
 const claveFoto = ({ src, srcset, sizes }) => srcset ? `${srcset}|${sizes}` : src;      // con su medida: la misma portada en el calendario y en su tarjeta son dos ficheros
@@ -322,29 +335,28 @@ function dejarPaso(clave) {
 const fotosAntes = pares => { for (const [d, tamanos] of pares) if (d?.portada) prepararFoto(fotosDe(portadaHTML(d, false, tamanos))[0]); };
 const fotosDe = (html, enTira = 1e3) => { const x = document.createElement("template"); x.innerHTML = html; for (const e of x.content.querySelectorAll(`.carril > :nth-child(n + ${enTira + 1})`)) e.remove(); return [...x.content.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset") || "", sizes: i.sizes })); };
 function pedirFotos() {
-  if (document.hidden || typeof DATOS === "undefined" || !DATOS || !ABIERTA || performance.now() < FOTOS.pausa) return;      // mientras la página se abre, solo las fotos que se ven: las demás alargaban la carga (mensaje 668)
-  const ficha = $("#ficha"), caja = ficha?.open ? ficha : $("#contenido"), imgs = caja.getElementsByTagName("img"), lenta = redLenta(), raiz = document.documentElement.classList;
-  if (raiz.contains("abriendo")) { if (!imgs.length || [...imgs].some(i => i.loading === "eager" && !i.complete)) return; raiz.remove("abriendo"); }      // las que se ven, primero (soloLoQueSeVe)
-  let a = 0, b = imgs.length;      // la primera que se ve (van en orden de arriba abajo)
-  while (a < b) { const m = (a + b) >> 1; if (imgs[m].getBoundingClientRect().bottom > 0) b = m; else a = m + 1; }
-  if (!FOTOS.movida) for (let i = a; i < imgs.length; i++) { const r = imgs[i].getBoundingClientRect(); if (r.top > innerHeight) break; if (!imgs[i].complete && r.left < innerWidth && r.right > 0) return; }      // al abrir no se compite con lo que se ve
-  const tope = lenta ? (FOTOS.movida ? RESERVA.lenta : 0) : FOTOS.movida ? RESERVA.bajando : FOTOS.previas.length || !LISTO_LO_VISTO ? RESERVA.primero : RESERVA.quieto, lleno = () => FOTOS.enCurso.size >= 2 * FOTOS_A_LA_VEZ;
-  let esperan = false;      // alguna de las que vienen no tiene turno en su web: las de atrás, después
-  const hueco = im => im.hueco ||= im.clientWidth ? (im.clientWidth < 120 ? .25 : 1) : 0;      // se mide una sola vez: esta función corre con cada foto que llega. Las pequeñas (cuatro por sello) pesan la cuarta parte
-  const pedir = im => { if (im.loading !== "lazy") return; if (!hayTurno(im.src)) { esperan = true; return; } im.loading = "eager"; enCurso(im); };
-  const lasQueEsperan = l => l.filter(f => { if (lleno() || !hayTurno(f.src)) return esperan = true; prepararFoto(f); return false; });
-  let faltan = tope;
-  for (let i = a; i < imgs.length && faltan > 0; i++) { if (lleno()) return; pedir(imgs[i]); faltan -= hueco(imgs[i]) || .25; }
-  if (FOTOS.previas.length) FOTOS.previas = lasQueEsperan(FOTOS.previas);      // después de las que vienen justo detrás, las primeras de donde se puede ir (07b-destinos.js)
-  if (!ficha?.open) for (let i = primerHueco(0); i < SIN_ESCRIBIR.length && faltan > 0; i++) {      // los trozos que aún no están escritos
-    const h = deHueco(SIN_ESCRIBIR[i]); if (!h) continue; if (!h.fotos) { h.fotos = fotosDe(h.html()); if (h.semana) h.n = h.fotos.length; }
-    if (h.fotos.length) h.fotos = lasQueEsperan(h.fotos); if (lleno()) return; faltan -= h.n * (VISTA === "tabla" ? .25 : 1);
-  }
-  const mas = $("#mas"); if (!ficha?.open && faltan > 0 && mas?.onclick && (FOTOS.movida || listaParcialValida(estado.tandas + 1))) mas.onclick();      // se acaba lo bajado: el año siguiente, antes de llegar
-  if (!ficha?.open && FOTOS.cola.length) FOTOS.cola = lasQueEsperan(FOTOS.cola);      // las que se cortaron al tocar algo (dejarPaso)
-  if (lenta || esperan) return;
-  for (let i = a - 1; i >= 0; i--) { if (lleno()) return; pedir(imgs[i]); }
+  if (document.hidden || typeof DATOS === "undefined" || !DATOS || !ABIERTA || performance.now() < FOTOS.pausa) return;
+  const raiz = document.documentElement.classList;
+  if (raiz.contains("abriendo")) { const imgs = ($("#ficha")?.open ? $("#ficha") : $("#contenido")).getElementsByTagName("img"); if (!imgs.length || [...imgs].some(i => i.loading === "eager" && !i.complete)) return; abierto(); }      // las que se ven, primero (soloLoQueSeVe)
+  if (!redLenta()) for (const l of [FOTOS.cola, FOTOS.previas]) while (l.length && FOTOS.enCurso.size < POR_SI_ACASO) prepararFoto(l.shift());      // `cola`: las que se cortaron al tocar algo (dejarPaso)
 }
+// Mientras se baja, los trozos que vienen se preparan fuera de la página, uno cada vez que el móvil está libre, y se piden sus fotos. Al llegar se pone ese mismo trozo, ya hecho: nada se
+// calcula dos veces. Con 20 Mbit/s y a 9.000 px/s, pedirlas solo a tres pantallas dejaba la mitad sin llegar
+function adelantar() {
+  FOTOS.turno = 0; if (!FOTOS.movida || !ABIERTA || document.hidden || $("#ficha").open || performance.now() < FOTOS.pausa || redLenta()) return;
+  for (let i = primerHueco(0), el; el = SIN_ESCRIBIR[i]; i++) {
+    const h = deHueco(el); if (!h || h.hecho) continue; if (FOTOS.enCurso.size >= A_LA_VEZ || el.getBoundingClientRect().top > innerHeight + POR_DELANTE) return;
+    h.hecho = plantilla(h.html()); for (const x of h.hecho.querySelectorAll("img")) prepararFoto({ src: x.getAttribute("src"), srcset: x.getAttribute("srcset") || "", sizes: x.sizes });
+    FOTOS.turno = alVagar(adelantar); return;
+  }
+  seguirLista();
+}
+// Se acaba lo que ya está en la lista: la tanda siguiente se añade antes de llegar. Sin haber bajado, solo si sus datos ya están aquí
+function seguirLista() {
+  const mas = $("#mas"); if (ABIERTA && mas?.onclick && !$("#ficha").open && !redLenta() && performance.now() >= FOTOS.pausa && (FOTOS.movida || listaParcialValida(estado.tandas + 1))) mas.onclick();
+}
+const seguirAdelantando = () => { if (FOTOS.movida && (SIN_ESCRIBIR.length || $("#mas"))) FOTOS.turno ||= alVagar(adelantar); };
+function abierto() { document.documentElement.classList.remove("abriendo"); vigilarFotos($("#contenido")); }
 // Mensaje 710: mientras se va deprisa solo se escribe lo que se va a ver (`rellenar`); medir trozos y adelantar trabajo, al frenar. Con todo a la vez el navegador no llegaba a dibujar y se
 // veía el fondo (en fanzine, todo amarillo)
 const DEPRISA = 4;      // px por milisegundo: unas cinco pantallas por segundo
@@ -360,10 +372,10 @@ function mirarFrenada() {
   FRENADA = requestAnimationFrame(mirar);
 }
 let PASO = [0, 0];      // para saber a qué paso se baja (px por ms)
-addEventListener("scroll", () => { FOTOS.movida = true; document.documentElement.classList.remove("abriendo"); const t = performance.now(), dt = t - PASO[0]; if (dt > 30) { FOTOS.ritmo = dt < 500 ? Math.abs(scrollY - PASO[1]) / dt : 0; PASO = [t, scrollY]; } rellenar(); if (FOTOS.ritmo > DEPRISA) mirarFrenada(); revisarFotos(); }, { passive: true, capture: true });
-document.addEventListener("visibilitychange", revisarFotos); { const ya = () => { ABIERTA = true; revisarFotos(); }; addEventListener("load", ya); setTimeout(() => { document.documentElement.classList.remove("abriendo"); ya(); }, 2500); }      // con tope: una sola foto lenta de otra web retenía el «load» más de 9 s
+addEventListener("scroll", () => { FOTOS.movida = true; if (document.documentElement.classList.contains("abriendo")) abierto(); const t = performance.now(), dt = t - PASO[0]; if (dt > 30) { FOTOS.ritmo = dt < 500 ? Math.abs(scrollY - PASO[1]) / dt : 0; PASO = [t, scrollY]; } rellenar(); if (FOTOS.ritmo > DEPRISA) mirarFrenada(); revisarFotos(); seguirAdelantando(); }, { passive: true, capture: true });
+document.addEventListener("visibilitychange", revisarFotos); { const ya = () => { if (!ABIERTA) { ABIERTA = true; vigilarFotos($("#contenido")); } revisarFotos(); }; addEventListener("load", ya); setTimeout(() => { abierto(); ya(); }, 2500); }      // con tope: una sola foto lenta de otra web retenía el «load» más de 9 s
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") revisarFotos(); }, true);      // (en `document`: el «load» de una foto no llega a `window`)
-for (const d of [$("#contenido"), $("#ficha")]) new MutationObserver(revisarFotos).observe(d, { childList: true, subtree: true });
+for (const d of [$("#contenido"), $("#ficha")]) new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) vigilarFotos(n); }).observe(d, { childList: true, subtree: true });
 function toast(texto) {
   const t = $("#toast"); t.textContent = texto; t.hidden = false;
   if (t.showPopover) { t.popover = "manual"; if (t.matches(":popover-open")) t.hidePopover(); t.showPopover(); }      // encima de la ficha: es un `dialog` abierto y lo tapaba

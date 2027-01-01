@@ -97,14 +97,14 @@ const alQuedarQuieta = () => { VUELTA++; for (const f of [...FOTOS.previas, ...F
 async function prepararLoVisto() {
   if (!DATOS || document.hidden || !conexionRapida() || redLenta()) return;
   // los datos de los discos que se ven (4 KB cada uno), sin esperar a las fotos: quien para y toca encontraba la ficha a medias, 427 letras y el resto 260 ms después (mensaje 719)
-  if (!$("#ficha").open) for (const e of document.querySelectorAll("#contenido :is(.tarjeta[data-id], .abre-ficha[data-id])")) { const r = e.getBoundingClientRect(), d = POR_ID[e.dataset.id]; if (d && !d._detalle && r.width && r.bottom > 0 && r.top < innerHeight && r.left < innerWidth && r.right > 0) cargarDetalle(d).catch(() => {}); }
-  const v = VUELTA; await fotosVistas(false); await new Promise(alVagar); if (v !== VUELTA) return;
-  // primero lo que se ve y luego lo que asoma en la media pantalla siguiente, de cuatro en cuatro
-  const l = []; for (const e of ($("#ficha").open ? $("#ficha") : document.body).querySelectorAll(QUE_SE_TOCA)) { const r = e.getBoundingClientRect();
-    if (r.width && r.bottom > 0 && r.top < innerHeight * 1.5 && r.right > 0 && r.left < innerWidth) l.push([r.top > innerHeight ? 1 : 0, e]); }
+  if (!$("#ficha").open) for (const e of aLaVista(".tarjeta[data-id], .abre-ficha[data-id]")) { const d = POR_ID[e.dataset.id]; if (d && !d._detalle) cargarDetalle(d).catch(() => {}); }
+  // lo demás (pestañas, géneros, sellos…) hace falta calcularlo: solo con la pantalla quieta de verdad. En cada pausa del dedo paraba la página de 70 a 240 ms y debajo no daba tiempo a dibujar (N9.705)
+  const v = VUELTA; await fotosVistas(false); await new Promise(r => setTimeout(r, FOTOS.movida ? 1000 : 0)); await new Promise(alVagar); if (v !== VUELTA) return;
+  // primero lo que se ve y luego lo que asoma en la media pantalla siguiente: de cuatro en cuatro al abrir y, si se está bajando, de una en una
+  const l = []; for (const e of aLaVista(QUE_SE_TOCA, $("#ficha").open ? $("#ficha") : document.body, innerHeight / 2)) l.push([e.getBoundingClientRect().top > innerHeight ? 1 : 0, e]);
   l.sort((a, b) => a[0] - b[0]); const tope = PREPARADOS.size + A_LA_VISTA;
-  while (l.length && PREPARADOS.size < tope) { await Promise.all(l.splice(0, 4).map(([, e]) => preparar(e, true).catch(() => {}))); if (v !== VUELTA) return; }
-  LISTO_LO_VISTO = true; revisarFotos();
+  while (l.length && PREPARADOS.size < tope) { await Promise.all(l.splice(0, FOTOS.movida ? 1 : 4).map(([, e]) => preparar(e, true).catch(() => {}))); await new Promise(alVagar); if (v !== VUELTA) return; }
+  LISTO_LO_VISTO = true; revisarFotos(); seguirLista();
 }
 addEventListener("scroll", alQuedarQuieta, { passive: true, capture: true });
 for (const caja of ["#contenido", "#ficha", "#sugerencias"]) new MutationObserver(alQuedarQuieta).observe($(caja), { childList: true });
