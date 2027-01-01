@@ -13,4 +13,4 @@ mwparserfromhell==0.7.3
 py3langid==0.4.0
 Protego==0.7.0
 jsonschema==4.26.0
-fastjsonschema==2.21.2      # comprueba el modelo de datos entero en segundos (N9.692)
+fastjsonschema==2.22.3      # comprueba el modelo de datos entero en segundos (N9.692)
