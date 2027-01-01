@@ -40,10 +40,10 @@ jobs:
           sudo apt-get update -qq
           timeout 240 sudo apt-get install -y -qq ffmpeg python3-numpy
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
-        if: github.event_name != 'schedule' && inputs.causas != false
+        if: github.event_name == 'push' || inputs.causas
         with: {python-version: "3.12"}
       - name: Las mismas fotos en varios formatos
-        if: github.event_name != 'schedule' && inputs.causas != false
+        if: github.event_name == 'push' || inputs.causas
         env:
           FOTOS_DE: https://${{ github.repository_owner }}.github.io/portadas-2026/
         run: |

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Arranca un Android entero (Chrome de verdad, pantalla de 1080 × 2400 como la del móvil del usuario) en la máquina de GitHub. Mensaje 724.
+# Arranca un Android entero (Chrome de verdad, 412 px de ancho, como el móvil del usuario) en la máquina de GitHub. Mensaje 724.
 set -euo pipefail
 IMAGEN="system-images;android-35;google_apis;x86_64"
 trap 'c=$?; [ $c = 0 ] || { echo "::error::Android no arranca (código $c)"; tail -40 /tmp/emulador.txt /tmp/sdk.txt 2> /dev/null; df -h / /mnt 2> /dev/null; ls -l /dev/kvm; }' EXIT
@@ -17,4 +17,6 @@ for _ in $(seq 120); do [ "$(adb shell getprop sys.boot_completed 2> /dev/null |
 sleep 15; timeout 60 adb wait-for-device      # recién encendido corta una vez la conexión
 adb shell settings put global window_animation_scale 0; adb shell input keyevent 82
 adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS      # si no, Chrome tapa media pantalla con su pregunta
+# sin tarjeta gráfica, dibujar 1080 × 2400 puntos ahogaba la máquina y hasta una página sin código se quedaba en blanco: 720 × 1600, con los mismos 412 px de ancho para la web
+adb shell wm size 720x1600; adb shell wm density 280
 adb shell dumpsys package com.android.chrome | grep versionName; adb shell wm size; adb shell wm density

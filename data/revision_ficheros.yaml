@@ -199,7 +199,7 @@ bloques:
     .github/workflows/semanal.yml: {leido: 2026-12-26, huella: "da60265543", veredicto: se_queda, alternativa: "GitHub Actions ya es el producto; quitado el 22-dic el paso de Claude. Lo repetido con el ensayo son dos pasos cortos"}
     .github/workflows/vigilante.yml: {leido: 2026-12-26, huella: "4288cc6673", veredicto: se_queda, alternativa: "GitHub Actions; revisión diaria. Sale en rojo cada vez que hay algo que avisar, a propósito", tareas: []}
     .github/workflows/recorrer.yml: {leido: 2026-12-28, huella: "bf91063923", veredicto: se_queda, alternativa: "Cada noche, sobre la web publicada y con otras mezclas; con cada cambio corre en pruebas.yml", tareas: [N9.699]}
-    .github/workflows/movil.yml: {leido: 2027-01-01, huella: "adde0d5e9c", veredicto: se_queda, alternativa: "El emulador oficial de Android en la máquina de GitHub; los servicios de móviles reales (BrowserStack, Firebase Test Lab) piden cuenta nueva", tareas: [N9.705]}
+    .github/workflows/movil.yml: {leido: 2027-01-01, huella: "332b8cda81", veredicto: se_queda, alternativa: "El emulador oficial de Android en la máquina de GitHub; los servicios de móviles reales (BrowserStack, Firebase Test Lab) piden cuenta nueva", tareas: [N9.705]}
     .github/workflows/volcados.yml: {leido: 2026-12-27, huella: "8b6a338736", veredicto: se_queda, alternativa: "GitHub Actions; baja el volcado de MusicBrainz cada domingo", tareas: []}
   "14. Documentos":
     CLAUDE.md: {leido: 2026-12-27, huella: "cd78093d1d", veredicto: se_queda, alternativa: "Reglas de trabajo; corregidas el 22-dic las que se pisaban", tareas: []}
@@ -236,8 +236,8 @@ bloques:
     tests/e2e/recorrer/sonda.cjs: {leido: 2026-12-27, huella: "b92e352db7", veredicto: se_queda, alternativa: "Lighthouse y web-vitals miden la carga, no si algo entra a trozos o tapa la pantalla", tareas: [N9.699]}
     tests/e2e/recorrer/opciones.cjs: {leido: 2026-12-27, huella: "7998b49961", veredicto: se_queda, alternativa: "covertable; aquí solo la semilla y la línea que repite un fallo", tareas: [N9.699]}
     tests/e2e/recorrer.cjs: {leido: 2026-12-27, huella: "8689c2afd5", veredicto: se_queda, alternativa: "Playwright y covertable (todas las parejas de opciones); fast-check no hace parejas y su reducción de casos tardaría minutos por fallo", tareas: [N9.699]}
-    tests/e2e/android.cjs: {leido: 2027-01-01, huella: "c3b639ef06", veredicto: se_queda, alternativa: "Playwright con Chrome de Android de verdad; antes se imitaba el móvil con un navegador de ordenador", tareas: [N9.705]}
-    tests/e2e/android.sh: {leido: 2027-01-01, huella: "27c326e0f9", veredicto: se_queda, alternativa: "Herramientas oficiales de Android, sin una Action de terceros", tareas: [N9.705]}
+    tests/e2e/android.cjs: {leido: 2027-01-01, huella: "1c0c2724f9", veredicto: se_queda, alternativa: "Playwright con Chrome de Android de verdad; antes se imitaba el móvil con un navegador de ordenador", tareas: [N9.705]}
+    tests/e2e/android.sh: {leido: 2027-01-01, huella: "041390e9c5", veredicto: se_queda, alternativa: "Herramientas oficiales de Android, sin una Action de terceros", tareas: [N9.705]}
     tests/e2e/android_huecos.py: {leido: 2027-01-01, huella: "1ff597da5c", veredicto: se_queda, alternativa: "ffmpeg y numpy; cuenta los huecos en los píxeles del vídeo, no en lo que dice la página", tareas: [N9.705]}
     tests/e2e/android_fotos.py: {leido: 2027-01-01, huella: "ff7b5393e5", veredicto: se_queda, alternativa: "Pillow, que ya se usa; deja las mismas fotos en varios formatos para medir cuál se dibuja antes en el móvil", tareas: [N9.705]}
     tests/e2e/cortes.cjs: {leido: 2026-12-27, huella: "86c6c396cf", veredicto: se_queda, alternativa: "Playwright corta peticiones; ninguna herramienta conocida corta una a una las de cada pantalla y compara lo que se ve", tareas: [N9.699]}
