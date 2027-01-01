@@ -12,7 +12,8 @@ const sencilla = l => `<!doctype html><meta name=viewport content="width=device-
   let pagina = ''; const servidor = http.createServer((q, r) => { r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); r.end(pagina); }).listen(8123); adb('reverse', 'tcp:8123', 'tcp:8123');
   const c = await movil.launchBrowser(), p = await c.newPage(), cdp = await c.newCDPSession(p), todo = [];
   const t = (type, y, x = 200) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
-  const dedo = async (de, a) => { await t('touchStart', de); for (let k = 1; k <= 7; k++) { await t('touchMove', de + (a - de) * k / 7); await espera(12); } await t('touchEnd'); };
+  // gestos del sistema, con su inercia: los que da el navegador arrastran y se paran en seco. Todos en una orden: cada `adb` tarda en arrancar
+  const dedo = (veces, de, a) => adb('shell', `for i in $(seq ${veces}); do input swipe 540 ${de} 540 ${a} 90; sleep 0.25; done`);
   for (const [nombre, ruta, estilo] of CASOS) {
     const url = ruta === null ? 'http://localhost:8123/' : PAGINA + ruta;
     if (estilo) { await p.goto(PAGINA); await p.evaluate(e => localStorage.setItem('nd:estilo', JSON.stringify(e)), estilo); }
@@ -21,8 +22,8 @@ const sencilla = l => `<!doctype html><meta name=viewport content="width=device-
     // lo que dice la página, para compararlo con el vídeo: fotos a la vista sin llegar y ritmo de dibujo
     await p.evaluate(() => { window.__m = { f: [], v: 0, n: 0, sigue: true }; let a = performance.now(); (function f() { const t = performance.now(); __m.f.push(t - a); a = t; for (const i of document.querySelectorAll('#contenido img')) { const r = i.getBoundingClientRect(); if (r.top > 2 * innerHeight) break; if (r.width < 60 || r.bottom < 60 || r.top > innerHeight - 60 || r.left > innerWidth) continue; __m.n++; if (!(i.complete && i.naturalWidth)) __m.v++; } if (__m.sigue) requestAnimationFrame(f); })(); });
     const graba = spawn('adb', ['shell', 'screenrecord', '--size', '540x1200', '--bit-rate', '8000000', '--time-limit', '60', `/sdcard/${nombre}.mp4`]), fin = new Promise(r => graba.on('exit', r)); await espera(1500);
-    for (let i = 0; i < 22; i++) { await dedo(700, 110); await espera(230); } await espera(3000); const abajo = await p.evaluate(() => Math.round(scrollY));
-    for (let i = 0; i < 12; i++) { await dedo(150, 740); await espera(230); } await espera(3000);
+    dedo(20, 1900, 500); await espera(3000); const abajo = await p.evaluate(() => Math.round(scrollY));
+    dedo(10, 600, 2000); await espera(3000);
     adb('shell', 'pkill -INT screenrecord || true'); await fin; await espera(800); adb('pull', `/sdcard/${nombre}.mp4`, path.join(SALIDA, `${nombre}.mp4`));
     const x = await p.evaluate(() => { __m.sigue = false; __m.f.sort((a, b) => a - b); return { sin_llegar_pct: +(100 * __m.v / Math.max(1, __m.n)).toFixed(1), dibujo_ms: Math.round(__m.f[__m.f.length >> 1]), dibujo_peor: Math.round(__m.f[Math.floor(__m.f.length * .99)]), dpr: devicePixelRatio, ancho: innerWidth, elementos: document.querySelectorAll('*').length }; });
     const r = { nombre, bajo_px: abajo, ...x };

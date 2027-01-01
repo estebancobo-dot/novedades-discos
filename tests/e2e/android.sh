@@ -16,4 +16,5 @@ for _ in $(seq 120); do [ "$(adb shell getprop sys.boot_completed 2> /dev/null |
 [ -n "${listo:-}" ]
 sleep 15; timeout 60 adb wait-for-device      # recién encendido corta una vez la conexión
 adb shell settings put global window_animation_scale 0; adb shell input keyevent 82
+adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS      # si no, Chrome tapa media pantalla con su pregunta
 adb shell dumpsys package com.android.chrome | grep versionName; adb shell wm size; adb shell wm density
