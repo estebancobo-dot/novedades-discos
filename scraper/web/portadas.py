@@ -121,4 +121,4 @@ def con_tono(discos: list[dict]) -> list[dict]:
 TAMANOS_TARJETA = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw"
 
 
-TAMANOS_HEROE = "(min-width: 900px) 440px, (min-width: 760px) 45vw, 100vw"      # N9.629: el disco protagonista de la portada; igual que en 03-listado.js
+TAMANOS_HEROE = "(min-width: 900px) 440px, 100vw"      # N9.629: el disco protagonista de la portada; igual que en 03-listado.js

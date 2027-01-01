@@ -4,7 +4,7 @@ const fs = require('fs'), http = require('http'), path = require('path'), zlib =
 
 const RAIZ = path.join(__dirname, '../../..');
 const TIPOS = {
-  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif',
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.xml': 'application/xml', '.ics': 'text/calendar',
   '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json',
 };
 const opcion = (nombre, sino) => { const i = process.argv.indexOf('--' + nombre); return i > 0 ? process.argv[i + 1] : sino; };

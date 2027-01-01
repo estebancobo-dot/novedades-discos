@@ -32,7 +32,7 @@ test('al recargar, una foto que queda fuera por el lado no retiene la pantalla',
   test.skip(info.project.name !== 'movil-es', 'es el móvil el que las enseña en una fila que se desliza');
   const { isMobile, hasTouch, userAgent } = info.project.use, c = await browser.newContext({ baseURL, viewport: { width: 412, height: 915 }, isMobile, hasTouch, userAgent, locale: 'es-ES', serviceWorkers: 'allow' });
   await fotosDeFuera(c, baseURL);
-  const p = await c.newPage(); await p.goto('./'); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.waitForLoadState('networkidle'); await p.waitForTimeout(500);
+  const p = await c.newPage(); await p.goto('./?orden=calendario'); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.waitForLoadState('networkidle'); await p.waitForTimeout(500);      // «Muy esperados» siempre se sale de la pantalla; en la portada, una semana de tres discos no
   await p.addInitScript(() => { const { get } = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'complete'), quita = HTMLLinkElement.prototype.remove;
     Object.defineProperty(HTMLImageElement.prototype, 'complete', { get() { const r = this.getBoundingClientRect(); if (r.width && r.left >= innerWidth) return false; return get.call(this); } });
     HTMLLinkElement.prototype.remove = function () { const t = /espera\.css\?(\d+)/.exec(this.href); if (t) window.ESPERO = Date.now() - t[1]; return quita.call(this); }; });

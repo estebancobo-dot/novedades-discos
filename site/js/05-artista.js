@@ -114,7 +114,7 @@ function discoDe(x) {
   const d = x.id ? POR_ID[x.id] : null;
   // N9.554: la portada de un disco que no es nuestro se pide a Cover Art Archive al acercarse a ella (N9.531)
   const cara = d && d.portada ? d : x.rg ? { id: "", portada: expandirPortada("caa:" + x.rg) } : {};
-  return `<li class="${x.id ? "nuestro" : ""}" data-clase="${claseDisco(x)}"${x.id ? ` data-id="${esc(x.id)}"` : ""}><span class="t-img"><span class="portada d-port">${portadaHTML(cara, false, tamanosVista())}</span><span class="d-nota">${d ? cajaNota(d) : ""}</span></span>
+  return `<li class="${x.id ? "nuestro" : ""}" data-clase="${claseDisco(x)}"${x.id ? ` data-id="${esc(x.id)}"` : ""}><span class="t-img"><span class="portada d-port">${portadaHTML(cara, false, tamanosCarta())}</span><span class="d-nota">${d ? cajaNota(d) : ""}</span></span>
       <span class="d-cuerpo">${x.id ? `<button class="enlace-filtro abre-ficha" data-id="${esc(x.id)}">${esc(x.t)}</button>` : x.rg ? `<a class="d-titulo d-ext" href="https://musicbrainz.org/release-group/${enc(x.rg)}" target="_blank" rel="noopener" aria-label="${esc(t("artista.ext_mb", { titulo: x.t }))}">${esc(x.t)}</a>` : `<span class="d-titulo">${esc(x.t)}</span>`}
       <small><span class="d-anio">${x.a || t("artista.sin_anio")}</span>${["ep", "otro"].includes(claseDisco(x)) ? ` · <span class="d-tipo">${tipoDisco(x)}</span>` : ""}</small>
       ${d && d.n_resenas && VISTA !== "rejilla" ? `<small class="d-resenas">${t("resenas.n", { n: d.n_resenas })}</small>` : ""}

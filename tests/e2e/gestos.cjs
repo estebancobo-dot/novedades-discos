@@ -50,7 +50,10 @@ const MIRAR = () => {
       await ctx.close();
     }
     { const { ctx, p, c } = await nueva(); console.log('tira horizontal'); await p.goto(URL_BASE); await lista(p);
-      for (const q of ['[data-seccion="semana"] .carril', '.sellos-carril']) {
+      // una semana de tres discos cabe entera y no hay nada que arrastrar (1-ene): la primera tira de discos que se sale de la pantalla
+      await p.evaluate(() => [...document.querySelectorAll('#contenido .carril:not(.sellos-carril)')].find(x => x.scrollWidth - x.clientWidth > 130)?.setAttribute('data-tira', ''));
+      comprobar(await p.$('[data-tira]'), 'hay una tira de discos que se puede arrastrar');
+      for (const q of ['[data-tira]', '.sellos-carril']) {
         if (!await p.$(q)) continue;
         await p.evaluate(q => document.querySelector(q).scrollIntoView({ block: 'center', behavior: 'instant' }), q); await p.waitForTimeout(1100);
         const m = () => p.evaluate(q => { const x = document.querySelector(q), r = x.getBoundingClientRect(); return { ancho: x.scrollWidth, x: x.scrollLeft, y: r.top + r.height / 2 }; }, q), a = await m();

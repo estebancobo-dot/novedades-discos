@@ -15,6 +15,7 @@ import json
 import os
 import re
 from collections import Counter, defaultdict
+from pathlib import Path
 
 from rapidfuzz.distance import Levenshtein
 
@@ -423,6 +424,24 @@ def quitar_bandcamp_ajeno(discos: list[dict]) -> int:
                     if imagenes.es_de(d.get("portada"), "bandcamp"):
                         d["portada"] = d["portada_origen"] = None
                     quitados += 1
+    return quitados
+
+
+def enlaces_muertos(config: dict) -> set[str]:
+    """Las páginas de Bandcamp y de Tidal que contestaron que ya no existen (lo apunta `enriquecer`)."""
+    leer = lambda k: json.loads(p.read_text(encoding="utf-8")) if (p := Path(ruta((config.get("rutas") or {}).get(k) or ""))).is_file() else {}
+    de_bandcamp = {u for u, x in leer("cache_bandcamp").items() if isinstance(x, dict) and "_no_existe" in x}
+    return de_bandcamp | {k.removeprefix("tidal:") for k, x in leer("cache_etiquetas_extra").items() if k.startswith("tidal:") and x.get("vivo") is False}
+
+
+def quitar_enlaces_muertos(discos: list[dict], muertos: set[str]) -> int:
+    """Un enlace que se sabe muerto no se publica, venga de donde venga: MusicBrainz lo vuelve a dar en cada lectura y `enriquecer` solo mira Tidal en los discos sin género (28-dic: 28 seguían)."""
+    quitados = 0
+    for d in discos:
+        malos = [k for k, u in (d.get("enlaces") or {}).items() if u in muertos]
+        for k in malos:
+            del d["enlaces"][k]
+        quitados += len(malos)
     return quitados
 
 

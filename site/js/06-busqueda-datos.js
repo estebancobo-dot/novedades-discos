@@ -314,10 +314,9 @@ function pintarSuscribir() {
   const fam = estado.familia === "todas" ? "todo" : estado.familia;
   const nombreFam = fam === "todo" ? t("panel.todas_novedades") : tx(DATOS.familias[fam], "nombre");
   const base_url = new URL(".", location.href).href;
-  let sus = `<a href="rss/${fam}.xml">RSS · ${esc(nombreFam)}</a>
+  // en otra pestaña: el navegador enseña el RSS como código, y en la misma se perdía la pantalla en la que se estaba
+  $("#suscribir").innerHTML = `<a href="rss/${fam}.xml" target="_blank" rel="noopener">RSS · ${esc(nombreFam)}</a>
     <a href="${esc(base_url.replace(/^https?:/, "webcal:"))}cal/${fam}.ics">${esc(t("panel.proximos", { nombre: nombreFam }))}</a>`;
-  // El RSS por subgénero solo existe para los grandes (web.rss.subgeneros_min_discos): enlazar a uno pequeño daría 404.
-  $("#suscribir").innerHTML = sus;
 }
 let PANEL_PIDE = "";
 // El panel abierto se pone al día en su propia tarea, detrás de la lista, y una sola vez aunque lo pidan varios a la vez

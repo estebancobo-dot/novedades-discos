@@ -96,6 +96,8 @@ const alQuedarQuieta = () => { VUELTA++; for (const f of [...FOTOS.previas, ...F
   LISTO_LO_VISTO = false; clearTimeout(QUIETA); QUIETA = setTimeout(prepararLoVisto, 200); };
 async function prepararLoVisto() {
   if (!DATOS || document.hidden || !conexionRapida() || redLenta()) return;
+  // los datos de los discos que se ven (4 KB cada uno), sin esperar a las fotos: quien para y toca encontraba la ficha a medias, 427 letras y el resto 260 ms después (mensaje 719)
+  if (!$("#ficha").open) for (const e of document.querySelectorAll("#contenido :is(.tarjeta[data-id], .abre-ficha[data-id])")) { const r = e.getBoundingClientRect(), d = POR_ID[e.dataset.id]; if (d && !d._detalle && r.width && r.bottom > 0 && r.top < innerHeight && r.left < innerWidth && r.right > 0) cargarDetalle(d).catch(() => {}); }
   const v = VUELTA; await fotosVistas(false); await new Promise(alVagar); if (v !== VUELTA) return;
   // primero lo que se ve y luego lo que asoma en la media pantalla siguiente, de cuatro en cuatro
   const l = []; for (const e of ($("#ficha").open ? $("#ficha") : document.body).querySelectorAll(QUE_SE_TOCA)) { const r = e.getBoundingClientRect();

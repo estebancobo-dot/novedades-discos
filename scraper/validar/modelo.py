@@ -14,6 +14,8 @@ from jsonschema import Draft202012Validator
 
 from .. import imagenes
 from ..config import ruta
+from ..portadas_anio import LISTAS
+from ..portadas_anio import origen as origen_de_copia
 from .comun import R, comprobacion, sobre_discos
 
 _DEL_MODELO = ("que", "de", "apunta", "sale_de", "calculado")      # palabras nuestras: no son de JSON Schema
@@ -149,6 +151,23 @@ def procedencia(discos: list[dict], props: dict) -> dict[str, float]:
     return res
 
 
+def fotos_fuera_de_orden(discos: list[dict], fichas: dict[str, dict], copias: dict[str, str]) -> list[str]:
+    """Mensajes 686 y 693: nuestra copia siempre que exista (salvo una pequeña, si Deezer la tiene nítida), y ningún disco sin foto si hay alguna que enseñar. Se mira lo que
+    recibe el navegador (`fichas`), no lo que calcula la web."""
+    malos = []
+    for d in discos:
+        if (r := fichas.get(d.get("id"))) is None:
+            continue
+        i, deezer, se_ve = origen_de_copia(d), (d.get("deezer") or {}).get("portada"), r.get("portada") or ""
+        copia = copias.get(i[0]) if i else None
+        pequena = bool(copia and copia.count("|") == 2)
+        if copia and not (pequena and deezer) and not se_ve.startswith("pa:"):
+            malos.append(f"{d['artista']} – {d['titulo']}: enseña «{se_ve or 'nada'}» y tenemos copia nuestra")
+        elif deezer and not se_ve:
+            malos.append(f"{d['artista']} – {d['titulo']}: sin foto, y Deezer la tiene")
+    return malos
+
+
 @comprobacion
 @sobre_discos
 def modelo_de_datos(c):
@@ -163,6 +182,9 @@ def modelo_de_datos(c):
     solos = sum(1 for d in c.discos if d.get("mbid_artistas") and artistas.isdisjoint(d["mbid_artistas"]))
     de_quien, minimo = procedencia(c.discos, ent["disco"]["esquema"]["properties"]), float(c.umb.get("procedencia_pct_min", 99))
     malos += [f"{k}: solo se sabe de dónde sale en el {v:.1f} % de los discos (mínimo {minimo:g} %)" for k, v in de_quien.items() if v < minimo]
+    listas = _abrir(ruta(LISTAS)) if os.path.exists(ruta(LISTAS)) else {}
+    fichas = {r["id"]: r for _, r in lector.filas("site/data/d/*.json#r")}
+    malos += fotos_fuera_de_orden(c.discos, fichas, {i: x for repo in listas.values() for i, x in repo.items()})
     origen = ", ".join(f"{k} {v:.1f} %" for k, v in de_quien.items())
     return R("fallo" if malos else "ok", len(malos),
              f"datos que no cumplen data/modelo.yaml, de {sum(n.values())} guardados ({len(n)} entidades) y {sum(web.values())} de los que recibe el navegador ({len(web)} clases de "
