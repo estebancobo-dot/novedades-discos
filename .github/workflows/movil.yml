@@ -1,0 +1,60 @@
+name: En un Android de verdad
+
+# Mensaje 724: un Android entero con su Chrome usa la web PUBLICADA; se graba la pantalla y los huecos se cuentan en el vídeo. Con cada cambio de esta prueba y cada noche.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/discografia-country-rock-web-a98s2b"]
+    paths: ["tests/e2e/android*", ".github/workflows/movil.yml"]
+  schedule:
+    - cron: "37 3 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: movil
+  cancel-in-progress: true
+
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with: {node-version: 22}
+      - name: Preparar las herramientas
+        run: |
+          npm ci --ignore-scripts --omit=optional --no-audit --no-fund
+          sudo apt-get update -qq
+          timeout 240 sudo apt-get install -y -qq ffmpeg python3-numpy
+      - name: Arrancar Android
+        timeout-minutes: 12
+        run: |
+          tests/e2e/android.sh
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+      - name: Bajar por las listas y abrir fichas, grabando la pantalla
+        timeout-minutes: 12
+        env:
+          PAGINA: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          set -o pipefail
+          node tests/e2e/android.cjs "$PAGINA" /tmp/android | tee /tmp/android.txt
+      - name: Contar los huecos en el vídeo
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          /usr/bin/python3 tests/e2e/android_huecos.py /tmp/android | tee -a /tmp/android.txt
+          cat /tmp/android.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: android
+          path: /tmp/android
+          if-no-files-found: ignore

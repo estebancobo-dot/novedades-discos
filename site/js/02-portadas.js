@@ -293,7 +293,7 @@ const hayTurno = src => (FOTOS.porWeb[webDe(src)] || 0) < FOTOS_A_LA_VEZ;
 function enCurso(img) {
   if (img.complete || FOTOS.enCurso.has(img)) return;
   const web = webDe(img.src); FOTOS.porWeb[web] = (FOTOS.porWeb[web] || 0) + 1;
-  const fin = img.acabar = e => { if (e?.type === 'load') LLEGADAS.push(performance.now()); clearTimeout(plazo); if (FOTOS.enCurso.delete(img)) FOTOS.porWeb[web]--; pedirGrandes(); revisarFotos(); }, plazo = setTimeout(fin, 8000);      // una que no contesta no ocupa el sitio para siempre
+  const fin = img.acabar = () => { clearTimeout(plazo); if (FOTOS.enCurso.delete(img)) FOTOS.porWeb[web]--; pedirGrandes(); revisarFotos(); }, plazo = setTimeout(fin, 8000);      // una que no contesta no ocupa el sitio para siempre
   FOTOS.enCurso.add(img); img.addEventListener("load", fin, { once: true }); img.addEventListener("error", fin, { once: true });
 }
 const claveFoto = ({ src, srcset, sizes }) => srcset ? `${srcset}|${sizes}` : src;      // con su medida: la misma portada en el calendario y en su tarjeta son dos ficheros
@@ -321,28 +321,14 @@ function dejarPaso(clave) {
 // Las fotos que se verán primero en la pantalla que viene se piden antes de pintarla. No se las espera: la pantalla cambia ya (mensaje 714)
 const fotosAntes = pares => { for (const [d, tamanos] of pares) if (d?.portada) prepararFoto(fotosDe(portadaHTML(d, false, tamanos))[0]); };
 const fotosDe = (html, enTira = 1e3) => { const x = document.createElement("template"); x.innerHTML = html; for (const e of x.content.querySelectorAll(`.carril > :nth-child(n + ${enTira + 1})`)) e.remove(); return [...x.content.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset") || "", sizes: i.sizes })); };
-// Cuántas fotos por segundo llegan: de ahí sale cuánto se adelanta (lo que se baja en 3 s), no de un número fijo
-const LLEGADAS = [];
-const porSegundo = () => { const t = performance.now(); while (LLEGADAS.length && t - LLEGADAS[0] > 2000) LLEGADAS.shift(); return LLEGADAS.length / 2; };
-const porDelante = () => Math.min(RESERVA.bajando, Math.max(12, Math.round(porSegundo() * 3)));
-const aLaVez = () => Math.min(2 * FOTOS_A_LA_VEZ, Math.max(4, Math.round(porSegundo() / 2)));
-// Falta una que se ve: las que ya han quedado lejos dejan de bajarse
-function soltarLejanas() {
-  for (const im of [...FOTOS.enCurso]) {
-    if (im.foto) { FOTOS.listas.delete(claveFoto(im.foto)); im.removeAttribute("srcset"); im.src = ""; im.acabar(); continue; }
-    const r = im.getBoundingClientRect(); if (r.bottom > -innerHeight && r.top < 2 * innerHeight) continue;
-    const { srcset } = im, src = im.getAttribute("src"); im.removeAttribute("srcset"); im.removeAttribute("src"); im.acabar(); im.fetchPriority = "auto"; im.loading = "lazy"; if (srcset) im.srcset = srcset; im.setAttribute("src", src);
-  }
-}
 function pedirFotos() {
   if (document.hidden || typeof DATOS === "undefined" || !DATOS || !ABIERTA || performance.now() < FOTOS.pausa) return;      // mientras la página se abre, solo las fotos que se ven: las demás alargaban la carga (mensaje 668)
   const ficha = $("#ficha"), caja = ficha?.open ? ficha : $("#contenido"), imgs = caja.getElementsByTagName("img"), lenta = redLenta(), raiz = document.documentElement.classList;
   if (raiz.contains("abriendo")) { if (!imgs.length || [...imgs].some(i => i.loading === "eager" && !i.complete)) return; raiz.remove("abriendo"); }      // las que se ven, primero (soloLoQueSeVe)
   let a = 0, b = imgs.length;      // la primera que se ve (van en orden de arriba abajo)
   while (a < b) { const m = (a + b) >> 1; if (imgs[m].getBoundingClientRect().bottom > 0) b = m; else a = m + 1; }
-  let falta = 0; for (let i = a; i < imgs.length; i++) { const r = imgs[i].getBoundingClientRect(); if (r.top > innerHeight) break; if (!imgs[i].complete && r.left < innerWidth && r.right > 0) { falta++; imgs[i].fetchPriority = "high"; if (imgs[i].loading === "lazy") { imgs[i].loading = "eager"; enCurso(imgs[i]); } } }
-  if (falta) return soltarLejanas();      // al abrir no se compite con lo que se ve
-  const tope = lenta ? (FOTOS.movida ? RESERVA.lenta : 0) : FOTOS.movida ? porDelante() : FOTOS.previas.length || !LISTO_LO_VISTO ? RESERVA.primero : RESERVA.quieto, lleno = () => FOTOS.enCurso.size >= aLaVez();
+  if (!FOTOS.movida) for (let i = a; i < imgs.length; i++) { const r = imgs[i].getBoundingClientRect(); if (r.top > innerHeight) break; if (!imgs[i].complete && r.left < innerWidth && r.right > 0) return; }      // al abrir no se compite con lo que se ve
+  const tope = lenta ? (FOTOS.movida ? RESERVA.lenta : 0) : FOTOS.movida ? RESERVA.bajando : FOTOS.previas.length || !LISTO_LO_VISTO ? RESERVA.primero : RESERVA.quieto, lleno = () => FOTOS.enCurso.size >= 2 * FOTOS_A_LA_VEZ;
   let esperan = false;      // alguna de las que vienen no tiene turno en su web: las de atrás, después
   const hueco = im => im.hueco ||= im.clientWidth ? (im.clientWidth < 120 ? .25 : 1) : 0;      // se mide una sola vez: esta función corre con cada foto que llega. Las pequeñas (cuatro por sello) pesan la cuarta parte
   const pedir = im => { if (im.loading !== "lazy") return; if (!hayTurno(im.src)) { esperan = true; return; } im.loading = "eager"; enCurso(im); };
