@@ -237,7 +237,7 @@ bloques:
     tests/e2e/recorrer/opciones.cjs: {leido: 2026-12-27, huella: "7998b49961", veredicto: se_queda, alternativa: "covertable; aquí solo la semilla y la línea que repite un fallo", tareas: [N9.699]}
     tests/e2e/recorrer.cjs: {leido: 2026-12-27, huella: "8689c2afd5", veredicto: se_queda, alternativa: "Playwright y covertable (todas las parejas de opciones); fast-check no hace parejas y su reducción de casos tardaría minutos por fallo", tareas: [N9.699]}
     tests/e2e/android.cjs: {leido: 2027-01-01, huella: "36bf01d82b", veredicto: se_queda, alternativa: "Playwright con Chrome de Android de verdad; antes se imitaba el móvil con un navegador de ordenador", tareas: [N9.705]}
-    tests/e2e/android.sh: {leido: 2027-01-01, huella: "5d3c157994", veredicto: se_queda, alternativa: "Herramientas oficiales de Android, sin una Action de terceros", tareas: [N9.705]}
+    tests/e2e/android.sh: {leido: 2027-01-01, huella: "81f8ed0b9f", veredicto: se_queda, alternativa: "Herramientas oficiales de Android, sin una Action de terceros", tareas: [N9.705]}
     tests/e2e/android_huecos.py: {leido: 2027-01-01, huella: "f1c822dcfa", veredicto: se_queda, alternativa: "ffmpeg y numpy; cuenta los huecos en los píxeles del vídeo, no en lo que dice la página", tareas: [N9.705]}
     tests/e2e/cortes.cjs: {leido: 2026-12-27, huella: "86c6c396cf", veredicto: se_queda, alternativa: "Playwright corta peticiones; ninguna herramienta conocida corta una a una las de cada pantalla y compara lo que se ve", tareas: [N9.699]}
     tests/e2e/inventario.cjs: {leido: 2026-12-28, huella: "7c39bcfe27", veredicto: se_queda, alternativa: "Playwright; un rastreador de enlaces (Crawlee) no toca botones ni mira si tapan o responden", tareas: [N9.699]}

@@ -14,6 +14,6 @@ nohup emulator -avd movil -no-window -no-audio -no-boot-anim -no-snapshot -gpu s
 timeout 180 adb wait-for-device
 for _ in $(seq 120); do [ "$(adb shell getprop sys.boot_completed 2> /dev/null | tr -d '\r')" = 1 ] && listo=1 && break; sleep 2; done
 [ -n "${listo:-}" ]
-adb root > /dev/null; timeout 60 adb wait-for-device
+sleep 15; timeout 60 adb wait-for-device      # recién encendido corta una vez la conexión
 adb shell settings put global window_animation_scale 0; adb shell input keyevent 82
-adb shell dumpsys package com.android.chrome | grep -m1 versionName; adb shell wm size; adb shell wm density
+adb shell dumpsys package com.android.chrome | grep versionName; adb shell wm size; adb shell wm density
