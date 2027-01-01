@@ -188,7 +188,7 @@ bloques:
     scripts/comprimir_codigo.sh: {leido: 2026-12-24, huella: "14ccdfe723", veredicto: se_queda, alternativa: "Es la herramienta: esbuild 0.28.2, sin configurar nada; Terser haría lo mismo pero no comprime el CSS", tareas: [N9.625]}
   "12. Workflows":
     .github/dependabot.yml: {leido: 2026-12-27, huella: "fa3593d3f1", veredicto: se_queda, alternativa: "Dependabot de GitHub", tareas: []}
-    .github/workflows/aviso.yml: {leido: 2026-12-27, huella: "80c4811e46", veredicto: se_queda, alternativa: "GitHub Actions; avisa a la sesión al terminar", tareas: []}
+    .github/workflows/aviso.yml: {leido: 2027-01-01, huella: "609f0a511b", veredicto: se_queda, alternativa: "GitHub Actions; avisa a la sesión al terminar", tareas: []}
     .github/workflows/portadas.yml: {leido: 2026-12-26, huella: "efcd2a3116", veredicto: se_queda, alternativa: "GitHub Actions; el aviso diario aún no ha salido solo ninguna vez (nuevo)", tareas: [N9.481]}
     .github/workflows/pruebas.yml: {leido: 2026-12-28, huella: "ff8f240a3c", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: pytest, Playwright, axe, actionlint y zizmor. Queda un paso provisional del 19-dic (reclasificar los datos antes de probar)", tareas: [N9.518]}
     .github/workflows/publicar-rama.yml: {leido: 2026-12-27, huella: "b65bd4752d", veredicto: se_queda, alternativa: "GitHub Actions. Corregido: repetía siempre 5 min de pruebas de navegador ya pasadas. La cola de fusión de GitHub (merge queue) haría lo mismo, pero solo se ofrece a organizaciones", tareas: [N9.516]}
@@ -237,7 +237,7 @@ bloques:
     tests/e2e/recorrer/opciones.cjs: {leido: 2026-12-27, huella: "7998b49961", veredicto: se_queda, alternativa: "covertable; aquí solo la semilla y la línea que repite un fallo", tareas: [N9.699]}
     tests/e2e/recorrer.cjs: {leido: 2026-12-27, huella: "8689c2afd5", veredicto: se_queda, alternativa: "Playwright y covertable (todas las parejas de opciones); fast-check no hace parejas y su reducción de casos tardaría minutos por fallo", tareas: [N9.699]}
     tests/e2e/android.cjs: {leido: 2027-01-01, huella: "36bf01d82b", veredicto: se_queda, alternativa: "Playwright con Chrome de Android de verdad; antes se imitaba el móvil con un navegador de ordenador", tareas: [N9.705]}
-    tests/e2e/android.sh: {leido: 2027-01-01, huella: "2c4605638b", veredicto: se_queda, alternativa: "Herramientas oficiales de Android, sin una Action de terceros", tareas: [N9.705]}
+    tests/e2e/android.sh: {leido: 2027-01-01, huella: "5d3c157994", veredicto: se_queda, alternativa: "Herramientas oficiales de Android, sin una Action de terceros", tareas: [N9.705]}
     tests/e2e/android_huecos.py: {leido: 2027-01-01, huella: "f1c822dcfa", veredicto: se_queda, alternativa: "ffmpeg y numpy; cuenta los huecos en los píxeles del vídeo, no en lo que dice la página", tareas: [N9.705]}
     tests/e2e/cortes.cjs: {leido: 2026-12-27, huella: "86c6c396cf", veredicto: se_queda, alternativa: "Playwright corta peticiones; ninguna herramienta conocida corta una a una las de cada pantalla y compara lo que se ve", tareas: [N9.699]}
     tests/e2e/inventario.cjs: {leido: 2026-12-28, huella: "7c39bcfe27", veredicto: se_queda, alternativa: "Playwright; un rastreador de enlaces (Crawlee) no toca botones ni mira si tapan o responden", tareas: [N9.699]}
