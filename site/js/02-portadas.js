@@ -300,7 +300,10 @@ function aLaVista(sel, raiz = $("#contenido"), debajo = 0, l = []) {
 }
 // Las demás (las de las pantallas a las que se puede ir, 07b-destinos.js) se bajan aparte y pocas a la vez, para no quitar sitio a las de la lista
 const POR_SI_ACASO = 6;
-const POR_DELANTE = 7000, A_LA_VEZ = 40;      // al bajar: hasta dónde se adelantan las fotos de los trozos que aún no están puestos (unas ocho pantallas) y cuántas a la vez
+// Al bajar: hasta dónde se adelantan las fotos de los trozos que aún no están puestos y cuántas a la vez. En movimiento, 15.000 px: con 7.000, un mes a 9.000 px/s dejaba el 30 % sin llegar. Entre dos
+// pasadas del dedo (medio segundo, cuando el móvil está libre) solo lo cercano; al segundo y medio de parar, nada: quien se ha quedado mirando no gasta datos en lo que quizá no vea
+const A_LA_VEZ = 40, PAUSA_DEDO = 300, PARADO = 1500;
+const porDelante = () => performance.now() - PASO[0] > PAUSA_DEDO ? MARGEN_LISTA : MARGEN_LISTA * 5;
 let ABIERTA = false, LISTO_LO_VISTO = false;      // LISTO_LO_VISTO: hasta que se ha preparado lo que se ve (07b-destinos.js), de la lista solo las fotos que vienen justo detrás
 const FOTOS = { ritmo: 0, previas: [], grandes: [], pausa: 0, listas: new Map(), enCurso: new Set(), cola: [], tic: 0, movida: false };
 const alVagar = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
@@ -344,10 +347,11 @@ function pedirFotos() {
 // Mientras se baja, los trozos que vienen se preparan fuera de la página, uno cada vez que el móvil está libre, y se piden sus fotos. Al llegar se pone ese mismo trozo, ya hecho: nada se
 // calcula dos veces. Con 20 Mbit/s y a 9.000 px/s, pedirlas solo a tres pantallas dejaba la mitad sin llegar
 function adelantar() {
-  FOTOS.turno = 0; if (!FOTOS.movida || !ABIERTA || document.hidden || $("#ficha").open || performance.now() < FOTOS.pausa || performance.now() - PASO[0] > 300 || redLenta()) return;      // parado, basta con lo que ya hay a tres pantallas
+  FOTOS.turno = 0; if (!FOTOS.movida || !ABIERTA || document.hidden || $("#ficha").open || performance.now() < FOTOS.pausa || performance.now() - PASO[0] > PARADO || redLenta()) return;      // parado, basta con lo que ya hay a tres pantallas
   for (let i = primerHueco(0), el; el = SIN_ESCRIBIR[i]; i++) {
-    const h = deHueco(el); if (!h || h.hecho) continue; if (FOTOS.enCurso.size >= A_LA_VEZ || el.getBoundingClientRect().top > innerHeight + POR_DELANTE) return;
-    h.hecho = plantilla(h.html()); for (const x of h.hecho.querySelectorAll("img")) prepararFoto({ src: x.getAttribute("src"), srcset: x.getAttribute("srcset") || "", sizes: x.sizes });
+    const h = deHueco(el); if (!h || h.hecho) continue; if (FOTOS.enCurso.size >= A_LA_VEZ || el.getBoundingClientRect().top > innerHeight + porDelante()) return;
+    h.hecho = plantilla(h.html()); const caben = Math.ceil(innerWidth / 130);      // de una tira, las que se verán al llegar; las demás, cuando se vea (A_LA_VISTA_TIRA)
+    for (const x of h.hecho.querySelectorAll("img")) { const e = x.closest(".carril > *"); if (!e || [...e.parentElement.children].indexOf(e) < caben) prepararFoto({ src: x.getAttribute("src"), srcset: x.getAttribute("srcset") || "", sizes: x.sizes }); }
     FOTOS.turno = alVagar(adelantar); return;
   }
   seguirLista();
