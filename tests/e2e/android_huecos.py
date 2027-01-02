@@ -34,13 +34,20 @@ def mirar(video: str) -> dict:
 
 def fichas(carpetas: list[str]) -> list[str]:
     """Lo que tarda en abrirse un disco tocado al parar la página tras bajar deprisa, en cada máquina, con y sin nuestro código. Solo se enseña: con cuatro toques no se puede juzgar."""
-    casos: dict[str, list[int | None]] = {}
+    def dice(pasos: list | None) -> str:
+        if not pasos:
+            return "sin disco a mano"      # donde paró no había ninguno que tocar: no se ha tocado nada
+        if pasos[0][1] != "nada":
+            return "ya estaba abierta"
+        return next((f"{t} ms" for t, que in pasos if que != "nada"), "no se abrió")
+
+    casos: dict[str, list[str]] = {}
     for c in carpetas:
         with open(os.path.join(c, "medidas.json"), encoding="utf-8") as f:
             for r in json.load(f):
                 if "disco" in r:
-                    casos.setdefault(r["nombre"], []).append(next((t for t, que in r["disco"] or [] if que != "nada"), None))
-    return [f"{k:<14} abrir un disco: {' · '.join('no se abrió' if x is None else f'{x} ms' for x in v)}" for k, v in sorted(casos.items())]
+                    casos.setdefault(r["nombre"], []).append(dice(r["disco"]))
+    return [f"{k:<14} abrir un disco: {' · '.join(v)}" for k, v in sorted(casos.items())]
 
 
 def juicio(carpetas: list[str], tope: float) -> tuple[list[str], list[str]]:
