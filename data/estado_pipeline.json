@@ -6788,6 +6788,12 @@
     }
    },
    "peticiones": 2819
+  },
+  "criticas": {
+   "estado": "en_curso",
+   "inicio": "2027-01-02T14:37:55+00:00",
+   "segundos": 0,
+   "estimado_seg": 34
   }
  },
  "ejecucion": {
