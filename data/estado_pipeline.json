@@ -6820,6 +6820,12 @@
     }
    },
    "peticiones": 4
+  },
+  "busqueda_inversa": {
+   "estado": "en_curso",
+   "inicio": "2027-01-02T14:38:46+00:00",
+   "segundos": 0,
+   "estimado_seg": 232
   }
  },
  "ejecucion": {
