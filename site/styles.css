@@ -1551,3 +1551,7 @@ main.pagina-artista .rejilla .t-meta { flex-wrap: wrap !important; }
 :is(.t-cita, .h-cita) q, .protagonista .h-cita, #ficha .resena-tarjeta .frase, .f-cita blockquote { font-family: var(--cita); }
 .tarjeta .t-cita-medio, .resena-tarjeta .medio { font-weight: 600; }
 .tabla-discos td.c-disco .enlace-filtro { font-family: var(--titulos); font-weight: var(--peso); letter-spacing: var(--apretar); text-decoration: none; }
+/* de una pantalla a otra (conTransicion, 01-base.js): un fundido corto y la portada, de su sitio en la lista al de la ficha. Lo que hay debajo se puede tocar ya */
+::view-transition { pointer-events: none; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .22s; animation-timing-function: cubic-bezier(.2, 0, 0, 1); }
+::view-transition-old(portada), ::view-transition-new(portada) { height: 100%; object-fit: cover; }

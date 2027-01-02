@@ -1,6 +1,6 @@
 // Mensaje 693: en cualquier pantalla, lo que se puede tocar se sabe adónde lleva y está preparado antes de tocarlo; y lo que ya se ha bajado no se vuelve a pedir.
 const { test, expect, preparar, siguio } = require('./web.cjs');
-const lista = page => page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido').childElementCount && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
+const lista = page => page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && (!CAMBIO || CAMBIO.hecho) && !document.querySelector('.previa') && document.querySelector('#contenido').childElementCount && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
 const lista2 = async page => { await lista(page); await siguio(page); await page.waitForFunction(() => (!RESTO_PENDIENTE || INICIO_PENDIENTE) && LISTO_LO_VISTO && !FOTOS.previas.length && !FOTOS.grandes.length && !FOTOS.enCurso.size, null, { timeout: 15000 }); };
 const PANTALLAS = { portada: '', género: '?familia=metal', subgénero: '?sub=thrash', sello: '?sello=Nuclear Blast', artista: '?artista=Metallica', 'lo mejor': '?orden=mejor', listas: '?orden=mejor&periodo=listas', próximos: '?orden=calendario',
   esperados: '?orden=calendario&prox=esperados', géneros: '?generos=1', sellos: '?generos=sellos', búsqueda: '?q=opeth' };
@@ -150,4 +150,22 @@ test('el artista que aún no ha llegado deja el sitio de lo que falta y no ense�
   suelta(); await expect(page.locator('.a-cargando')).toHaveCount(0); const luego = (await datos.allTextContents()).map(x => x.trim()); expect(luego.slice(0, 2)).toEqual(antes.slice(0, 2)); expect((await page.locator('.artista-cab .f-datos').boundingBox()).height).toBeCloseTo(alto, 0);
   const foto = await page.evaluate(async () => { const c = document.createElement('div'); c.innerHTML = '<img src="./img/no-ha-llegado.png?1">'; const i = c.firstChild; entraEntera(i); const antes = i.style.opacity; await i.decode().catch(() => {}); await new Promise(r => setTimeout(r)); return [antes, i.style.opacity]; });
   expect(foto).toEqual(['0', '']);
+});
+
+// Mensajes 728 y 729: la ficha salía a saltos. La foto se cambiaba por otra más nítida con la ficha ya abierta, el fondo cambiaba de color después y de una pantalla a otra había un corte seco
+for (const quieto of [false, true]) test(`al tocar un disco ya mirado${quieto ? ', con «menos movimiento»,' : ''} su ficha sale con su foto definitiva y nada cambia después a la vista`, async ({ page, browserName }) => {
+  if (quieto) await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route(/\/portadas-\d+\/|coverartarchive\.org/, r => { const n = +(r.request().url().match(/-(\d+)\.avif|front-(\d+)/) || []).slice(1).find(Boolean) || 1200; return r.fulfill({ body: `<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}"/>`, contentType: 'image/svg+xml', headers: { 'cache-control': 'max-age=600' } }); });
+  await preparar(page); await page.goto('./?familia=country'); await lista2(page);
+  await page.evaluate(() => document.querySelector('#contenido .tarjeta[data-id]').scrollIntoView({ block: 'center' })); await page.waitForTimeout(300); await lista2(page);
+  const r = await page.evaluate(() => new Promise(ok => {
+    const nitida = innerWidth * devicePixelRatio > 800 && EN_MOVIL.matches, t = [...document.querySelectorAll('#contenido .tarjeta[data-id]')].find(x => { const q = x.getBoundingClientRect(), d = POR_ID[x.dataset.id]; return q.top > 0 && q.top < innerHeight - 150 && x.querySelector('.portada img')?.naturalWidth && (!nitida || d.portada_grande && FOTOS.listas.has(urlNitida(d, urlGrande(d.portada_grande)))); });
+    if (!t) return ok('ningún disco a la vista tiene su foto preparada');
+    const fotos = new Set(), fondos = new Set(), pasan = new Set(), t0 = performance.now(), ficha = document.querySelector('#ficha'); t.click();
+    const mira = () => { for (const a of document.getAnimations()) if (a.effect?.pseudoElement) pasan.add(a.effect.pseudoElement);
+      if (ficha.open) { fotos.add([...ficha.querySelectorAll('.f-portada img')].filter(i => i.complete && i.naturalWidth && +getComputedStyle(i).opacity > .5).at(-1)?.naturalWidth || 0); fondos.add(ficha.querySelector('.f-cab').style.getPropertyValue('--amb')); }
+      if (performance.now() - t0 < 1500) requestAnimationFrame(mira); else ok({ nitida, fotos: [...fotos], fondos: [...fondos], portada: [...pasan].some(x => x.includes('(portada)')), pantalla: [...pasan].some(x => x.includes('(root)')) }); };
+    requestAnimationFrame(mira); }));
+  expect(typeof r, String(r)).toBe('object'); expect(r.fotos, JSON.stringify(r)).toEqual([r.nitida ? 1200 : 800]); expect(r.fondos.length, JSON.stringify(r)).toBe(1);
+  if (browserName === 'chromium') expect([r.portada, r.pantalla], 'la transición de la portada y de la pantalla').toEqual([!quieto, !quieto]);
 });

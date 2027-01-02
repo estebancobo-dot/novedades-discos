@@ -353,7 +353,8 @@ async function abrirFicha(id, opciones) {
   const esta = seAbre(id);
   if (!$("#ficha").open && ABRIENDO === esta) return;
   ABRIENDO = esta;
-  try { await ponerFicha(id, opciones); } finally { if (ABRIENDO === esta) ABRIENDO = ""; }
+  const abre = () => ponerFicha(id, opciones);
+  try { await (opciones?.sitio ? abre() : new Promise((si, no) => { conTransicion(() => { abre().then(si, no); }, () => fotoEnPantalla(id)); })); } finally { if (ABRIENDO === esta) ABRIENDO = ""; }
 }
 async function ponerFicha(id, { nivel = false, sitio = null } = {}) {
   const dlg = $("#ficha"), alto = sitio?.ficha || 0; nivel &&= dlg.open && FICHA_EN_HISTORIAL;
@@ -368,7 +369,7 @@ async function ponerFicha(id, { nivel = false, sitio = null } = {}) {
   const antes = sitio?.lista; if (antes?.includes(id) && !(NAV_FICHA.includes(id) && NAV_FICHA.length >= antes.length)) NAV_FICHA = antes;
   let d = POR_ID[id];
   FICHA_ABIERTA = id;
-  if (!dlg.open) dejarPaso(urlGrande(d?.portada_grande) || "");
+  if (!dlg.open) dejarPaso(urlGrande(d?.portada_grande), d && urlNitida(d, urlGrande(d.portada_grande)));
   dlg.setAttribute("aria-busy", "true");          // N9.526: hasta que está entera (cabecera y cuerpo); las pruebas esperan a que se quite, igual que un lector de pantalla
   if (!d) {          // N9.102-4.5: un enlace a un disco se abre con su fichero (2 KB), sin bajar los años enteros; solo si la publicación no lo tiene se baja lo de siempre
     if (!dlg.open) abrirSinDatos(dlg, id);
@@ -384,6 +385,8 @@ async function ponerFicha(id, { nivel = false, sitio = null } = {}) {
   }
   pintarFicha(d, dlg, { id, nivel, alto, entera: true });
 }
+// la foto de ese disco que la lista ya tiene puesta
+const fotoCargada = d => { const i = document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"] .portada img`); return i?.complete && i.naturalWidth && i.currentSrc || ""; };
 function pintarFicha(d, dlg, { id, nivel, alto, entera }) {
   const deEsqueleto = dlg.open && dlg.dataset.esqueleto === "1";
   if (entera) delete dlg.dataset.esqueleto; else dlg.dataset.esqueleto = "1";
@@ -416,7 +419,7 @@ function pintarFicha(d, dlg, { id, nivel, alto, entera }) {
       <span class="f-barra-titulo">${esc(d.titulo)}</span>
       ${pos >= 0 ? `<div class="f-nav"><button id="fAnterior" aria-label="${t("ficha.anterior")}" title="${t("ficha.anterior")}"${pos > 0 ? "" : " disabled"}>‹</button><button id="fSiguiente" aria-label="${t("ficha.siguiente")}" title="${t("ficha.siguiente")}"${pos < NAV_FICHA.length - 1 ? "" : " disabled"}>›</button></div>` : ""}
     </div>
-    <div class="f-cab con-ambiente"${tonoDe(d, true)}>
+    <div class="f-cab con-ambiente"${tonoDe(d, true, fotoCargada(d))}>
       <div class="f-portada${d.portada ? "" : " sin"}">${portadaHTML(d, true)}</div>
       <div class="f-id">
         <nav class="migas" aria-label="${t("ficha.migas")}"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>
@@ -482,11 +485,13 @@ function pintarFicha(d, dlg, { id, nivel, alto, entera }) {
   // artista y sello: cierran la ficha y filtran todos sus discos (sin límite de fechas)
   const filtrarPor = (campo, valor) => {
     if (campo === "artista") { if (estado.artista && claveArtista(estado.artista) === claveArtista(valor)) cerrarFicha(); else irArtista(valor); return; }      // si ya se está en su página, basta con cerrar
-    nuevoPaso();      // N9.605: el disco conserva su paso: «atrás» vuelve a él y no directamente a la lista
-    Object.assign(estado, IR[campo](valor));
-    $("#q").value = estado.q;
-    FICHA_EN_HISTORIAL = false;
-    dlg.close(); mostrar();
+    conTransicion(() => {
+      nuevoPaso();      // N9.605: el disco conserva su paso: «atrás» vuelve a él y no directamente a la lista
+      Object.assign(estado, IR[campo](valor));
+      $("#q").value = estado.q;
+      FICHA_EN_HISTORIAL = false;
+      dlg.close(); mostrar();
+    });
     toast(t(campo === "q" ? "ficha.discos_de" : campo === "sub" ? "ficha.discos_sub" : "ficha.discos_sello",
       { nombre: campo === "sub" ? nombreSub(valor) : valor }));
   };

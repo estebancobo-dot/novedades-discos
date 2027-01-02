@@ -342,11 +342,11 @@ function pedirGrandes() {
   let caben = GRANDES_A_LA_VEZ; for (const im of FOTOS.enCurso) if (im.esGrande) caben--;
   while (caben > 0 && FOTOS.grandes.length && performance.now() >= FOTOS.pausa) { const im = prepararFoto(FOTOS.grandes.shift()); if (im) { im.esGrande = true; caben--; } }
 }
-// Se ha tocado algo: lo que se estaba bajando por si acaso se corta y deja sitio a la foto que se va a ver (`clave`). Lo de la lista se pide de nuevo después
-function dejarPaso(clave) {
+// Se ha tocado algo: lo que se estaba bajando por si acaso se corta y deja sitio a la foto que se va a ver (`claves`). Lo de la lista se pide de nuevo después
+function dejarPaso(...claves) {
   FOTOS.pausa = performance.now() + 600; setTimeout(() => { pedirGrandes(); revisarFotos(); }, 610);
   for (const im of [...FOTOS.enCurso]) {
-    const k = im.foto && claveFoto(im.foto); if (!k || k === clave) continue;
+    const k = im.foto && claveFoto(im.foto); if (!k || claves.includes(k)) continue;
     FOTOS.listas.delete(k); if (im.esGrande) FOTOS.grandes.push(im.foto); else FOTOS.cola.unshift(im.foto);
     im.removeAttribute("srcset"); im.src = ""; im.acabar();
   }

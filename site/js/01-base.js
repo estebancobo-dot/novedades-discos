@@ -127,7 +127,7 @@ function focoEncabezado() {
 //    deshacen uno y dejan la pantalla donde estaba. Antes el sitio iba con el tipo de pantalla, no con el paso: unas pantallas se lo pisaban a otras.
 //  - Hacia los lados (el menú): cada sección guarda su lista, con sus filtros y su sitio, y no pasa filtros a las demás. Tocar la sección en la que ya se está vuelve a
 //    su lista y, si ya se está en ella, sube arriba; no deja pasos repetidos.
-// El cambio es un corte, sin fundido: mientras dura un fundido el navegador no atiende las pulsaciones, y el menú «no funcionaba» al tocarlo seguido.
+// El cambio lleva la transición del navegador (conTransicion), y lo que hay debajo atiende las pulsaciones desde el principio: sin eso, el menú «no funcionaba» al tocarlo seguido.
 history.scrollRestoration = "manual";
 const NAV = { paso: history.state?.paso || 0, sec: history.state?.sec || "", ultimo: history.state?.paso || 0, sitios: {}, listas: {}, nuevo: false, busca: false, sitio: null, bajo: null, volviendo: 0, idas: 0 };      // `idas`: veces que la persona ha ido a otro sitio (el aviso de que se cerró un disco no cuenta)
 try { const g = JSON.parse(sessionStorage.getItem("nd:nav")); if (g) Object.assign(NAV, { sitios: g.sitios, listas: g.listas, ultimo: Math.max(NAV.ultimo, g.ultimo) }); } catch (e) { /* modo privado: no recuerda al recargar */ }
@@ -141,9 +141,9 @@ function sitioActual() {
   if (NAV.sitio) return NAV.sitio;      // aún se está colocando
   if ($("#ficha").open) return { ...NAV.bajo, ficha: Math.round($("#ficha").scrollTop), lista: vecinosFicha() };
   const s = { y: Math.round(scrollY), tandas: estado.tandas }; if (!s.y) return s;
-  for (let y = 70; y < innerHeight - 80; y += 45) for (const x of [.25, .6]) {
-    const c = document.elementFromPoint(innerWidth * x, y)?.closest("#contenido [data-id]");
-    if (c) { const de = c.closest(".trozo")?.dataset.de, sem = c.closest("[data-semana]"); return { ...s, ...(sem ? { semana: sem.dataset.semana, topSemana: Math.round(sem.getBoundingClientRect().top) } : {}), ...(de ? { tandas: Math.ceil((+de + 60) / discosPorTanda()) } : {}), id: c.dataset.id, top: Math.round(c.getBoundingClientRect().top) }; }
+  // (por su sitio, no preguntando qué hay en un punto: durante una transición el navegador no lo contesta)
+  for (const c of aLaVista("[data-id]")) { const r = c.getBoundingClientRect();
+    if (r.bottom > 70 && r.top < innerHeight - 80) { const de = c.closest(".trozo")?.dataset.de, sem = c.closest("[data-semana]"); return { ...s, ...(sem ? { semana: sem.dataset.semana, topSemana: Math.round(sem.getBoundingClientRect().top) } : {}), ...(de ? { tandas: Math.ceil((+de + 60) / discosPorTanda()) } : {}), id: c.dataset.id, top: Math.round(c.getBoundingClientRect().top) }; }
   }
   return s;
 }
@@ -166,7 +166,39 @@ function ponerSitio() {
 }
 for (const ev of ["wheel", "touchmove", "keydown"]) addEventListener(ev, () => { if (DATOS) NAV.sitio = null; }, { passive: true, capture: true });
 // La única puerta para cambiar de pantalla: arriba del todo si es nueva, en su sitio si se vuelve
-function mostrar(sitio) { NAV.sitio = sitio?.y ? sitio : { y: 0 }; estado.tandas = sitio?.tandas || 1; actualizar(); }
+function mostrar(sitio) {
+  const cambia = () => { NAV.sitio = sitio?.y ? sitio : { y: 0 }; estado.tandas = sitio?.tandas || 1; actualizar(); };
+  if (NAV.nuevo && !NAV.busca && document.activeElement !== $("#q")) conTransicion(cambia); else cambia();      // (no mientras se escribe ni en los mandos del panel)
+}
+// De una pantalla a otra, con la transición del propio navegador (View Transitions): sin ella era un corte seco (mensaje 728). El cambio se hace entre dos fotogramas y no espera a nada;
+// si llega otro, el primero se acaba en el acto. Donde no la hay, o con «menos movimiento», el cambio y nada más. `foto`: la portada que está en las dos pantallas pasa de un sitio al otro
+const MENOS_MOVIMIENTO = matchMedia("(prefers-reduced-motion: reduce)");
+let CAMBIO = null;
+function conTransicion(cambia, foto = () => null, atras = false) {
+  if (CAMBIO?.dentro) return cambia();      // un cambio dentro de otro (ir a un artista cierra el disco) es uno solo
+  acabarCambio();
+  if (!document.startViewTransition || MENOS_MOVIMIENTO.matches || document.hidden || document.documentElement.classList.contains("recarga")) return cambia();
+  const nombres = []; const nombrar = () => { const f = foto(); if (f) { f.style.viewTransitionName = "portada"; nombres.push(f); } }, quitar = () => { for (const f of nombres.splice(0)) f.style.viewTransitionName = ""; };
+  const c = CAMBIO = { atras, hecho: false, dentro: false, hacer() { if (c.hecho) return; c.hecho = c.dentro = true; quitar(); try { cambia(); nombrar(); } finally { c.dentro = false; } } };
+  nombrar(); c.t = document.startViewTransition(c.hacer);
+  c.t.ready.catch(() => {}); c.t.updateCallbackDone.catch(e => reportError(e));
+  c.t.finished.catch(() => {}).then(() => { quitar(); if (CAMBIO === c) CAMBIO = null; });
+}
+let CAMBIO_TOCADO = -1e9;      // cuándo se cortó el último a medias
+function acabarCambio() { const c = CAMBIO; if (!c || c.dentro) return; CAMBIO = null; CAMBIO_TOCADO = performance.now(); c.hacer(); c.t.skipTransition(); }
+// Otro «atrás» antes de haber pintado el primero: se va directamente al segundo. Acabar el primero leía ya la dirección del segundo, y la pantalla perdía su sitio
+function saltarAtras() { const c = CAMBIO; if (!c?.atras || c.hecho) { acabarCambio(); return false; } CAMBIO = null; c.hecho = true; c.t.skipTransition(); return true; }
+// Un toque durante la transición la acaba y llega a lo que hay debajo. Chrome se lo da a la página entera (`html`) aunque la transición no recoja toques, y se perdía
+document.addEventListener("pointerdown", acabarCambio, true);
+document.addEventListener("click", e => {
+  const perdido = e.target === document.documentElement && e.isTrusted && (CAMBIO || performance.now() - CAMBIO_TOCADO < 1000); acabarCambio(); CAMBIO_TOCADO = -1e9;
+  if (perdido) document.elementFromPoint(e.clientX, e.clientY)?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window, clientX: e.clientX, clientY: e.clientY }));
+}, true);
+// Dónde está la portada de un disco: en su ficha o en la lista, si se ve
+function fotoEnPantalla(id) {
+  const f = $("#ficha"); if (f.open) return f.dataset.id === id ? $(".f-portada:not(.sin)", f) : null;
+  return [...document.querySelectorAll(`#contenido [data-id="${CSS.escape(id)}"] .portada`)].find(x => { const r = x.getBoundingClientRect(); return r.width > 40 && r.bottom > 60 && r.top < innerHeight - 60 && r.left < innerWidth && r.right > 0; }) || null;
+}
 
 // Lo que se va escribiendo en el buscador tiene su paso; al elegir una sugerencia, la página elegida ocupa ese mismo paso: «atrás» vuelve a donde se empezó a buscar,
 // no a una lista de resultados que nadie abrió (N9.616)
@@ -214,11 +246,13 @@ const IR = {
 // La página sale en el acto, con lo que se sepa: sus datos y su foto se piden a la vez y entran al llegar (mensaje 711: hasta el 27-dic se esperaba a que llegaran, hasta 0,45 s sin que pasara nada)
 function irArtista(nombre) {
   const dlg = $("#ficha"); pedirArtista(nombre);
-  nuevoPaso();
-  if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }      // el disco conserva su paso: «atrás» vuelve a él (N9.605)
-  Object.assign(estado, IR.artista(nombre));
-  FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
-  mostrar();
+  conTransicion(() => {
+    nuevoPaso();
+    if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }      // el disco conserva su paso: «atrás» vuelve a él (N9.605)
+    Object.assign(estado, IR.artista(nombre));
+    FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
+    mostrar();
+  });
 }
 const seccionActual = () => estado.generos ? "explorar" : estado.milista ? "mia" : estado.orden === "mejor" ? "mejor" : estado.orden === "calendario" ? "proximos" : "novedades";
 const PROPIO = { novedades: {}, mejor: { orden: "mejor" }, proximos: { orden: "calendario" }, mia: { milista: true }, explorar: { generos: "1" } };
@@ -227,9 +261,11 @@ function irSeccion(s, cambios) {
   const dlg = $("#ficha"), enSuLista = !cambios && seccionActual() === s && !paginaActual();
   if (enSuLista && dlg.open) return cerrarFicha();
   if (enSuLista) { NAV.sitio = null; scrollTo(0, 0); return; }
-  nuevoPaso(); FOCO_SECCION = true;
-  if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }
-  const lista = ponerSeccion(s, cambios); RANGO_PREVIO = null; mostrar(lista?.sitio);
+  conTransicion(() => {
+    nuevoPaso(); FOCO_SECCION = true;
+    if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }
+    const lista = ponerSeccion(s, cambios); RANGO_PREVIO = null; mostrar(lista?.sitio);
+  });
 }
 function ponerSeccion(s, cambios) {
   const lista = !cambios && NAV.listas[s], lang = estado.lang; leerURL(lista ? lista.url : ""); estado.lang = lang;
@@ -431,6 +467,9 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
     // fotograma); la grande (600 px) se pide detrás y entra con un fundido cuando está descodificada, no por franjas
     const lista = document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"] .portada img`);
     const ya = FOTOS.listas.get(urlGrande(url)), vista = ya?.complete && ya.naturalWidth > 0 ? urlGrande(url) : lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc;      // si la grande ya está bajada (07b-destinos.js), sale ella y no se pide otra
+    // y si también está la de 1.200 (masNitida) y es la misma foto, ella sola desde el primer dibujo: nada cambia después a la vista (mensajes 728 y 729)
+    const n = ya?.naturalWidth >= 800 && FOTOS.listas.get(urlNitida(d, ya.src)), forma = i => i.naturalWidth / i.naturalHeight;
+    if (n?.complete && n.naturalWidth > ya.naturalWidth && Math.abs(forma(n) / forma(ya) - 1) < .02) return `${vacia}<img class="base" src="${esc(n.getAttribute("src"))}"${alt} alt="" decoding="sync" onerror="portadaFallida(this)">`;
     const base = `<img class="base" src="${esc(vista || portadaMediana(d.portada || url))}" alt="" decoding="${vista ? "sync" : "async"}"`;
     // sin foto que enseñar ya (la tabla las tiene de 48 px), la mediana va sola y la grande detrás: a la vez, la grande (188 KB) le quitaba la línea y se veía el hueco 0,3 s
     if (d.portada && url !== d.portada) return `${vacia}${base}${vista ? "" : ' fetchpriority="high" onload="trasLaBase(this)" onerror="trasLaBase(this)"'}><img class="grande" ${vista ? "" : "data-"}src="${esc(urlGrande(url))}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
@@ -458,18 +497,18 @@ function portadaLista(img) {
   Promise.all([esFoto, img.decode().catch(() => {})]).then(([si]) => { if (!si) { img.remove(); return; }
     img.classList.add("lista");
     const d = POR_ID[$("#ficha").dataset.id];      // N9.681: con la ficha quieta, la de 1.200 px entra encima con el mismo fundido. Al pasar de un disco a otro no se pide
-    const pedir = () => { if (!img.isConnected) return;
-      if (FOTOS.enCurso.size) { setTimeout(pedir, 300); return; }      // antes, las demás fotos que se ven
+    const pedir = () => { if (!img.isConnected) return; const lista = FOTOS.listas.get(urlNitida(d, img.currentSrc || img.src))?.complete;
+      if (!lista && FOTOS.enCurso.size) { setTimeout(pedir, 300); return; }      // antes, las demás fotos que se ven
       masNitida(img, d, n => { n.className = "grande"; n.alt = ""; img.after(n); requestAnimationFrame(() => n.classList.add("lista")); }); };
-    if (d) setTimeout(pedir, 400); });
+    if (d && FOTOS.listas.get(urlNitida(d, img.currentSrc || img.src))?.complete) pedir(); else if (d) setTimeout(pedir, 400); });      // ya bajada (prepararLoVisto), entra con la ficha
 }
 // N9.681: nuestra copia mide 800 px y un móvil enseña más (998 en un Pixel 9a). La nuestra se ve al momento y, por detrás, se pide la de 1.200 del original: `poner` la recibe ya
 // descodificada. No se pide con mala conexión, si la pantalla no la aprovecha o si la nuestra ya es la original; ni se pone si no es la misma foto (una copia antigua, recortada)
+const urlNitida = (d, u) => { const a = deImagen(u); return a?.origen === "propia" && (d.portada_nitida || originalDe(a.id, "nitida")) || null; };
 function masNitida(img, d, poner) {
-  const a = deImagen(img.currentSrc || img.src), forma = i => i.naturalWidth / i.naturalHeight;
-  const url = a?.origen === "propia" && (d.portada_nitida || originalDe(a.id, "nitida"));
+  const forma = i => i.naturalWidth / i.naturalHeight, url = urlNitida(d, img.currentSrc || img.src);
   if (!url || redLenta() || Math.max(img.naturalWidth, img.naturalHeight) < 800 || img.clientWidth * (devicePixelRatio || 1) <= 800) return;
-  const n = new Image(); n.fetchPriority = "low"; n.src = url;
+  const ya = FOTOS.listas.get(url), n = ya?.complete && ya.naturalWidth ? ya.cloneNode() : new Image(); if (!n.src) { n.fetchPriority = "low"; n.src = url; }
   n.decode().then(() => { if (img.isConnected && n.naturalWidth > img.naturalWidth && Math.abs(forma(n) / forma(img) - 1) < .02) poner(n); }, () => {});
 }
 window.portadaLista = portadaLista;

@@ -102,6 +102,7 @@ function adelantarNombres(plazo) {
   if (CON_NOMBRES < l.length) alVagar(adelantarNombres);
 }
 const A_LA_VISTA = 24;      // como mucho en cada parada
+const NITIDAS_A_LA_VISTA = 6;      // la de 1.200 px, solo con la pantalla quieta de verdad: viene de un servidor de fuera y tarda de 2 a 4 segundos
 let QUIETA = 0, VUELTA = 0;
 const alQuedarQuieta = () => { VUELTA++; for (const f of [...FOTOS.previas, ...FOTOS.grandes]) PREPARADOS.delete(f.k); FOTOS.previas = []; FOTOS.grandes = [];      // se ha movido o ha cambiado de pantalla: lo que no dio tiempo ya no va delante
   LISTO_LO_VISTO = false; clearTimeout(QUIETA); QUIETA = setTimeout(prepararLoVisto, 200); };
@@ -110,12 +111,16 @@ async function prepararLoVisto() {
   // los datos de los discos que se ven (4 KB cada uno), sin esperar a las fotos: quien para y toca encontraba la ficha a medias, 427 letras y el resto 260 ms después (mensaje 719)
   if (!$("#ficha").open) for (const e of aLaVista(".tarjeta[data-id], .abre-ficha[data-id]")) { const d = POR_ID[e.dataset.id]; if (d && !d._detalle) cargarDetalle(d).catch(() => {}); }
   // lo demás (pestañas, géneros, sellos…) hace falta calcularlo: solo con la pantalla quieta de verdad. En cada pausa del dedo paraba la página de 70 a 240 ms y debajo no daba tiempo a dibujar (N9.705)
-  const v = VUELTA; await fotosVistas(false); await new Promise(r => setTimeout(r, FOTOS.movida ? 1000 : 0)); await new Promise(alVagar); if (v !== VUELTA) return;
+  const v = VUELTA; await fotosVistas(false); if (v !== VUELTA) return;
+  // en cuanto están las de la lista, las de sus fichas: quien bajaba y tocaba nada más parar encontraba la foto sin bajar (mensajes 728 y 729)
+  const discos = $("#ficha").open ? [] : aLaVista(".tarjeta[data-id], .abre-ficha[data-id]").slice(0, A_LA_VISTA); for (const e of discos) preparar(e, true).catch(() => {});
+  await new Promise(r => setTimeout(r, FOTOS.movida ? 1000 : 0)); await new Promise(alVagar); if (v !== VUELTA) return;
   // primero lo que se ve y luego lo que asoma en la media pantalla siguiente: de cuatro en cuatro al abrir y, si se está bajando, de una en una
   const l = []; for (const e of aLaVista(QUE_SE_TOCA, $("#ficha").open ? $("#ficha") : document.body, innerHeight / 2)) l.push([e.getBoundingClientRect().top > innerHeight ? 1 : 0, e]);
   l.sort((a, b) => a[0] - b[0]); const tope = PREPARADOS.size + A_LA_VISTA;
   while (l.length && PREPARADOS.size < tope) { await Promise.all(l.splice(0, FOTOS.movida ? 1 : 4).map(([, e]) => preparar(e, true).catch(() => {}))); await new Promise(alVagar); if (v !== VUELTA) return; }
-  LISTO_LO_VISTO = true; revisarFotos(); seguirLista(); alVagar(adelantarNombres);
+  for (const e of discos.slice(0, NITIDAS_A_LA_VISTA)) { const d = POR_ID[e.dataset.id], u = d?._detalle && innerWidth * (devicePixelRatio || 1) > 800 && EN_MOVIL.matches && urlNitida(d, urlGrande(d.portada_grande)); if (u && !FOTOS.listas.has(u)) FOTOS.grandes.push({ src: u, k: "nitida " + d.id }); }
+  pedirGrandes(); LISTO_LO_VISTO = true; revisarFotos(); seguirLista(); alVagar(adelantarNombres);
 }
 addEventListener("scroll", alQuedarQuieta, { passive: true, capture: true });
 for (const caja of ["#contenido", "#ficha", "#sugerencias"]) new MutationObserver(alQuedarQuieta).observe($(caja), { childList: true });

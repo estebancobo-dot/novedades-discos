@@ -50,7 +50,8 @@ const TAMANOS_LISTA = "88px", tamanosFila = () => VISTA === "lista" ? TAMANOS_LI
 // N9.629: el primer disco de la portada va a todo el ancho, con la frase de su reseña y el fondo del color de su foto
 const TAMANOS_HEROE = "(min-width: 900px) 440px, 100vw";
 // el color medio de la foto (en los listados) y, en las cabeceras grandes, además la foto en pequeño para el fondo (.con-ambiente)
-const tonoDe = (d, ambiente = false) => { const s = (/^[0-9a-f]{6}$/.test(d?.tono || "") ? `--tono:#${d.tono};` : "") + (ambiente && d?.portada ? `--amb:url("${encodeURI(fotoMini(d.portada))}");` : ""); return s ? ` style="${esc(s)}"` : ""; };
+// `ya`: la foto que ya se está viendo. Con otra, aunque pese 2 KB, el fondo salía gris y cambiaba de color después (mensaje 728)
+const tonoDe = (d, ambiente = false, ya = "") => { const s = (/^[0-9a-f]{6}$/.test(d?.tono || "") ? `--tono:#${d.tono};` : "") + (ambiente && d?.portada ? `--amb:url("${encodeURI(ya || fotoMini(d.portada))}");` : ""); return s ? ` style="${esc(s)}"` : ""; };
 function heroe(d) {
   const c = d.cita, frase = c?.f ? c.f.replace(SOLO_IMPRESA, "").trim() : "";
   return tarjeta(d, VISTA === "rejilla" ? TAMANOS_HEROE : tamanosVista(), frase && VISTA === "rejilla" ? `<div class="t-cita h-cita"><q${LE()}>${esc(frase)}</q> <span class="t-cita-medio">${esc(c.m || "")}</span></div>` : "");

@@ -303,8 +303,10 @@ function tituloLista() {
   return e ? e.c || e.m : t("listas.titulo", { anio: String(estado.anio) });
 }
 function irLista(k, anio = estado.anio) {
-  const dlg = $("#ficha"); nuevoPaso(); if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }
-  Object.assign(estado, IR.lista(k, anio)); mostrar();
+  conTransicion(() => {
+    const dlg = $("#ficha"); nuevoPaso(); if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }
+    Object.assign(estado, IR.lista(k, anio)); mostrar();
+  });
 }
 const caraLista = l => l.f?.length ? mosaico(l.f.map(p => ({ portada: imagenPermitida(expandirPortada(p)) })), "(min-width: 900px) 100px, 80px") : `<span class="mosaico m0">${logoMedio(l.c || l.m)}</span>`;
 // con su año: al cambiar de año, la pantalla de antes sigue puesta hasta que llega la nueva, y lo que se toca en ella es del suyo

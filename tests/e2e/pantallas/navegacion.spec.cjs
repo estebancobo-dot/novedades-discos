@@ -1,12 +1,13 @@
 // N9.635 (mensaje 542): cambiar de pantalla y volver, revisado línea a línea el 23-dic. Cada prueba es un fallo que tenía la web publicada.
 const { test, expect, fotosDeFuera, preparar, siguio } = require('./web.cjs'), { fotosLocales } = require('../fotos_locales.cjs');
-const lista = page => page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido [data-id]') && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
+const lista = page => page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && (!CAMBIO || CAMBIO.hecho) && !document.querySelector('.previa') && document.querySelector('#contenido [data-id]') && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
 const quieto = page => page.waitForLoadState('networkidle');
 // el primer disco que asoma y a qué altura
 const sitio = page => page.evaluate(() => { const c = [...document.querySelectorAll('#contenido [data-id]')].find(e => e.getBoundingClientRect().top > 120); return { id: c?.dataset.id, top: Math.round(c?.getBoundingClientRect().top), n: document.querySelectorAll('#contenido [data-id]').length }; });
 const bajar = async (page, y) => { for (let i = 0; i < 12 && await page.evaluate(() => scrollY) < y - 5; i++) { await page.evaluate(a => scrollTo(0, a), y); await siguio(page); await page.waitForTimeout(150); } await quieto(page); };
 const abrirDisco = async page => { await page.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta[data-id]')].find(e => { const r = e.getBoundingClientRect(); return r.top > 130 && r.bottom < innerHeight; } )?.click() ?? [...document.querySelectorAll('#contenido .tarjeta[data-id]')].find(e => e.getBoundingClientRect().top > 130).click());
-  await expect(page.locator('#ficha')).toBeVisible(); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); };
+  await expect(page.locator('#ficha')).toBeVisible(); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true');
+  await page.waitForFunction(() => !CAMBIO); };      // la herramienta no acierta a pulsar durante la transición y mueve la ficha para intentarlo; tocar mientras dura tiene su propia prueba
 const volver = async page => { const antes = page.url(); await page.goBack(); await expect.poll(() => page.url()).not.toBe(antes); };
 
 for (const seguir of [false, true]) test(`volver a una lista larga desde la ficha y el artista${seguir ? ', después de seguirlo,' : ''} deja el mismo disco en el mismo sitio`, async ({ page }) => {
@@ -73,11 +74,12 @@ test('al tocar un disco y su artista, su ficha está en el dibujo siguiente aunq
   await expect.poll(sin, 'las fotos de la lista, antes de cortar la red').toEqual([]);
   let soltar = () => page.evaluate(() => SOLTAR()); if (deVerdad) await page.evaluate(() => CORTAR()); else { const espera = new Promise(r => { soltar = r; }); await page.route(/\/data\/|deezer|\/portadas-/, async r => { await espera; await r.continue().catch(() => {}); }); }
   const tocar = (donde, que) => page.evaluate(async ([s, q]) => { const e = [...document.querySelectorAll(s)].find(x => { const r = x.getBoundingClientRect(); return r.width && r.top > 90 && r.bottom < innerHeight; }) || document.querySelector(s), t0 = performance.now(); e.click();
-    const enseguida = !!document.querySelector(q)?.getClientRects().length; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    let enseguida = 0; while (!document.querySelector(q)?.getClientRects().length && ++enseguida < 30) await new Promise(r => requestAnimationFrame(r));      // dibujos que pasan: con la transición, uno o dos
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     const f = document.querySelector('#ficha'), foto = f.open && [...f.querySelectorAll('.f-portada img')].some(i => i.complete && i.naturalWidth); return { enseguida, foto, fotos: [...f.querySelectorAll('.f-portada img')].map(i => [i.className, i.src, i.complete, i.naturalWidth]), titulo: document.querySelector(q)?.textContent.trim(), artista: f.open && document.querySelector('#fichaArtista')?.textContent.trim() }; }, [donde, que]);
-  const d = await tocar('#contenido .tarjeta[data-portada]', '#ficha[open] .f-titulo'); expect(d.enseguida, JSON.stringify(d)).toBe(true); expect(d.foto, `la portada de la lista ya está en la ficha: ${JSON.stringify(d.fotos)}`).toBe(true); expect(d.titulo && d.artista).toBeTruthy();
+  const d = await tocar('#contenido .tarjeta[data-portada]', '#ficha[open] .f-titulo'); expect(d.enseguida, JSON.stringify(d)).toBeLessThanOrEqual(3); expect(d.foto, `la portada de la lista ya está en la ficha: ${JSON.stringify(d.fotos)}`).toBe(true); expect(d.titulo && d.artista).toBeTruthy();
   const antes = await page.evaluate(() => { const h = document.querySelector('.f-titulo').getBoundingClientRect(); window.TITULO = [h.top, h.left]; return TITULO; });
-  const a = await tocar('#fichaArtista', '#contenido .a-nombre'); expect(a.enseguida, JSON.stringify(a)).toBe(true); expect(a.titulo).toBe(d.artista);
+  const a = await tocar('#fichaArtista', '#contenido .a-nombre'); expect(a.enseguida, JSON.stringify(a)).toBeLessThanOrEqual(3); expect(a.titulo).toBe(d.artista);
   await volver(page); await expect(page.locator('#ficha')).toBeVisible(); await soltar();
   await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); await expect(page.locator('#ficha .f-cuerpo .parte').first()).toBeAttached();
   const despues = await page.evaluate(() => { const h = document.querySelector('.f-titulo').getBoundingClientRect(); return [h.top, h.left]; }); expect(Math.abs(despues[0] - antes[0]), 'el título no se mueve al llegar los datos').toBeLessThanOrEqual(1);
@@ -131,6 +133,13 @@ test('una lista larga no se rehace al guardar un disco: solo sale su marca: ni u
     expect(await page.evaluate(() => VIEJAS.every(x => x.isConnected))).toBe(true); expect((await sitio(page)).id).toBe(antes.id);
   }
   await page.evaluate(() => scrollBy(0, 9000)); await expect.poll(() => page.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length > VIEJAS.length)).toBe(true); expect(await page.evaluate(() => VIEJAS.every(x => x.isConnected))).toBe(true);
+});
+
+// Una transición de antes se quitó porque, mientras duraba, la pantalla no atendía: el menú «no funcionaba» al tocarlo seguido
+test('durante la transición de una pantalla a otra, lo que se toca funciona', async ({ page }) => {
+  await preparar(page); await page.goto('./'); await lista(page); const q = await page.locator('#secciones [data-destino="explorar"]').filter({ visible: true }).boundingBox();
+  await page.evaluate(async () => { irSeccion('mejor'); for (let n = 0; CAMBIO && !CAMBIO.hecho && n < 60; n++) await new Promise(requestAnimationFrame); });
+  await page.mouse.click(q.x + q.width / 2, q.y + q.height / 2); await expect(page.locator('#contenido .genero').first()).toBeVisible();
 });
 
 test('dos «atrás» seguidos, sin esperar a que se cierre la ficha: ninguno se pierde', async ({ page }) => {
