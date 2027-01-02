@@ -133276,11 +133276,16 @@
     "Billboard: The 50 Best Albums of 2026: Staff Picks",
     "Stephen Thomas Erlewine: Best Albums of 2026",
     "Economist: The Best Albums of 2026",
-    "Across the Margin: The 50 Best Albums of 2026"
+    "Across the Margin: The 50 Best Albums of 2026",
+    "Roots Music Report – Top Bluegrass Album Chart del año"
    ],
    "familias": [
-    "todas"
-   ]
+    "todas",
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 6
+   }
   },
   "alabama shakes|i must be dreaming": {
    "artista": "Alabama Shakes",
@@ -134431,12 +134436,16 @@
     "Alan Light: Esquire: The 10 Best Albums of 2026",
     "mxdwn: Top 40 Best Albums of 2026",
     "Dan DeLuca: The Philadelphia Inquirer: The 10 Best Albums of 2026",
-    "Country Universe – The Forty Best Country Albums"
+    "Country Universe – The Forty Best Country Albums",
+    "Roots Music Report – Top Country Album Chart del año"
    ],
    "familias": [
     "todas",
     "country"
-   ]
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 3
+   }
   },
   "lucinda williams|worlds gone wrong": {
    "artista": "Lucinda Williams",
@@ -135309,12 +135318,16 @@
    "listas": [
     "Saving Country Music – Album of the Year nominees",
     "Stephen Thomas Erlewine: Best Albums of 2026",
-    "Holler: The Best Country Albums of 2026"
+    "Holler: The Best Country Albums of 2026",
+    "Roots Music Report – Top Country Album Chart del año"
    ],
    "familias": [
     "country",
     "todas"
-   ]
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 38
+   }
   },
   "alex amen|sun of amen": {
    "artista": "Alex Amen",
@@ -135396,11 +135409,15 @@
    "artista": "Trey Hensley",
    "titulo": "Can’t Outrun The Blues",
    "listas": [
-    "Saving Country Music – Album of the Year nominees"
+    "Saving Country Music – Album of the Year nominees",
+    "Roots Music Report – Top Bluegrass Album Chart del año"
    ],
    "familias": [
     "country"
-   ]
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 1
+   }
   },
   "pony bradshaw|ode to humidity": {
    "artista": "Pony Bradshaw",
@@ -139348,11 +139365,16 @@
     "Jon Caramanica: New York Times: Best Albums of 2026",
     "Albumism: The 50 Best Albums of 2026",
     "Holler: The Best Country Albums of 2026",
-    "Chris Ryan: The Ringer: Favorite Albums of 2026"
+    "Chris Ryan: The Ringer: Favorite Albums of 2026",
+    "Roots Music Report – Top Folk Album Chart del año"
    ],
    "familias": [
-    "todas"
-   ]
+    "todas",
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 46
+   }
   },
   "cain culto|culto": {
    "artista": "Cain Culto",
@@ -139460,11 +139482,16 @@
    "titulo": "Bloodline",
    "listas": [
     "Consequence: The 50 Best Albums of 2026",
-    "Bitter Southerner: Best Southern Albums of 2026"
+    "Bitter Southerner: Best Southern Albums of 2026",
+    "Roots Music Report – Top Folk Album Chart del año"
    ],
    "familias": [
-    "todas"
-   ]
+    "todas",
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 5
+   }
   },
   "truck violence|weathervane is my body": {
    "artista": "Truck Violence",
@@ -140971,12 +140998,17 @@
    "listas": [
     "PopMatters: The 80 Best Albums of 2026",
     "Stephen Thomas Erlewine: Best Albums of 2026",
-    "Country Universe – The Forty Best Country Albums"
+    "Country Universe – The Forty Best Country Albums",
+    "Roots Music Report – Top Folk Album Chart del año"
    ],
    "familias": [
     "todas",
-    "country"
-   ]
+    "country",
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 35
+   }
   },
   "russian circles|nine": {
    "artista": "Russian Circles",
@@ -141377,11 +141409,18 @@
    "artista": "Tedeschi Trucks Band",
    "titulo": "Future Soul",
    "listas": [
-    "Glide: 20 Best Albums of 2026"
+    "Glide: 20 Best Albums of 2026",
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
    ],
    "familias": [
-    "todas"
-   ]
+    "todas",
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 35,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 12
+   }
   },
   "ca7riel y paco amoroso|free spirits": {
    "artista": "Ca7riel y Paco Amoroso",
@@ -144835,11 +144874,16 @@
    "artista": "Charley Crockett",
    "titulo": "Age of the Ram",
    "listas": [
-    "Stephen Thomas Erlewine: Best Albums of 2026"
+    "Stephen Thomas Erlewine: Best Albums of 2026",
+    "Roots Music Report – Top Country Album Chart del año"
    ],
    "familias": [
-    "todas"
-   ]
+    "todas",
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 12
+   }
   },
   "kip moore|reason to believe": {
    "artista": "Kip Moore",
@@ -144855,11 +144899,16 @@
    "artista": "Willie Nelson",
    "titulo": "Dream Chaser",
    "listas": [
-    "Stephen Thomas Erlewine: Best Albums of 2026"
+    "Stephen Thomas Erlewine: Best Albums of 2026",
+    "Roots Music Report – Top Country Album Chart del año"
    ],
    "familias": [
-    "todas"
-   ]
+    "todas",
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 26
+   }
   },
   "margo price|days of unrest": {
    "artista": "Margo Price",
@@ -144931,11 +144980,16 @@
    "artista": "Ringo Starr",
    "titulo": "Long Long Road",
    "listas": [
-    "Stephen Thomas Erlewine: Best Albums of 2026"
+    "Stephen Thomas Erlewine: Best Albums of 2026",
+    "Roots Music Report – Top Country Album Chart del año"
    ],
    "familias": [
-    "todas"
-   ]
+    "todas",
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 1
+   }
   },
   "eli paperboy reed|getting there": {
    "artista": "Eli \"Paperboy\" Reed",
@@ -145042,11 +145096,16 @@
    "artista": "Old Crow Medicine Show",
    "titulo": "Union Made",
    "listas": [
-    "Stephen Thomas Erlewine: Best Albums of 2026"
+    "Stephen Thomas Erlewine: Best Albums of 2026",
+    "Roots Music Report – Top Country Album Chart del año"
    ],
    "familias": [
-    "todas"
-   ]
+    "todas",
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 44
+   }
   },
   "james hunter six|off the fence": {
    "artista": "The James Hunter Six",
@@ -147018,11 +147077,16 @@
    "titulo": "Mud Blood Bone",
    "listas": [
     "Gabbie: New Bands for Old Heads: Best Albums of 2026",
-    "Gabbie: Best Albums of 2026"
+    "Gabbie: Best Albums of 2026",
+    "Roots Music Report – Top Folk Album Chart del año"
    ],
    "familias": [
-    "todas"
-   ]
+    "todas",
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 17
+   }
   },
   "home star|binding life": {
    "artista": "Home Star",
@@ -148015,21 +148079,30 @@
    "artista": "Brit Taylor",
    "titulo": "Land of the Forgotten",
    "listas": [
-    "Country Universe – The Forty Best Country Albums"
+    "Country Universe – The Forty Best Country Albums",
+    "Roots Music Report – Top Country Album Chart del año"
    ],
    "familias": [
     "country"
-   ]
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 41
+   }
   },
   "tony trischka|earl jam 2": {
    "artista": "Tony Trischka",
    "titulo": "Earl Jam 2",
    "listas": [
-    "Country Universe – The Forty Best Country Albums"
+    "Country Universe – The Forty Best Country Albums",
+    "Roots Music Report – Top Folk Album Chart del año"
    ],
    "familias": [
-    "country"
-   ]
+    "country",
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 40
+   }
   },
   "charlie worsham|once upon a second time around": {
    "artista": "Charlie Worsham",
@@ -149801,6 +149874,2895 @@
    "titulo": "Concrète Waves",
    "listas": [
     "Vinyl Factory: Favourite Releases of 2026"
+   ],
+   "familias": [
+    "todas"
+   ]
+  },
+  "tinsley ellis|labor of love": {
+   "artista": "Tinsley Ellis",
+   "titulo": "Labor of Love",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 1
+   }
+  },
+  "altered five blues band|hammer and chisel": {
+   "artista": "Altered Five Blues Band",
+   "titulo": "Hammer & Chisel",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 2
+   }
+  },
+  "lil ed and the blues imperials|slideways": {
+   "artista": "Lil' Ed & The Blues Imperials",
+   "titulo": "Slideways",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 3
+   }
+  },
+  "duke robillard|blast off feat and his all star band": {
+   "artista": "Duke Robillard",
+   "titulo": "Blast Off! (feat. & His All Star Band)",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 4,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 1
+   }
+  },
+  "danielle nicole|fireflies": {
+   "artista": "Danielle Nicole",
+   "titulo": "Fireflies",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 5,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 2
+   }
+  },
+  "jovin webb|son of a sinner": {
+   "artista": "Jovin Webb",
+   "titulo": "Son of a Sinner",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 6
+   }
+  },
+  "buddy guy|aint done with the blues": {
+   "artista": "Buddy Guy",
+   "titulo": "Ain't Done with the Blues",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 7
+   }
+  },
+  "charles tiner|good soul": {
+   "artista": "Charles Tiner",
+   "titulo": "Good Soul",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 8
+   }
+  },
+  "donna herula|cold feet": {
+   "artista": "Donna Herula",
+   "titulo": "Cold Feet",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 9
+   }
+  },
+  "joe bonamassa|joe bonamassa": {
+   "artista": "Joe Bonamassa",
+   "titulo": "Joe Bonamassa",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 10
+   }
+  },
+  "alex lopez|retro revival": {
+   "artista": "Alex Lopez",
+   "titulo": "Retro Revival",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 11,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 3
+   }
+  },
+  "selwyn birchwood|electric swamp funkin blues": {
+   "artista": "Selwyn Birchwood",
+   "titulo": "Electric Swamp Funkin' Blues",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 12,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 4
+   }
+  },
+  "teresa james and the rhythm tramps|bad at being good": {
+   "artista": "Teresa James & The Rhythm Tramps",
+   "titulo": "Bad at Being Good",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 13
+   }
+  },
+  "chris oleary|blue collar": {
+   "artista": "Chris O'Leary",
+   "titulo": "Blue Collar",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 14,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 5
+   }
+  },
+  "ryan bluwrath newman|wrath of blues": {
+   "artista": "Ryan \"Bluwrath\" Newman",
+   "titulo": "Wrath of Blues",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 15,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 6
+   }
+  },
+  "russ green|stone cold": {
+   "artista": "Russ Green",
+   "titulo": "Stone Cold",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 16
+   }
+  },
+  "harrell young rell davenport|young rell": {
+   "artista": "Harrell \"Young Rell\" Davenport",
+   "titulo": "Young Rell",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 17
+   }
+  },
+  "b christopher band|four buckets of blues": {
+   "artista": "The B. Christopher Band",
+   "titulo": "Four Buckets of Blues",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 18
+   }
+  },
+  "mike guldin|while i can": {
+   "artista": "Mike Guldin",
+   "titulo": "While I Can",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 19
+   }
+  },
+  "amani burnham|roots and wings": {
+   "artista": "Amani Burnham",
+   "titulo": "Roots & Wings",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 20,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 7
+   }
+  },
+  "randy lee riviere|farmhand blues": {
+   "artista": "Randy Lee Riviere",
+   "titulo": "Farmhand Blues",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 21,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 8
+   }
+  },
+  "seth james|motormouth": {
+   "artista": "Seth James",
+   "titulo": "Motormouth",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 22
+   }
+  },
+  "roomful of blues|steppin out": {
+   "artista": "Roomful of Blues",
+   "titulo": "Steppin' Out!",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 23
+   }
+  },
+  "vaneese thomas|window to my soul": {
+   "artista": "Vaneese Thomas",
+   "titulo": "Window to My Soul",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 24
+   }
+  },
+  "dustin arbuckle and the damnations|fight like the devil or run like hell": {
+   "artista": "Dustin Arbuckle & the Damnations",
+   "titulo": "Fight Like the Devil (Or Run Like Hell)",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 25,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 9
+   }
+  },
+  "tas cru|might give out": {
+   "artista": "Tas Cru",
+   "titulo": "Might Give out",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 26
+   }
+  },
+  "ed alstrom|this idea of humanity": {
+   "artista": "Ed Alstrom",
+   "titulo": "This Idea of Humanity",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 27
+   }
+  },
+  "cd woodbury trio|bulldog": {
+   "artista": "The CD Woodbury Trio",
+   "titulo": "Bulldog",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 28
+   }
+  },
+  "mark hummel|road dog feat anson funderburgh and junior watson": {
+   "artista": "Mark Hummel",
+   "titulo": "Road Dog (feat. Anson Funderburgh & Junior Watson)",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 29
+   }
+  },
+  "big harp george|no shortcuts": {
+   "artista": "Big Harp George",
+   "titulo": "No Shortcuts",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 30
+   }
+  },
+  "bb and the bullets|wrong side of the river": {
+   "artista": "BB & The Bullets",
+   "titulo": "Wrong Side of the River",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 31,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 10
+   }
+  },
+  "sandy atkinson|best of sandy atkinson": {
+   "artista": "Sandy Atkinson",
+   "titulo": "The Best of Sandy Atkinson",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 32,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 11
+   }
+  },
+  "john brennan|down home": {
+   "artista": "John Brennan",
+   "titulo": "Down Home",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 33
+   }
+  },
+  "kim wilson|slow burn": {
+   "artista": "Kim Wilson",
+   "titulo": "Slow Burn",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 34
+   }
+  },
+  "kirk fletcher and erika baier|dont look no more": {
+   "artista": "Kirk Fletcher & Erika Baier",
+   "titulo": "Don't Look No More",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 36
+   }
+  },
+  "cedar county cobras|sinners and saints": {
+   "artista": "Cedar County Cobras",
+   "titulo": "Sinners & Saints",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 37
+   }
+  },
+  "bob corritore|bob corritore and friends ernestine blues": {
+   "artista": "Bob Corritore",
+   "titulo": "Bob Corritore & Friends: Ernestine Blues",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 38,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 13
+   }
+  },
+  "billy thompson|this world": {
+   "artista": "Billy Thompson",
+   "titulo": "This World",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 39
+   }
+  },
+  "randy lee riviere|new blue mexico": {
+   "artista": "Randy Lee Riviere",
+   "titulo": "New Blue Mexico",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 40,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 14
+   }
+  },
+  "albert castiglia|grits and glory": {
+   "artista": "Albert Castiglia",
+   "titulo": "Grits & Glory",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 41,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 15
+   }
+  },
+  "peter parcek|most of the time": {
+   "artista": "Peter Parcek",
+   "titulo": "Most of the Time",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año",
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 42,
+    "Roots Music Report – Top Blues Rock Album Chart del año": 16
+   }
+  },
+  "christopher wyze and the tellers|naptown blues": {
+   "artista": "Christopher Wyze & The Tellers",
+   "titulo": "Naptown Blues",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 43
+   }
+  },
+  "taj mahal and the phantom blues band|time": {
+   "artista": "Taj Mahal & The Phantom Blues Band",
+   "titulo": "Time",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 44
+   }
+  },
+  "mike finnigan|mike finnigan": {
+   "artista": "Mike Finnigan",
+   "titulo": "Mike Finnigan",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 45
+   }
+  },
+  "charlie barath|issaquena getaway": {
+   "artista": "Charlie Barath",
+   "titulo": "Issaquena Getaway",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 46
+   }
+  },
+  "laura chavez|my voice": {
+   "artista": "Laura Chavez",
+   "titulo": "My Voice",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 47
+   }
+  },
+  "curtis salgado|legacy rewind live in 25": {
+   "artista": "Curtis Salgado",
+   "titulo": "Legacy Rewind: Live in '25",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 48
+   }
+  },
+  "john primer|john primer and friends tribute to theresas lounge": {
+   "artista": "John Primer",
+   "titulo": "John Primer and Friends Tribute to Theresa's Lounge",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 49
+   }
+  },
+  "wildcat ohalloran band|welcome to sunderland": {
+   "artista": "The Wildcat O'Halloran Band",
+   "titulo": "Welcome to Sunderland",
+   "listas": [
+    "Roots Music Report – Top Blues Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Album Chart del año": 50
+   }
+  },
+  "jubal lee young|squirrels": {
+   "artista": "Jubal Lee Young",
+   "titulo": "Squirrels",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 2
+   }
+  },
+  "tom faia and kate miller|plug in": {
+   "artista": "Tom Faia & Kate Miller",
+   "titulo": "Plug in",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 4
+   }
+  },
+  "rusty gear|music city drifters": {
+   "artista": "Rusty Gear",
+   "titulo": "Music City Drifters",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 5
+   }
+  },
+  "chris gardner|cant go home": {
+   "artista": "Chris Gardner",
+   "titulo": "Can't Go Home",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 6
+   }
+  },
+  "mike jacoby electric trio|welcome to the family": {
+   "artista": "The Mike Jacoby Electric Trio",
+   "titulo": "Welcome to the Family",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 7
+   }
+  },
+  "paul cauthen|book of paul": {
+   "artista": "Paul Cauthen",
+   "titulo": "Book of Paul",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 8
+   }
+  },
+  "ally taylor|hold the line": {
+   "artista": "Ally Taylor",
+   "titulo": "Hold the Line",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 9
+   }
+  },
+  "celeste marie wilson|southern american princess": {
+   "artista": "Celeste Marie Wilson",
+   "titulo": "Southern American Princess",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 10
+   }
+  },
+  "steep canyon rangers|next act": {
+   "artista": "Steep Canyon Rangers",
+   "titulo": "Next Act",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 11
+   }
+  },
+  "tyler childers|snipe hunter": {
+   "artista": "Tyler Childers",
+   "titulo": "Snipe Hunter",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 13
+   }
+  },
+  "kellys lot|late bloomer": {
+   "artista": "Kelly's Lot",
+   "titulo": "Late Bloomer",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 14
+   }
+  },
+  "rick shea|smoke tree road": {
+   "artista": "Rick Shea",
+   "titulo": "Smoke Tree Road",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 15
+   }
+  },
+  "dallas burrow|way the west was won": {
+   "artista": "Dallas Burrow",
+   "titulo": "The Way the West Was Won",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 16
+   }
+  },
+  "kashus culpepper|act i": {
+   "artista": "Kashus Culpepper",
+   "titulo": "Act I",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 17
+   }
+  },
+  "charley crockett|10 cowboy": {
+   "artista": "Charley Crockett",
+   "titulo": "$10 Cowboy",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 18
+   }
+  },
+  "shawn camp|ghost of sis draper": {
+   "artista": "Shawn Camp",
+   "titulo": "The Ghost of Sis Draper",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 19
+   }
+  },
+  "robert laroche|forevermore": {
+   "artista": "Robert LaRoche",
+   "titulo": "Forevermore",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 20
+   }
+  },
+  "monte warden and the wagoneers|doghouse flowers": {
+   "artista": "Monte Warden & The Wagoneers",
+   "titulo": "Doghouse Flowers",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 21
+   }
+  },
+  "bones owens|best western": {
+   "artista": "Bones Owens",
+   "titulo": "Best Western",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 22
+   }
+  },
+  "joyann parker|life lines": {
+   "artista": "Joyann Parker",
+   "titulo": "Life Lines",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 23
+   }
+  },
+  "ken samuelsen|bound together": {
+   "artista": "Ken Samuelsen",
+   "titulo": "Bound Together",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 24
+   }
+  },
+  "mckirchy winslow band|all at once": {
+   "artista": "McKirchy Winslow Band",
+   "titulo": "All at Once",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 25
+   }
+  },
+  "jeb lipson|other road": {
+   "artista": "Jeb Lipson",
+   "titulo": "The Other Road",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 27
+   }
+  },
+  "cashville trash pandas|cashville trash pandas": {
+   "artista": "The Cashville Trash Pandas",
+   "titulo": "The Cashville Trash Pandas",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 28
+   }
+  },
+  "chris st john|bayberry dunes": {
+   "artista": "Chris St. John",
+   "titulo": "Bayberry Dunes",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 29
+   }
+  },
+  "dave goddess group|kitty hawk": {
+   "artista": "Dave Goddess Group",
+   "titulo": "Kitty Hawk",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 30
+   }
+  },
+  "sammy brue|journals": {
+   "artista": "Sammy Brue",
+   "titulo": "The Journals",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 31
+   }
+  },
+  "brennen leigh|dont you ever give up on love": {
+   "artista": "Brennen Leigh",
+   "titulo": "Don't You Ever Give Up on Love",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 32
+   }
+  },
+  "joel hofmann|loud and lonesome": {
+   "artista": "Joel Hofmann",
+   "titulo": "Loud and Lonesome",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 33
+   }
+  },
+  "shoebox letters|two fingers of whiskey": {
+   "artista": "Shoebox Letters",
+   "titulo": "Two Fingers of Whiskey",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 34
+   }
+  },
+  "paige plaisance|swampwater": {
+   "artista": "Paige Plaisance",
+   "titulo": "Swampwater",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 35
+   }
+  },
+  "langhorne slim|dreamin kind": {
+   "artista": "Langhorne Slim",
+   "titulo": "The Dreamin' Kind",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 36
+   }
+  },
+  "kierston white|give the people what they paid for": {
+   "artista": "Kierston White",
+   "titulo": "Give the People What They Paid for",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 37
+   }
+  },
+  "jeff berkley|buffalo trace": {
+   "artista": "Jeff Berkley",
+   "titulo": "A Buffalo Trace",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 39
+   }
+  },
+  "elizabeth cook|great television": {
+   "artista": "Elizabeth Cook",
+   "titulo": "Great Television",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 40
+   }
+  },
+  "phil madeira|millionth mile": {
+   "artista": "Phil Madeira",
+   "titulo": "The Millionth Mile",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 42
+   }
+  },
+  "benjamin tod|vengeance and grace": {
+   "artista": "Benjamin Tod",
+   "titulo": "Vengeance and Grace",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 43
+   }
+  },
+  "jackson emmer|battle hymn of the early riser": {
+   "artista": "Jackson Emmer",
+   "titulo": "Battle Hymn of the Early Riser",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 45
+   }
+  },
+  "talbot mayo|big shot": {
+   "artista": "Talbot Mayo",
+   "titulo": "Big Shot",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 46
+   }
+  },
+  "d clinton thompson|donnies mood": {
+   "artista": "D. Clinton Thompson",
+   "titulo": "Donnie's Mood",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 47
+   }
+  },
+  "great get gone|westerlies": {
+   "artista": "The Great Get Gone",
+   "titulo": "Westerlies",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 48
+   }
+  },
+  "ed dupas|codename california": {
+   "artista": "Ed Dupas",
+   "titulo": "Codename California",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 49
+   }
+  },
+  "adele lassiter|american nomad": {
+   "artista": "Adele Lassiter",
+   "titulo": "American Nomad",
+   "listas": [
+    "Roots Music Report – Top Country Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Country Album Chart del año": 50
+   }
+  },
+  "parry lamont|parry lamont": {
+   "artista": "Parry Lamont",
+   "titulo": "Parry Lamont",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 1
+   }
+  },
+  "stacy robin|where truth lies": {
+   "artista": "Stacy Robin",
+   "titulo": "Where Truth Lies",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 2
+   }
+  },
+  "david g smith|witness trees": {
+   "artista": "David G Smith",
+   "titulo": "Witness Trees",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 3
+   }
+  },
+  "karney|one true song": {
+   "artista": "Karney",
+   "titulo": "One True Song",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 4
+   }
+  },
+  "david g smith|hero street": {
+   "artista": "David G Smith",
+   "titulo": "Hero Street",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 6
+   }
+  },
+  "ben harper|wide open light": {
+   "artista": "Ben Harper",
+   "titulo": "Wide Open Light",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 7
+   }
+  },
+  "ryan bingham|they call us the lucky ones feat the texas gentlemen": {
+   "artista": "Ryan Bingham",
+   "titulo": "They Call Us the Lucky Ones (feat. the Texas Gentlemen)",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 8
+   }
+  },
+  "weary ramblers|driftwood": {
+   "artista": "Weary Ramblers",
+   "titulo": "Driftwood",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 9
+   }
+  },
+  "john donovan|northern moon": {
+   "artista": "John Donovan",
+   "titulo": "Northern Moon",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 10
+   }
+  },
+  "john craigie|i swam here": {
+   "artista": "John Craigie",
+   "titulo": "I Swam Here",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 11
+   }
+  },
+  "jose gonzalez|against the dying of the light": {
+   "artista": "Jose Gonzalez",
+   "titulo": "Against the Dying of the Light",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 12
+   }
+  },
+  "patty griffin|crown of roses": {
+   "artista": "Patty Griffin",
+   "titulo": "Crown of Roses",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 13
+   }
+  },
+  "linda sussman|dont drink the poison": {
+   "artista": "Linda Sussman",
+   "titulo": "Don't Drink the Poison",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 14
+   }
+  },
+  "grey delisle|grey and greene": {
+   "artista": "Grey DeLisle",
+   "titulo": "Grey & Greene",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 15
+   }
+  },
+  "chicago farmer|homeaid": {
+   "artista": "Chicago Farmer",
+   "titulo": "Homeaid",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 16
+   }
+  },
+  "todd snider|high lonesome and then some": {
+   "artista": "Todd Snider",
+   "titulo": "High, Lonesome and then Some.",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 18
+   }
+  },
+  "aliza hava|into the light": {
+   "artista": "Aliza Hava",
+   "titulo": "Into the Light",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 19
+   }
+  },
+  "briscoe|heat of july": {
+   "artista": "Briscoe",
+   "titulo": "Heat of July",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 20
+   }
+  },
+  "linda marks|queen of the angels": {
+   "artista": "Linda Marks",
+   "titulo": "Queen of the Angels",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 21
+   }
+  },
+  "misty blues|im too old for games a live tribute to odetta": {
+   "artista": "Misty Blues",
+   "titulo": "I'm Too Old for Games: a Live Tribute to Odetta",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 22
+   }
+  },
+  "brandi carlile|returning to myself": {
+   "artista": "Brandi Carlile",
+   "titulo": "Returning to Myself (Sad Gay Version)",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 23
+   }
+  },
+  "dave miller|party in the pines": {
+   "artista": "Dave Miller",
+   "titulo": "Party in the Pines",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 24
+   }
+  },
+  "eric selby|five": {
+   "artista": "Eric Selby",
+   "titulo": "Five",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 25
+   }
+  },
+  "linda marks|everyday legends": {
+   "artista": "Linda Marks",
+   "titulo": "Everyday Legends",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 26
+   }
+  },
+  "mary ann casale|where i belong": {
+   "artista": "Mary Ann Casale",
+   "titulo": "Where I Belong",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 27
+   }
+  },
+  "james curley|mortal": {
+   "artista": "James Curley",
+   "titulo": "Mortal",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 28
+   }
+  },
+  "im with her|sing me alive": {
+   "artista": "I'm With Her",
+   "titulo": "Sing Me Alive",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 29
+   }
+  },
+  "jim lampos|occulations": {
+   "artista": "Jim Lampos",
+   "titulo": "Occulations",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 30
+   }
+  },
+  "billy jeter|hysteria": {
+   "artista": "Billy Jeter",
+   "titulo": "Hysteria",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 31
+   }
+  },
+  "slainte baby|ep two": {
+   "artista": "Slainte Baby",
+   "titulo": "EP Two",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 32
+   }
+  },
+  "winterlark|sing to me about tomorrow": {
+   "artista": "Winterlark",
+   "titulo": "Sing to Me About Tomorrow",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 33
+   }
+  },
+  "parker millsap|wilderness within you": {
+   "artista": "Parker Millsap",
+   "titulo": "Wilderness Within You",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 34
+   }
+  },
+  "shelby means|shelby means": {
+   "artista": "Shelby Means",
+   "titulo": "Shelby Means",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 36
+   }
+  },
+  "todd snider|my second rodeo": {
+   "artista": "Todd Snider",
+   "titulo": "My Second Rodeo",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 37
+   }
+  },
+  "hiss golden messenger|im people": {
+   "artista": "Hiss Golden Messenger",
+   "titulo": "I'm People",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 38
+   }
+  },
+  "two runner|porchlight": {
+   "artista": "Two Runner",
+   "titulo": "Porchlight",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 39
+   }
+  },
+  "billy jeter|delta traces": {
+   "artista": "Billy Jeter",
+   "titulo": "Delta Traces",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 41
+   }
+  },
+  "ray wyatt|i aint worried": {
+   "artista": "Ray Wyatt",
+   "titulo": "I Ain't Worried",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 42
+   }
+  },
+  "dave murphy|heart so rare": {
+   "artista": "Dave Murphy",
+   "titulo": "Heart So Rare",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 43
+   }
+  },
+  "sons of the east|sons": {
+   "artista": "Sons Of The East",
+   "titulo": "Sons",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 44
+   }
+  },
+  "mike rufo|living is": {
+   "artista": "Mike Rufo",
+   "titulo": "Living is",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 45
+   }
+  },
+  "karney|free country no monarchs welcome here": {
+   "artista": "Karney",
+   "titulo": "Free Country (No Monarchs Welcome Here)",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 47
+   }
+  },
+  "aj lee and blue summit|cover to cover v1": {
+   "artista": "AJ Lee & Blue Summit",
+   "titulo": "Cover to Cover V1",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 48
+   }
+  },
+  "john donovan|phases": {
+   "artista": "John Donovan",
+   "titulo": "Phases",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 49
+   }
+  },
+  "mary ann casale|restless heart": {
+   "artista": "Mary Ann Casale",
+   "titulo": "Restless Heart",
+   "listas": [
+    "Roots Music Report – Top Folk Album Chart del año"
+   ],
+   "familias": [
+    "folk"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Folk Album Chart del año": 50
+   }
+  },
+  "becky buller|songs that sing me": {
+   "artista": "Becky Buller",
+   "titulo": "Songs That Sing Me",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 2
+   }
+  },
+  "burnett sisters band|easy come easy go": {
+   "artista": "The Burnett Sisters Band",
+   "titulo": "Easy Come, Easy Go",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 3
+   }
+  },
+  "downriver collective|give it all away": {
+   "artista": "DownRiver Collective",
+   "titulo": "Give It All Away (Deluxe)",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 4
+   }
+  },
+  "marty falle|song of the holler": {
+   "artista": "Marty Falle",
+   "titulo": "Song of the Holler",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 5
+   }
+  },
+  "bronwyn|rattlin bones": {
+   "artista": "Bronwyn",
+   "titulo": "Rattlin' Bones",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 7
+   }
+  },
+  "marty falle|hillbilly irish": {
+   "artista": "Marty Falle",
+   "titulo": "Hillbilly Irish",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 8
+   }
+  },
+  "ashleigh graham|ill just drive": {
+   "artista": "Ashleigh Graham",
+   "titulo": "I'll Just Drive",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 9
+   }
+  },
+  "della mae|magic accident": {
+   "artista": "Della Mae",
+   "titulo": "Magic Accident",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 10
+   }
+  },
+  "tidalwave road bluegrass band|skin and bone": {
+   "artista": "Tidalwave Road Bluegrass Band",
+   "titulo": "Skin & Bone",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 11
+   }
+  },
+  "daniel grindstaff and the uptown troubadours|daniel grindstaff and the uptown troubadours": {
+   "artista": "Daniel Grindstaff & The Uptown Troubadours",
+   "titulo": "Daniel Grindstaff & the Uptown Troubadours",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 12
+   }
+  },
+  "wilson banjo co|lonely as it gets": {
+   "artista": "Wilson Banjo Co.",
+   "titulo": "Lonely As It Gets",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 13
+   }
+  },
+  "rick faris|lifes parade": {
+   "artista": "Rick Faris",
+   "titulo": "Life's Parade",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 14
+   }
+  },
+  "leftover salmon|lets party about it": {
+   "artista": "Leftover Salmon",
+   "titulo": "Let's Party About It",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 15
+   }
+  },
+  "kristy cox|winds of change": {
+   "artista": "Kristy Cox",
+   "titulo": "Winds of Change",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 16
+   }
+  },
+  "fiddling leona|leona": {
+   "artista": "Fiddling Leona",
+   "titulo": "Leona",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 17
+   }
+  },
+  "larry sparks|way back when": {
+   "artista": "Larry Sparks",
+   "titulo": "Way Back when",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 18
+   }
+  },
+  "east nash grass|all gods children": {
+   "artista": "East Nash Grass",
+   "titulo": "All God's Children",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 19
+   }
+  },
+  "joe hott|joe hott": {
+   "artista": "Joe Hott",
+   "titulo": "Joe Hott",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 20
+   }
+  },
+  "appalachian road show|della janes heart": {
+   "artista": "Appalachian Road Show",
+   "titulo": "Della Jane's Heart",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 21
+   }
+  },
+  "alison krauss and union station|arcadia": {
+   "artista": "Alison Krauss & Union Station",
+   "titulo": "Arcadia",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 22
+   }
+  },
+  "jim hurst|travels and time": {
+   "artista": "Jim Hurst",
+   "titulo": "Travels & Time",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 23
+   }
+  },
+  "alison brown and steve martin|safe sensible and sane": {
+   "artista": "Alison Brown & Steve Martin",
+   "titulo": "Safe, Sensible and Sane",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 24
+   }
+  },
+  "yonder mountain string band|good as true": {
+   "artista": "Yonder Mountain String Band",
+   "titulo": "Good As True",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 25
+   }
+  },
+  "sullivan sisters|paint carolina": {
+   "artista": "The Sullivan Sisters",
+   "titulo": "Paint Carolina",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 26
+   }
+  },
+  "creekers|follow the sound": {
+   "artista": "The Creekers",
+   "titulo": "Follow the Sound",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 27
+   }
+  },
+  "sierra hull|tip toe high wire": {
+   "artista": "Sierra Hull",
+   "titulo": "A Tip Toe High Wire",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 28
+   }
+  },
+  "eddie sanders|born to fly": {
+   "artista": "Eddie Sanders",
+   "titulo": "Born to Fly",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 29
+   }
+  },
+  "greensky bluegrass|xxv": {
+   "artista": "Greensky Bluegrass",
+   "titulo": "XXV",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 30
+   }
+  },
+  "molly tuttle|so long little miss sunshine": {
+   "artista": "Molly Tuttle",
+   "titulo": "So Long Little Miss Sunshine",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 31
+   }
+  },
+  "lindsay lou|bluegrass women": {
+   "artista": "Lindsay Lou",
+   "titulo": "Bluegrass Women",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 32
+   }
+  },
+  "aj lee and blue summit|cover to cover": {
+   "artista": "AJ Lee & Blue Summit",
+   "titulo": "Cover to Cover",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 33
+   }
+  },
+  "infamous stringdusters|20 20": {
+   "artista": "The Infamous Stringdusters",
+   "titulo": "20/20",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 34
+   }
+  },
+  "tony kamel|were all gonna live": {
+   "artista": "Tony Kamel",
+   "titulo": "We're All Gonna Live",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 35
+   }
+  },
+  "daryl mosley|little moments": {
+   "artista": "Daryl Mosley",
+   "titulo": "Little Moments",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 36
+   }
+  },
+  "danny burns|southern sky": {
+   "artista": "Danny Burns",
+   "titulo": "Southern Sky",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 37
+   }
+  },
+  "grascals|not that gone": {
+   "artista": "The Grascals",
+   "titulo": "Not That Gone",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 38
+   }
+  },
+  "wilson banjo co|memory lane": {
+   "artista": "Wilson Banjo Co.",
+   "titulo": "Memory Lane",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 39
+   }
+  },
+  "eddie sanders|im a jesus man": {
+   "artista": "Eddie Sanders",
+   "titulo": "I'm a Jesus Man",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 40
+   }
+  },
+  "bryan sutton|from roots to branches vol 1": {
+   "artista": "Bryan Sutton",
+   "titulo": "From Roots to Branches (Vol. 1)",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 41
+   }
+  },
+  "williamson branch|southern sunshine": {
+   "artista": "Williamson Branch",
+   "titulo": "Southern Sunshine",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 42
+   }
+  },
+  "brothers comatose|golden grass": {
+   "artista": "The Brothers Comatose",
+   "titulo": "Golden Grass",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 43
+   }
+  },
+  "joe mullins and the radio ramblers|lovin fightin losin sleep": {
+   "artista": "Joe Mullins & the Radio Ramblers",
+   "titulo": "Lovin', Fightin', Losin' Sleep",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 44
+   }
+  },
+  "jason carter and michael cleveland|carter and cleveland": {
+   "artista": "Jason Carter & Michael Cleveland",
+   "titulo": "Carter & Cleveland",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 45
+   }
+  },
+  "mason via|mason via": {
+   "artista": "Mason Via",
+   "titulo": "Mason Via",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 46
+   }
+  },
+  "matt wallace|close the door lightly": {
+   "artista": "Matt Wallace",
+   "titulo": "Close the Door Lightly",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 47
+   }
+  },
+  "molly tuttle|into the wild": {
+   "artista": "Molly Tuttle",
+   "titulo": "Into the Wild",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 48
+   }
+  },
+  "sister sadie|all will be well": {
+   "artista": "Sister Sadie",
+   "titulo": "All Will Be Well",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 49
+   }
+  },
+  "yonder mountain string band|nowhere next": {
+   "artista": "Yonder Mountain String Band",
+   "titulo": "Nowhere Next",
+   "listas": [
+    "Roots Music Report – Top Bluegrass Album Chart del año"
+   ],
+   "familias": [
+    "country"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Bluegrass Album Chart del año": 50
+   }
+  },
+  "omar coleman and igor prado|old new funky and blue": {
+   "artista": "Omar Coleman & Igor Prado",
+   "titulo": "Old, New, Funky & Blue",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 17
+   }
+  },
+  "name droppers|lets live together": {
+   "artista": "The Name Droppers",
+   "titulo": "Let's Live Together",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 18
+   }
+  },
+  "tom hambridge|down the hatch": {
+   "artista": "Tom Hambridge",
+   "titulo": "Down the Hatch",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 19
+   }
+  },
+  "j p reali|grateful blues": {
+   "artista": "J.P. Reali",
+   "titulo": "Grateful Blues",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 20
+   }
+  },
+  "garret t willie|bills cafe": {
+   "artista": "Garret T. Willie",
+   "titulo": "Bill's Cafe",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 21
+   }
+  },
+  "mike zito|outside or the eastside": {
+   "artista": "Mike Zito",
+   "titulo": "Outside or the Eastside",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 22
+   }
+  },
+  "kat riggins and her blues revival|everyday is saturday": {
+   "artista": "Kat Riggins & Her Blues Revival",
+   "titulo": "Everyday is Saturday",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 23
+   }
+  },
+  "gabe stillman|what happens next": {
+   "artista": "Gabe Stillman",
+   "titulo": "What Happens Next?",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 24
+   }
+  },
+  "duwayne burnside|red rooster": {
+   "artista": "Duwayne Burnside",
+   "titulo": "Red Rooster",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 25
+   }
+  },
+  "jeni grouws|music house": {
+   "artista": "Jeni Grouws",
+   "titulo": "Music House",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 26
+   }
+  },
+  "shaun murphy|brand new blues": {
+   "artista": "Shaun Murphy",
+   "titulo": "Brand New Blues",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 27
+   }
+  },
+  "dudley taft|fire horse": {
+   "artista": "Dudley Taft",
+   "titulo": "Fire Horse",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 28
+   }
+  },
+  "mitch woods|night in new orleans live": {
+   "artista": "Mitch Woods",
+   "titulo": "A Night in New Orleans (Live)",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 29
+   }
+  },
+  "pszenny project|resilence": {
+   "artista": "The Pszenny Project",
+   "titulo": "Resilence",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 30
+   }
+  },
+  "bernard allison|loving you": {
+   "artista": "Bernard Allison",
+   "titulo": "Loving You",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 31
+   }
+  },
+  "frankie v and the lonely club|play the blues": {
+   "artista": "Frankie V and the Lonely Club",
+   "titulo": "Play the Blues",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 32
+   }
+  },
+  "jennifer lyn and the groove revival|electric eden": {
+   "artista": "Jennifer Lyn & The Groove Revival",
+   "titulo": "Electric Eden",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 33
+   }
+  },
+  "antones 50th allstars|antones 50th presents chicago bound honoring muddy cliff and blue": {
+   "artista": "Antone's 50th Allstars",
+   "titulo": "Antone's 50th Presents Chicago Bound: Honoring Muddy, Cliff & Blue",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 34
+   }
+  },
+  "joanna connor|live on 11 11": {
+   "artista": "Joanna Connor",
+   "titulo": "Live on 11 / 11",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 35
+   }
+  },
+  "trevor b power band|two crows": {
+   "artista": "The Trevor B. Power Band",
+   "titulo": "Two Crows",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 36
+   }
+  },
+  "reverend raven and westside andy with the chain smokin altar boys|way back home feat the chain smokin altar boys": {
+   "artista": "Reverend Raven & Westside Andy with the Chain Smokin' Altar Boys",
+   "titulo": "Way Back Home (feat. the Chain Smokin’ Altar Boys)",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 37
+   }
+  },
+  "grainne duffy|what am i supposed to do": {
+   "artista": "Grainne Duffy",
+   "titulo": "What Am I Supposed to Do",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 38
+   }
+  },
+  "farmhand|long hollow blues": {
+   "artista": "Farmhand",
+   "titulo": "Long Hollow Blues",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 39
+   }
+  },
+  "gerry hundt trio|one more for me": {
+   "artista": "The Gerry Hundt Trio",
+   "titulo": "One More for Me",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 40
+   }
+  },
+  "peter karp|jersey town": {
+   "artista": "Peter Karp",
+   "titulo": "Jersey Town",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 41
+   }
+  },
+  "samantha martin and delta sugar|beautiful buzz live": {
+   "artista": "Samantha Martin & Delta Sugar",
+   "titulo": "A Beautiful Buzz (Live)",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 42
+   }
+  },
+  "devon allman|blues summit": {
+   "artista": "Devon Allman",
+   "titulo": "The Blues Summit",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 43
+   }
+  },
+  "ghalia volt|burn the house down": {
+   "artista": "Ghalia Volt",
+   "titulo": "Burn the House Down",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 44
+   }
+  },
+  "brigitte purdy|mother of the crossroads": {
+   "artista": "Brigitte Purdy",
+   "titulo": "Mother of the Crossroads",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 45
+   }
+  },
+  "kelli baker|mother": {
+   "artista": "Kelli Baker",
+   "titulo": "Mother",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 46
+   }
+  },
+  "project blues|drivin home to carries cafe": {
+   "artista": "Project Blues",
+   "titulo": "Drivin' Home to Carrie's Cafe",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 47
+   }
+  },
+  "kenny wayne shepherd band|ledbetter heights 30th anniversary sessions": {
+   "artista": "Kenny Wayne Shepherd Band",
+   "titulo": "Ledbetter Heights (30th Anniversary Sessions)",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 48
+   }
+  },
+  "smoke wagon blues band|smoke wagon blues band live still jukin": {
+   "artista": "The Smoke Wagon Blues Band",
+   "titulo": "The Smoke Wagon Blues Band: Live - Still Jukin",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 49
+   }
+  },
+  "selwyn birchwood|exorcist": {
+   "artista": "Selwyn Birchwood",
+   "titulo": "Exorcist",
+   "listas": [
+    "Roots Music Report – Top Blues Rock Album Chart del año"
+   ],
+   "familias": [
+    "blues"
+   ],
+   "puestos": {
+    "Roots Music Report – Top Blues Rock Album Chart del año": 50
+   }
+  }
+ },
+ "2027": {
+  "this is the kit|ghost coat": {
+   "artista": "This Is the Kit",
+   "titulo": "Ghost Coat",
+   "listas": [
+    "Shfl – selección de músicos y críticos"
    ],
    "familias": [
     "todas"
