@@ -137,7 +137,7 @@ jobs:
         run: node tests/e2e/huecos.cjs "$PAGINA" --solo pantallas
       - name: Las listas largas y 20 s seguidos bajando, en la publicada (N9.637)
         if: matrix.parte == 'largas'
-        run: node tests/e2e/huecos.cjs "$PAGINA" --solo larga,seguido
+        run: node tests/e2e/huecos.cjs "$PAGINA" --solo larga,seguido,parar
       - name: Con el dedo, y el final de cada lista es el final, en la publicada (mensajes 667 y 678)
         if: matrix.parte == 'gestos'
         run: node tests/e2e/gestos.cjs "$PAGINA"

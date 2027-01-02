@@ -113,6 +113,16 @@ function INSTRUMENTO() {
     // Deezer tarda 1,5 s por foto: las suyas pueden faltar, las nuestras no. Compartían los huecos de descarga y faltaba hasta el 30 % (27-dic)
     r = await repetir(1500); console.log('Deezer lento     ', r.error || `Country, solo las nuestras: sin pintar cada 4 s ${r.tramos.join(' · ')} %, pantalla vacía ${r.vacia.join(' · ')} % (${JSON.stringify({ ...r.porque, ...r.dice })})`); if (mal(r)) fallos.push('Deezer lento');
   }
+  // Mensaje 719, 2-ene: bajar tres segundos a 9.000 px/s y parar. Las cuentas de arriba solo miran mientras se mueve; al parar, las portadas de delante esperaban detrás de todas las que se habían pasado (1,3-2,8 s)
+  if (!SOLO.length || SOLO.includes('parar')) for (const [nombre, ruta] of [['portada', ''], ['familia', '?familia=country'], ['un género', '?sub=doom-metal']]) {
+    const parar = async () => { const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, locale: 'es-ES', ignoreHTTPSErrors: true });
+      try { await ctx.addInitScript(INSTRUMENTO); const p = await ctx.newPage(), c = await ctx.newCDPSession(p); await c.send('Network.enable'); await c.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 2.5e6, uploadThroughput: 5e5 }); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 });
+        await p.goto(URL_BASE + ruta, { waitUntil: 'commit' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido .tarjeta'), null, { timeout: 30000 }); await p.waitForTimeout(3000);
+        return await p.evaluate(() => new Promise(ok => { const y0 = scrollY, t0 = performance.now(); let t1 = 0; const f = () => { const t = performance.now() - t0; if (t < 3000) scrollTo({ top: y0 + 9 * t, behavior: 'instant' }); else { t1 ||= performance.now(); const v = __fotos(), ms = Math.round(performance.now() - t1); if (v.length && v.every(__hecha) || ms > 9000) return ok({ ms, fotos: v.length, bajo: Math.round(scrollY - y0) }); } requestAnimationFrame(f); }; f(); }));
+      } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) + queLlego() }; } finally { await ctx.close(); } };
+    const mal = r => r.error || r.bajo < 15000 || r.ms > tope('huecos_al_parar_ms_max'); let r = await parar(); for (let i = 0; i < 2 && mal(r); i++) { const o = await parar(); if (r.error || o.ms < r.ms) r = o; }
+    console.log(`al parar          ${nombre.padEnd(9)}`, r.error || `las ${r.fotos} portadas que se ven, en ${r.ms} ms tras bajar ${r.bajo} px a 9.000 px/s`); if (mal(r)) fallos.push('al parar: ' + nombre);
+  }
   // N9.705 (mensaje 719): cuánto se para el móvil mientras se baja con el dedo. Las fotos habían llegado y las cuentas de arriba daban 0 %, pero en un Android de verdad no daba tiempo a dibujarlas: nuestro
   // código ocupaba el procesador. Se suman las pausas de más de 50 ms (Long Tasks, la medida del navegador) en doce pasadas del dedo, con el procesador 6 veces más lento. Mejor de tres: un pico es de la máquina
   if (!SOLO.length || SOLO.includes('pausas')) for (const [nombre, ruta] of [['portada', ''], ['familia', '?familia=country'], ['tabla', '?desde=2026-01-01']]) {

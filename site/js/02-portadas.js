@@ -289,7 +289,13 @@ function anadirHTML(main, html) { main.append(plantilla(html)); }
 // al bajar a ritmo normal, la portada se quedaba del color del fondo el 30 % del tiempo (mensajes 719 y 720). Con mala conexión, lo que haga el navegador por su cuenta.
 const MARGEN_LISTA = 3000;      // cuánto antes se piden las fotos y se escribe el trozo siguiente de una lista
 // Se vigila cada bloque (un trozo, una tira…) y no cada foto: vigilar mil fotos costaba más que pedirlas. De una tira, primero las que caben; el resto, cuando la tira ya se ve
-const pedirDe = (bloque, hasta) => { for (const i of bloque.getElementsByTagName("img")) if (i.loading === "lazy" && (hasta === Infinity || i.getBoundingClientRect().left < hasta)) i.loading = "eager"; };
+// Mientras bajan solas las que se ven tras frenar (primeroLoQueSeVe), las demás no: su bloque se apunta y se vuelve a mirar después. Portada a portada, porque un bloque que se ve puede medir varias pantallas
+const pedirDe = (bloque, hasta) => {
+  for (const i of bloque.getElementsByTagName("img")) {
+    if (i.loading !== "lazy") continue; const r = (CORTADAS || hasta !== Infinity) && i.getBoundingClientRect();
+    if (CORTADAS && (r.bottom < 0 || r.top > innerHeight)) CORTADAS.bloques.add(bloque); else if (!r || r.left < hasta) i.loading = "eager";
+  }
+};
 const CERCA = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { CERCA.unobserve(e.target); const tira = e.target.matches(".carril"); pedirDe(e.target, tira ? innerWidth : Infinity); if (tira) A_LA_VISTA_TIRA.observe(e.target); } }, { rootMargin: `${MARGEN_LISTA}px 0px` });
 const A_LA_VISTA_TIRA = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { A_LA_VISTA_TIRA.unobserve(e.target); pedirDe(e.target, Infinity); } });
 const CERCA_FILA = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { CERCA_FILA.unobserve(e.target); pedirDe(e.target, Infinity); } }, { rootMargin: `${MARGEN_LISTA * 2 / 3}px 0px` });      // en la tabla caben el triple de discos en el mismo sitio: con el margen de las tarjetas, las que se ven esperaban detrás de otras cien
@@ -345,6 +351,29 @@ function dejarPaso(clave) {
     im.removeAttribute("srcset"); im.src = ""; im.acabar();
   }
 }
+// Al frenar: las portadas que se quedaron a medio bajar al pasar por ellas se cortan, las que han quedado delante bajan solas y después se sigue con las demás. A 9.000 px/s había de 48 a 65
+// a medias y, con 20 Mbit/s, lo que se estaba viendo tardaba 2,3 s y ahora 0,7 (2-ene). Se corta una sola vez, al frenar: cortar mientras se baja dejaba huecos (23-dic)
+let CORTADAS = null;
+function primeroLoQueSeVe() {
+  const alto = innerHeight, delante = [], lejos = []; if (CORTADAS || $("#ficha").open) return;
+  for (const i of $("#contenido").getElementsByTagName("img")) {
+    if (i.complete) continue;
+    const r = i.getBoundingClientRect(); if (r.bottom < -alto / 2 || r.top > alto * 1.5) { if (i.loading === "eager" || redLenta()) lejos.push(i); } else if (r.bottom > 0 && r.top < alto && r.left < innerWidth && r.right > 0) delante.push(i);      // las que se ven cuentan todas: también las «lazy», que las pide el navegador
+  }
+  const seVe = e => { const r = e?.getBoundingClientRect(); return r && r.bottom > 0 && r.top < alto; };
+  if (!delante.length && ![...SEM_FALTAN, $("#mas")].some(seVe)) return;      // ni falta una foto ni se esperan los datos de los discos que tocan aquí
+  const ven = new Set(delante.map(i => claveFoto({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset"), sizes: i.sizes })));
+  for (const im of [...FOTOS.enCurso]) if (im.foto && !ven.has(claveFoto(im.foto))) { FOTOS.listas.delete(claveFoto(im.foto)); im.removeAttribute("srcset"); im.src = ""; im.acabar(); }
+  const y = scrollY; CORTADAS = { bloques: new Set(), fotos: lejos.map(i => { const de = { srcset: i.getAttribute("srcset"), src: i.getAttribute("src") }; i.loading = "lazy"; for (const k in de) i.removeAttribute(k); return [i, de]; }) };
+  const sigue = () => {
+    if (!CORTADAS) return; const { fotos, bloques } = CORTADAS; CORTADAS = null; clearTimeout(plazo); removeEventListener("scroll", mueve);
+    for (const [i, de] of fotos) { for (const k in de) if (de[k]) i.setAttribute(k, de[k]); const b = i.closest(".carril") || i.closest(BLOQUES); if (b) bloques.add(b); }
+    if (!redLenta()) for (const b of bloques) { const o = b.matches("tr") ? CERCA_FILA : CERCA; o.unobserve(b); o.observe(b); }
+    revisarFotos(); seguirAdelantando();
+  }, mueve = () => { if (Math.abs(scrollY - y) > alto) sigue(); }, plazo = setTimeout(sigue, 3000);      // se ha vuelto a mover; y una que no contesta no para a las demás
+  addEventListener("scroll", mueve, { passive: true });
+  let faltan = delante.length; for (const i of delante) { const ya = () => { if (!--faltan) sigue(); }; i.addEventListener("load", ya, { once: true }); i.addEventListener("error", () => ya(), { once: true }); }
+}
 // Las fotos que se verán primero en la pantalla que viene se piden antes de pintarla. No se las espera: la pantalla cambia ya (mensaje 714)
 const fotosAntes = pares => { for (const [d, tamanos] of pares) if (d?.portada) prepararFoto(fotosDe(portadaHTML(d, false, tamanos))[0]); };
 const fotosDe = (html, enTira = 1e3) => { const x = document.createElement("template"); x.innerHTML = html; for (const e of x.content.querySelectorAll(`.carril > :nth-child(n + ${enTira + 1})`)) e.remove(); return [...x.content.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset") || "", sizes: i.sizes })); };
@@ -357,7 +386,7 @@ function pedirFotos() {
 // Mientras se baja, los trozos que vienen se preparan fuera de la página, uno cada vez que el móvil está libre, y se piden sus fotos. Al llegar se pone ese mismo trozo, ya hecho: nada se
 // calcula dos veces. Con 20 Mbit/s y a 9.000 px/s, pedirlas solo a tres pantallas dejaba la mitad sin llegar
 function adelantar() {
-  FOTOS.turno = 0; if (!FOTOS.movida || !ABIERTA || document.hidden || $("#ficha").open || performance.now() < FOTOS.pausa || performance.now() - PASO[0] > PARADO || redLenta()) return;      // parado, basta con lo que ya hay a tres pantallas
+  FOTOS.turno = 0; if (CORTADAS || !FOTOS.movida || !ABIERTA || document.hidden || $("#ficha").open || performance.now() < FOTOS.pausa || performance.now() - PASO[0] > PARADO || redLenta()) return;      // parado, basta con lo que ya hay a tres pantallas
   for (let i = primerHueco(0), el; el = SIN_ESCRIBIR[i]; i++) {
     const h = deHueco(el); if (!h || h.hecho) continue; if (enMarcha() >= A_LA_VEZ || el.getBoundingClientRect().top > innerHeight + porDelante()) return;
     h.hecho = plantilla(h.html()); const caben = Math.ceil(innerWidth / 130);      // de una tira, las que se verán al llegar; las demás, cuando se vea (A_LA_VISTA_TIRA)
@@ -375,14 +404,17 @@ function abierto() { document.documentElement.classList.remove("abriendo"); vigi
 // Mensaje 710: mientras se va deprisa solo se escribe lo que se va a ver (`rellenar`); medir trozos y adelantar trabajo, al frenar. Con todo a la vez el navegador no llegaba a dibujar y se
 // veía el fondo (en fanzine, todo amarillo)
 const DEPRISA = 4;      // px por milisegundo: unas cinco pantallas por segundo
+const PARADA = [40, 150];      // ni 40 px en 150 ms: lo que se ve ya es lo que se va a quedar viendo. Entre dos golpes de rueda o de dedo hay una décima quieta, y cortar en cada una dejaba sin pintar lo de delante
 let FRENADA = 0;
 // frenar es que entre dos dibujos de la pantalla se haya movido poco, también si el dedo la para en seco (ahí no llega ningún aviso más)
 function mirarFrenada() {
   if (FRENADA) return;
-  let y = scrollY, t0 = performance.now(); const mirar = t => {
-    const v = Math.abs(scrollY - y) / Math.max(1, t - t0); y = scrollY; t0 = t;
-    if (v > DEPRISA) { FRENADA = requestAnimationFrame(mirar); return; }
-    FRENADA = 0; FOTOS.ritmo = v; rellenar(); revisarFotos(); alVagar(medirTrozos);
+  let y = scrollY, t0 = performance.now(), frenando = false, quieta = [y, t0]; const mirar = t => {
+    const v = Math.abs(scrollY - y) / Math.max(1, t - t0); y = scrollY; t0 = t; if (Math.abs(y - quieta[0]) > PARADA[0]) quieta = [y, t];
+    if (v > DEPRISA) { frenando = false; FRENADA = requestAnimationFrame(mirar); return; }
+    if (!frenando) { frenando = true; FOTOS.ritmo = v; rellenar(); revisarFotos(); alVagar(medirTrozos); }
+    if (t - quieta[1] < PARADA[1]) { FRENADA = requestAnimationFrame(mirar); return; }
+    FRENADA = 0; primeroLoQueSeVe();
   };
   FRENADA = requestAnimationFrame(mirar);
 }
