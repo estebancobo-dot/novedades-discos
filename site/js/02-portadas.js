@@ -379,7 +379,8 @@ function mirarFrenada() {
   FRENADA = requestAnimationFrame(mirar);
 }
 let PASO = [0, 0];      // para saber a qué paso se baja (px por ms)
-addEventListener("scroll", () => { FOTOS.movida = true; if (document.documentElement.classList.contains("abriendo")) abierto(); const t = performance.now(), dt = t - PASO[0]; if (dt > 30) { FOTOS.ritmo = dt < 500 ? Math.abs(scrollY - PASO[1]) / dt : 0; PASO = [t, scrollY]; } rellenar(); if (FOTOS.ritmo > DEPRISA) mirarFrenada(); revisarFotos(); seguirAdelantando(); }, { passive: true, capture: true });
+// Solo cuenta lo que se mueve en la lista o en la ficha: al abrir un género grande su pestaña se coloca sola de lado, se tomaba por «ya está bajando» y las fotos que no se ven quitaban el sitio a las que sí (N9.633)
+addEventListener("scroll", e => { if (e.target !== document && !e.target.closest?.("#contenido, #ficha")) return; FOTOS.movida = true; if (document.documentElement.classList.contains("abriendo")) abierto(); const t = performance.now(), dt = t - PASO[0]; if (dt > 30) { FOTOS.ritmo = dt < 500 ? Math.abs(scrollY - PASO[1]) / dt : 0; PASO = [t, scrollY]; } rellenar(); if (FOTOS.ritmo > DEPRISA) mirarFrenada(); revisarFotos(); seguirAdelantando(); }, { passive: true, capture: true });
 document.addEventListener("visibilitychange", revisarFotos); { const ya = () => { if (!ABIERTA) { ABIERTA = true; vigilarFotos($("#contenido")); } revisarFotos(); }; addEventListener("load", ya); setTimeout(() => { abierto(); ya(); }, 2500); }      // con tope: una sola foto lenta de otra web retenía el «load» más de 9 s
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") revisarFotos(); }, true);      // (en `document`: el «load» de una foto no llega a `window`)
 for (const d of [$("#contenido"), $("#ficha")]) new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) vigilarFotos(n); }).observe(d, { childList: true, subtree: true });

@@ -99,6 +99,7 @@ jobs:
   veredicto:
     name: veredicto
     needs: android
+    if: ${{ !cancelled() }}      # un emulador que no arranca no deja sin veredicto: con tres máquinas basta (android_huecos.py --juicio lo exige)
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
