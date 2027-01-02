@@ -1,0 +1,9 @@
+/* Maqueta para medir: lo justo para que se parezca a la ficha de hoy */
+* { box-sizing: border-box } body { margin: 0; font: 16px/1.45 system-ui, sans-serif; color: #1c1a17; background: #faf7f2 } button { font: inherit; min-height: 44px; min-width: 44px; background: none; border: 1px solid #d9d2c7; border-radius: 8px } h2 { font-size: 20px; margin: 24px 0 8px }
+.rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 16px } .tarjeta { cursor: pointer } .tarjeta img, .mini img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #e8e2d8; border-radius: 6px } .tarjeta b, .tarjeta span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+/* la plantilla está siempre colocada, debajo y sin verse: enseñarla no obliga a colocarla */
+.ficha { position: fixed; inset: 0; overflow-y: auto; overscroll-behavior: contain; background: #faf7f2; padding: 56px 16px 80px; visibility: hidden; z-index: 5; outline: none } .ficha.ve { visibility: visible }
+.ficha > .barra { position: fixed; inset: 0 0 auto; height: 52px; display: flex; gap: 8px; align-items: center; padding: 0 8px; background: #faf7f2; z-index: 2 }
+.foto { position: relative; aspect-ratio: 1; margin: 0 -16px; background: #e8e2d8; transform-origin: 0 0 } .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover } .foto img:not([src]) { visibility: hidden }
+.fila { display: flex; gap: 10px; overflow-x: auto } .mini { flex: 0 0 110px; font-size: 14px } .resena { border: 1px solid #d9d2c7; border-radius: 8px; padding: 10px; margin: 8px 0 } ol { padding-left: 24px }
+@view-transition { navigation: auto } ::view-transition-group(*) { animation-duration: 250ms }

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maqueta de las fichas</title>
+<!-- Maqueta para medir, no es la web nueva: una lista con discos de verdad, la ficha del disco y la del artista, con sus datos y sus fotos. La sirve medir.cjs -->
+<link rel="stylesheet" href="/web2/fichas/fichas.css"></head><body>
+<main id="lista" class="rejilla" aria-label="Discos"></main>
+<section id="ficha" class="ficha" role="dialog" aria-modal="true" aria-labelledby="fTitulo" tabindex="-1">
+  <div class="barra"><button class="volver" data-volver aria-label="Atrás">←</button><button data-paso="-1" aria-label="Anterior">‹</button><button data-paso="1" aria-label="Siguiente">›</button></div>
+  <div class="foto"><img class="base" alt=""><img class="grande" alt=""></div>
+  <h1 id="fTitulo"></h1><button class="artista" data-ir-artista></button><p class="cortos"></p><p class="nota"></p>
+  <div data-parte="dicen"></div><div data-parte="resenas"></div><div data-parte="canciones"></div><div data-parte="parecidos"></div><div data-parte="fuentes"></div>
+</section>
+<section id="artista" class="ficha" role="dialog" aria-modal="true" aria-labelledby="aNombre" tabindex="-1">
+  <div class="barra"><button class="volver" data-volver aria-label="Atrás">←</button></div>
+  <div class="foto"><img class="base" alt=""><img class="grande" alt=""></div>
+  <h1 id="aNombre"></h1><p class="cortos"></p>
+  <div data-parte="discos"></div><div data-parte="bio"></div><div data-parte="miembros"></div><div data-parte="parecidos"></div>
+</section>
+<script src="/web2/fichas/fichas.js"></script></body></html>
