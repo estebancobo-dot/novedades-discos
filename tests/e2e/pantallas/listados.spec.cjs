@@ -232,6 +232,20 @@ test('«Lo mejor» reserva desde el principio el sitio de sus cien discos y al e
   expect(r.discos).toBe(100); expect(r.deLado, 'discos que cambian de columna').toBe(0); expect(r.crece, 'lo que cambia el alto de la página').toBeLessThan(.05);
 });
 
+// Mensaje 719: al parar tras bajar muy deprisa, lo que se ve no espera detrás de las 48-65 portadas que se pasaron
+for (const ruta of ['?familia=metal', '?sub=doom-metal']) test(`${ruta}: al frenar solo bajan las portadas que se ven; después siguen las demás y ninguna se queda sin la suya`, async ({ page }) => {
+  await preparar(page); const retenidas = new Map(); let abierto = true;
+  await page.route(u => /\.(avif|webp|jpe?g|png)(\?|$)/.test(u.pathname), r => { if (abierto) return r.fallback(); retenidas.set(r.request(), r); }); page.on('requestfailed', r => retenidas.delete(r));
+  await page.goto('./' + ruta); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length && ABIERTA); await page.waitForLoadState('networkidle');
+  abierto = false; await page.evaluate(() => new Promise(ok => { const y0 = scrollY, t0 = performance.now(), f = t => { scrollTo({ top: y0 + 9 * (t - t0), behavior: 'instant' }); if (t - t0 < 1000) requestAnimationFrame(f); else ok(); }; requestAnimationFrame(f); }));
+  const mira = () => page.evaluate(() => { const l = [...document.querySelectorAll('#contenido [data-id] .portada img')], r = x => x.getBoundingClientRect(); return { cortadas: CORTADAS?.fotos.length || 0, seVen: l.filter(i => r(i).bottom > 0 && r(i).top < innerHeight).length, sin: l.filter(i => !i.getAttribute('src')).length, lejos: l.filter(i => i.getAttribute('src') && i.loading === 'eager' && !i.complete && (r(i).bottom < -innerHeight / 2 || r(i).top > innerHeight * 1.5)).length }; });
+  await expect.poll(async () => (await mira()).cortadas).toBeGreaterThan(5); const m = await mira(); expect(m.seVen).toBeGreaterThan(2); expect(m.lejos, 'portadas lejanas que siguen bajando').toBe(0);
+  abierto = true; for (const r of retenidas.values()) await r.fallback().catch(() => 0);
+  await expect.poll(mira, { timeout: 8000 }).toMatchObject({ cortadas: 0, sin: 0 });
+  await page.evaluate(() => scrollBy({ top: -1500, behavior: 'instant' }));      // vuelta atrás: las que se cortaron están
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('#contenido [data-id] .portada img')].filter(i => { const r = i.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && !(i.complete && i.getAttribute('src')); }).length)).toBe(0);
+});
+
 // 2-ene: los menos conocidos de cada día van plegados y no miden nada; al medir contra ellos, saltar a un día acababa 2.300 px más allá
 test('un mes por días: al tocar un día de la línea de tiempo, la página se queda en él', async ({ page, datos }) => {
   const mes = Object.keys(datos.base.meses).filter(m => m < datos.base.desde_primera.slice(0, 7)).sort().at(-1), fin = new Date(Date.UTC(+mes.slice(0, 4), +mes.slice(5), 0)).toISOString().slice(0, 10);
