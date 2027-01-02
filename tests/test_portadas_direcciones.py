@@ -8,8 +8,8 @@ def test_portadas_tamanos_y_respaldo(monkeypatch):
     monkeypatch.setitem(portadas.__globals__, "copias", lambda abrir: fotos.Copias({}, pc={}))
     dz = "https://cdn-images.dzcdn.net/images/cover/abc/{0}x{0}-000000-80-0-0.jpg"
     caa = "https://coverartarchive.org/release-group/x/front-{}"
-    assert portadas({"portada": caa.format(250), "deezer": {"portada": dz.format(250)}}) == {      # mensaje 737: Deezer, siempre la última; aquí, de respaldo
-        "portada": caa.format(250), "portada_grande": caa.format(500), "portada_nitida": None, "portada_alt": dz.format(250)}
+    assert portadas({"portada": caa.format(250), "deezer": {"portada": dz.format(250)}}) == {      # aún sin copia nuestra: la que antes llega; la otra, de respaldo
+        "portada": dz.format(250), "portada_grande": dz.format(1000), "portada_nitida": None, "portada_alt": caa.format(250)}
     assert portadas({"deezer": {"portada": dz.format(250)}}) == {"portada": dz.format(250), "portada_grande": dz.format(1000), "portada_nitida": None, "portada_alt": None}
     assert set(portadas({}).values()) == {None}
     p = portadas({"portada": "https://f4.bcbits.com/img/a123_10.jpg"})
