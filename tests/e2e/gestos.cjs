@@ -63,20 +63,26 @@ const MIRAR = () => {
         const d = await m(); comprobar(d.ancho === a.ancho, `${q}: no crece mientras se arrastra (${a.ancho} → ${d.ancho})`); comprobar(d.x > 60 && Math.abs(d.x - conDedo) <= 3, `${q}: se queda donde la deja el dedo (${conDedo} → ${d.x})`);
       }
       await ctx.close(); }
+    // dónde empiezan los discos que aún no se han bajado y cuántos son: en la lista por filas (N9.706) lo dicen sus filas sin datos; en las demás, el final de lo escrito (#mas)
+    const FALTA = () => { const L = typeof laLista === 'function' && laLista();
+      window.__falta = () => { const i = L ? L.filas.findIndex(f => !f.ds) : -1, m = document.querySelector('#mas'); return L ? (i < 0 ? NaN : L.caja.getBoundingClientRect().top + L.v.measurementsCache[i].start) : m ? m.getBoundingClientRect().top : NaN; };
+      window.__faltan = () => L ? L.filas.reduce((s, f) => s + (f.ds ? 0 : f.n), 0) : +(document.querySelector('#mas')?.dataset.faltan || 0);
+      // lo que se ve de la lista por filas sin ninguna fila puesta
+      window.__vacio = () => { if (!L) return false; const c = L.caja.getBoundingClientRect(); let y = Math.max(0, c.top); const fin = Math.min(innerHeight, c.bottom); for (const f of document.querySelectorAll('.renglon')) { const q = f.getBoundingClientRect(); if (q.bottom <= y) continue; if (q.top > y + 30) break; y = q.bottom; } return y < fin - 30; }; };
     for (const [estilo, tema, vista] of [['revista', 'light', 'grande'], ['vinilo', 'dark', 'rejilla'], ['escenario', 'dark', 'lista'], ['fanzine', 'light', 'tabla']]) {
       const { ctx, p, c } = await nueva({ 'nd:estilo': estilo, 'nd:tema': tema, 'nd:vista': vista }, 'es-ES', estilo !== 'revista'); console.log(`country, todos los años, deprisa (${estilo}, ${tema}, ${vista})`);
       // los discos de otro año llegan siempre con el dedo en marcha: con ellos entran los títulos de sus meses y la página cambiaba 1.100 px de golpe; sin forzarlo salía una vez de cada muchas (28-dic)
       let soltar, pedidos = 0; const orden = new Promise(ok => { soltar = ok; }); await ctx.route(/data\/genero\/.*-20\d\d\.json/, async r => { pedidos++; await orden; await r.continue().catch(() => 0); });
       await p.goto(URL_BASE + '?familia=country&desde='); await lista(p); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 });
-      for (let i = 0; i < 6; i++) { await dedo(c, 200, 700, 200, 150); await p.waitForTimeout(260); } await p.waitForTimeout(1500);
+      for (let i = 0; i < 6; i++) { await dedo(c, 200, 700, 200, 150); await p.waitForTimeout(260); } await p.waitForTimeout(1500); await p.evaluate(FALTA);
       // cerca de donde se piden. La lista sale con lo primero que llega y crece al acercarse al final: hay que acercarse otra vez hasta que el final sea ya el de los años que faltan (2-ene). Si la inercia la ha pasado de largo, se vuelve: llenarse el sitio vacío no es que los discos salten
-      for (let i = 0; i < 6 && await p.evaluate(() => Math.abs(document.querySelector('#mas').getBoundingClientRect().top - 4500) > 1500); i++) { await p.evaluate(() => scrollTo({ top: scrollY + document.querySelector('#mas').getBoundingClientRect().top - 5000, behavior: 'instant' })); await p.waitForTimeout(1500); }
+      for (let i = 0; i < 6 && await p.evaluate(() => Math.abs(__falta() - 4500) > 1500); i++) { await p.evaluate(() => scrollTo({ top: scrollY + __falta() - 5000, behavior: 'instant' })); await p.waitForTimeout(1500); }
       await p.evaluate(() => { __saltos = 0; const d = document.scrollingElement; let antes = d.scrollHeight; window.__encoge = 0; window.__blanco = 0; window.__cuadros = 0; window.__sigue = true;
         requestAnimationFrame(function f() { const h = d.scrollHeight; if (Math.abs(h - antes) > 1) __encoge++; antes = h; __cuadros++;
           // trozos a menos de tres pantallas que el navegador puede soltar: vuelve a dibujarlos cuando ya se ven y la pantalla se queda en blanco (hasta el 90 % de un fotograma, medido grabándola)
-          if ([...document.querySelectorAll('.trozo')].some(x => { const r = x.getBoundingClientRect(); return r.bottom > -3 * innerHeight && r.top < 4 * innerHeight && getComputedStyle(x).contentVisibility === 'auto'; })) __blanco++;
+          if ([...document.querySelectorAll('.trozo')].some(x => { const r = x.getBoundingClientRect(); return r.bottom > -3 * innerHeight && r.top < 4 * innerHeight && getComputedStyle(x).contentVisibility === 'auto'; }) || window.__vacio?.()) __blanco++;
           if (__sigue) requestAnimationFrame(f); }); });
-      const faltan = () => p.evaluate(() => +(document.querySelector('#mas')?.dataset.faltan || 0)), antes = await faltan(); soltar();
+      const faltan = () => p.evaluate(() => __faltan()), antes = await faltan(); soltar();
       for (let i = 0; i < 4; i++) { await dedo(c, 200, 150, 200, 750, 4); await p.waitForTimeout(200); } for (let i = 0; i < 4; i++) { await dedo(c, 200, 700, 200, 120, 4); await p.waitForTimeout(200); }
       for (let i = 0; i < 20 && await faltan() === antes; i++) { await dedo(c, 200, i % 2 ? 700 : 150, 200, i % 2 ? 150 : 700, 4); await p.waitForTimeout(700); } await p.waitForTimeout(500);
       comprobar(pedidos > 0 && await faltan() < antes, `llegan discos de otro año mientras se mueve (faltaban ${antes}, ahora ${await faltan()})`);
@@ -96,13 +102,15 @@ const MIRAR = () => {
       comprobar(r.arrastra < 30, `${vista}: al cargar más, la página no se mueve sola (${r.arrastra} px)`); comprobar(r.aire >= 14, `${vista}: las filas no van pegadas (${Math.round(r.aire)} px de aire)`); await ctx.close(); }));
     // mensaje 678: el final de una lista es el final. En los 4 estilos y las 4 vistas: mide lo suyo desde que se abre, el pie solo sale debajo del último disco, están todos y de un salto nunca se ve en blanco
     { console.log('el final es el final (4 estilos × 4 vistas)'); const casos = ['revista', 'vinilo', 'escenario', 'fanzine'].flatMap(e => ['rejilla', 'lista', 'tabla', 'grande'].map(v => [e, v]));
-      const uno = async () => { for (let x; (x = casos.shift());) { const [estilo, vista] = x, { ctx, p } = await nueva({ 'nd:estilo': estilo, 'nd:vista': vista }, 'es-ES', true); await p.goto(URL_BASE + '?familia=country'); await lista(p); await p.waitForTimeout(600);
-        const r = await p.evaluate(async () => { const h = document.documentElement, pie = document.querySelector('footer'), cuadro = () => new Promise(requestAnimationFrame), t0 = performance.now(), o = { abre: h.scrollHeight, falso: 0, blanco: 0 };
+      const uno = async () => { for (let x; (x = casos.shift());) { const [estilo, vista] = x, { ctx, p } = await nueva({ 'nd:estilo': estilo, 'nd:vista': vista }, 'es-ES', true); await p.goto(URL_BASE + '?familia=country'); await lista(p); await p.waitForTimeout(600); await p.evaluate(FALTA);
+        const r = await p.evaluate(async () => { const quedan = () => document.querySelector('#mas') || typeof laLista === 'function' && laLista() && !laLista().filas.at(-1).ds, h = document.documentElement, pie = document.querySelector('footer'), cuadro = () => new Promise(requestAnimationFrame), t0 = performance.now(), o = { abre: h.scrollHeight, falso: 0, blanco: 0 };
           const seVe = () => { const r = pie.getBoundingClientRect(); return getComputedStyle(pie).visibility === 'visible' && r.top < innerHeight && r.bottom > 0; };
-          for (;;) { scrollTo(0, 1e9); await cuadro(); if (seVe() && document.querySelector('#mas')) o.falso++; if (!document.querySelector('#mas') && scrollY + innerHeight >= h.scrollHeight - 2) break; if (performance.now() - t0 > 20000) { o.sinFin = true; break; } }
+          for (;;) { scrollTo(0, 1e9); await cuadro(); if (seVe() && document.querySelector('#mas')) o.falso++; if (!quedan() && scrollY + innerHeight >= h.scrollHeight - 2) break; if (performance.now() - t0 > 20000) { o.sinFin = true; break; } }
           o.fin = h.scrollHeight; o.ms = Math.round(performance.now() - t0); const ids = idsLista(), ult = ids.at(-1), c = [...document.querySelectorAll('#contenido [data-id]')].filter(x => x.dataset.id === ult).at(-1); o.n = ids.length; o.total = DATOS.discos.filter(d => pasa(d)).length;
           o.junto = !!c && pie.getBoundingClientRect().top - c.getBoundingClientRect().bottom < 160;
-          for (const s of [-1, 1]) for (let i = 1; i < 40; i++) { scrollTo(0, (s < 0 ? 40 - i : i) / 40 * (h.scrollHeight - innerHeight)); await cuadro(); if (![200, 400, 600].some(y => document.elementFromPoint(innerWidth / 4, y)?.closest('[data-id], tr, h2, h3'))) o.blanco++; }
+          for (const s of [-1, 1]) for (let i = 1; i < 40; i++) { scrollTo(0, (s < 0 ? 40 - i : i) / 40 * (h.scrollHeight - innerHeight)); await cuadro(); if (![200, 400, 600].some(y => document.elementFromPoint(innerWidth / 4, y)?.closest('[data-id], tr, h2, h3, .renglon .tarjeta')) || __vacio()) o.blanco++; }
+          // por filas, de un salto al final solo se baja el último año: después de pasar por toda la lista están los discos de todos
+          const L = typeof laLista === 'function' && laLista(); if (L) { for (const t = performance.now(); L.filas.some(f => !f.ds) && performance.now() - t < 15000;) { scrollBy(0, __falta() - 300); await new Promise(ok => setTimeout(ok, 100)); } o.n = idsLista().length; o.total = L.discos; if (o.total !== +document.querySelector('.b-n')?.textContent.replace(/\D/g, '')) o.falso++; }
           return o; });
         const dif = Math.round(100 * Math.abs(r.fin - r.abre) / r.fin);
         comprobar(!r.sinFin && !r.falso && r.n === r.total && r.n > 1000 && r.junto && !r.blanco && dif <= 15, `${estilo}, ${vista}: ${r.n} de ${r.total} discos, al final en ${r.ms} ms, ${r.falso} finales falsos, ${r.blanco} saltos en blanco, el alto al abrir difiere un ${dif} %`); await ctx.close(); } };
