@@ -112,7 +112,7 @@ falla al 90 %. Cloudflare Pages gratis no vale: 20.000 ficheros como máximo y h
 | «Todas» sin esperar a los años | Antes 5,7 s | Se queda (N9.488); falta medirlo otra vez |
 | Tamaños de Deezer | JPG 250/350/500/1000 px = 24/39/68/188 KB; WebP pesa 41-46 % menos; AVIF da error 403 | WebP |
 | Copia propia frente a Deezer | 252 ms frente a 688 ms de mediana | Copiar desde Cover Art Archive (N9.503): Deezer no permite copias |
-| Android entero en GitHub (`movil.yml`, 1-ene): graba la pantalla y cuenta lo que queda sin dibujar | La portada publicada, más de un cuarto vacío el 7-30 % del tiempo a ritmo normal; los mismos discos sin nuestro código, 0,3-17 % según la máquina | Se usa para comparar dos versiones en la misma máquina, no como cifra suelta: no tiene tarjeta gráfica y a toda prisa se queda en blanco hasta una página vacía de código |
+| Android entero en GitHub (`movil.yml`, 2-ene): tres bajadas por lista, cuatro máquinas; lo que queda sin dibujar | Sobre la misma lista sin nuestro código: género +1,6, fanzine +0,8, portada +3 a +6; una página con tiras y sin código, +20 | Tope, 5 puntos. Sin tarjeta gráfica, cada tira es una capa más: sirve para comparar, no como cifra suelta |
 | Peso y formato de las fotos (AVIF, WebP, JPG, 500 y 800 px) en ese Android | Igual con todos | No era la causa: se quedan en HD |
 | Pedir las fotos según lo deprisa que llegan (1-ene) | Portada, de 0-2 a 8 % sin pintar a 9.000 px/s | **No sirvió**, retirado el mismo día |
 | `contain` en las filas que se deslizan | Pausas largas al bajar por la portada, de 2.613 a 925 ms (procesador ×6) | Se queda |
