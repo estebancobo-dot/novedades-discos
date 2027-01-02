@@ -125,7 +125,7 @@ test('la flecha de la web y la del móvil vuelven a los mismos sitios', async ({
       await ida(); const paradas = con === 'movil' ? 3 : vueltas.movil.length;
       for (let i = 0; i < paradas; i++) {
         const antes = await donde(); if (con === 'movil' && /^\?(orden=mejor|familia)[^#]*$/.test(antes)) break;
-        if (con === 'movil') await page.goBack(); else await ((await ficha.isVisible()) ? page.locator('#ficha .f-cerrar') : page.locator('#volver')).click();
+        if (con === 'movil') await page.goBack(); else await ((await page.locator('#ficha[open]').isVisible()) ? page.locator('#ficha .f-cerrar') : page.locator('#volver')).click();
         await expect.poll(donde).not.toBe(antes); await page.waitForTimeout(400); vueltas[con].push(await donde());
       }
     }

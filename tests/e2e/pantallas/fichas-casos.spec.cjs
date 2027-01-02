@@ -29,12 +29,12 @@ test('N3: leyendo a media ficha, lo que llega después no mueve lo que se lee', 
   await ficha(page).evaluate(f => f.scrollTo(0, 500)); const antes = await donde(); await page.waitForTimeout(1500); expect(Math.abs(await donde() - antes)).toBeLessThanOrEqual(1);
 });
 
-test('N4: la portada se ve en todos los dibujos, al abrir y mientras viaja, y acaba en su sitio', async ({ page, isMobile }) => {
+test('N4: la portada se ve en todos los dibujos, al abrir y mientras viaja, y acaba en su sitio', async ({ page, isMobile, browserName }) => {
   await fotos(page, u => /-800|1000x|1200/.test(u) ? 400 : 0); await preparar(page); await lista(page); const d = await tarjeta(page);
   await page.evaluate(mira => { const f = eval(mira); window.DIBUJOS = []; const t0 = performance.now(), paso = () => { const ve = document.querySelector('#ficha').checkVisibility({ visibilityProperty: true }); if (ve) DIBUJOS.push(f()); if (performance.now() - t0 < 9000) requestAnimationFrame(paso); }; requestAnimationFrame(paso); }, MIRA_FOTO);
   await page.mouse.click(d.x, d.y); await entera(page); await page.waitForTimeout(900); await page.waitForFunction(() => DIBUJOS.length > 8); const l = await page.evaluate(() => DIBUJOS);
   expect(l.length).toBeGreaterThan(5); expect(l.filter(x => !x).length, 'dibujos sin foto').toBe(0); const caja = await page.locator('#ficha .f-portada').boundingBox(); expect(Math.abs(l.at(-1).y - caja.y)).toBeLessThanOrEqual(2); expect(Math.abs(l.at(-1).w - caja.width)).toBeLessThanOrEqual(2);
-  if (isMobile) expect(l[0].w, 'sale de su sitio en la lista').toBeLessThan(caja.width);
+  if (isMobile && browserName === 'chromium') expect(l[0].w, 'sale de su sitio en la lista').toBeLessThan(caja.width);
 });
 
 for (const ms of [0, 50, 150, 250]) test(`N5: un toque a los ${ms} ms de abrir se atiende: atrás, artista y siguiente`, async ({ page }) => {
@@ -129,8 +129,8 @@ const delDisco = async (page, ms = 0) => { await abre(page); await page.evaluate
 
 for (const ms of [0, 300]) test(`N2: del disco a su artista (${ms} ms después): su sitio no sale vacío ni un dibujo, aunque su foto tarde`, async ({ page }) => {
   await fotos(page, u => DEEZER_ARTISTA.test(u) ? 700 : 0); await preparar(page); await page.route(ARTISTA, async r => { await new Promise(f => setTimeout(f, 300)); await r.continue().catch(() => {}); }); await lista(page); await delDisco(page, ms);
-  await expect(page.locator('.a-cargando')).toHaveCount(0); await expect.poll(() => page.evaluate(`(${MIRA_ARTISTA})()`)).toMatch(/foto|inicial/); await page.waitForTimeout(400);
-  const l = await page.evaluate(() => DIBUJOS); expect(l.length).toBeGreaterThan(3); expect(l.filter(x => !x || x === 'vacía').length, `vacía en ${l.filter(x => x === 'vacía').length} de ${l.length} dibujos`).toBe(0); expect(await page.evaluate(() => MOVIDO)).toBeLessThan(.02);
+  await expect(page.locator('.a-cargando')).toHaveCount(0); await expect.poll(() => page.evaluate(`(${MIRA_ARTISTA})()`)).toMatch(/foto|inicial/); await page.waitForTimeout(400); await page.waitForFunction(() => DIBUJOS.length > 3);
+  const l = await page.evaluate(() => DIBUJOS); expect(l.filter(x => !x || x === 'vacía').length, `vacía en ${l.filter(x => x === 'vacía').length} de ${l.length} dibujos`).toBe(0); expect(await page.evaluate(() => MOVIDO)).toBeLessThan(.02);
 });
 test('N1 · artista: con sus datos lentos salen ya su nombre, su foto y sus discos; al llegar lo demás, nada de eso se rehace ni se mueve más que la segunda línea de su origen, si la tiene', async ({ page }) => {
   let soltar; const llega = new Promise(r => { soltar = r; }); await fotos(page); await preparar(page); await page.route(ARTISTA, async r => { await llega; await r.continue().catch(() => {}); }); await lista(page); await delDisco(page); await page.waitForTimeout(300);

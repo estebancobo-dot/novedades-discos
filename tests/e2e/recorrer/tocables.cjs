@@ -5,7 +5,7 @@ module.exports = function tocables() {
   const ESTADOS = ['aria-pressed', 'aria-expanded', 'aria-checked', 'aria-current', 'aria-selected', 'open', 'hidden'];
 
   // Lo que está delante: una ventana abierta, el panel de filtros o la página
-  const delante = () => [...document.querySelectorAll('dialog[open]')].pop() || document.querySelector('#panel:not([hidden])') || document.body;
+  const delante = () => [...document.querySelectorAll('#ficha[open], dialog[open]')].pop() || document.querySelector('#panel:not([hidden])') || document.body;
   const seVe = e => getComputedStyle(e).pointerEvents !== 'none' && e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && e.getBoundingClientRect().width > 1 && !e.closest('[inert]');
 
   // Qué clase de cosa es: su id o, si no tiene, sus data-*, su clase y dónde está. Dos discos de una lista son la misma clase
@@ -54,7 +54,7 @@ module.exports = function tocables() {
   window.__huella = () => {
     const caja = delante();
     return JSON.stringify([location.href, document.documentElement.className, [...document.documentElement.attributes].map(a => a.value).join(), caja.id, Math.round(scrollY / 20), Math.round(caja.scrollTop / 20), avisos,
-      document.querySelectorAll('dialog[open]').length, caja.innerText.length, caja.innerText.slice(0, 1500), document.activeElement?.id, [...document.querySelectorAll('[role=status], .toast')].map(x => x.innerText).join(),
+      document.querySelectorAll('#ficha[open], dialog[open]').length, caja.innerText.length, caja.innerText.slice(0, 1500), document.activeElement?.id, [...document.querySelectorAll('[role=status], .toast')].map(x => x.innerText).join(),
       [...caja.querySelectorAll('button, summary, details, select, input')].slice(0, 400).map(e => ESTADOS.map(a => e.getAttribute(a) ?? '').join('') + (e.checked || '') + (e.localName === 'select' ? e.value : '')).join('|'),
       [...caja.querySelectorAll('[style]')].slice(0, 60).map(e => e.scrollLeft).join()]);
   };

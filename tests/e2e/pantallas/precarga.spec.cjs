@@ -115,16 +115,12 @@ test('si varios artistas se llaman igual, sus fotos también están preparadas a
   expect(await page.locator('.homonimo').count()).toBeGreaterThan(1); expect(antes.has(await foto.evaluate(i => i.currentSrc || i.src))).toBe(true);
 });
 test('un disco abierto sin foto que enseñar pide primero la mediana y, cuando llega, la grande', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('nd:vista', JSON.stringify('tabla'))); await preparar(page); await page.goto('./?familia=metal'); await lista(page);
-  const r = await page.evaluate(async () => {
-    let d; for (const x of DATOS.discos.filter(d => d.portada && !document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"]`)).slice(0, 20)) { const y = x._detalle ? x : await cargarDetalle(x); if (y?.portada_grande && y.portada_grande !== y.portada) { d = y; break; } }
-    if (!d) return null;
-    const caja = document.createElement('div'); caja.innerHTML = portadaHTML(d, true); const base = caja.querySelector('img.base'), g = caja.querySelector('img.grande');
-    if (!base || !g) return null; const antes = g.getAttribute('src'), espera = g.dataset.src; trasLaBase(base); return { antes, espera, luego: g.getAttribute('src'), queda: g.dataset.src };
-  });
-  test.skip(!r, 'ningún disco con dos tamaños de foto'); expect(r.antes).toBeNull(); expect(r.espera).toBeTruthy(); expect(r.luego).toBe(r.espera); expect(r.queda).toBeUndefined();
-  // y de verdad, tocando un disco: acaba con la grande puesta
-  await page.locator('#contenido [data-id]').first().click(); await page.waitForFunction(() => { const f = document.querySelector('#ficha'); return f.open && f.getAttribute('aria-busy') !== 'true' && !f.querySelector('.f-portada img[data-src]'); });
+  await page.addInitScript(() => localStorage.setItem('nd:vista', JSON.stringify('tabla'))); await preparar(page); let suelta; const espera = new Promise(r => { suelta = r; }), pide = []; let suya = '?';
+  await page.route(/portadas-\d+\/p\//, async r => { const u = r.request().url(), n = +/-(\d+)\.avif/.exec(u)[1]; if (u.includes(suya)) pide.push(n); await espera; await r.fulfill({ contentType: 'image/svg+xml', body: `<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}"/>` }).catch(() => {}); });
+  await page.goto('./?familia=metal'); await lista(page); const [id, foto] = await page.evaluate(() => { const d = DATOS.discos.find(d => d.portada?.includes('/portadas-') && !document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"]`)); return [d.id, d.portada]; }); suya = foto.split('/').pop().replace(/-\d+\.avif$/, '');
+  await page.evaluate(h => { location.hash = h; }, '#disco=' + encodeURIComponent(id)); await expect.poll(() => pide.length).toBeGreaterThan(0); await page.waitForTimeout(400);
+  expect(pide.filter(n => n >= 800), 'la grande, aún no').toEqual([]); suelta(); await expect.poll(() => pide.filter(n => n >= 800).length, 'y cuando la mediana está, la grande').toBe(1);
+  await expect.poll(() => page.locator('#ficha .f-portada img').evaluateAll(l => l.filter(i => i.complete && +getComputedStyle(i).opacity > .5).at(-1)?.naturalWidth)).toBeGreaterThanOrEqual(800);
 });
 test('con mala conexión, los datos que nadie ha pedido no quitan sitio a las fotos; al filtrar, llegan', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { configurable: true, value: { effectiveType: '4g', downlink: 1.6, rtt: 150, saveData: false, addEventListener() {} } }));
