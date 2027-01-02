@@ -191,7 +191,7 @@ def test_un_disco_que_ya_tiene_genero_tambien_busca_su_portada_en_la_resena(tmp_
     disco = {"artista": "Empath", "titulo": "Empath", "subgeneros": [], "etiquetas_originales": ["Progressive Rock"], "fuentes": [],
              "resenas": [{"fuente": "distortedsound", "url": "https://distortedsoundmag.com/album-review-empath-empath/"}]}
     monkeypatch.setattr(E, "clasificar_disco", lambda d, tax, *a: {"subgeneros": [next(iter(tax.sub))]})
-    monkeypatch.setattr(E, "portada_de_resena", lambda d, *a: foto if d.get("resenas") else None)
+    monkeypatch.setattr(E, "portada_de_resena", lambda d, *a: (foto, d["resenas"][0]["url"]) if d.get("resenas") else None)
     _main(tmp_path, monkeypatch, tocar=lambda ee, candidatos: candidatos.append(disco))
-    assert disco["portada"] == foto and disco["portada_origen"] == "resena"
+    assert disco["portada"] == foto and [(x["via"], x["pagina"]) for x in disco["imagenes"]] == [("resena", disco["resenas"][0]["url"])]
 

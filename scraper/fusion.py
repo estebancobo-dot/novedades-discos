@@ -7,13 +7,13 @@ from __future__ import annotations
 
 import datetime as dt
 
-from . import origenes
+from . import fotos, origenes
 from .util import normalizar, sin_la_edicion
 
 FECHA = ("fecha", "fecha_exacta", "fecha_origen")
 IDENTIDAD = ("mbid", "mbid_artistas", "artista", "titulo", "tipo", "tipo_verificado")      # van juntas: son de un mismo disco de MusicBrainz
 PROPIAS = {*FECHA, *IDENTIDAD, "id", "estado", "requiere_subgenero", "fuentes", "resenas", "descripciones", "primera_mencion", "enlaces", "artista_por_nombre", "no_es_artista",
-           "familias", "etiquetas_originales", "etiquetas_musicbrainz_bandcamp"}             # con regla propia abajo; el resto: si hoy viene vacío, lo de antes
+           "familias", "etiquetas_originales", "etiquetas_musicbrainz_bandcamp", "portada", "imagenes"}             # con regla propia abajo; el resto: si hoy viene vacío, lo de antes
 
 
 def de_relleno(d: dict) -> bool:
@@ -115,6 +115,7 @@ def sumar(nuevo: dict, viejo: dict, hoy: dt.date, max_descripciones: int = 5) ->
     nuevo["enlaces"] = {**(viejo.get("enlaces") or {}), **de_hoy_e}
     # «solo entra con un género nuestro»: no hace falta si antes o ahora lo trae una fuente de género
     nuevo["requiere_subgenero"] = bool(nuevo.get("requiere_subgenero") and viejo.get("requiere_subgenero", True))
+    fotos.juntar(nuevo, viejo, *([] if otro else [nuevo]))
     menciones = [m for m in (nuevo.get("primera_mencion"), viejo.get("primera_mencion")) if m]
     nuevo["primera_mencion"] = min(menciones, default=None)
     return nuevo

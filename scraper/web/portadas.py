@@ -1,27 +1,14 @@
 """Portadas: hosts permitidos, copias propias, abreviaturas (caa:/dz:), srcset y registro compacto del índice."""
 from __future__ import annotations
 
-import json
-import os
 import re
 import unicodedata
 
 from .. import imagenes
+from ..fotos import copias, para_ensenar
 from ..imagenes import corta as compactar_portada, expandir as expandir_portada, juego as srcset_portada  # noqa: F401
-from ..portadas_anio import LISTAS, origen, original_edicion
+from ..portadas_anio import original_edicion
 from . import comun
-
-_LISTAS: dict = {}
-
-
-def _anio_de(rg: str) -> tuple[str, str, str, str] | None:
-    """(repositorio, color medio, edición digital de la que se copió o «», lado si es pequeña o «») de la portada si ya está copiada; None si no. La lista la baja la fase `portadas` (scraper/portadas_anio.py)."""
-    p = comun.ruta(LISTAS)
-    clave = (p, os.path.getmtime(p) if os.path.exists(p) else 0)
-    if _LISTAS.get("clave") != clave:
-        datos = json.load(open(p, encoding="utf-8")) if clave[1] else {}
-        _LISTAS.update(clave=clave, ids={rg: (repo, *(c.split("|") + ["", ""])[:3]) for repo, x in datos.items() for rg, c in x.items()})
-    return _LISTAS["ids"].get(rg)
 
 
 def url_anio(repo: str, rg: str, lado: str = "base") -> str:
@@ -42,37 +29,18 @@ def portada_permitida(url: str | None) -> str | None:
     return url if url and (not re.match(r"https?://", url) or any(imagenes.es_de(url, o) for o in imagenes.tabla()["usos"]["portada"]["ensenar"])) else None
 
 
-def _portadas(url: str | None, deezer: dict | None) -> tuple[str | None, str | None]:
-    """(pequeña, grande): nuestra copia, si ya está hecha (scraper/portadas_anio.py); si no, la de su sitio."""
-    if c := _copia(url, deezer):
-        return url_anio(c[1][0], c[0]), url_anio(c[1][0], c[0], "grande")
-    return _portadas_remotas(url, deezer)
-
-
-def _copia(url: str | None, deezer: dict | None) -> tuple[str, tuple, list[str]] | None:
-    """(identificador, _anio_de(), direcciones) de nuestra copia, si se enseña: siempre que exista, salvo la pequeña cuando Deezer la tiene nítida."""
-    i = origen({"portada": url, "deezer": deezer})
-    x = i and _anio_de(i[0])
-    return (i[0], x, i[1]) if x and not (x[3] and (deezer or {}).get("portada")) else None
-
-
-def portada_nitida(url: str | None, deezer: dict | None) -> str | None:
-    """De dónde pide la ficha la de 1.200 px de una portada nuestra (N9.681), solo si no es la «del disco» de Cover Art Archive (esa dirección la sabe la web):
-    la de la edición digital de la que se copió o la original de Bandcamp. Nunca otra foto que la copiada: al entrar se vería cambiar."""
-    c = _copia(url, deezer)
-    if not c:
-        return None
-    return original_edicion(c[1][2]) if c[1][2] else c[2][0] if imagenes.es_de(c[2][0], "bandcamp") else None
-
-
-def _portadas_remotas(url: str | None, deezer: dict | None) -> tuple[str | None, str | None]:
-    # Mientras no esté hecha nuestra copia (cada noche; un 0,1 % de los discos), Deezer si la tiene: la sirve en un paso; Cover Art Archive encadena redirecciones
-    # (coverartarchive → archive.org → servidor), lo que retrasa la primera imagen (medido con Lighthouse), y las de revista no se piden fuera.
-    if deezer and deezer.get("portada"):
-        return deezer["portada"], deezer.get("portada_grande") or deezer["portada"]
-    if not url:
-        return None, None
-    return imagenes.con_lado(url, "base"), imagenes.con_lado(url, "grande")
+def portadas(d: dict) -> dict[str, str | None]:
+    """Las direcciones de la foto de un disco, todas de la misma (al entrar en la ficha se vería cambiar): la de la tarjeta, la de la ficha y, si no es la que la web sabe formar, la de
+    1.200 px (N9.681); y la de respaldo por si la elegida, que está fuera, no carga. Cuál es la decide fotos.para_ensenar."""
+    fotos = para_ensenar(d, copias(comun.ruta))
+    f = fotos[0] if fotos else None
+    if not f:
+        return dict.fromkeys(("portada", "portada_grande", "portada_nitida", "portada_alt"))
+    peq = lambda x: url_anio(x["copia"][0], x["id"]) if x["copia"] else x["url"]
+    edicion = f["copia"] and f["copia"][2]
+    return {"portada": peq(f), "portada_grande": imagenes.con_lado(peq(f), "grande"),
+            "portada_nitida": original_edicion(edicion) if edicion else f["bajar"][0] if f["copia"] and f["origen"] == "bandcamp" else None,
+            "portada_alt": next((peq(x) for x in fotos[1:]), None) if not f["copia"] else None}
 
 
 DEFECTOS_INDICE = {"fecha_exacta": True, "destacado": False, "tipo": "álbum", "listas": [], "nota": None,
@@ -108,7 +76,7 @@ def sin_lo_que_se_calcula(d: dict) -> dict:
 def tono(url: str | None) -> str | None:
     """N9.500: el color medio (rrggbb) de una copia nuestra: lo que se ve en su hueco mientras llega la foto. None si no es nuestra."""
     x = imagenes.de(expandir_portada(url))
-    return (_anio_de(x["id"]) or ("", ""))[1] or None if x and x["origen"] == "propia" else None
+    return copias(comun.ruta).ids.get(x["id"], ("", ""))[1] or None if x and x["origen"] == "propia" else None
 
 
 def con_tono(discos: list[dict]) -> list[dict]:

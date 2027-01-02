@@ -81,8 +81,8 @@ entidades:
         detectado: {<<: *dia, que: día en que entró, de: [propio]}
         sello: {<<: *tn, que: nombre del sello, de: [musicbrainz, fuente, deezer], apunta: sello_origen}
         sello_origen: {enum: [musicbrainz, fuente, deezer, null], que: de quién es el sello, de: [propio]}
-        portada: {<<: *urln, que: 'dirección de la foto; de qué servicio es lo dice la propia dirección (data/imagenes.yaml)', de: [cover_art_archive, fuente, bandcamp, deezer]}
-        portada_origen: {enum: [resena, bandcamp, null], que: si se buscó aparte porque faltaba o solo la tenía Deezer, de: [propio]}
+        imagenes: {type: array, que: todas las fotos que se conocen del disco (entidad imagen), de: [cover_art_archive, fuente, bandcamp, deezer]}
+        portada: {<<: *urln, que: 'la primera de `imagenes` por orden (data/imagenes.yaml); solo la escribe scraper/fotos.py', de: [cover_art_archive, fuente, bandcamp, deezer]}
         idioma: {type: [string, 'null'], pattern: '^[a-z]{3}$', que: 'código de tres letras (mul: varios; zxx: sin letra)', de: [musicbrainz, propio], apunta: idioma_origen}
         idioma_origen: {enum: [musicbrainz, titulos, null], que: 'de quién es el idioma (titulos: por los títulos de sus canciones)', de: [propio]}
         titulos_dicen_idioma: {<<: *si, que: los títulos de sus canciones pueden decir el idioma, de: [propio]}
@@ -111,7 +111,7 @@ entidades:
       - {con: sello, por: sello, cuantos: ninguno o uno, obligatoria: false}
       - {con: lista_anual, por: listas_anuales, cuantos: ninguna o varias, obligatoria: true}
       - {con: escuchas, por: mbid, cuantos: ninguna o una, obligatoria: false}
-      - {con: copia_portada, por: id, cuantos: ninguna o una, obligatoria: false}
+      - {con: imagen, por: imagenes, cuantos: ninguna o varias, obligatoria: false}
   mencion:
     que: Un sitio donde se ha visto el disco (revista, calendario de novedades, lista del año, sello).
     guardado: dentro de cada disco (`fuentes`)
@@ -238,10 +238,35 @@ entidades:
         escuchas: {<<: *n, que: veces que se ha escuchado, de: [listenbrainz]}
         oyentes: {<<: *n, que: personas distintas, de: [listenbrainz]}
         c: {type: array, items: *n, que: 'veces que se ha escuchado cada canción, en su orden', de: [listenbrainz]}
+  imagen:
+    que: 'Una foto de un disco, se enseñe o no. De qué servicio es y si se puede copiar lo dice su dirección (data/imagenes.yaml); el color, la edición y el lado, su copia (copia_portada). La de Deezer
+      está en su ficha (ficha_deezer); las de un artista, en fama_artista y artista_en_deezer; las de un sello, en sello.'
+    guardado: dentro de cada disco (`imagenes`)
+    clave: disco + dirección
+    en: [disco/*/imagenes/*]
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [u]
+      properties:
+        u: {type: string, pattern: '^(https?://|(dz|caa):)', que: su dirección, abreviada si se puede, de: [cover_art_archive, fuente, bandcamp, deezer]}
+        via: {enum: [fuente, resena], que: 'si es de una revista: venía con lo que se leyó o se buscó en la página de la crítica', de: [propio]}
+        pagina: {<<: *url, que: página donde está, de: [fuente, bandcamp]}
+        vista: {<<: *dia, que: día en que se conoció (falta en las de antes del 2-ene-2027), de: [propio]}
+        "no": {<<: *t, que: 'por qué no es suya; no se enseña ni se copia, y se guarda para no volver a cogerla', de: [propio]}
+    relaciones:
+      - {con: copia_portada, por: u, cuantos: ninguna o una, obligatoria: false}
+      - {con: foto_perdida, por: u, cuantos: ninguna o una, obligatoria: false}
+  foto_perdida:
+    que: Una foto que ya no está en su sitio y no se pudo copiar.
+    guardado: data/portadas_fallos.json
+    clave: almacén + identificador de la foto
+    en: ['data/portadas_fallos.json#*/*']
+    esquema: {<<: *dia, que: cuándo se vio, de: [propio]}
   copia_portada:
-    que: 'Portada que tenemos copiada en nuestros almacenes de fotos (`portadas-AÑO`). Su valor es «color|edición|lado»: el color medio de la foto, de qué edición de MusicBrainz es y, si es pequeña, cuánto mide.'
+    que: 'Portada que tenemos copiada en nuestros almacenes de fotos (`portadas-AÑO`). Su valor es «color|edición|lado»: el color medio de la foto, de qué edición de MusicBrainz es y cuánto mide su lado corto.'
     guardado: data/portadas_anio.json
-    clave: almacén + disco
+    clave: almacén + identificador de la foto (el del disco si es de Cover Art Archive; si no, la huella de su dirección)
     en: ['data/portadas_anio.json#*/*']
     esquema: {type: string, pattern: '^[0-9a-f]{6}(\|[0-9a-f-]*(\|\d+)?)?$', que: 'color|edición|lado', de: [cover_art_archive, fuente, bandcamp]}
   portada_digital:
@@ -366,6 +391,18 @@ entidades:
         img: {type: string, que: nombre de su foto en Commons (vacío si no tiene), de: [wikidata]}
         t: {<<: *t, que: título del disco que lo confirma, de: [deezer]}
         f: {<<: *dia, que: cuándo se miró, de: [propio]}
+  artista_comprobado:
+    que: 'Si un artista nuestro y uno de Deezer que se llaman igual son el mismo: se comparan los títulos de sus discos.'
+    guardado: data/fama_artistas.json (`dz_mismo`)
+    clave: identificador del artista en MusicBrainz + su número en Deezer
+    en: ['data/fama_artistas.json#dz_mismo/*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [f, si]
+      properties:
+        f: {<<: *dia, que: cuándo se miró, de: [propio]}
+        si: {<<: *si, que: si son el mismo, de: [propio]}
   oyentes_artista:
     que: Cuántas personas han escuchado a un artista.
     guardado: data/fama_artistas.json (`lb`)
@@ -432,7 +469,8 @@ entidades:
         suyos: {<<: *textos, que: sellos que son suyos, de: [musicbrainz]}
         texto: {<<: *t, que: texto corto, de: [wikipedia, discogs], apunta: texto_url}
         texto_url: {<<: *url, que: página de la que sale el texto, de: [wikipedia, discogs]}
-        logo: {type: object, additionalProperties: false, required: [u], que: su logotipo o la foto de su perfil, de: [commons, bandcamp], properties: {u: *foto, c: *t, p: *t}}
+        imagenes: {type: array, que: 'todas las fotos que se conocen: su logotipo y la de su perfil (`c`: fichero en Commons; `p`: la misma, más pequeña)', de: [commons, bandcamp], items: &logo {type: object, additionalProperties: false, required: [u], properties: {u: *foto, c: *t, p: *t}}}
+        logo: {<<: *logo, que: 'la primera de `imagenes` por orden (data/imagenes.yaml)', de: [commons, bandcamp]}
         foto_vista: {<<: *dia, que: cuándo se buscó su foto, de: [propio]}
         f: {<<: *dia, que: cuándo se leyó su ficha, de: [propio]}
         v: {<<: *n, que: con qué versión del programa, de: [propio]}

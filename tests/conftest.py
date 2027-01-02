@@ -33,7 +33,7 @@ def _nada_pendiente_de_otra_prueba():
 @pytest.fixture(autouse=True)
 def _el_almacen_de_verdad_no_se_toca(monkeypatch):
     """Una prueba que cambia de sitio los discos y se olvida del almacén escribía en el de verdad, y otra que leyera a la vez veía sus discos de mentira (26-dic: tres)."""
-    from scraper import datos_io
+    from scraper import datos_io, migrar
     from scraper.config import ruta
     real, de_siempre = os.path.join(RAIZ, "data"), datos_io.ruta_db
 
@@ -41,6 +41,9 @@ def _el_almacen_de_verdad_no_se_toca(monkeypatch):
         p, d = de_siempre(config), os.path.dirname(os.path.abspath(ruta((config.get("rutas") or {}).get("discos") or "data/discos.json")))
         return os.path.join(d, "almacen_datos.db") if os.path.dirname(os.path.abspath(p)) == real != d else p
     monkeypatch.setattr(datos_io, "ruta_db", aparte)
+    suya = lambda c: os.path.dirname(os.path.abspath(ruta((c.get("rutas") or {}).get("candidatos") or "data/candidatos.json"))) != real
+    de_verdad = migrar.main
+    monkeypatch.setattr(migrar, "main", lambda argv=None, config=None: de_verdad(argv, config) if config and suya(config) else 0)      # probar la carga no cambia los datos de verdad
 
 
 @pytest.fixture(scope="session")
@@ -141,6 +144,6 @@ def raiz_temporal(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "RAIZ", str(tmp_path))
     from scraper.web import comun
     monkeypatch.setattr(comun, "_ATOMICO", comun._ATOMICO)      # generar la web lo activa: sin devolverlo, la prueba siguiente del mismo proceso no encontraba sus ficheros
-    from scraper.web import portadas
-    monkeypatch.setattr(portadas, "_LISTAS", {})                 # se queda con lo que lee de la configuración: la prueba siguiente usaba la de esta
+    from scraper import fotos
+    monkeypatch.setattr(fotos, "_ABIERTAS", {})                 # se queda con lo que lee de la configuración: la prueba siguiente usaba la de esta
     return tmp_path

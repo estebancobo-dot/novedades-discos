@@ -19,7 +19,7 @@ from collections import Counter, defaultdict
 
 from PIL import Image
 
-from . import candidatos_io, imagenes
+from . import candidatos_io, fotos, imagenes
 from .artistas_ficha import _leer_json, caducado
 from .artistas_textos import textos_wikipedia
 from .ficheros import escribir
@@ -178,7 +178,7 @@ def fotos_bandcamp(nav: Navegador, info: dict[str, dict], orden: list[str], cfg:
         m = re.search(r'<img src="([^"]+)" class="band-photo"', r.texto) if r and r.estado == 200 else None
         f = m and imagenes.de(m[1])
         if f and f["origen"] == "bandcamp":
-            x["logo"] = {k: imagenes.con_lado(m[1], lado) for k, lado in zip("up", imagenes.tabla()["origenes"]["bandcamp"]["foto_sello"].values())}
+            fotos.de_sello(x, {k: imagenes.con_lado(m[1], lado) for k, lado in zip("up", imagenes.tabla()["origenes"]["bandcamp"]["foto_sello"].values())})
 
 
 def volcado(nav: Navegador):
@@ -337,16 +337,17 @@ def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
         casas.update(de or {})
         sin_casa |= set(lista[i:i + 300]) if de is None else set()      # sin Wikidata no se decide de quién es: se queda lo que se sabía con esta misma regla
     nombre_logo = {m: urllib.parse.unquote(x["logo"].rsplit("/", 1)[-1]).replace("_", " ") for m, x in wd.items() if x.get("logo")}
-    fotos = paso("Wikimedia Commons", lambda: logos(nav, sorted(set(nombre_logo.values())), cfg), {})
+    en_commons = paso("Wikimedia Commons", lambda: logos(nav, sorted(set(nombre_logo.values())), cfg), {})
     copias: dict[str, str] = {}
-    paso("copia de los logotipos", lambda: copiar_logos(nav, {m: fotos[n] for m, n in nombre_logo.items() if n in fotos}, ruta(cfg.get("carpeta_logos", "site/img/sellos")), copias), None)
+    paso("copia de los logotipos", lambda: copiar_logos(nav, {m: en_commons[n] for m, n in nombre_logo.items() if n in en_commons}, ruta(cfg.get("carpeta_logos", "site/img/sellos")), copias), None)
     textos = paso("Wikipedia", lambda: textos_wikipedia(nav, sorted({x["titulo"] for x in wd.values() if x.get("titulo")}), cfg), {})
     for n, m in ids.items():
         f, w = datos.get(m) or {}, wd.get(m) or {}
         t = textos.get(w.get("titulo") or "") or {}
         previo = info.get(k[n]) or {}
         mismo = previo if m and previo.get("id") == m else {}
-        suya = {"logo": {"u": copias[m], "c": nombre_logo[m]}} if m in copias else {c: mismo[c] for c in ("logo", "foto_vista") if c in mismo and (mismo.get("foto_vista") or avisos)}
+        suya = {"foto_vista": mismo.get("foto_vista"), "imagenes": [q for q in fotos.sus_fotos(mismo) if avisos or not q.get("c")]}      # el logotipo de Commons se vuelve a mirar cada vez
+        fotos.de_sello(suya, {"u": copias[m], "c": nombre_logo[m]} if m in copias else None)
         casa = (mismo.get("dueno") if mismo.get("v") == regla else None) if m in sin_casa else dueno(f, fin, casas.get(m, ()), t.get("t") or mismo.get("texto") or "", int(cfg.get("dueno_min_sellos", 2)))
         info[k[n]] = ({c: v for c, v in mismo.items() if c != "dueno"} if avisos else {}) | {c: v for c, v in {      # en una pasada cortada, lo que ya se sabía se queda
             "f": hoy.isoformat(), "a_medias": bool(avisos and m), "id": m, "v": m and m not in sin_casa and regla, "pais": f.get("pais") or w.get("pais"), "desde": f.get("desde") or (w.get("desde") or "")[:4], "hasta": f.get("hasta"),

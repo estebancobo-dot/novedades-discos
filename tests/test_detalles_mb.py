@@ -77,8 +77,8 @@ def test_las_canciones_en_orden_y_un_indice_de_antes_sin_ellas_sigue_valiendo(co
 def test_la_portada_de_cover_art_archive_va_primero_aunque_ya_hubiera_otra(copia):
     """Mensaje 686: 67 discos seguían con la de Deezer teniendo la suya."""
     suya = copia.de(G1)["portada"]
-    d = {"mbid": G1, "portada": "https://r.example/a.jpg", "portada_origen": "resena"}
-    assert suya and completar_con_la_copia([d], copia, {"eng"})["portadas de Cover Art Archive"] == 1 and d["portada"] == suya and "portada_origen" not in d
+    d = {"mbid": G1, "portada": "https://r.example/a.jpg"}
+    assert suya and completar_con_la_copia([d], copia, {"eng"})["portadas de Cover Art Archive"] == 1 and d["portada"] == suya and d["imagenes"][0]["u"] == "https://r.example/a.jpg"
     assert completar_con_la_copia([d], copia, {"eng"})["portadas de Cover Art Archive"] == 0
 
 

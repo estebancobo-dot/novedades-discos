@@ -22,7 +22,7 @@ fases:
                                                                         fichero:artistas, fichero:indice_artistas, fichero:artistas_discos]}
   sellos:           {lee: [tabla:disco],                       escribe: [fichero:sellos_info, fichero:portadas_copiadas]}
   informe:          {lee: [tabla:disco],                       escribe: []}
-  portadas:         {lee: [tabla:disco],                       escribe: [fichero:portadas_anio, fichero:discos_portada_digital]}      # N9.536
+  portadas:         {lee: [tabla:disco],                       escribe: [fichero:portadas_anio, fichero:portadas_fallos, fichero:discos_portada_digital]}      # N9.536
   web:              {lee: [tabla:disco],                       escribe: []}
   referencias:      {lee: [tabla:disco],                       escribe: []}
   validar:          {lee: [tabla:disco],                       escribe: []}
@@ -33,11 +33,11 @@ fases:
 # (2) subir `version` y (3) apuntar en `versiones` la huella nueva (la prueba de tests/test_almacen.py la imprime al fallar).
 # Las versiones anteriores se conservan: así el historial de cambios del formato queda a la vista.
 claves:
-  version: 4          # 2 = N9.311: Item.mbid; 3 = Item.nombres (etiquetas de WordPress); 4 = N9.692: de quién son el sello, las pistas y el idioma
+  version: 5          # 2 = N9.311: Item.mbid; 3 = Item.nombres (etiquetas de WordPress); 4 = N9.692: de quién son el sello, las pistas y el idioma; 5 = todas las fotos
   item: [fuente, artista, titulo, fecha, fecha_tipo, sello, genero, tipo, nota, url, portada, extra, anio, pistas, puesto, mencion,
          resenas_extra, fecha_publicacion, etiquetas, nombres, frase, mbid]
   candidato: [id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, sello, sello_origen, familias, subgeneros,
-              etiquetas_originales, descripciones, etiquetas_musicbrainz_bandcamp, portada, pistas, pistas_origen, tipo,
+              etiquetas_originales, descripciones, etiquetas_musicbrainz_bandcamp, portada, imagenes, pistas, pistas_origen, tipo,
               tipo_verificado, idioma, idioma_origen, creditos, fuentes, resenas, enlaces, enlace_artista_bandcamp, en_bandcamp,
               mbid, mbid_artistas, requiere_subgenero, primera_mencion, detectado]
-  versiones: {1: 8d80a2333ae3d021, 2: 4f50272d7f3486d1, 3: c4039ba801ae4562, 4: ef976153b53fdd03}
+  versiones: {1: 8d80a2333ae3d021, 2: 4f50272d7f3486d1, 3: c4039ba801ae4562, 4: ef976153b53fdd03, 5: ba1b5a0ace51e022}

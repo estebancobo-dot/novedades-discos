@@ -14,7 +14,7 @@ import re
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
-from . import cache_almacen, datos_io, origenes
+from . import cache_almacen, datos_io, fotos, origenes
 from .artistas_nombres import aplicar_resueltos, nombres_resueltos
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo, clasificar_disco
@@ -115,8 +115,7 @@ class Enriquecedor:
             dz = ex.con_su_foto(dz)
         poner_deezer(d, dz)
         d.setdefault("enlaces", {}).setdefault("deezer", dz.get("url"))
-        if not d.get("portada") and dz.get("portada"):
-            d["portada"] = dz["portada"]
+        fotos.elegir(d)
         if not d.get("pistas") and dz.get("pistas"):
             origenes.poner(d, "pistas", dz["pistas"], "deezer")
         completar_con_deezer(d, ex, self.cfg.get("deezer", {}))
@@ -129,11 +128,11 @@ class Enriquecedor:
         if falta() and self.cfg.get("portada_de_resena", True):
             pr = portada_de_resena(d, self.nav, self.roles, self.ex.cache, int(self.cfg.get("portada_resena_dias", 180)))
             if pr:
-                d["portada"], d["portada_origen"] = pr, "resena"
+                fotos.anadir(d, pr[0], via="resena", pagina=pr[1])
         if falta() and self.bc:
             pb = portada_de_bandcamp(d, self.bc, self.candado_bc)
             if pb:
-                d["portada"], d["portada_origen"] = pb, "bandcamp"
+                fotos.anadir(d, pb, pagina=d["enlaces"]["bandcamp"])
 
     def etiquetas(self, d: dict) -> list[dict]:
         """Las etiquetas de género de Wikidata, Discogs, Deezer y, si con ellas no basta, TheAudioDB."""

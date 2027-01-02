@@ -31,6 +31,7 @@ def web(raiz_temporal, monkeypatch, capsys):
     (raiz_temporal / "site").mkdir()
     from scraper import imagenes
     monkeypatch.setitem(imagenes._origenes()["bandcamp"], "hosts", ["ok.test"])
+    monkeypatch.setitem(imagenes._origenes()["deezer"], "hosts", ["dz.test"])
     for f in ("clasificacion", "sellos", "listas_fin_de_anio"):
         shutil.copy(os.path.join(AQUI, f"data/{f}.yaml"), raiz_temporal / "data")
     shutil.copy(os.path.join(AQUI, "site/index.html"), raiz_temporal / "site")
@@ -53,13 +54,13 @@ def web(raiz_temporal, monkeypatch, capsys):
 
 
 DISCOS = lambda: [
-    d("a", "2026-12-20", notas=("8/10", "9/10", None), portada="http://ok.test/a.jpg", deezer={"id": 7, "portada": "https://ok.test/a2.jpg"}, mbid="mb1", mbid_artistas=["ar1", "ar2"], sello="Sello", pistas=9, tipo="Album", idioma="eng",
+    d("a", "2026-12-20", notas=("8/10", "9/10", None), portada="http://ok.test/a.jpg", deezer={"id": 7, "portada": "https://dz.test/a2.jpg"}, mbid="mb1", mbid_artistas=["ar1", "ar2"], sello="Sello", pistas=9, tipo="Album", idioma="eng",
       listas_anuales=["NME", "Uncut"], enlaces={"web": "u", "nada": None}, wikipedia="Uno (Ana album)", canciones=[{"t": "Uno"}], creditos=["c"], fecha_exacta=False),
-    d("b", "2026-10-02", "Bravo", ["rock"], ["aor"], portada="http://mal.test/b.jpg", deezer={"portada": "https://ok.test/d.jpg"}),
+    d("b", "2026-10-02", "Bravo", ["rock"], ["aor"], portada="http://mal.test/b.jpg", deezer={"portada": "https://dz.test/d.jpg"}),
     d("c", "2027-01-15", "Zeta", ["rock"], []),
     d("e", "2024-01-15", "Zeta", ["rock"], [], notas=("4/10",))]
 LISTAS = {"2023": {"k": {"artista": "X", "titulo": "Y", "listas": ["NME"]}, "z": {"artista": "a", "titulo": "Z", "listas": ["NME"]}, "l": {"artista": "Z", "titulo": "Dos listas", "listas": ["NME", "Uncut"]}}, "2022": {}}
-FICHA_A = {"id": "a", "artista": "Ruby Hollow", "titulo": "T a", "fecha": "2026-12-20", "fecha_exacta": False, "sello": "Sello", "familias": ["country"], "subgeneros": ["honky-tonk"], "portada": "https://ok.test/a2.jpg",
+FICHA_A = {"id": "a", "artista": "Ruby Hollow", "titulo": "T a", "fecha": "2026-12-20", "fecha_exacta": False, "sello": "Sello", "familias": ["country"], "subgeneros": ["honky-tonk"], "portada": "http://ok.test/a.jpg",
            "tipo": "Album", "pais": "US", "nota": 8.5, "n_notas": 2, "destacado": True, "listas": [0, 1], "listas_anio": {"0": "2023", "1": "2023"}, "n_resenas": 3,
            "puntos": 12.85}      # (8 + 9 + 2 de peso × 7 de media de todas las notas) / 4 = 7,75 · 2 listas × 1,5 · 3 reseñas × 0,3 · 1 fuente × 0,2 · destacado 1
 
@@ -73,8 +74,8 @@ def test_cada_disco_lleva_sus_datos_y_solo_portadas_de_sitios_permitidos(web):
     assert f["resenas"] == [{"nombre": f"Medio {i}", "url": f"http://m{i}/a", "nota": n, "fecha": "2026-12-20", **x} for i, (n, x) in enumerate((("8/10", {"n": 8.0}), ("9/10", {"n": 9.0}), (None, {})))]
     assert f["fuentes"] == [{"nombre": "Revista", "url": "http://r/a", "fecha": "2026-12-20", "rol": "listado", "coincide": True}] and (f["confianza"], f["confianza_n"]) == ("media", 1)
     assert (f["pistas"], f["deezer_id"], f["oyentes"], f["canciones"], f["creditos"], f["enlaces"], f["puesto_anio"]) == (9, 7, 55, [{"t": "Uno"}], ["c"], {"web": "u", "wikipedia": "https://en.wikipedia.org/wiki/Uno_%28Ana_album%29"}, 1)
-    assert (f["portada_grande"], f["portada_alt"]) == ("https://ok.test/a2.jpg", "http://ok.test/a.jpg")              # la de Deezer primero (un solo salto); la otra, de respaldo
-    assert (b["portada"], w("d/b")["f"]["portada_grande"]) == ("https://ok.test/d.jpg",) * 2 and "portada_alt" not in w("d/b")["f"]          # la de un sitio no permitido no sale: pasa la de Deezer
+    assert (f["portada_grande"], f["portada_alt"]) == ("http://ok.test/a.jpg", "https://dz.test/a2.jpg")              # la de Deezer, la última: solo de respaldo
+    assert (b["portada"], w("d/b")["f"]["portada_grande"]) == ("https://dz.test/d.jpg",) * 2 and "portada_alt" not in w("d/b")["f"]          # la de un sitio no permitido no sale: pasa la de Deezer
     assert "nota" not in b and b["puntos"] == 0.2 and (e["nota"], e["puntos"]) == (4.0, 4.5) and c["portada"] is None                              # una sola nota baja: la media general no la sube
     assert [x["id"] for x in w("d/c")["m"]] == ["e"] and json.loads((w.raiz / "data/confianza_fuentes.json").read_text())["rev"]["con_fecha"] == 4
     assert w.salida == "site/data/discos.json: 4 discos · 4 páginas de disco · RSS y calendarios generados\n"
@@ -94,7 +95,7 @@ def test_la_cabecera_de_la_web(web):
     assert {y["m"] for y in w("listas/2023")["l"]} == {"NME", "Uncut"} and not (w.raiz / "site/data/listas/2022.json").exists()
     assert (x["imprescindible"], x["under_radar"], x["ranking_max"]) == ({"nota": 8.0, "resenas": 3}, {"resenas": 2, "fama_max": 31, "max": 8}, {"anio": 100, "mes": 50, "semana": 20})
     assert (x["mi_musica_artistas"], x["resenas_visibles"], x["puesto_en_detalle"], x["top_por_anio"]) == (60, 6, True, True) and "medios" not in x
-    assert x["caras"] == {"honky-tonk": "https://ok.test/a2.jpg", "aor": "https://ok.test/d.jpg"} and x["buscar"]["canciones"] == 1 and x["cuentas"]["f-rock"] == {"2024": 1, "2026": 1, "2027": 1}
+    assert x["caras"] == {"honky-tonk": "http://ok.test/a.jpg", "aor": "https://dz.test/d.jpg"} and x["buscar"]["canciones"] == 1 and x["cuentas"]["f-rock"] == {"2024": 1, "2026": 1, "2027": 1}
     assert '<html lang="es" data-idiomas="es en" data-defecto="es">' in (w.raiz / "site/index.html").read_text(encoding="utf-8")
     y = web(DISCOS(), {"mi_musica_artistas": 5, "resenas_visibles": 2, "imprescindible": {"nota": 1}, "under_radar": {"resenas": 9}, "ranking_max": {"anio": 1}, "filtro_medios": {"minimo_discos": 1}, "idioma_por_defecto": "en", "idiomas": ["es"]})("discos")
     assert (y["mi_musica_artistas"], y["resenas_visibles"], y["imprescindible"], y["under_radar"], y["ranking_max"]) == (5, 2, {"nota": 1}, {"resenas": 9}, {"anio": 1}) and y["medios"]

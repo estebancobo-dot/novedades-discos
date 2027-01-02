@@ -29,7 +29,7 @@ from .fichas import _fichas_por_disco, _paginas_disco
 from .niveles import ids_con, normalizar
 from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
-from .portadas import _portadas, compactar, compactar_portada, con_tono, es_nuestra, portada_nitida, portada_permitida, sin_lo_que_se_calcula
+from .portadas import compactar, compactar_portada, con_tono, portadas, sin_lo_que_se_calcula
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, marcar_publicada, regenerar_previa
 from ..resenas import cargar_medios, deduplicar_medios
 from .listas import apuntar_en_discos, ficheros_listas, listas_de_otro_anio, quitar_repetidas, titulos_propios
@@ -204,13 +204,6 @@ def main():
     ids_fuentes: set = set()       # N4.21: cuántas fuentes distintas aparecen en los discos (cifra del pie de la web)
     for d in discos:
         ids_fuentes.update(x["id"] for x in d.get("fuentes", []))
-        peq, gra = _portadas(d.get("portada"), d.get("deezer"))
-        peq, gra = portada_permitida(peq), portada_permitida(gra)       # N9.102-4.2: host cerrado (o copia propia); si no, sin portada
-        alt = [u for u in (portada_permitida(x) for x in (d.get("portada"), (d.get("deezer") or {}).get("portada"))) if u and u != peq]
-        if es_nuestra(peq):
-            alt = []                              # N9.103-6.5: la copia propia existe (está en su lista): no hace falta respaldo en el índice
-        if not peq and alt:                       # la principal no es de un host permitido: la alternativa (p. ej. Deezer) pasa a principal
-            peq, gra, alt = alt[0], gra or alt[0], alt[1:]
         notas = [n for n in (nota_10(r.get("nota")) for r in d.get("resenas", [])) if n is not None]
         # N9.103-3.13 (pendiente de decidir): nota_agregada_disco() existe pero NO se publica aún: con ≥ 3 medios solo quedarían ~700 de ~5.700 discos con nota
         media = round(sum(notas) / len(notas), 1) if notas else None
@@ -225,9 +218,7 @@ def main():
             "id": d["id"], "artista": d["artista"], "titulo": d["titulo"],
             "fecha": d["fecha"], "fecha_exacta": d.get("fecha_exacta", True),
             "sello": sellos.get(d.get("sello")), "familias": d.get("familias", []), "subgeneros": d.get("subgeneros", []),
-            "portada": peq, "portada_grande": gra, "portada_nitida": portada_nitida(d.get("portada"), d.get("deezer")),
-            # si la portada principal no carga (p. ej. Cover Art Archive sin imagen), la de Deezer
-            "portada_alt": alt[0] if alt else None,
+            **portadas(d),
             "pistas": d.get("pistas"), "tipo": d.get("tipo"),
             "pais": ((artistas.get(principal(d)) or {}).get("origen") or {}).get("pais"),        # E4
             "oyentes": (popularidad.get(d.get("mbid")) or {}).get("oyentes"),                    # J5

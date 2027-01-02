@@ -19,7 +19,7 @@ from pathlib import Path
 
 from rapidfuzz.distance import Levenshtein
 
-from . import imagenes, origenes
+from . import fotos, origenes
 from .config import cargar_yaml, ruta
 from .fusion import de_relleno, fusionar_etiquetas_extra, sin_repetir
 from .resenas import completar_resenas
@@ -81,6 +81,7 @@ def fusionar(base: dict, otro: dict) -> dict:
     pm = [x for x in (base.get("primera_mencion"), otro.get("primera_mencion")) if x]
     if pm:
         res["primera_mencion"] = min(pm)
+    fotos.juntar(res, base, otro)
     res["unidos"] = sorted({base.get("id"), otro.get("id"), *base.get("unidos", []), *otro.get("unidos", [])} - {None, res.get("id")})
     return res
 
@@ -421,8 +422,9 @@ def quitar_bandcamp_ajeno(discos: list[dict]) -> int:
             for d, suyo in ds:
                 if not suyo:
                     del d["enlaces"]["bandcamp"]
-                    if imagenes.es_de(d.get("portada"), "bandcamp"):
-                        d["portada"] = d["portada_origen"] = None
+                    for x in fotos.de_disco(d):
+                        if x["origen"] == "bandcamp":
+                            fotos.quitar(d, x["url"], "de otro disco")
                     quitados += 1
     return quitados
 

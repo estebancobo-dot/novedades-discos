@@ -220,14 +220,15 @@ def test_la_portada_se_busca_en_la_resena_y_luego_en_bandcamp(crear, monkeypatch
         en = crear(bandcamp=bandcamp, **(cfg or {}))
         en.buscar_portada(d := disco(**k))
         assert all(p in (("resena", en.nav, en.roles, en.ex.cache, (cfg or {}).get("portada_resena_dias", 180)), ("bandcamp", en.bc, en.candado_bc)) for p in pedidas)
-        return d.get("portada"), d.get("portada_origen"), [p[0] for p in pedidas]
+        return d.get("portada"), next((x.get("pagina") for x in d.get("imagenes") or [] if x["u"] == d["portada"]), None), [p[0] for p in pedidas]
     assert f() == (None, None, ["resena", "bandcamp"]) and f(bandcamp=None) == (None, None, ["resena"]) and f({"portada_resena_dias": 7})[2] == ["resena", "bandcamp"]
-    dice["bandcamp"] = "b.jpg"
-    assert f() == ("b.jpg", "bandcamp", ["resena", "bandcamp"]) and f({"portada_de_resena": False}) == ("b.jpg", "bandcamp", ["bandcamp"])
-    dice["resena"] = "r.jpg"
-    assert f() == ("r.jpg", "resena", ["resena"]) and f(portada="p.jpg") == ("p.jpg", None, []) and f(deezer={})[0] == "r.jpg"
+    b, r, p = "https://f4.bcbits.com/img/a1_2.jpg", "https://r.example/r.jpg", "https://r.example/p.jpg"
+    dice["bandcamp"], en_bc = b, {"enlaces": {"bandcamp": "https://a.bandcamp.com/album/b"}}
+    assert f(**en_bc) == (b, en_bc["enlaces"]["bandcamp"], ["resena", "bandcamp"]) and f({"portada_de_resena": False}, **en_bc)[::2] == (b, ["bandcamp"])
+    dice["resena"] = (r, "https://r.example/1")
+    assert f() == (r, "https://r.example/1", ["resena"]) and f(portada=p) == (p, None, []) and f(deezer={})[0] == r
     dz = "https://cdn-images.dzcdn.net/images/cover/a/250x250-000000-80-0-0.jpg"          # mensaje 686: Deezer, la última: aunque la tenga, se busca otra que se pueda copiar
-    assert f(portada=dz, deezer={"portada": dz}) == ("r.jpg", "resena", ["resena"])
+    assert f(portada=dz, deezer={"portada": dz}) == (r, "https://r.example/1", ["resena"])
     dice.clear()
     assert f(portada=dz, deezer={"portada": dz}) == (dz, None, ["resena", "bandcamp"])
 

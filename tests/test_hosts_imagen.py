@@ -15,10 +15,9 @@ def test_portada_permitida_solo_hosts_de_la_lista_o_copias_propias():
 
 def test_una_portada_de_revista_sin_copia_no_llega_a_la_web():
     # el caso del disco: portada de revista y Deezer como alternativa → la de Deezer pasa a principal
-    peq, gra = web._portadas("https://americana-uk.com/a.png", {"portada": "https://cdn-images.dzcdn.net/images/cover/a/250x250-000000-80-0-0.jpg"})
-    assert "dzcdn" in peq
-    peq, gra = web._portadas("https://americana-uk.com/a.png", None)
-    assert web.portada_permitida(peq) is None and web.portada_permitida(gra) is None
+    revista = {"portada": "https://americana-uk.com/a.png"}
+    assert "dzcdn" in web.fotos_del_disco({**revista, "deezer": {"portada": "https://cdn-images.dzcdn.net/images/cover/a/250x250-000000-80-0-0.jpg"}})["portada"]
+    assert set(web.fotos_del_disco(revista).values()) == {None}
 
 
 def test_sin_copia_propia_no_hay_color():

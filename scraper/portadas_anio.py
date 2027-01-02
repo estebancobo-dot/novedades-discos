@@ -24,9 +24,9 @@ import urllib.parse
 from . import candidatos_io, imagenes
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, EstadoHTTP, Navegador, Prohibido
-from .portadas import abrir_srgb, fuente_pequena, guardar_atomico, nombre_propia, url_de_descarga
+from .fotos import FALLOS, LISTAS, Copias, es_caa, por_copiar
+from .portadas import abrir_srgb, guardar_atomico
 
-LISTAS = "data/portadas_anio.json"
 DIGITALES = "data/discos_portada_digital.json"      # «discos…»: los repositorios de portadas bajan de la rama `datos` solo data/discos*
 _caa = functools.partial(imagenes.url, "cover_art_archive")
 
@@ -40,18 +40,6 @@ def original_edicion(i: str) -> str:
     return _caa(i, imagenes.tabla()["origenes"]["cover_art_archive"]["nitida"], plantilla="edicion")
 
 
-def es_caa(i: str) -> bool:
-    return len(i) == 36
-
-
-def origen(d: dict) -> tuple[str, list[str]] | None:
-    """(identificador, direcciones de más a menos nítida) de la portada de un disco, o None si no tiene o no se puede copiar."""
-    if (x := imagenes.de(d.get("portada"))) and x["origen"] == "cover_art_archive":
-        return x["id"], [original(x["id"])]
-    f = fuente_pequena(d.get("portada"), d.get("deezer"))
-    return (nombre_propia(f), list(dict.fromkeys((url_de_descarga(f), f)))) if imagenes.se_puede_copiar(f) else None
-
-
 def apuntar_digitales(cfg: dict) -> int:
     """data/discos_portada_digital.json = {disco: edición digital}: de qué edición coger la portada cuando Cover Art Archive guarda también la foto del CD o del vinilo
     (la suya «del disco» es una cualquiera). Lo dice la copia de MusicBrainz ya bajada, sin preguntar a nadie. Sin copia, se queda la lista anterior."""
@@ -61,20 +49,20 @@ def apuntar_digitales(cfg: dict) -> int:
     if x:
         # N9.596: si la copia ha salido pequeña, todas sus ediciones con foto: se queda la mayor. Lo ya elegido así no vuelve atrás
         antes = json.load(open(ruta(DIGITALES), encoding="utf-8")) if os.path.exists(ruta(DIGITALES)) else {}
-        lista = json.load(open(ruta(LISTAS), encoding="utf-8")) if os.path.exists(ruta(LISTAS)) else {}
-        pequenas = {i for indice in lista.values() for i, c in indice.items() if es_caa(i) and c.count("|") == 2}
+        c = Copias(json.load(open(ruta(LISTAS), encoding="utf-8")) if os.path.exists(ruta(LISTAS)) else {}, pc=cfg.get("portadas_anio") or {})
+        pequenas = {i for i in c.ids if es_caa(i) and c.pequena(i)}
         x |= {i: v for i, v in d.portadas_varias().items() if i in pequenas} | {i: v for i, v in antes.items() if " " in v}
         guardar_atomico(ruta(DIGITALES), json.dumps(x, sort_keys=True, separators=(",", ":")).encode())
     return len(x)
 
 
-def cola_del_anio(discos: list[dict], anios: list[str], hechas: dict, sin: dict, hoy: dt.date, reintento_dias: int) -> dict[str, list[str]]:
+def cola_del_anio(discos: list[dict], anios: list[str], hechas: dict, sin: dict, hoy: dt.date, pc: dict) -> dict[str, list[str]]:
     """{identificador: direcciones} de las portadas por copiar: primero los discos con más reseñas y, a igualdad, los más recientes."""
     cola: dict[str, list[str]] = {}
+    sin = {i for i, dia in sin.items() if (hoy - dt.date.fromisoformat(dia)).days < int(pc.get("reintento_dias", 60))}
     for d in sorted((d for d in discos if str(d.get("fecha") or "")[:4] in anios), key=lambda d: (len(d.get("resenas") or []), d["fecha"]), reverse=True):
-        i, urls = origen(d) or ("", [])
-        if i and i not in hechas and not (i in sin and (hoy - dt.date.fromisoformat(sin[i])).days < reintento_dias):
-            cola.setdefault(i, urls)
+        if toca := por_copiar(d, hechas, sin, pc):
+            cola.setdefault(*toca)
     return cola
 
 
@@ -131,27 +119,24 @@ def color_medio(fichero: str) -> str:
 
 
 def bajar_listas(cfg: dict, nav) -> int:
-    """data/portadas_anio.json = {repositorio: {id: color}} (o «color|edición» si la copia es de una edición digital, y «color||lado» si es de Bandcamp o de una reseña y mide menos de `lado_min`, o de Cover Art Archive y menos de `lado_borroso`): qué portadas puede pedir la web a cada repositorio. Si uno no contesta, se queda su lista anterior."""
-    pc, p = cfg.get("portadas_anio") or {}, ruta(LISTAS)
-    listas = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    """data/portadas_anio.json = {repositorio: {id: «color|edición|lado»}} (sin edición si es la «del disco»): qué portadas puede pedir la web a cada repositorio. Y data/portadas_fallos.json =
+    {repositorio: {id: día}}: las que ya no están en su sitio. Si uno no contesta, se queda su lista anterior."""
+    pc = cfg.get("portadas_anio") or {}
+    listas, fallos = (json.load(open(ruta(p), encoding="utf-8")) if os.path.exists(ruta(p)) else {} for p in (LISTAS, FALLOS))
     for repo in pc.get("repositorios") or []:
-        leer = lambda n: json.loads(nav.get(f"{imagenes.repositorio(repo)}/{n}.json", usar_cache=False, guardar=False).texto)
-        try:
-            indice = leer("indice")
-        except (Bloqueado, Prohibido, OSError, ValueError) as e:
-            print(f"Portadas de {repo}: sin lista nueva ({e})")
+        def leer(n, defecto=None):
+            try:
+                return json.loads(nav.get(f"{imagenes.repositorio(repo)}/{n}.json", usar_cache=False, guardar=False).texto)
+            except (Bloqueado, Prohibido, OSError, ValueError) as e:
+                if defecto is None:
+                    print(f"Portadas de {repo}: sin lista nueva ({e})")
+                return defecto
+        if (indice := leer("indice")) is None:
             continue
-        try:
-            tonos = leer("tonos")
-        except (Bloqueado, Prohibido, OSError, ValueError):
-            tonos = {}                                   # el color es un adorno: sin él, el hueco sale gris
-        try:
-            ediciones = leer("ediciones")
-        except (Bloqueado, Prohibido, OSError, ValueError):
-            ediciones = {}
-        pequena = lambda rg, lado: lado < int(pc.get("lado_borroso" if es_caa(rg) else "lado_min") or 0)
-        listas[repo] = {rg: "|".join((tonos.get(rg, ""), ediciones.get(rg) or "", str(lado) if pequena(rg, lado) else "")).rstrip("|") for rg, lado in indice.items()}
-    guardar_atomico(p, json.dumps(listas, sort_keys=True, separators=(",", ":")).encode())
+        tonos, ediciones, fallos[repo] = leer("tonos", {}), leer("ediciones", {}), leer("sin", fallos.get(repo) or {})      # el color es un adorno: sin él, el hueco sale gris
+        listas[repo] = {i: f"{tonos.get(i, '')}|{ediciones.get(i) or ''}|{lado}" for i, lado in indice.items()}
+    for p, x in ((LISTAS, listas), (FALLOS, fallos)):
+        guardar_atomico(ruta(p), json.dumps(x, sort_keys=True, separators=(",", ":")).encode())
     return sum(map(len, listas.values()))
 
 
@@ -166,7 +151,7 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
     # las que no son de Cover Art Archive se copiaron apuntando el lado largo: se mide la copia (abrirla no descodifica la foto)
     indice |= {i: lado_corto(f) for i in indice if not es_caa(i) and os.path.exists(f := os.path.join(carpeta, "p", i[:2], f"{i}-{lados[1]}.avif"))}
     rehacer = pesadas(carpeta, indice, int(lados[0]), int(pc["pequena_max_bytes"]))
-    cola = cola_del_anio(discos, anios, {k: v for k, v in indice.items() if k not in rehacer}, sin, hoy, int(pc.get("reintento_dias", 60)))
+    cola = cola_del_anio(discos, anios, {k: v for k, v in indice.items() if k not in rehacer}, sin, hoy, pc)
     cola |= {i: [original(i)] for i in sorted(rehacer - set(cola) - set(sin)) if es_caa(i)}      # las de discos que ya no están en la lista: la ficha del artista las sigue enseñando
     # la edición digital, primero; si no contesta con una foto, la del disco. `ediciones` apunta de cuál es cada copia («» = la digital no estaba: no se repite)
     otra = {i for i, e in digitales.items() if (i in indice and i not in comparadas if " " in e else i in indice and i not in ediciones or ediciones.get(i) and ediciones[i] != e)}

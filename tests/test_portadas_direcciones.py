@@ -1,15 +1,19 @@
 """Direcciones y tamaños de las portadas en la web."""
 import re
-from scraper.web import _portadas, srcset_portada
+from scraper import fotos
+from scraper.web import fotos_del_disco as portadas, srcset_portada
 
 
-def test_portadas_tamanos_y_respaldo():
-    assert _portadas("https://coverartarchive.org/release-group/x/front-250", None)[1].endswith("front-500")
-    assert _portadas(None, {"portada": "dz250", "portada_grande": "dz1000"}) == ("dz250", "dz1000")
-    assert _portadas("https://coverartarchive.org/release-group/x/front-250", {"portada": "dz250"})[0] == "dz250"   # Deezer primero
-    assert _portadas(None, None) == (None, None)
-    peq, gra = _portadas("https://f4.bcbits.com/img/a123_10.jpg", None)
-    assert peq.endswith("_2.jpg") and gra.endswith("_16.jpg")
+def test_portadas_tamanos_y_respaldo(monkeypatch):
+    monkeypatch.setitem(portadas.__globals__, "copias", lambda abrir: fotos.Copias({}, pc={}))
+    dz = "https://cdn-images.dzcdn.net/images/cover/abc/{0}x{0}-000000-80-0-0.jpg"
+    caa = "https://coverartarchive.org/release-group/x/front-{}"
+    assert portadas({"portada": caa.format(250), "deezer": {"portada": dz.format(250)}}) == {      # mensaje 737: Deezer, siempre la última; aquí, de respaldo
+        "portada": caa.format(250), "portada_grande": caa.format(500), "portada_nitida": None, "portada_alt": dz.format(250)}
+    assert portadas({"deezer": {"portada": dz.format(250)}}) == {"portada": dz.format(250), "portada_grande": dz.format(1000), "portada_nitida": None, "portada_alt": None}
+    assert set(portadas({}).values()) == {None}
+    p = portadas({"portada": "https://f4.bcbits.com/img/a123_10.jpg"})
+    assert p["portada"].endswith("_2.jpg") and p["portada_grande"].endswith("_16.jpg")
 
 
 def test_srcset_portada_coincide_con_la_web():

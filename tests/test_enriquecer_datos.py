@@ -84,18 +84,18 @@ def test_la_foto_de_una_resena_se_vuelve_a_mirar_cuando_cambia_la_regla():
                 raise ConnectionError("no contesta")
             return Resp(200, paginas[url.rsplit("/", 1)[-1]])
 
-    def mirar(pagina, foto="https://r.example/foto.jpg", veces=2, **k):
+    def mirar(pagina, foto="https://r.example/foto.jpg", veces=2, via="resena", **k):
         pedidas.clear()
-        d, vistas = {"titulo": "Disco", "portada": foto, "portada_origen": "resena", "resenas": [{"fuente": "r", "url": f"https://r.example/{pagina}"}], **k}, {}
+        d, vistas = {"titulo": "Disco", "portada": foto, "imagenes": [{"u": foto, "via": via}], "resenas": [{"fuente": "r", "url": f"https://r.example/{pagina}"}], **k}, {}
         for _ in range(veces):
             revisar_la_de_resena(d, Nav(), {"r": "resena"}, vistas)
-        return d["portada"], d.get("portada_origen"), len(pedidas)
-    assert mirar("cartel") == (None, None, 1)                                              # la página ya no la da por buena: fuera
-    assert mirar("buena") == ("https://r.example/foto.jpg", "resena", 1)                   # sigue siendo la suya, y solo se mira una vez
-    assert mirar("otra") == ("https://r.example/nueva.jpg", "resena", 1)
-    assert mirar("caida") == ("https://r.example/foto.jpg", "resena", 2)                   # no contesta: se queda y se mira otra vez
-    assert mirar("cartel", resenas=[]) == ("https://r.example/foto.jpg", "resena", 0)      # sin reseña a la que mirar no se quita nada
-    assert mirar("cartel", portada_origen="bandcamp") == ("https://r.example/foto.jpg", "bandcamp", 0)
+        return d["portada"], [x["u"][18:-4] for x in d["imagenes"] if x.get("no")], len(pedidas)
+    assert mirar("cartel") == (None, ["foto"], 1)                                            # la página ya no la da por buena: fuera
+    assert mirar("buena") == ("https://r.example/foto.jpg", [], 1)                   # sigue siendo la suya, y solo se mira una vez
+    assert mirar("otra") == ("https://r.example/nueva.jpg", ["foto"], 1)
+    assert mirar("caida") == ("https://r.example/foto.jpg", [], 2)                   # no contesta: se queda y se mira otra vez
+    assert mirar("cartel", resenas=[]) == ("https://r.example/foto.jpg", [], 0)      # sin reseña a la que mirar no se quita nada
+    assert mirar("cartel", via="fuente") == ("https://r.example/foto.jpg", [], 0)
 
 
 def test_una_pagina_de_resena_sin_portada_no_se_vuelve_a_pedir():

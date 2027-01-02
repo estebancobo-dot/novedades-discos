@@ -19,15 +19,8 @@ def es_de_deezer(url: str | None) -> bool:
     return imagenes.es_de(url, "deezer")
 
 
-def fuente_pequena(portada: str | None, deezer: dict | None) -> str | None:
-    """La dirección de la portada de un disco, la que da nombre a su copia: la de Bandcamp o la de su reseña y, si no hay otra, la de Deezer, que no se puede copiar (mensajes 686 y
-    693: la nuestra siempre que exista, Deezer la última). Las de Cover Art Archive van antes que todas y se llaman como el disco (portadas_anio.origen)."""
-    if not portada or not portada.startswith("http") or es_de_deezer(portada):
-        return (deezer or {}).get("portada") or (portada if es_de_deezer(portada) else None)
-    return imagenes.con_lado(portada, "base")
-
-
 def nombre_propia(fuente: str) -> str:
+    """Cómo se llama nuestra copia de una foto: la huella de su dirección. Las de Cover Art Archive se llaman como el disco (scraper/fotos.py)."""
     # 14-dic: «v2» = copias de 400 px (las de 250 px se veían borrosas en móviles de alta densidad); al cambiar la etiqueta se rehacen todas
     return hashlib.sha1((fuente + "|v2").encode()).hexdigest()[:16]
 

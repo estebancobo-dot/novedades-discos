@@ -121,35 +121,26 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 - **Errores que no hay que repetir**: 127.000 páginas en git (rompían las acciones); caducidad por fecha del fichero; todo lo «no encontrado» caducando el mismo día; `orden | tee` sin `pipefail` (la puerta no frenó nada del 5 al 21-dic); lista a mano de ficheros que guardar (olvidó 11).
 
 ## Modelo de datos (mensaje 524)
-La definición completa (tipo de cada campo, obligatorio u opcional, relaciones) está en `data/modelo.yaml`. **Una pantalla o un dato nuevo se define ahí antes de programarlo.**
-Lo comprueba solo `modelo_de_datos` en cada carga. Medido el 23-dic con la última carga (18.642 discos, 17.094 reseñas y 13.962 artistas): todos lo cumplen.
-Dice también de dónde sale cada campo y con qué licencia; el disco guarda en `origen` qué fuente dio su sello, idioma, duración y canciones (`scraper/origenes.py`). `data/contratos.yaml` dice qué lee y deja cada fase.
+La definición completa (qué es cada dato, de quién viene, relaciones y qué pantalla lo enseña) está en `data/modelo.yaml`. **Una pantalla o un dato nuevo se define ahí antes de programarlo.** Lo
+comprueba `modelo_de_datos` en cada carga. Qué lee y deja cada fase: `data/contratos.yaml`.
 
-```mermaid
-erDiagram
-  FAMILIA ||--o{ GENERO : agrupa
-  DISCO }o--|{ FAMILIA : "es de"
-  DISCO }o--o{ GENERO : "tiene"
-  DISCO }o--o{ ARTISTA : "firmado por"
-  DISCO }o--o| SELLO : "publicado por"
-  DISCO ||--o{ RESENA : recibe
-  RESENA }o--|| MEDIO : "publicada en"
-  BIBLIOTECA }o--o{ DISCO : guarda
-  BIBLIOTECA }o--o{ ARTISTA : sigue
-```
+Repaso de todas las entidades con las filas de verdad (2-ene-2027, N9.692; 22.605 discos):
 
-| Entidad | Qué es | Dónde se guarda | Campos obligatorios |
-|---|---|---|---|
-| **disco** | Un álbum de estudio o en directo, en inglés, de 2025 en adelante. Es la entidad central. | data/discos/AAAA-MM.jsonl | id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, familias, tipo, fuentes, detectado |
-| **resena** | La crítica de un disco en una revista o web. | dentro de cada disco (`resenas`) | fuente, nombre |
-| **artista** | Persona o grupo con ficha propia. | data/artistas.json | fecha_discografia |
-| **medio** | Revista o web que publica críticas. | data/medios.yaml | id |
-| **familia** | Cada una de las 9 pestañas de género (Country, Folk, Blues…). | data/taxonomia.yaml | id |
-| **genero** | Subgénero de una familia. La lista es cerrada y solo la cambia el usuario. | data/taxonomia.yaml | id |
-| **sello** | Discográfica. En el disco, su nombre; la ficha, con el número de MusicBrainz, sale de sus propios discos (`scraper/sellos.py`). | disco (`sello`) y `sellos_info.json` | nombre junto (`clave_sello`) |
-| **biblioteca** | Lo que guarda cada persona (Mi música). Vive en su teléfono; la web no lo ve. | navegador (`milista`, `siguiendo`) | id del disco o nombre del artista |
+| Entidades | Filas | Cómo están |
+|---|---:|---|
+| disco, obra, portada digital | 22.605 · 215.178 · 15.898 | una fila cada uno, con identificador; de dónde sale cada dato, al lado (`scraper/origenes.py`) |
+| **imagen** | 26.588 | antes solo se guardaba la elegida (317 discos perdían otra al unir dos lecturas). Ahora, todas, en el disco (`imagenes`); cuál se ve y cuál se copia lo decide `scraper/fotos.py` |
+| copia, foto perdida | 19.795 | se unen a la imagen por su identificador: color, edición, lado, día en que falló |
+| **sello** | 8.329 | el disco repetía el nombre: 8.791 formas de escribirlos |
+| **medio**, **reseña** | 406 · 24.579 | la reseña repetía el nombre; el 63 %, sin identificador |
+| **lista del año** | 989 | el nombre entero, en cada uno de sus 37.492 discos y otra vez en los nuestros |
+| **mención**, fuente | 65.205 · 88 | repetía el nombre y la clase de la fuente, siempre iguales a `data/fuentes.yaml` |
+| artista, ficha, vínculo, Deezer, fotos, oyentes, parecidos | 16.836 | por su número de MusicBrainz o de Deezer; las fotos de Deezer y de Commons, cada una en la suya: no se pierde ninguna |
+| canción, crédito, etiqueta, evidencia, escuchas | 199.444 · 6.899 · 25.638 · 104.331 · 13.262 | solo existen dentro de su disco: no se repiten |
+| género, subgénero, lectura, biblioteca | | cerradas o de paso |
 
-Lo que el modelo dejó a la vista: 2.172 discos (12 %) sin unir a su artista (N9.620).
+Se repite a propósito: el nombre del artista en el disco (como firma ese disco: 1.019 distintos del suyo), el nombre en créditos, vínculos y parecidos (el 35 % no tiene ficha donde buscarlo), las
+listas en `descripciones` (dan pistas del género) y los ficheros que recibe el navegador (para no pedir dos).
 
 ## Prueba de humo (`modo=humo`)
 

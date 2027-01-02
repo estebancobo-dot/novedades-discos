@@ -21,6 +21,8 @@ import os
 import shutil
 import time
 
+from . import fotos
+
 SIN_FECHA = "sin-fecha"
 EXT_NUEVA = ".jsonl"
 EXTENSIONES = (".json", ".jsonl.gz", EXT_NUEVA)      # de más vieja a más nueva
@@ -75,6 +77,13 @@ def _trozos(p: str) -> list:
     return [por_mes[m] for m in sorted(por_mes)]
 
 
+def al_dia(d):
+    """Una ficha en el formato de hoy, la escribiera quien la escribiera (también la carga que empezó con el programa de antes)."""
+    if isinstance(d, dict) and "imagenes" not in d and ("portada" in d or "deezer" in d):
+        fotos.de_antes(d)
+    return d
+
+
 def _leer_trozo(t: str) -> list:
     if not t.endswith(".json"):
         with (gzip.open if t.endswith(".gz") else open)(t, "rt", encoding="utf-8") as f:
@@ -96,13 +105,13 @@ def leer(p: str, defecto=_FALTA) -> list:
     if trozos:
         out = []
         for t in trozos:
-            out.extend(_leer_trozo(t))
+            out.extend(map(al_dia, _leer_trozo(t)))
         return out
     if defecto is not _FALTA and not os.path.exists(p):
         return defecto
     with open(p, encoding="utf-8") as f:
         datos = json.load(f)
-    return datos["discos"] if isinstance(datos, dict) else datos
+    return [al_dia(d) for d in (datos["discos"] if isinstance(datos, dict) else datos)]
 
 
 def huella(p: str) -> bytes:
@@ -122,24 +131,39 @@ def _mes(d) -> str:
     return f[:7] if len(f) >= 7 and f[4] == "-" and f[:4].isdigit() and f[5:7].isdigit() else SIN_FECHA
 
 
+def _lineas(discos, **kw) -> dict:
+    """{mes: sus líneas}, tal como se guardan."""
+    kw = {"ensure_ascii": False, "separators": (",", ":"), **{k: v for k, v in kw.items() if k != "indent"}}
+    grupos = {}
+    for d in discos:
+        grupos.setdefault(_mes(d), []).append(json.dumps(d, **kw) + "\n")
+    return grupos
+
+
+def al_dia_en_disco(p: str, discos) -> bool:
+    """¿Lo guardado es, letra por letra, lo que se escribiría hoy con estas fichas?"""
+    nuevas = _lineas(discos)
+    if sorted(os.path.basename(t) for t in _trozos(p)) != sorted(f"{mes}{EXT_NUEVA}" for mes in nuevas):
+        return False
+    for mes, lineas in nuevas.items():
+        with open(os.path.join(carpeta(p), f"{mes}{EXT_NUEVA}"), encoding="utf-8", newline="") as f:
+            if f.read() != "".join(lineas):
+                return False
+    return True
+
+
 def escribir(p: str, discos, **kw) -> None:
     """Escribe la lista entera partida por mes (`AAAA-MM.jsonl`), de forma atómica. `kw` va a json.dumps (default…;
     `indent` se ignora: una línea por candidato)."""
-    kw.setdefault("ensure_ascii", False)
-    kw.pop("indent", None)
-    kw.setdefault("separators", (",", ":"))
-    grupos = {}
-    for d in discos:
-        grupos.setdefault(_mes(d), []).append(d)
+    grupos = _lineas(discos, **kw)
     dest = carpeta(p)
     tmp, viejo = f"{dest}.{os.getpid()}.nuevo", f"{dest}.{os.getpid()}.viejo"
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
     try:
-        for mes, lista in grupos.items():
+        for mes, lineas in grupos.items():
             with open(os.path.join(tmp, f"{mes}{EXT_NUEVA}"), "w", encoding="utf-8", newline="\n") as f:
-                for d in lista:
-                    f.write(json.dumps(d, **kw) + "\n")
+                f.writelines(lineas)
         if os.path.isdir(dest):
             os.rename(dest, viejo)
         os.rename(tmp, dest)

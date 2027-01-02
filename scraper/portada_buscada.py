@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 
+from . import fotos
 from .util import normalizar
 
 
@@ -28,23 +29,24 @@ def _paginas(d: dict, roles: dict) -> list[tuple[str, str]]:
 def revisar_la_de_resena(d: dict, nav, roles: dict, vistas: dict, dias: int = 180) -> None:
     """27-dic: la foto elegida se guarda con el disco, y con una regla mejor nadie la volvía a mirar (99 discos con el cartel del número de DPRP). Una vez por
     versión de la regla: si la página da otra, se cambia; si ya no da ninguna, se quita; si no contesta, se queda la que hay y se mira en la próxima carga."""
-    k = f"rev{VERSION_PORTADA_PAGINA}:{d.get('portada')}|{normalizar(d.get('titulo'))}"
-    if d.get("portada_origen") != "resena" or not d.get("portada") or k in vistas:
+    elegida = next(iter(fotos.de_disco(d)), {})
+    k = lambda: f"rev{VERSION_PORTADA_PAGINA}:{d.get('portada')}|{normalizar(d.get('titulo'))}"
+    if elegida.get("via") != "resena" or (antes := k()) in vistas:
         return
     paginas = _paginas(d, roles)
     if buena := portada_de_resena(d, nav, roles, vistas, dias):
-        d["portada"] = buena
-        k = f"rev{VERSION_PORTADA_PAGINA}:{buena}|{normalizar(d.get('titulo'))}"
+        fotos.quitar(d, elegida["url"], "su página da ahora otra")
+        fotos.anadir(d, buena[0], via="resena", pagina=buena[1])
+        antes = k()
     elif paginas and all(q in vistas for _, q in paginas):
-        d["portada"] = None
-        d.pop("portada_origen")
+        fotos.quitar(d, elegida["url"], "su página ya no la da")
     else:
         return
-    vistas[k] = dt.date.today().isoformat()
+    vistas[antes] = dt.date.today().isoformat()
 
 
-def portada_de_resena(d: dict, nav, roles: dict, vistas: dict | None = None, dias: int = 180) -> str | None:
-    """J1 (4-dic): sin portada en Deezer ni Cover Art Archive, la imagen principal de la página de su reseña
+def portada_de_resena(d: dict, nav, roles: dict, vistas: dict | None = None, dias: int = 180) -> tuple[str, str] | None:
+    """(foto, página). J1 (4-dic): sin portada en Deezer ni Cover Art Archive, la imagen principal de la página de su reseña
     (solo si el archivo lleva el título del disco o "cover"; lectores.portada_de_pagina).
     N9.551: `vistas` recuerda las páginas leídas sin portada, para no pedirlas otra vez en `dias`."""
     from .lectores import portada_de_pagina
@@ -60,7 +62,7 @@ def portada_de_resena(d: dict, nav, roles: dict, vistas: dict | None = None, dia
         if pag.estado == 200:
             img = portada_de_pagina(pag.texto, d.get("titulo"))
             if img:
-                return img
+                return img, url
         if pag.estado in (200, 404, 410):
             vistas[k] = dt.date.today().isoformat()
     return None

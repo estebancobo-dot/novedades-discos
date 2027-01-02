@@ -470,6 +470,7 @@ rutas:
   referencia_wikipedia: data/referencia_wikipedia.json   # discos conocidos (con artículo) de las listas de Wikipedia (R43)
   portadas_copiadas: site/img                # N9.536: imágenes copiadas; un corte a mitad no las pierde
   portadas_anio: data/portadas_anio.json
+  portadas_fallos: data/portadas_fallos.json      # N9.692: fotos que ya no están en su sitio y cuándo se vio (las apuntan los repositorios de portadas)
   discos_portada_digital: data/discos_portada_digital.json      # N9.681: de qué edición digital coger la portada; también lo leen los repositorios de portadas
   artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
   popularidad: data/popularidad.json         # oyentes de cada disco (ListenBrainz)

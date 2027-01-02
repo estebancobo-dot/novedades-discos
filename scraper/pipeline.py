@@ -33,7 +33,7 @@ import tempfile
 import threading
 import time
 
-from . import datos_io
+from . import datos_io, migrar
 from .config import RAIZ, cargar_config, ruta
 from .fases import cargar_fases, modulo_existe
 from .estado import desviacion_pct, estimado_inicial, mas_larga
@@ -790,6 +790,10 @@ def _main(args: list[str]) -> int:
     _guardar(p_estado, estado)
     os.environ["NOVEDADES_EJECUCION"] = estado.get("inicio") or ahora()
     estado.setdefault("ejecucion", identidad_ejecucion(estado["modo"]))
+    try:                                                    # si falla, las fases leen también el formato de antes y lo cuenta `modelo_de_datos`
+        migrar.main(config=config)
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print(f"::warning title=Migración::los datos se quedan como estaban: {type(e).__name__}: {e}")
     carga = Carga(estado, p_estado, config, o.git)
     for f in pendientes(estado):
         if (codigo := carga.fase(*f)) is not None:

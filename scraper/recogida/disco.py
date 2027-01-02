@@ -7,7 +7,7 @@ import hashlib
 import json
 import re
 
-from .. import fusion, imagenes, origenes
+from .. import fotos, fusion, imagenes, origenes
 from ..lectores import Item, primera_frase
 from ..resenas import es_anuncio_por_url, es_resena_por_url
 from ..util import clave, limpiar, normalizar, sin_la_edicion
@@ -134,8 +134,7 @@ def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str], conocid
             if campo in origenes.CON_ORIGEN and valor and d[campo] == valor:      # también el que ya estaba y no decía de quién era
                 d[campo + "_origen"] = "musicbrainz"
         if x["portada"] and not imagenes.es_de(d.get("portada"), "cover_art_archive"):      # mensaje 686: la suya va primero aunque ya hubiera otra
-            d["portada"] = x["portada"]
-            d.pop("portada_origen", None)
+            fotos.anadir(d, x["portada"])
             n["portadas de Cover Art Archive"] += 1
         if lista := copia.canciones(d["mbid"]):
             # sus títulos dicen el idioma si antes ya lo decían los de Deezer o si el disco es nuevo: rellenar uno que ya estaba no lo quita
@@ -324,7 +323,6 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
                 etiquetas.append(e)
     if m.get("rg"):
         enlaces["musicbrainz"] = f"https://musicbrainz.org/release-group/{m['rg']}"
-    portada = m.get("portada")
     # Bandcamp
     bcd = None
     if bc and (enlaces.get("bandcamp") or art_enl.get("bandcamp")):
@@ -332,12 +330,10 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
                        art_enl.get("bandcamp"))
     if bcd:
         enlaces["bandcamp"] = bcd["url"]
-        portada = portada or bcd.get("portada")
         pistas = pistas or bcd.get("pistas")
         for e in bcd.get("etiquetas") or []:
             if e not in etiquetas:
                 etiquetas.append(e)
-    portada = portada or next((i.portada for i in grupo if i.portada), None)
     ident = _slug(d["clave"])
     previo = previos.get(ident, {})
     de_listas = {i.extra for i in grupo if por_id[i.fuente].get("rol") == "lista_anual"}
@@ -355,7 +351,7 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
         "descripciones": sorted({i.extra for i in grupo if i.extra and len(i.extra) > 3},
                                 key=lambda x: (x in de_listas, x))[:max_descripciones],
         "etiquetas_musicbrainz_bandcamp": etiquetas,
-        "portada": portada,
+        "portada": None, "imagenes": [],
         "pistas": pistas, "pistas_origen": pistas_origen if pistas else None,
         "tipo": "álbum (directo)" if "Live" in sec else "álbum",
         "tipo_verificado": bool(m.get("tipo")),
@@ -373,6 +369,9 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
     }
     for it in grupo:
         _anadir_fuente(disco, it, por_id)
+    for u, pagina in ((m.get("portada"), None), ((bcd or {}).get("portada"), (bcd or {}).get("url")), *((i.portada, i.url) for i in grupo)):
+        if u:
+            fotos.anadir(disco, u, pagina=pagina)
     return disco
 
 

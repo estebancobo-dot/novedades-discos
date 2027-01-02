@@ -73,13 +73,13 @@ origenes:
 usos:
   portada:
     de: disco
-    elegir: [cover_art_archive, bandcamp, revista, deezer]      # cuál se queda el disco (mensaje 686)
-    ensenar: [propia, deezer, cover_art_archive, bandcamp]      # cuál pide la web: la nuestra y, los pocos días que tarda en copiarse una nueva, la que antes llegue
+    elegir: [cover_art_archive, bandcamp, revista, deezer]      # el orden de todas las suyas; entre las que se pueden enseñar, nuestra copia siempre antes (scraper/fotos.py)
+    ensenar: [propia, deezer, cover_art_archive, bandcamp]      # a qué sitios se puede pedir mientras no haya copia nuestra (aquí no importa el orden)
   foto_artista:
     de: artista
     elegir: [deezer, commons, portada]
     ensenar: [deezer, commons, portada]
   logo_sello:
     de: sello
-    elegir: [bandcamp, commons]
+    elegir: [commons, bandcamp]      # su logotipo (del de Commons se guarda copia) y, si no, la foto de su perfil
     ensenar: [propia, bandcamp]
