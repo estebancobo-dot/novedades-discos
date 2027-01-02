@@ -15,12 +15,19 @@ function guardarImagenes(main) {
   }
   for (let n = [...PISCINA_IMG.values()].reduce((a, l) => a + l.length, 0); n > 400; n--) { const [k, l] = PISCINA_IMG.entries().next().value; l.shift(); if (!l.length) PISCINA_IMG.delete(k); }
 }
+// La foto que ya está bajada (prepararFoto) se pone ella misma. Otra igual recién escrita salía vacía en el primer dibujo, aunque estuviera en la caché: así lo hace Chrome 161 (el 158 no; 2-ene).
+// Si ya está puesta en otra pantalla no se le quita; a una ficha anterior, sí
+function ponerLaBajada(img, ficha = false) {
+  const ya = img && FOTOS.listas.get(claveFoto({ src: img.getAttribute("src"), srcset: img.getAttribute("srcset") || "", sizes: img.sizes })); if (!ya?.complete || !ya.naturalWidth || ya.parentNode && !(ficha && ya.closest(".f-portada"))) return;
+  for (const { name, value } of [...img.attributes]) if (!/^(src|srcset|sizes)$/.test(name)) ya.setAttribute(name, value);
+  img.replaceWith(ya); verEntera(ya);
+}
 function plantilla(html) {       // el HTML ya hecho nodos, con las imágenes de la piscina en lugar de las nuevas
   const tpl = document.createElement("template"); tpl.innerHTML = html;
   for (const nueva of tpl.content.querySelectorAll("img")) {
     const origen = nueva.getAttribute("src") ?? "";
     const k = origen, l = PISCINA_IMG.get(k), vieja = l?.shift();
-    if (!vieja) continue;
+    if (!vieja) { ponerLaBajada(nueva); continue; }
     if (!l.length) PISCINA_IMG.delete(k);
     vieja.dataset.srcOriginal = origen;
     for (const a of ["sizes", "alt", "onerror", "data-alt"]) if (nueva.hasAttribute(a)) vieja.setAttribute(a, nueva.getAttribute(a)); else vieja.removeAttribute(a);
@@ -342,11 +349,11 @@ function pedirGrandes() {
   let caben = GRANDES_A_LA_VEZ; for (const im of FOTOS.enCurso) if (im.esGrande) caben--;
   while (caben > 0 && FOTOS.grandes.length && performance.now() >= FOTOS.pausa) { const im = prepararFoto(FOTOS.grandes.shift()); if (im) { im.esGrande = true; caben--; } }
 }
-// Se ha tocado algo: lo que se estaba bajando por si acaso se corta y deja sitio a la foto que se va a ver (`clave`). Lo de la lista se pide de nuevo después
-function dejarPaso(clave) {
+// Se ha tocado algo: lo que se estaba bajando por si acaso se corta y deja sitio a la foto que se va a ver (`claves`). Lo de la lista se pide de nuevo después
+function dejarPaso(...claves) {
   FOTOS.pausa = performance.now() + 600; setTimeout(() => { pedirGrandes(); revisarFotos(); }, 610);
   for (const im of [...FOTOS.enCurso]) {
-    const k = im.foto && claveFoto(im.foto); if (!k || k === clave) continue;
+    const k = im.foto && claveFoto(im.foto); if (!k || claves.includes(k)) continue;
     FOTOS.listas.delete(k); if (im.esGrande) FOTOS.grandes.push(im.foto); else FOTOS.cola.unshift(im.foto);
     im.removeAttribute("srcset"); im.src = ""; im.acabar();
   }
