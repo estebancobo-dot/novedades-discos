@@ -22,7 +22,7 @@ from types import SimpleNamespace
 from collections import defaultdict
 from urllib.parse import urlparse
 
-from . import datos_io
+from . import datos_io, tablas
 from .punto_control import volcar_unidades
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo
@@ -601,7 +601,7 @@ def fase_escribir(c):
         estado["copia_musicbrainz"] = {"volcado": copia.volcado, "discos": copia.discos, "completados": nuevos}
     # listas de fin de año: se guardan aparte y se marcan en los discos que las tienen
     p_listas = ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
-    previas = json.load(open(p_listas, encoding="utf-8")) if os.path.exists(p_listas) else {}
+    previas = tablas.leer_listas(p_listas)
     for anio, entradas in listas.items():
         del_anio = previas.setdefault(anio, {})
         quitar_mal_escritos(del_anio, entradas)
@@ -614,7 +614,7 @@ def fase_escribir(c):
             else:
                 del_anio[k] = e
     if listas or previas:
-        _escribir(p_listas, previas)
+        tablas.escribir_listas(p_listas, previas)
     for s_ in salida:
         k = clave(s_["artista"], s_["titulo"])
         en = previas.get(s_["fecha"][:4], {}).get(k)

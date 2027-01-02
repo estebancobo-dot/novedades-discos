@@ -114,9 +114,8 @@ def mirar(definiciones: dict, lector: Lector) -> tuple[dict[str, int], list[str]
 
 def _claves(ent: dict, nombre: str, lector: Lector) -> set[str]:
     """Con qué se une a una entidad: su `id` si lo tiene y, si no, la clave con la que está guardada."""
-    if nombre == "lista_anual":
-        return {x for c in ent[nombre]["en"] for _, f in lector.filas(c) for x in f["listas"]}
-    return {f["id"] if nombre == "fuente" else k.rsplit("/", 1)[-1] for c in ent[nombre]["en"] for k, f in lector.filas(c)}
+    hay = {f["id"] if nombre == "fuente" else k.rsplit("/", 1)[-1] for c in ent[nombre]["en"] for k, f in lector.filas(c)}
+    return hay | {f["nombre"] for c in ent[nombre]["en"] for _, f in lector.filas(c)} if nombre == "lista" else hay      # al leer un disco, sus listas ya llevan el nombre
 
 
 def uniones_rotas(ent: dict, lector: Lector) -> list[str]:
@@ -126,7 +125,8 @@ def uniones_rotas(ent: dict, lector: Lector) -> list[str]:
         for r in e.get("relaciones") or []:
             if not r["obligatoria"] or r["por"] not in e["esquema"].get("properties", {}) or not e.get("en"):
                 continue
-            hay = _claves(ent, r["con"], lector)
+            if not (hay := _claves(ent, r["con"], lector)):      # la tabla aún no está (datos de antes de tenerla): eso lo mira el contrato de cada fase
+                continue
             for c in e["en"]:
                 for _, f in lector.filas(c):
                     v = f.get(r["por"])

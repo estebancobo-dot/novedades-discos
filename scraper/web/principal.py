@@ -19,7 +19,7 @@ from ..musicbrainz import enlaces_buenos
 from . import comun
 from .artistas import _paginas_artista
 from .buscar import fichero_sellos, ficheros_buscar, ficheros_canciones, ficheros_nombres
-from .sellos import ficheros_sellos, finales_de, nombres_de_sello
+from .sellos import apuntar, ficheros_sellos, finales_de
 from .generos import ficheros_genero, futuros
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
@@ -32,6 +32,7 @@ from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
 from .portadas import compactar, compactar_portada, con_tono, portadas, sin_lo_que_se_calcula
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, marcar_publicada, regenerar_previa
 from ..resenas import cargar_medios, deduplicar_medios
+from ..tablas import leer_listas
 from .listas import apuntar_en_discos, ficheros_listas, listas_de_otro_anio, quitar_repetidas, titulos_propios
 from .semanas import ficheros_semanas
 from .resenas import cita, es_destacado, etiquetas_visibles, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
@@ -161,7 +162,7 @@ def main():
             for sid, sd in subs.items():
                 nombres_sub[sid] = sd.get("nombre", sid)
     p_listas = comun.ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
-    listas = json.load(open(p_listas, encoding="utf-8")) if os.path.exists(p_listas) else {}
+    listas = leer_listas(p_listas)
     cfg_listas = cargar_yaml("data/listas_fin_de_anio.yaml")
     titulos_propios(listas, discos, cfg_listas)
     sobran = quitar_repetidas(listas, discos, cfg_listas)          # N9.643
@@ -197,7 +198,9 @@ def main():
     p_par = comun.ruta(config["rutas"].get("parecidos_artistas", "data/parecidos_artistas.json"))
     parecidos = json.load(open(p_par, encoding="utf-8")) if os.path.exists(p_par) else {}     # N9.31
     cfg_sellos = cargar_yaml("data/sellos.yaml")
-    sellos = nombres_de_sello(discos, cfg_sellos)          # N9.490
+    p_si = comun.ruta(config["rutas"].get("sellos_info", "data/sellos_info.json"))
+    info_sellos = apuntar(discos, json.load(open(p_si, encoding="utf-8")) if os.path.exists(p_si) else {}, cfg_sellos)
+    sellos = {d["sello"]: info_sellos[d["sello_id"]]["nombre"] for d in discos if d.get("sello_id")}          # N9.490
     senales = {}            # señales de fama de cada disco (se convierten en la fama 0–100 al final)
     principal = lambda d: (d.get("mbid_artistas") or [None])[0]
     salida = []
@@ -292,8 +295,7 @@ def main():
     corto = actualizado >= str(cfg_web.get("datos_cortos_desde") or "9999")
     buscador = ficheros_buscar(base, [sin_lo_que_se_calcula(x) for x in sin_familias(indice, familias)] if corto else indice, cfg_web.get("buscar"))
     ficheros_nombres(base, salida, senales, famas, buscador["letras"])          # N9.491
-    p_si = comun.ruta(config["rutas"].get("sellos_info", "data/sellos_info.json"))
-    logos = ficheros_sellos(base, json.load(open(p_si, encoding="utf-8")) if os.path.exists(p_si) else {}, sellos, finales_de(cfg_sellos))      # N9.644
+    logos = ficheros_sellos(base, info_sellos, sellos, finales_de(cfg_sellos))      # N9.644
     fichero_sellos(base, indice, int(cfg_web.get("sellos_con_fotos", 300)), logos)
     buscador["canciones"] = ficheros_canciones(base, salida, buscador["letras"], int((cfg_web.get("buscar") or {}).get("canciones_max", 400)))          # N9.563
     cuentas = ficheros_genero(base, indice, actualizado, ponderacion={"media": round(media_global, 2), "peso": peso_prior}, **(cfg_web.get("genero_reciente") or {}))

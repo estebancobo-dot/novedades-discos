@@ -115,7 +115,7 @@ def test_ficha_completa_y_lo_que_no_se_sabe_no_se_escribe(tmp_path, monkeypatch)
     a = j[clave_sello("Atlas", FIN)]
     assert (a["pais"], a["desde"], a["web"], a["fundadores"], a["texto"]) == ("US", "1990", "https://atlas.example/", ["Ana"], "Atlas Records is a label.")
     assert a["logo"] == {"u": f"img/sellos/{A}.png", "c": "Atlas logo.svg"} and "dueno" not in a and (tmp_path / "logos" / f"{A}.png").read_bytes() == b"png"
-    assert set(j[clave_sello("Sin datos", FIN)]) == {"f"}
+    assert j[clave_sello("Sin datos", FIN)].keys() == {"f", "nombre", "formas"} and (a["nombre"], a["formas"]) == ("Atlas Records", ["Atlas Records"])
     antes = len(nav.pedidas)
     assert S.fichas({"rutas": {"sellos_info": str(p)}}, discos, nav, filas) == 0 and len(nav.pedidas) == antes      # lo ya mirado no se vuelve a pedir
 
@@ -150,7 +150,7 @@ def test_una_consulta_sin_respuesta_no_tira_lo_averiguado(tmp_path, monkeypatch)
     cfg, filas = {"rutas": {"sellos_info": str(p)}}, [_fila(A, "Atlas", country="US"), _fila(B, "Beta", country="GB")]
     assert S.fichas(cfg, discos, nav, filas) == 1                      # se avisa…
     j = json.loads(p.read_text())
-    assert [x["pais"] for x in j.values()] == ["US"] and "a_medias" not in j[clave_sello("Atlas", FIN)]      # …se guarda el que contestó y el otro no se da por mirado
+    assert {k: x.get("pais") for k, x in j.items()} == {"atlas": "US", "beta": None} and "f" not in j["beta"] and "a_medias" not in j[clave_sello("Atlas", FIN)]      # …se guarda el que contestó y el otro no se da por mirado
     caen.clear()
     assert S.fichas(cfg, discos, nav, filas) == 0 and {x["pais"] for x in json.loads(p.read_text()).values()} == {"US", "GB"}
 

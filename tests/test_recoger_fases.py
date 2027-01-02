@@ -11,6 +11,7 @@ import pytest
 from scraper import datos_io, recoger
 from scraper.lectores import Item, ResultadoFuente
 from scraper.recogida import disco as reglas_disco
+from scraper.tablas import leer_listas
 
 HOY = dt.date(2026, 12, 23)
 D = dt.date
@@ -445,7 +446,7 @@ def escribir(monkeypatch, tmp_path):
                                       estado={"fecha": "2026-12-23", "fuentes": {}, **(estado or {})}, listas=listas or {}), **k})
         assert recoger.fase_escribir(c) == 0 and guardado["fin"] == "recoger"
         lee = lambda n: json.loads((tmp_path / n).read_text(encoding="utf-8")) if (tmp_path / n).exists() else None
-        return SimpleNamespace(discos=guardado["candidato"], descartados=guardado["descartado"], estado=lee("estado.json"), listas=lee("listas.json"))
+        return SimpleNamespace(discos=guardado["candidato"], descartados=guardado["descartado"], estado=lee("estado.json"), listas=leer_listas(str(tmp_path / "listas.json")) or None)
     return f
 
 

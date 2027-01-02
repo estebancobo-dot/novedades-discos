@@ -1,4 +1,5 @@
-"""N9.490 y N9.644: un sello, un nombre, y la ficha de cada uno para su página. Junta las formas de escribir el mismo sello según `data/sellos.yaml`; no toca los datos guardados."""
+"""N9.490 y N9.644: un sello, un nombre, y la ficha de cada uno para su página. Junta las formas de escribir el mismo sello según `data/sellos.yaml`. El disco guarda el
+nombre tal como vino (`sello`) y de qué sello es (`sello_id`); el nombre que se enseña, en data/sellos_info.json (N9.692)."""
 from __future__ import annotations
 
 import json
@@ -41,6 +42,20 @@ def nombres_de_sello(discos: list[dict], cfg: dict | None) -> dict[str, str | No
         if norma(nombre) not in ninguno:      # «Independent Co.» es un sello: no toma el nombre de los «Independent» que no lo son
             mejor.setdefault(clave_sello(nombre, finales), nombre)
     return {n: None if norma(n) in ninguno else fijos.get(clave_sello(n, finales)) or mejor.get(clave_sello(n, finales)) for n in cuenta}
+
+
+def apuntar(discos: list[dict], info: dict[str, dict], cfg: dict | None) -> dict[str, dict]:
+    """Cada disco, a su sello (`sello_id`: `clave_sello` del nombre que se enseña), y cada sello, con ese nombre y todas las formas en que se ha visto escrito. Repetirlo da lo mismo."""
+    nombres, finales = nombres_de_sello(discos, cfg), finales_de(cfg)
+    ids = {forma: clave_sello(n, finales) for forma, n in nombres.items() if n}
+    for d in discos:
+        d.pop("sello_id", None)
+        if d.get("sello") in ids:
+            d["sello_id"] = ids[d["sello"]]
+    for forma, i in sorted(ids.items()):
+        x = info.setdefault(i, {})
+        x["nombre"], x["formas"] = nombres[forma], sorted({forma, *(x.get("formas") or [])})
+    return info
 
 
 def parecidos_sin_revisar(discos: list[dict], cfg: dict | None) -> list[list[str]]:

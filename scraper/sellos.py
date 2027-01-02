@@ -9,6 +9,7 @@
 Lo que no se sabe no se escribe. No hay fuente gratuita de ventas. Ajustes: data/sellos.yaml → `fichas`."""
 from __future__ import annotations
 
+import copy
 import datetime as dt
 import json
 import os
@@ -28,7 +29,7 @@ from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .musicbrainz import API
 from .punto_control import registrar_guardado
 from .volcado_mb import BASE, lineas_flujo, ultimo_volcado
-from .web.sellos import clave_sello, finales_de, nombres_de_sello
+from .web.sellos import apuntar, clave_sello, finales_de, nombres_de_sello
 from .wikidata_artistas import URL_SPARQL
 
 # redes y tiendas que se enseñan: tipo de enlace de MusicBrainz o servidor → nombre corto
@@ -48,6 +49,20 @@ def claves_de(discos: list[dict], cfg: dict) -> tuple[dict[str, list[dict]], dic
             if d.get("mbid"):
                 suyos[n].append(d)
     return dict(suyos), dict(formas)
+
+
+def _guardar(p: str, info: dict) -> None:
+    guardar_json(p, info, ensure_ascii=False, indent=0, sort_keys=True)
+
+
+def apuntar_discos(config: dict, discos: list[dict]) -> None:
+    """Antes de guardar los discos (clasificar y la migración): cada uno, a su sello, y la tabla de sellos con todos. Primero la tabla, para que ningún disco apunte a uno que no está."""
+    rutas = config.get("rutas") or {}
+    p = os.path.join(os.path.dirname(ruta(rutas["discos"])), os.path.basename(rutas["sellos_info"])) if {"discos", "sellos_info"} <= rutas.keys() else ""      # siempre al lado de sus discos
+    antes = _leer_json(p, {}) if p else {}
+    info = apuntar(discos, copy.deepcopy(antes), cargar_yaml("data/sellos.yaml"))
+    if p and info != antes:
+        _guardar(p, info)
 
 
 def _json(nav: Navegador, url: str) -> dict | None:
@@ -300,15 +315,16 @@ def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
     p = ruta(config["rutas"].get("sellos_info", "data/sellos_info.json"))
     info: dict[str, dict] = _leer_json(p, {})
     registrar_guardado(p, info)
+    apuntar(discos, info, cfg_s)
     suyos, formas = claves_de(discos, cfg_s)
     dias, sin = int(cfg.get("refrescar_dias", 90)), int(cfg.get("reintento_dias", 45))
     k, regla = {n: clave_sello(n, fin) for n in suyos}, int(cfg.get("regla", 1))
     def toca(n):
         x = info.get(k[n]) or {}
-        return not x or (x.get("id") and x.get("v") != regla) or caducado(x.get("f"), int(cfg.get("reintento_corte_dias", 7)) if x.get("a_medias") else dias if x.get("id") else sin, k[n], hoy, 0 if x.get("a_medias") else 30)
+        return not x.get("f") or (x.get("id") and x.get("v") != regla) or caducado(x.get("f"), int(cfg.get("reintento_corte_dias", 7)) if x.get("a_medias") else dias if x.get("id") else sin, k[n], hoy, 0 if x.get("a_medias") else 30)
     por_hacer = sorted((n for n in suyos if toca(n)), key=lambda n: (-len(suyos[n]), n))
     if len(por_hacer) < int(cfg.get("minimo_nuevos", 20)):
-        print(f"sellos: {len(info)} con ficha; {len(por_hacer)} nuevos, aún no compensa leer el volcado")
+        print(f"sellos: {sum('f' in x for x in info.values())} con ficha; {len(por_hacer)} nuevos, aún no compensa leer el volcado")
         por_hacer = []
     avisos: list[str] = []
     sin_quien: list[str] = []      # aparte: un sello por el que no se pudo preguntar no deja a medias las fichas de los demás
@@ -349,7 +365,7 @@ def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
         suya = {"foto_vista": mismo.get("foto_vista"), "imagenes": [q for q in fotos.sus_fotos(mismo) if avisos or not q.get("c")]}      # el logotipo de Commons se vuelve a mirar cada vez
         fotos.de_sello(suya, {"u": copias[m], "c": nombre_logo[m]} if m in copias else None)
         casa = (mismo.get("dueno") if mismo.get("v") == regla else None) if m in sin_casa else dueno(f, fin, casas.get(m, ()), t.get("t") or mismo.get("texto") or "", int(cfg.get("dueno_min_sellos", 2)))
-        info[k[n]] = ({c: v for c, v in mismo.items() if c != "dueno"} if avisos else {}) | {c: v for c, v in {      # en una pasada cortada, lo que ya se sabía se queda
+        info[k[n]] = {c: previo[c] for c in ("nombre", "formas") if c in previo} | ({c: v for c, v in mismo.items() if c != "dueno"} if avisos else {}) | {c: v for c, v in {      # en una pasada cortada, lo que ya se sabía se queda
             "f": hoy.isoformat(), "a_medias": bool(avisos and m), "id": m, "v": m and m not in sin_casa and regla, "pais": f.get("pais") or w.get("pais"), "desde": f.get("desde") or (w.get("desde") or "")[:4], "hasta": f.get("hasta"),
             "dueno": casa, "suyos": f.get("suyos"), "fundadores": f.get("fundadores"), "web": f.get("web"), "redes": f.get("redes"),
             **suya, "texto": t.get("t"), "texto_url": t.get("u")}.items() if v}
@@ -358,9 +374,9 @@ def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
             x["suyos"] = [s for s in x["suyos"] if not (y := info.get(clave_sello(s, fin)) or {}).get("id") or info.get(clave_sello(y.get("dueno") or "", fin)) is x]
     paso("Bandcamp", lambda: fotos_bandcamp(nav, info, [k[n] for n in sorted(suyos, key=lambda n: (-len(suyos[n]), n))], cfg, hoy), None)
     avisos = sin_quien + avisos
-    guardar_json(p, info, ensure_ascii=False, indent=0, sort_keys=True)
+    _guardar(p, info)
     y = [x for x in info.values() if x.get("id")]
-    print(f"sellos: {len(info)} mirados, {len(y)} identificados · " + ", ".join(f"{c} {sum(1 for x in y if x.get(c))}" for c in ("pais", "desde", "dueno", "web", "logo", "texto")))
+    print(f"sellos: {sum('f' in x for x in info.values())} mirados, {len(y)} identificados · " + ", ".join(f"{c} {sum(1 for x in y if x.get(c))}" for c in ("pais", "desde", "dueno", "web", "logo", "texto")))
     if avisos:
         print("sellos: FASE CON AVISO: " + " · ".join(avisos) + ". No se insiste; lo que falta, en otra carga")
         return 1

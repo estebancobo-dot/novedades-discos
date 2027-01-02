@@ -79,7 +79,8 @@ entidades:
         fuentes: {type: array, minItems: 1, que: dónde se ha visto el disco (entidad mencion), de: [fuente]}
         primera_mencion: {<<: *dian, que: el día más antiguo en que una fuente lo nombra, de: [fuente]}
         detectado: {<<: *dia, que: día en que entró, de: [propio]}
-        sello: {<<: *tn, que: nombre del sello, de: [musicbrainz, fuente, deezer], apunta: sello_origen}
+        sello: {<<: *tn, que: 'nombre del sello, tal como lo escribe quien lo dice', de: [musicbrainz, fuente, deezer], apunta: sello_origen}
+        sello_id: {<<: *t, que: 'cuál de nuestros sellos es; no está si no se sabe o el disco salió sin sello', de: [propio]}
         sello_origen: {enum: [musicbrainz, fuente, deezer, null], que: de quién es el sello, de: [propio]}
         imagenes: {type: array, que: todas las fotos que se conocen del disco (entidad imagen), de: [cover_art_archive, fuente, bandcamp, deezer]}
         portada: {<<: *urln, que: 'la primera de `imagenes` por orden (data/imagenes.yaml); solo la escribe scraper/fotos.py', de: [cover_art_archive, fuente, bandcamp, deezer]}
@@ -108,8 +109,8 @@ entidades:
       - {con: artista, por: mbid_artistas, cuantos: uno o varios, obligatoria: false}
       - {con: subgenero, por: subgeneros, cuantos: ninguno o varios, obligatoria: true}
       - {con: familia, por: familias, cuantos: ninguna o varias, obligatoria: true}
-      - {con: sello, por: sello, cuantos: ninguno o uno, obligatoria: false}
-      - {con: lista_anual, por: listas_anuales, cuantos: ninguna o varias, obligatoria: true}
+      - {con: sello, por: sello_id, cuantos: ninguno o uno, obligatoria: true}
+      - {con: lista, por: listas_anuales, cuantos: ninguna o varias, obligatoria: true}
       - {con: escuchas, por: mbid, cuantos: ninguna o una, obligatoria: false}
       - {con: imagen, por: imagenes, cuantos: ninguna o varias, obligatoria: false}
   mencion:
@@ -127,6 +128,7 @@ entidades:
         rol: {enum: [listado, resena, lista_anual, noticia, sello], que: qué clase de fuente es, de: [propio]}
         url: {<<: *url, que: página donde se vio, de: [fuente]}
         fecha: {<<: *dian, que: día de esa página, de: [fuente]}
+        sello: {<<: *t, que: 'el sello, tal como lo escribe esa fuente (se guarda desde el 2-ene-2027)', de: [fuente]}
         salida: {<<: *dian, que: día de salida que dice esa fuente, de: [fuente]}
     relaciones:
       - {con: fuente, por: id, cuantos: una, obligatoria: true}
@@ -151,7 +153,7 @@ entidades:
         autor: {<<: *tn, que: quién la firma, de: [fuente, wikipedia]}
         via: {enum: [busqueda_inversa, wikipedia, anydecentmusic, null], que: cómo se encontró (vacío si se leyó en la propia revista), de: [propio]}
     relaciones:
-      - {con: medio, por: medio_id, cuantos: uno, obligatoria: false}
+      - {con: medio, por: medio_id, cuantos: uno, obligatoria: true}
   cancion:
     que: Una canción de un disco.
     guardado: dentro de cada disco (`canciones`)
@@ -445,19 +447,34 @@ entidades:
       properties:
         artista: {<<: *t, que: artista tal como lo escribe la lista, de: [fuente]}
         titulo: {<<: *t, que: título tal como lo escribe la lista, de: [fuente]}
-        listas: {<<: *textos, que: nombre de cada lista, de: [fuente]}
+        listas: {<<: *textos, que: en qué listas está, de: [propio]}
         familias: {<<: *textos, que: género de la revista que la hace, de: [propio]}
         puestos: {type: object, additionalProperties: *n, que: 'lista → puesto', de: [fuente]}
+    relaciones:
+      - {con: lista, por: listas, cuantos: una o varias, obligatoria: true}
+  lista:
+    que: Una lista de lo mejor del año de una revista. Su medio, título y género salen del nombre al preparar la web (data/listas_fin_de_anio.yaml).
+    guardado: data/listas_vistas.json
+    clave: año + principio del nombre + huella
+    en: ['data/listas_vistas.json#*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [nombre, anio]
+      properties:
+        nombre: {<<: *t, que: 'su nombre, tal como lo da quien la publica o la recopila', de: [fuente]}
+        anio: {<<: *anio, que: de qué año son los discos, de: [fuente]}
   sello:
-    que: Discográfica. Los discos guardan el nombre tal como lo escribe cada fuente; la web junta las formas del mismo (data/sellos.yaml).
+    que: Discográfica. Una fila por cada una; qué formas de escribirla son la misma lo dice data/sellos.yaml.
     guardado: data/sellos_info.json
     clave: nombre sin signos ni finales como «Records» (`clave_sello`)
     en: ['data/sellos_info.json#*']
     esquema:
       type: object
       additionalProperties: false
-      required: [f]
       properties:
+        nombre: {<<: *t, que: 'el que se enseña: la forma con más discos o la elegida a mano (no lo tienen los que se quedaron sin discos antes del 2-ene-2027)', de: [propio]}
+        formas: {<<: *textos, que: todas las formas en que se ha visto escrito, de: [propio]}
         id: {<<: *mb, que: identificador en MusicBrainz, de: [musicbrainz]}
         pais: {<<: *pais, que: país (dos letras), de: [musicbrainz]}
         desde: {<<: *anio, que: año en que se fundó, de: [musicbrainz]}
@@ -472,6 +489,7 @@ entidades:
         imagenes: {type: array, que: 'todas las fotos que se conocen: su logotipo y la de su perfil (`c`: fichero en Commons; `p`: la misma, más pequeña)', de: [commons, bandcamp], items: &logo {type: object, additionalProperties: false, required: [u], properties: {u: *foto, c: *t, p: *t}}}
         logo: {<<: *logo, que: 'la primera de `imagenes` por orden (data/imagenes.yaml)', de: [commons, bandcamp]}
         foto_vista: {<<: *dia, que: cuándo se buscó su foto, de: [propio]}
+        a_medias: {<<: *si, que: si alguna fuente no contestó y hay que volver antes, de: [propio]}
         f: {<<: *dia, que: cuándo se leyó su ficha, de: [propio]}
         v: {<<: *n, que: con qué versión del programa, de: [propio]}
   fuente:
@@ -492,7 +510,19 @@ entidades:
         activa: {<<: *si, que: si se lee, de: [persona]}
         sello: {<<: *t, que: sello que es (si es un sello), de: [persona]}
   medio:
-    que: Revista o web que publica críticas. Solo están escritas las que hay que juntar porque se escriben de varias maneras; las demás se llaman por su nombre.
+    que: Revista o web que publica críticas. Una fila por cada una que ha salido en una reseña; la pone la carga (scraper/tablas.py).
+    guardado: data/medios_vistos.json
+    clave: su nombre sin adornos, o el nombre corto de medio_a_mano
+    en: ['data/medios_vistos.json#*']
+    esquema:
+      type: object
+      additionalProperties: false
+      required: [nombre, formas]
+      properties:
+        nombre: {<<: *t, que: 'el elegido a mano o, si no, el que más se repetía cuando se vio por primera vez', de: [persona, fuente, wikipedia]}
+        formas: {<<: *textos, que: todas las formas en que se ha visto escrito, de: [fuente, wikipedia]}
+  medio_a_mano:
+    que: Lo que hay que saber de un medio y no sale solo, qué otros nombres tiene y cuánto cuenta su nota. Los que no están aquí se llaman por su nombre.
     guardado: data/medios.yaml
     clave: nombre corto
     en: ['data/medios.yaml#medios/*']

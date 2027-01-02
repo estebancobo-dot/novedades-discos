@@ -62,6 +62,22 @@ def test_repetida_no_escribe_y_cortada_sigue_donde_estaba(config, monkeypatch):
     migrar.main(config=config)
 
 
+def test_los_sellos_los_medios_y_las_listas_pasan_a_su_tabla(config, tmp_path):
+    r = config["rutas"]
+    r.update(sellos_info=str(tmp_path / "sellos_info.json"), listas_anuales=str(tmp_path / "listas_anuales.json"))
+    listas = {"2026": {"k": {"artista": "A", "titulo": "T", "listas": ["Mojo: Top 50"], "familias": [], "puestos": {"Mojo: Top 50": 3}}}}
+    (tmp_path / "listas_anuales.json").write_text(json.dumps(listas))
+    viejo = {**VIEJOS[1], "sello": "Sub Pop Records", "listas_anuales": ["Mojo: Top 50"], "resenas": [{"fuente": "x", "nombre": "El Diario de Ana", "url": None}]}
+    (tmp_path / "discos" / "2026-01.jsonl").write_text(json.dumps(viejo) + "\n")
+    migrar.main(config=config)
+    abre = lambda n: json.loads((tmp_path / f"{n}.json").read_text())
+    d, (i,) = todo(config)[1]["b"], abre("listas_vistas")
+    assert (d["sello"], d["sello_id"], d["listas_anuales"]) == ("Sub Pop Records", "subpop", [i]) and d["resenas"] == [{"fuente": "x", "url": None, "medio_id": "el-diario-de-ana"}]
+    assert abre("sellos_info")["subpop"]["formas"] == ["Sub Pop Records"] and abre("medios_vistos")["el-diario-de-ana"]["nombre"] == "El Diario de Ana" and abre("listas_anuales")["2026"]["k"]["puestos"] == {i: 3}
+    leido = next(x for x in candidatos_io.leer(r["discos"]) if x["id"] == "b")
+    assert leido["listas_anuales"] == ["Mojo: Top 50"] and leido["resenas"][0]["nombre"] == "El Diario de Ana"
+
+
 def test_sin_migrar_se_lee_igual(config):
     """La carga que empezó con el programa de antes, o las Pruebas con los datos de antes: quien lee no nota la diferencia, salvo la foto de Bandcamp que pone la migración."""
     leidos = {d["id"]: d for d in candidatos_io.leer(config["rutas"]["candidatos"])}

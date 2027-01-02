@@ -100,6 +100,7 @@ bloques:
     scraper/portadas.py: {leido: 2026-12-27, huella: "174df1eece", veredicto: se_queda, alternativa: "Pillow ya hace la imagen (se queda). wsrv.nl (sin límites publicados) y Cloudflare Images (tope 5.000 al mes, pide cuenta): descartados. Los tres sistemas de copia ya son uno (portadas_anio.py)", tareas: [N9.486, N9.502, N9.503]}
     scraper/imagenes.py: {leido: 2026-12-27, huella: "56eb80d01c", veredicto: se_queda, alternativa: "Igual que site/js/00b-imagenes.js; tests/vectores_web.json comprueba que las dos hacen lo mismo", tareas: [N9.692]}
     scraper/fotos.py: {leido: null, veredicto: null, alternativa: null, tareas: [N9.692]}
+    scraper/tablas.py: {leido: null, veredicto: null, alternativa: null, tareas: [N9.692]}
     scraper/portadas_diarias.py: {leido: 2026-12-27, huella: "c1d9b1a580", veredicto: se_queda, alternativa: "Solo decide si hace falta lanzar la copia diaria; no hay producto que sustituya 40 líneas", tareas: [N9.481]}
     scraper/web/portadas.py: {leido: 2026-12-28, huella: "e28d6c7e8c", veredicto: se_queda, alternativa: "Sin alternativa ya hecha: traduce direcciones a nuestras copias. Quitadas las ramas de los sistemas viejos", tareas: [N9.503]}
     scraper/web/semanas.py: {leido: 2026-12-27, huella: "0c2e65fff8", veredicto: se_queda, alternativa: "Seguir bajando los meses enteros (250 discos por semana para enseñar 12): medido, no llega a tiempo al bajar deprisa", tareas: [N9.702]}
@@ -325,6 +326,7 @@ bloques:
     tests/test_hosts_imagen.py: {leido: 2026-12-27, huella: "6fd61c5faf", veredicto: se_queda, alternativa: "Comprueba de verdad que no se cuela una foto de una web no permitida y que la lista de Python y la de JavaScript coinciden, y el color medio. No avisa de cuántas fotos siguen fuera", tareas: [N9.503]}
     tests/test_imagenes.py: {leido: 2026-12-27, huella: "a52e0a7157", veredicto: se_queda, alternativa: "Que nadie escriba direcciones de fotos fuera de la tabla", tareas: [N9.692]}
     tests/test_fotos.py: {leido: null, veredicto: null, alternativa: null, tareas: [N9.692]}
+    tests/test_tablas.py: {leido: null, veredicto: null, alternativa: null, tareas: [N9.692]}
     tests/test_migrar.py: {leido: null, veredicto: null, alternativa: null, tareas: [N9.692]}
     tests/test_html_texto.py: {leido: 2026-12-23, huella: "8fe0182b80", veredicto: se_queda, alternativa: "Lo que ven las reglas de las fuentes (marcas, enlaces, tablas, recortes) y la orden de probar una fuente. Con beautifulsoup, sin red", tareas: []}
     tests/test_http.py: {leido: 2026-12-27, huella: "f4db1ea1d7", veredicto: se_queda, alternativa: "Bloqueos, esperas, reintentos, 404 recordado, ritmo con hilos y contadores con un servidor local. Muy buena. Hay casos de 5xx repetidos dos veces (juntar). Faltan: robots.txt que no se puede bajar por corte de red y una fuente con www. en las métricas. requests-cache y hishel se descartaron: no llevan el ritmo por web ni la parada ante bloqueo", tareas: [N9.81-B-R9, N9.103-1.1]}

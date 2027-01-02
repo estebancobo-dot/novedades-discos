@@ -792,7 +792,7 @@ def _main(args: list[str]) -> int:
     estado.setdefault("ejecucion", identidad_ejecucion(estado["modo"]))
     try:                                                    # si falla, las fases leen también el formato de antes y lo cuenta `modelo_de_datos`
         migrar.main(config=config)
-    except (OSError, ValueError, KeyError, TypeError) as e:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
         print(f"::warning title=Migración::los datos se quedan como estaban: {type(e).__name__}: {e}")
     carga = Carga(estado, p_estado, config, o.git)
     for f in pendientes(estado):

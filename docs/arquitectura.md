@@ -131,16 +131,14 @@ Repaso de todas las entidades con las filas de verdad (2-ene-2027, N9.692; 22.60
 | disco, obra, portada digital | 22.605 · 215.178 · 15.898 | una fila cada uno, con identificador; de dónde sale cada dato, al lado (`scraper/origenes.py`) |
 | **imagen** | 26.588 | antes solo se guardaba la elegida (317 discos perdían otra al unir dos lecturas). Ahora, todas, en el disco (`imagenes`); cuál se ve y cuál se copia lo decide `scraper/fotos.py` |
 | copia, foto perdida | 19.795 | se unen a la imagen por su identificador: color, edición, lado, día en que falló |
-| **sello** | 8.329 | el disco repetía el nombre: 8.791 formas de escribirlos |
-| **medio**, **reseña** | 406 · 24.579 | la reseña repetía el nombre; el 63 %, sin identificador |
-| **lista del año** | 989 | el nombre entero, en cada uno de sus 37.492 discos y otra vez en los nuestros |
-| **mención**, fuente | 65.205 · 88 | repetía el nombre y la clase de la fuente, siempre iguales a `data/fuentes.yaml` |
+| **sello** | 8.329 | 8.791 formas de escribirlos. El disco guarda la suya y apunta (`sello_id`) a `data/sellos_info.json` |
+| **medio**, **reseña**, **mención**, **lista del año** | 429 · 24.579 · 65.205 · 989 | repetían el nombre entero; el 63 % de las reseñas, sin identificador. Ahora apuntan a `medios_vistos.json`, `listas_vistas.json` y `fuentes.yaml`; al leer el disco recuperan el nombre (`scraper/tablas.py`) |
 | artista, ficha, vínculo, Deezer, fotos, oyentes, parecidos | 16.836 | por su número de MusicBrainz o de Deezer; las fotos de Deezer y de Commons, cada una en la suya: no se pierde ninguna |
-| canción, crédito, etiqueta, evidencia, escuchas | 199.444 · 6.899 · 25.638 · 104.331 · 13.262 | solo existen dentro de su disco: no se repiten |
+| canción, crédito, etiqueta, evidencia, escuchas | 199.444 · 6.899 · 25.638 · 104.331 · 13.262 | son de su disco. La evidencia se repite a propósito: por qué se clasificó así ese día |
 | género, subgénero, lectura, biblioteca | | cerradas o de paso |
 
 Se repite a propósito: el nombre del artista en el disco (como firma ese disco: 1.019 distintos del suyo), el nombre en créditos, vínculos y parecidos (el 35 % no tiene ficha donde buscarlo), las
-listas en `descripciones` (dan pistas del género) y los ficheros que recibe el navegador (para no pedir dos).
+listas en `descripciones` (dan pistas del género) y los ficheros que recibe el navegador (para no pedir dos). Los datos de antes los pone al día `scraper/migrar.py` al empezar cada carga.
 
 ## Prueba de humo (`modo=humo`)
 

@@ -265,7 +265,7 @@ def _slug(s):
 def _anadir_fuente(disco, it: Item, por_id):
     f = por_id[it.fuente]
     if not any(x["id"] == f["id"] for x in disco["fuentes"]):
-        disco["fuentes"].append({"id": f["id"], "nombre": f["nombre"], "rol": f.get("rol"), "url": it.url or f.get("web"),
+        disco["fuentes"].append({"id": f["id"], "nombre": f["nombre"], "rol": f.get("rol"), "url": it.url or f.get("web"), **({"sello": it.sello} if it.sello else {}),
                                  "fecha": _iso(it.fecha_publicacion or (it.fecha if it.fecha_tipo != "lanzamiento" else None)),
                                  **({"salida": _iso(it.fecha)} if it.fecha and it.fecha_tipo == "lanzamiento" else {})})      # N9.678: el día de salida que dice esta fuente
     if ((f.get("rol") == "resena" and not es_anuncio_por_url(f, it.url)) or es_resena_por_url(f, it.url)) and not it.resenas_extra:

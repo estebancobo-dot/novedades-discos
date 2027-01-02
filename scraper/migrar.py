@@ -4,12 +4,14 @@ No lleva marca de «ya hecho»: compara lo guardado con lo que se escribiría ho
 Si no llega a correr, no pasa nada: `candidatos_io.leer` entiende también lo de antes."""
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import sys
 
-from . import candidatos_io, datos_io, fotos
+from . import candidatos_io, datos_io, fotos, tablas
 from .config import cargar_config, ruta
+from .sellos import apuntar_discos
 
 
 def _abrir(config: dict, clave: str) -> dict:
@@ -29,11 +31,17 @@ def completar(d: dict, de_bandcamp: dict) -> None:
 def main(_argv: list[str] | None = None, config: dict | None = None) -> int:
     config = config or cargar_config()
     de_bandcamp = _abrir(config, "cache_bandcamp")
+    if p_listas := config["rutas"].get("listas_anuales"):
+        if listas := tablas.leer_listas(ruta(p_listas)):
+            tablas.escribir_listas(ruta(p_listas), listas)      # las primeras: los discos apuntan a ellas
     for t, clave in ((datos_io.CANDIDATO, "candidatos"), (datos_io.DISCO, "discos")):
         p = ruta(config["rutas"][clave])
         fichas = candidatos_io.leer(p, [])
         for d in fichas:
-            completar(d, de_bandcamp)
+            with contextlib.suppress(AttributeError, TypeError):      # dañada: la aparta `clasificar`
+                completar(d, de_bandcamp)
+        if t == datos_io.DISCO:
+            apuntar_discos(config, fichas)
         if fichas and not candidatos_io.al_dia_en_disco(p, fichas):
             datos_io.escribir(config, t, fichas)
             print(f"migración: {len(fichas)} fichas ({t}) al formato de hoy")

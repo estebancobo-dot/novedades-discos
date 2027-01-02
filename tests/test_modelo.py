@@ -143,7 +143,7 @@ def test_los_caminos_llegan_a_cada_fila(tmp_path, monkeypatch):
 
 def test_una_union_a_algo_que_no_existe_se_ve():
     lector = M.Lector([{**BIEN, "subgeneros": ["inventado"], "familias": ["rock"], "fuentes": []}])
-    rotas = M.uniones_rotas({k: ENT[k] for k in ("subgenero", "familia", "lista_anual", "fuente", "disco")}, lector)
+    rotas = M.uniones_rotas({k: ENT[k] for k in ("subgenero", "familia", "lista", "fuente", "sello", "disco")}, lector)
     assert rotas == ["disco.subgeneros → subgenero «inventado»: no existe (en 1)"]
 
 

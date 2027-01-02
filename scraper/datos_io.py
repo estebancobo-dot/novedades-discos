@@ -26,6 +26,7 @@ import os
 from . import almacen, candidatos_io
 from .config import ruta
 from .http import guardar_lineas
+from .tablas import con_medio
 
 CANDIDATO, DISCO, DESCARTADO = "candidato", "disco", "descartado"
 _CLAVE_RUTA = {CANDIDATO: "candidatos", DISCO: "discos", DESCARTADO: "descartados"}
@@ -176,6 +177,7 @@ def _que_no_se_pierda(config, t: str, quedan: int) -> None:
 def escribir(config, t: str, filas, default=None) -> dict:
     """Guarda la lista entera: el JSON (si hay doble escritura) y el almacén, tocando en éste solo lo que cambió."""
     filas = list(filas)
+    con_medio(filas)
     _que_no_se_pierda(config, t, len(filas))
     por_mes = por_meses(config, t)
     if not usa(config, t):

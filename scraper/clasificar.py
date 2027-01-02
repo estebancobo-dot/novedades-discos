@@ -622,11 +622,17 @@ def depurar_guardados(config) -> int:
     if fuera:
         descartados = datos_io.leer(config, "descartado", [])
         descartados += [{"artista": d["artista"], "titulo": d["titulo"], "motivo": "clasificación: " + m} for d, m in fuera]
-        datos_io.escribir(config, "disco", [d for d, _ in quedan])
+        _guardar_discos(config, [d for d, _ in quedan])
         datos_io.escribir(config, "descartado", sorted(descartados, key=lambda x: x["motivo"]))
     datos_io.terminar(config, "clasificar")
     print(f"Depuración de los discos guardados (sin candidatos): {len(fuera)} fuera, {len(quedan)} se quedan.")
     return len(fuera)
+
+
+def _guardar_discos(config: dict, discos: list[dict]) -> None:
+    from .sellos import apuntar_discos      # aquí: trae toda la web, y solo hace falta al guardar
+    apuntar_discos(config, discos)
+    datos_io.escribir(config, "disco", discos)                  # N9.102-P4: almacén (solo las filas que cambian) + JSON si hay doble escritura
 
 
 MOTIVO_DAÑADO = "clasificación: registro dañado"
@@ -808,7 +814,7 @@ def main():
     guardar_mapeo(p_mapeo, mapeo)
     for d in quedan:                                            # unir dos fichas o fiarse de una reseña cambia la fecha; el estado sale siempre de ella
         d["estado"] = "proximamente" if (d.get("fecha") or "") > hoy else "publicado"
-    datos_io.escribir(config, "disco", quedan)                  # N9.102-P4: almacén (solo las filas que cambian) + JSON si hay doble escritura
+    _guardar_discos(config, quedan)
     datos_io.escribir(config, "descartado", sorted(descartados, key=lambda x: x["motivo"]))
     # T-D1: con los mismos candidatos, cuántos discos cambian de subgénero respecto a la pasada anterior: lo que ha hecho un cambio de reglas
     cambian = None

@@ -53,7 +53,7 @@ def de_disco(d: dict) -> list[dict]:
     if (dz := (d.get("deezer") or {}).get("portada")) and (dz := corta(dz)) not in {x["u"] for x in filas}:
         filas.append({"u": dz})
     filas = [{**x, **_sabido(x["u"])} for x in filas]
-    return sorted(filas, key=lambda x: (orden.index(x["origen"]) if x["origen"] in orden else len(orden), x["id"] != d.get("mbid") and x["u"] != dz))
+    return sorted(filas, key=lambda x: (orden.index(x["origen"]) if x["origen"] in orden else len(orden), x["id"] != d.get("mbid"), (x["u"] == dz) != (x["origen"] == "deezer")))
 
 
 def elegir(d: dict) -> None:
@@ -114,9 +114,9 @@ def de_sello(sello: dict, nueva: dict | None = None) -> None:
 
 def de_antes(d: dict) -> None:
     """Un disco guardado antes del 2-ene-2027: su portada pasa a ser la primera de sus fotos. De qué página salió la de una reseña no se apuntaba: no se sabe."""
-    buscada = d.pop("portada_origen", None) == "resena"
     d.setdefault("portada", None)
     elegir(d)
+    buscada = d.pop("portada_origen", None) == "resena"
     d["imagenes"] = [{**x, "via": "resena"} if buscada and x.get("via") else x for x in d.get("imagenes") or []]
 
 

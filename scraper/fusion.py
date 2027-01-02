@@ -92,10 +92,11 @@ def sumar(nuevo: dict, viejo: dict, hoy: dt.date, max_descripciones: int = 5) ->
         if k not in PROPIAS and not origenes.es_origen(k) and viejo[k] not in vacio and (otro or nuevo.get(k) in vacio):
             origenes.pasar(nuevo, viejo, k)
     ids = {x["id"] for x in nuevo["fuentes"]}
-    salidas = {x.get("id"): x["salida"] for x in viejo.get("fuentes") or [] if x.get("salida")}
+    antes = {x.get("id"): x for x in viejo.get("fuentes") or []}
     for x in nuevo["fuentes"]:
-        if not x.get("salida") and salidas.get(x["id"]):
-            x["salida"] = salidas[x["id"]]
+        for c in ("sello", "salida"):
+            if not x.get(c) and antes.get(x["id"], {}).get(c):
+                x[c] = antes[x["id"]][c]
     nuevo["fuentes"] += [x for x in viejo.get("fuentes") or [] if x.get("id") not in ids]
     de_hoy = {r["fuente"]: r for r in nuevo["resenas"]}
     for r in viejo.get("resenas") or []:

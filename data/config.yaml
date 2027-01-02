@@ -482,6 +482,8 @@ rutas:
   metricas_artistas: data/metricas_artistas.json   # N9.103-5.12: segundos, peticiones, caché y errores de cada trabajo de la fase artistas
   indice_artistas: data/artistas_indice.json         # A–Z ligero de artistas (lo usa la validación)
   estado_artistas: data/estado_artistas.json   # N9.313: qué subpasos de la fase artistas terminaron hoy (huella, peticiones, pendientes)
+  medios_vistos: data/medios_vistos.json     # N9.692: cada revista o web con críticas, una vez (scraper/tablas.py; siempre al lado de los discos)
+  listas_vistas: data/listas_vistas.json     # N9.692: cada lista de lo mejor del año, una vez
   sellos_info: data/sellos_info.json         # N9.644: país, años, dueño, fundadores, web, logotipo y texto de cada sello (scraper/sellos.py)
   fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)

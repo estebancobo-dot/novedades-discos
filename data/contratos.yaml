@@ -11,11 +11,11 @@
 # criticas y busqueda_inversa escriben `candidato` (reseñas nuevas), no una caché del almacén.
 fases:
   titulares:        {lee: [],                                  escribe: []}
-  recoger:          {lee: [],                                  escribe: [tabla:candidato]}
-  enriquecer:       {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
-  criticas:         {lee: [tabla:candidato],                   escribe: [tabla:candidato, fichero:cache_criticas_wikipedia, fichero:referencia_wikipedia]}
-  busqueda_inversa: {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
-  clasificar:       {lee: [tabla:candidato],                   escribe: [tabla:disco, fichero:mapeo_etiquetas]}
+  recoger:          {lee: [],                                  escribe: [tabla:candidato, fichero:medios_vistos, fichero:listas_vistas, fichero:listas_anuales]}
+  enriquecer:       {lee: [tabla:candidato],                   escribe: [tabla:candidato, fichero:medios_vistos]}
+  criticas:         {lee: [tabla:candidato],                   escribe: [tabla:candidato, fichero:medios_vistos, fichero:cache_criticas_wikipedia, fichero:referencia_wikipedia]}
+  busqueda_inversa: {lee: [tabla:candidato],                   escribe: [tabla:candidato, fichero:medios_vistos]}
+  clasificar:       {lee: [tabla:candidato],                   escribe: [tabla:disco, fichero:medios_vistos, fichero:mapeo_etiquetas, fichero:sellos_info]}
   artistas:         {lee: [tabla:disco],                       escribe: [fichero:cache_artistas, fichero:fama_artistas, fichero:parecidos_artistas,
                                                                         fichero:popularidad, fichero:popularidad_estado, fichero:cache_artistas_busqueda,
                                                                         fichero:cache_bio_artistas, fichero:metricas_artistas, fichero:estado_artistas,

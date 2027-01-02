@@ -8,6 +8,7 @@ import re
 from collections import Counter, defaultdict
 
 from ..config import cargar_yaml, ruta
+from ..tablas import leer_listas
 from .comun import R, _leer, _leer_yaml, _mediana, comprobacion
 
 
@@ -532,7 +533,7 @@ def listas_anuales(c):
     p = ruta(c.rutas.get("listas_anuales", "data/listas_anuales.json"))
     if not os.path.exists(p):
         return R("fallo", detalle="no hay listas anuales")
-    listas = json.load(open(p, encoding="utf-8"))
+    listas = leer_listas(p)
     desde, minimo = int(c.umb.get("listas_anuales_desde", 2019)), int(c.umb.get("listas_anuales_min", 20))
     pocas = [f"{a}: {len(listas.get(str(a), {}))}" for a in range(desde, c.hoy.year) if len(listas.get(str(a), {})) < minimo]
     return R("fallo" if pocas else "ok", {a: len(v) for a, v in listas.items()}, f"discos en listas de fin de año por año (mínimo {minimo})", pocas)
@@ -543,7 +544,7 @@ def discos_de_las_listas(c):
     """N9.665 (mensaje 597): cada disco de una lista de lo mejor del año, desde el primer año de la web, está en ella o apartado por una regla (EP, reedición…)."""
     from ..web.listas import DeLaWeb
     u = c.umb.get("discos_de_las_listas") or {}
-    listas = _leer(c.rutas.get("listas_anuales", "data/listas_anuales.json"), None)
+    listas = leer_listas(ruta(c.rutas.get("listas_anuales", "data/listas_anuales.json")))
     if not listas or not c.discos or not u:
         return R("sin_datos")
     en_web, apartados, valido = DeLaWeb(c.discos), DeLaWeb(c.descartados), re.compile(u["motivos_validos"])

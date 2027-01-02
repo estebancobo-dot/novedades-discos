@@ -13,6 +13,7 @@ Se siguen leyendo los formatos de antes (`.json`, `.jsonl.gz` y el fichero únic
   un corte deja o la versión anterior o la nueva entera. Al terminar se borra el fichero único antiguo, si lo había.
 Todos los módulos pasan por aquí; nadie abre `candidatos.json` directamente.
 """
+import contextlib
 import glob
 import gzip
 import hashlib
@@ -22,6 +23,7 @@ import shutil
 import time
 
 from . import fotos
+from .tablas import Tablas
 
 SIN_FECHA = "sin-fecha"
 EXT_NUEVA = ".jsonl"
@@ -80,8 +82,13 @@ def _trozos(p: str) -> list:
 def al_dia(d):
     """Una ficha en el formato de hoy, la escribiera quien la escribiera (también la carga que empezó con el programa de antes)."""
     if isinstance(d, dict) and "imagenes" not in d and ("portada" in d or "deezer" in d):
-        fotos.de_antes(d)
+        with contextlib.suppress(AttributeError, TypeError):      # una ficha dañada se queda como está: la aparta `clasificar`
+            fotos.de_antes(d)
     return d
+
+
+def _tablas(p: str) -> Tablas:
+    return Tablas(os.path.dirname(carpeta(p)))
 
 
 def _leer_trozo(t: str) -> list:
@@ -101,17 +108,14 @@ _FALTA = object()
 
 def leer(p: str, defecto=_FALTA) -> list:
     """La lista entera (trozos o fichero antiguo; el antiguo con forma {"discos": [...]} también se admite). Si no hay nada: `defecto`, o FileNotFoundError."""
-    trozos = _trozos(p)
+    trozos, tablas = _trozos(p), _tablas(p)
     if trozos:
-        out = []
-        for t in trozos:
-            out.extend(map(al_dia, _leer_trozo(t)))
-        return out
+        return [al_dia(tablas.desplegar(d)) for t in trozos for d in _leer_trozo(t)]
     if defecto is not _FALTA and not os.path.exists(p):
         return defecto
     with open(p, encoding="utf-8") as f:
         datos = json.load(f)
-    return [al_dia(d) for d in (datos["discos"] if isinstance(datos, dict) else datos)]
+    return [al_dia(tablas.desplegar(d)) for d in (datos["discos"] if isinstance(datos, dict) else datos)]
 
 
 def huella(p: str) -> bytes:
@@ -131,19 +135,21 @@ def _mes(d) -> str:
     return f[:7] if len(f) >= 7 and f[4] == "-" and f[:4].isdigit() and f[5:7].isdigit() else SIN_FECHA
 
 
-def _lineas(discos, **kw) -> dict:
+def _lineas(discos, tablas: Tablas, **kw) -> dict:
     """{mes: sus líneas}, tal como se guardan."""
     kw = {"ensure_ascii": False, "separators": (",", ":"), **{k: v for k, v in kw.items() if k != "indent"}}
     grupos = {}
     for d in discos:
-        grupos.setdefault(_mes(d), []).append(json.dumps(d, **kw) + "\n")
+        grupos.setdefault(_mes(d), []).append(json.dumps(tablas.plegar(d), **kw) + "\n")
     return grupos
 
 
 def al_dia_en_disco(p: str, discos) -> bool:
     """¿Lo guardado es, letra por letra, lo que se escribiría hoy con estas fichas?"""
-    nuevas = _lineas(discos)
-    if sorted(os.path.basename(t) for t in _trozos(p)) != sorted(f"{mes}{EXT_NUEVA}" for mes in nuevas):
+    tablas = _tablas(p)
+    tablas.conocer(discos)
+    nuevas = _lineas(discos, tablas)
+    if tablas.cambian or sorted(os.path.basename(t) for t in _trozos(p)) != sorted(f"{mes}{EXT_NUEVA}" for mes in nuevas):
         return False
     for mes, lineas in nuevas.items():
         with open(os.path.join(carpeta(p), f"{mes}{EXT_NUEVA}"), encoding="utf-8", newline="") as f:
@@ -155,7 +161,11 @@ def al_dia_en_disco(p: str, discos) -> bool:
 def escribir(p: str, discos, **kw) -> None:
     """Escribe la lista entera partida por mes (`AAAA-MM.jsonl`), de forma atómica. `kw` va a json.dumps (default…;
     `indent` se ignora: una línea por candidato)."""
-    grupos = _lineas(discos, **kw)
+    tablas = _tablas(p)
+    tablas.conocer(discos)
+    grupos = _lineas(discos, tablas, **kw)
+    os.makedirs(tablas.carpeta or ".", exist_ok=True)
+    tablas.guardar()                # antes que los datos: ninguno puede apuntar a una fila que aún no está
     dest = carpeta(p)
     tmp, viejo = f"{dest}.{os.getpid()}.nuevo", f"{dest}.{os.getpid()}.viejo"
     shutil.rmtree(tmp, ignore_errors=True)

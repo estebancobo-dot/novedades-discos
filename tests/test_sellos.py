@@ -3,7 +3,8 @@ import json
 
 import yaml
 
-from scraper.web.sellos import clave_sello, finales_de, nombres_de_sello, parecidos_sin_revisar
+from scraper import sellos
+from scraper.web.sellos import apuntar, clave_sello, finales_de, nombres_de_sello, parecidos_sin_revisar
 
 
 def _cfg():
@@ -47,3 +48,31 @@ def test_los_parecidos_se_revisan_y_lo_decidido_no_se_contradice():
     fin = finales_de(_cfg())
     juntos = [{clave_sello(n, fin) for n in g} for g in _cfg()["iguales"]]
     assert not [g for g in _cfg()["distintos"] if any({clave_sello(n, fin) for n in g} <= j for j in juntos)]
+
+
+def test_cada_disco_apunta_a_su_sello_y_guarda_el_nombre_tal_como_vino():
+    """N9.692: 8.791 formas de escribir 8.329 sellos."""
+    ds = [{"sello": s} for s in ("Nuclear Blast", "Nuclear Blast", "Nuclear Blast Records", "Frontiers", "[no label]", None)]
+    info = {"nuclearblast": {"f": "2026-12-01", "pais": "DE", "formas": ["NUCLEAR BLAST"]}, "sindiscos": {"f": "2026-12-01"}}
+    apuntar(ds, info, _cfg())
+    assert [d.get("sello_id") for d in ds] == ["nuclearblast"] * 3 + ["frontiersmusic", None, None] and ds[2]["sello"] == "Nuclear Blast Records" and "sello_id" not in ds[4]
+    assert info["nuclearblast"] == {"f": "2026-12-01", "pais": "DE", "nombre": "Nuclear Blast", "formas": ["NUCLEAR BLAST", "Nuclear Blast", "Nuclear Blast Records"]}
+    assert info["frontiersmusic"] == {"nombre": "Frontiers Music Srl", "formas": ["Frontiers"]} and info["sindiscos"] == {"f": "2026-12-01"}
+    otra_vez = json.loads(json.dumps([ds, info]))
+    apuntar(ds, info, _cfg())
+    assert [ds, info] == otra_vez
+    ds[3]["sello"] = None
+    apuntar(ds, info, _cfg())
+    assert "sello_id" not in ds[3], "si se averigua que no era de ese sello, deja de apuntar"
+
+
+def test_la_tabla_de_sellos_se_escribe_solo_si_cambia(tmp_path, monkeypatch):
+    p = tmp_path / "sellos_info.json"
+    config = {"rutas": {"discos": str(tmp_path / "discos.json"), "sellos_info": "data/sellos_info.json"}}
+    sellos.apuntar_discos(config, [{"sello": "Sub Pop"}])
+    assert json.loads(p.read_text()) == {"subpop": {"nombre": "Sub Pop", "formas": ["Sub Pop"]}}
+    monkeypatch.setattr(sellos, "_guardar", lambda *a: 1 / 0)
+    sellos.apuntar_discos(config, [{"sello": "Sub Pop"}])
+    d = {"sello": "Otro"}
+    sellos.apuntar_discos({"rutas": {}}, [d])
+    assert d["sello_id"] == "otro"
