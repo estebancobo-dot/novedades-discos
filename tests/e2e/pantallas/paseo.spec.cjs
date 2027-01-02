@@ -2,7 +2,7 @@
 // parecidos, artistas, bajar, subir, «←», atrás y adelante; y lleva su propia lista de por dónde ha pasado. Al volver tiene que estar lo mismo: la dirección, la ficha, los
 // filtros, la sección marcada y el mismo disco a la misma altura. Con el código de antes fallaban 18 de 71 vueltas.
 const { test, expect, preparar, siguio } = require('./web.cjs');
-const lista = page => page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && (!CAMBIO || CAMBIO.hecho) && !document.querySelector('.previa') && document.querySelector('#contenido').children.length && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
+const lista = page => page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido').children.length && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
 const firma = page => page.evaluate(() => {
   const f = document.querySelector('#ficha'), tope = 140, cs = [...document.querySelectorAll('#contenido [data-id]')].map(e => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width && r.bottom > tope);
   cs.sort((a, b) => a[1].top - b[1].top || a[1].left - b[1].left); const [c, r] = cs[0] || [];

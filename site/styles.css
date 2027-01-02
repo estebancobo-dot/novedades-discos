@@ -1551,7 +1551,10 @@ main.pagina-artista .rejilla .t-meta { flex-wrap: wrap !important; }
 :is(.t-cita, .h-cita) q, .protagonista .h-cita, #ficha .resena-tarjeta .frase, .f-cita blockquote { font-family: var(--cita); }
 .tarjeta .t-cita-medio, .resena-tarjeta .medio { font-weight: 600; }
 .tabla-discos td.c-disco .enlace-filtro { font-family: var(--titulos); font-weight: var(--peso); letter-spacing: var(--apretar); text-decoration: none; }
-/* de una pantalla a otra (conTransicion, 01-base.js): un fundido corto y la portada, de su sitio en la lista al de la ficha. Lo que hay debajo se puede tocar ya */
-::view-transition { pointer-events: none; }
-::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .22s; animation-timing-function: cubic-bezier(.2, 0, 0, 1); }
-::view-transition-old(portada), ::view-transition-new(portada) { height: 100%; object-fit: cover; }
+/* la ficha (entrar, 07-ficha.js): al abrir, su portada sale de la lista y pasa por encima de lo demás; al cerrar se funde, y lo de debajo ya se puede tocar */
+.entrando .f-cab { overflow: visible; z-index: 1; }
+.entrando .f-cab::before { clip-path: inset(9.68%); }      /* el fondo mide un 124 %: sin esto asomaba mientras no se recorta */
+.entrando .f-portada { z-index: 1; will-change: transform; }
+dialog#ficha:not([open]) { opacity: 0; pointer-events: none; }
+dialog#ficha:not([open])::backdrop { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { dialog#ficha:not(.sin-fundir), dialog#ficha:not(.sin-fundir)::backdrop { transition: opacity .15s, display .15s allow-discrete, overlay .15s allow-discrete; } }

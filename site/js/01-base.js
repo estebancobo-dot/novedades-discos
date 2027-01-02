@@ -127,7 +127,7 @@ function focoEncabezado() {
 //    deshacen uno y dejan la pantalla donde estaba. Antes el sitio iba con el tipo de pantalla, no con el paso: unas pantallas se lo pisaban a otras.
 //  - Hacia los lados (el menú): cada sección guarda su lista, con sus filtros y su sitio, y no pasa filtros a las demás. Tocar la sección en la que ya se está vuelve a
 //    su lista y, si ya se está en ella, sube arriba; no deja pasos repetidos.
-// Hacia los lados el cambio es un corte, en el acto: con una transición el menú «no funcionaba» al tocarlo seguido (mensaje 545). Hacia dentro y hacia fuera, la del navegador (conTransicion).
+// Hacia los lados el cambio es un corte, en el acto: con una transición el menú «no funcionaba» al tocarlo seguido (mensaje 545).
 history.scrollRestoration = "manual";
 const NAV = { paso: history.state?.paso || 0, sec: history.state?.sec || "", ultimo: history.state?.paso || 0, sitios: {}, listas: {}, nuevo: false, busca: false, sitio: null, bajo: null, volviendo: 0, idas: 0 };      // `idas`: veces que la persona ha ido a otro sitio (el aviso de que se cerró un disco no cuenta)
 try { const g = JSON.parse(sessionStorage.getItem("nd:nav")); if (g) Object.assign(NAV, { sitios: g.sitios, listas: g.listas, ultimo: Math.max(NAV.ultimo, g.ultimo) }); } catch (e) { /* modo privado: no recuerda al recargar */ }
@@ -167,33 +167,12 @@ function ponerSitio() {
 for (const ev of ["wheel", "touchmove", "keydown"]) addEventListener(ev, () => { if (DATOS) NAV.sitio = null; }, { passive: true, capture: true });
 // La única puerta para cambiar de pantalla: arriba del todo si es nueva, en su sitio si se vuelve
 function mostrar(sitio) { NAV.sitio = sitio?.y ? sitio : { y: 0 }; estado.tandas = sitio?.tandas || 1; actualizar(); }
-// Al entrar en una ficha y al salir, con la transición del propio navegador (View Transitions): sin ella era un corte seco (mensaje 728). El cambio se hace entre dos fotogramas y no espera a nada;
-// si llega otro, el primero se acaba en el acto. Donde no la hay, o con «menos movimiento», el cambio y nada más. `foto`: la portada que está en las dos pantallas pasa de un sitio al otro
+// Al entrar en una ficha y al salir (mensaje 728). La pantalla cambia en el acto y solo después se mueve algo, encima de lo que ya se puede tocar. Con la transición del navegador (View Transitions), que
+// antes copia la pantalla entera, abrir un disco pasaba de 100-150 ms a 230-550 en el Android de las pruebas y se perdían toques (2-ene). Al cerrar, el fundido es solo CSS (styles.css, dialog#ficha)
 const MENOS_MOVIMIENTO = matchMedia("(prefers-reduced-motion: reduce)");
-let CAMBIO = null;
-function conTransicion(cambia, foto = () => null, atras = false) {
-  if (CAMBIO?.dentro) return cambia();      // un cambio dentro de otro (ir a un artista cierra el disco) es uno solo
-  acabarCambio();
-  if (!document.startViewTransition || MENOS_MOVIMIENTO.matches || document.hidden || document.documentElement.classList.contains("recarga")) return cambia();
-  const nombres = []; const nombrar = () => { const f = foto(); if (f) { f.style.viewTransitionName = "portada"; nombres.push(f); } }, quitar = () => { for (const f of nombres.splice(0)) f.style.viewTransitionName = ""; };
-  const c = CAMBIO = { atras, hecho: false, dentro: false, hacer() { if (c.hecho) return; c.hecho = c.dentro = true; quitar(); try { cambia(); nombrar(); } finally { c.dentro = false; } } };
-  nombrar(); c.t = document.startViewTransition(c.hacer);
-  c.t.ready.catch(() => {}); c.t.updateCallbackDone.catch(e => reportError(e));
-  c.t.finished.catch(() => {}).then(() => { quitar(); if (CAMBIO === c) CAMBIO = null; });
-}
-let CAMBIO_TOCADO = -1e9;      // cuándo se cortó el último a medias
-function acabarCambio() { const c = CAMBIO; if (!c || c.dentro) return; CAMBIO = null; CAMBIO_TOCADO = performance.now(); c.hacer(); c.t.skipTransition(); }
-// Otro «atrás» antes de haber pintado el primero: se va directamente al segundo. Acabar el primero leía ya la dirección del segundo, y la pantalla perdía su sitio
-function saltarAtras() { const c = CAMBIO; if (!c?.atras || c.hecho) { acabarCambio(); return false; } CAMBIO = null; c.hecho = true; c.t.skipTransition(); return true; }
-// Un toque durante la transición la acaba y llega a lo que hay debajo. Chrome se lo da a la página entera (`html`) aunque la transición no recoja toques, y se perdía
-for (const que of ["pointerdown", "keydown", "change", "input"]) document.addEventListener(que, acabarCambio, true);
-document.addEventListener("click", e => {
-  const perdido = e.target === document.documentElement && e.isTrusted && (CAMBIO || performance.now() - CAMBIO_TOCADO < 1000); acabarCambio(); CAMBIO_TOCADO = -1e9;
-  if (perdido) document.elementFromPoint(e.clientX, e.clientY)?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window, clientX: e.clientX, clientY: e.clientY }));
-}, true);
-// Dónde está la portada de un disco: en su ficha o en la lista, si se ve
+const seMueve = () => !MENOS_MOVIMIENTO.matches && !document.hidden && !document.documentElement.classList.contains("recarga");
+// La portada de ese disco en la lista, si se ve
 function fotoEnPantalla(id) {
-  const f = $("#ficha"); if (f.open) return f.dataset.id === id ? $(".f-portada:not(.sin)", f) : null;
   return [...document.querySelectorAll(`#contenido [data-id="${CSS.escape(id)}"] .portada`)].find(x => { const r = x.getBoundingClientRect(); return r.width > 40 && r.bottom > 60 && r.top < innerHeight - 60 && r.left < innerWidth && r.right > 0; }) || null;
 }
 
@@ -243,13 +222,11 @@ const IR = {
 // La página sale en el acto, con lo que se sepa: sus datos y su foto se piden a la vez y entran al llegar (mensaje 711: hasta el 27-dic se esperaba a que llegaran, hasta 0,45 s sin que pasara nada)
 function irArtista(nombre) {
   const dlg = $("#ficha"); pedirArtista(nombre);
-  conTransicion(() => {
-    nuevoPaso();
-    if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }      // el disco conserva su paso: «atrás» vuelve a él (N9.605)
-    Object.assign(estado, IR.artista(nombre));
-    FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
-    mostrar();
-  });
+  nuevoPaso();
+  if (dlg.open) dejarFicha();      // el disco conserva su paso: «atrás» vuelve a él (N9.605)
+  Object.assign(estado, IR.artista(nombre));
+  FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
+  mostrar();
 }
 const seccionActual = () => estado.generos ? "explorar" : estado.milista ? "mia" : estado.orden === "mejor" ? "mejor" : estado.orden === "calendario" ? "proximos" : "novedades";
 const PROPIO = { novedades: {}, mejor: { orden: "mejor" }, proximos: { orden: "calendario" }, mia: { milista: true }, explorar: { generos: "1" } };
@@ -259,7 +236,7 @@ function irSeccion(s, cambios) {
   if (enSuLista && dlg.open) return cerrarFicha();
   if (enSuLista) { NAV.sitio = null; scrollTo(0, 0); return; }
   nuevoPaso(); FOCO_SECCION = true;
-  if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }
+  if (dlg.open) dejarFicha();
   const lista = ponerSeccion(s, cambios); RANGO_PREVIO = null; mostrar(lista?.sitio);
 }
 function ponerSeccion(s, cambios) {

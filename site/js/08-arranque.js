@@ -324,27 +324,23 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       abrirFicha(decodeURIComponent(m[1]), { sitio });
     }
     addEventListener("popstate", e => {
-      const saltado = saltarAtras();
       const deHoja = VOLVIENDO_CAPA, vuelta = VOLVIENDO; VOLVIENDO_CAPA = VOLVIENDO = false; NAV.volviendo = 0; if (!vuelta && !deHoja) NAV.idas++;
-      if (!deHoja && !saltado) apuntarSitio();      // (`saltado`: en pantalla sigue lo de antes, que ya se apuntó)
+      if (!deHoja) apuntarSitio();
       const p = e.state || {}; PASOS = p.app || 0; NAV.paso = p.paso || ++NAV.ultimo; NAV.sec = p.sec || "";
       if (deHoja) { escribirURL(); return; }      // se cerró una hoja con su botón: debajo está todo igual
       if (CAPA) { const { cerrar } = CAPA; CAPA = null; cerrar(); }      // y sigue: si en la hoja se eligió algo, se vuelve a lo de antes
       const dlg = $("#ficha"), disco = decodeURIComponent(location.hash.match(/disco=([^&]+)/)?.[1] || "");
       if (vuelta && dlg.open) { FICHA_EN_HISTORIAL = !!disco; pasoFicha(FICHA_ABIERTA); return; }      // se abrió otro disco mientras se volvía del anterior: se queda, con su propio paso
       if (vuelta && NAV.nuevo) { escribirURL(); return; }      // o se fue a otra pantalla
-      const suya = dlg.open ? FICHA_ABIERTA : disco, cambia = () => {
       if (dlg.open && !disco) { FICHA_EN_HISTORIAL = false; dlg.close(); }
       // Si debajo está la misma lista no se toca (N9.113); si es otra, vuelve entera y a su sitio
       const antes = urlEstado(); leerURL(); RANGO_PREVIO = null;      // N9.578: al volver, la dirección manda: sin esto, otras fechas apagaban «Destacados»
       const igual = urlEstado() === antes && $("#contenido").childElementCount && !$("#contenido[aria-busy]") && VISTAS.actual?.ok, sitio = NAV.sitios[NAV.paso];
       $("#q").value = estado.q; if (igual) pintarSecciones(); else mostrar(sitio);
       if (disco && !(dlg.open && FICHA_ABIERTA === disco)) { FICHA_EN_HISTORIAL = true; abrirFicha(disco, { sitio }); }
-      };
-      if (e.hasUAVisualTransition || !suya && !estado.artista && !estado.lista && !/[?&](artista|lista)=/.test(location.search)) cambia(); else conTransicion(cambia, () => fotoEnPantalla(suya), true);      // (el móvil ya ha hecho su propia animación al volver con el gesto)
     });
     // un enlace a otro disco abierto con la web ya cargada (misma pestaña) también abre su ficha
-    addEventListener("hashchange", () => { acabarCambio();      // (el «popstate» de ese mismo enlace ya la estaba abriendo)
+    addEventListener("hashchange", () => {
       const h = location.hash.match(/disco=([^&]+)/);
       // otro disco aunque haya una ficha abierta (antes se quedaba la anterior)
       if (h && !($("#ficha").open && decodeURIComponent(h[1]) === FICHA_ABIERTA)) abrirFicha(decodeURIComponent(h[1]));
