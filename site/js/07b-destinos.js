@@ -44,7 +44,10 @@ function esLigero() {
   if (estado.artista || estado.generos || enListas() || !necesitaCompleto()) return true;
   if (INICIO_PENDIENTE && !sobraInicio()) return false;
   if (bastaTop() || (estado.sello && bastaBuscar()) || (perezosaPosible() && listaParcialValida())) return true;
-  const k = clavesGenero(); return k.length === 1 && soloGeneros() && (DATOS.cuentas[k[0]]?.[HOY.slice(0, 4)] || 0) <= DISCOS_LIGEROS;
+  // los discos que se bajarían de verdad. Se contaban solo los de este año: el 1 de enero todos los géneros parecían pequeños y se bajaban sus años enteros (217 KB en indie rock)
+  const k = clavesGenero(); if (k.length !== 1 || !soloGeneros()) return false;
+  const anios = perezosaPosible() && !RECIENTE_FALLA && !tengo(urlGenero(k[0], "reciente")) ? [] : aniosNecesarios().filter(a => !anioListo(a));
+  return anios.reduce((n, a) => n + (DATOS.cuentas[k[0]]?.[a] || 0), 0) <= DISCOS_LIGEROS;
 }
 const DISCOS_LIGEROS = 300;      // unos 15 KB
 // El HTML de lo primero que se verá, hecho con las mismas piezas que la pantalla: de ahí salen sus fotos, con el mismo tamaño que se va a enseñar

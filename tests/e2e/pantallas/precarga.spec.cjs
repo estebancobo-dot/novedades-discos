@@ -87,6 +87,13 @@ test('un género se abre con sus últimos meses; el año llega al bajar y no cam
   await page.evaluate(() => { scrollTo(0, 0); VISTAS.guardadas.clear(); if (VISTAS.actual) VISTAS.actual.ok = false; pintar(); });
   expect(await ve()).toEqual(antes);
 });
+// 2-ene-2027: desde el 1 de enero, entrar en un género por Explorar bajaba sus años enteros sin tocar nada: se tenían por pequeños los que llevaban pocos discos «este año»
+test('entrar en un género grande desde Explorar no baja sus años enteros mientras no se baje por la lista', async ({ page, datos }) => {
+  const k = masGrande(datos.base), pide = []; page.on('request', r => { const m = /data\/genero\/(.*)\.json/.exec(r.url()); if (m) pide.push(m[1]); });
+  await preparar(page); await page.goto('./?generos=1'); await lista(page); await siguio(page);
+  await page.evaluate(k => document.querySelector(`#contenido .genero[data-sub="${k.slice(2)}"]`).click(), k); await expect(page.locator('#contenido .tarjeta[data-id]').first()).toBeVisible(); await lista2(page);
+  expect(pide).toContain(k + '-reciente'); expect(pide.filter(x => x.startsWith(k + '-20'))).toEqual([]);
+});
 test('con mala conexión, al abrir solo se bajan las fotos que se ven; las demás, después', async ({ page, datos }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { configurable: true, value: { effectiveType: '3g', downlink: 1.5, saveData: false, addEventListener() {} } }));
   const pide = [], espera = []; let suelta = false;

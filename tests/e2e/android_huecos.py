@@ -39,15 +39,21 @@ def juicio(carpetas: list[str], tope: float) -> tuple[list[str], list[str]]:
     for c in carpetas:
         with open(os.path.join(c, "huecos.json"), encoding="utf-8") as f:
             medidas = json.load(f)
-        sin = medidas["sin-codigo-normal"]["sin_dibujar_pct"]
+        pasadas: dict[str, list[float]] = {}
         for k, x in medidas.items():
-            if k.endswith("-normal") and k.startswith(("web-", "nueva-")):
-                casos.setdefault(k.removesuffix("-normal"), []).append(x["sin_dibujar_pct"] - sin)
+            lista, normal, _ = k.partition("-normal")
+            if normal:
+                pasadas.setdefault(lista, []).append(x["sin_dibujar_pct"])
+        medias = {k: sum(x) / len(x) for k, x in pasadas.items()}
+        for k, x in medias.items():
+            if k.startswith(("web-", "nueva-", "sin-codigo-")):
+                casos.setdefault(k, []).append(x - medias["sin-codigo"])
     dice, mal = [], []
-    for k, l in sorted(casos.items()):
-        media = sum(l) / len(l)
-        dice.append(f"{k:<14} {media:+.1f} puntos sobre la página sin código ({' · '.join(f'{x:+.1f}' for x in l)})")
-        if media > tope and (k.startswith("nueva-") or not any(x.startswith("nueva-") for x in casos)):      # al subir código juzga a la nueva; de noche, a la publicada
+    for k, puntos in sorted(casos.items()):
+        media = sum(puntos) / len(puntos)
+        duda = (sum((x - media) ** 2 for x in puntos) / max(1, len(puntos) - 1) / len(puntos)) ** .5
+        dice.append(f"{k:<14} {media:+.1f} ± {duda:.1f} puntos sobre la página sin código ({' · '.join(f'{x:+.1f}' for x in puntos)})")
+        if media > tope and not k.startswith("sin-codigo") and (k.startswith("nueva-") or not any(x.startswith("nueva-") for x in casos)):      # al subir código juzga a la nueva; de noche, a la publicada
             mal.append(k)
     return dice, mal
 
