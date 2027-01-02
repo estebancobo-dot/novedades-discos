@@ -46,14 +46,14 @@ def juicio(carpetas: list[str], tope: float) -> tuple[list[str], list[str]]:
                 pasadas.setdefault(lista, []).append(x["sin_dibujar_pct"])
         medias = {k: sum(x) / len(x) for k, x in pasadas.items()}
         for k, x in medias.items():
-            if k.startswith(("web-", "nueva-")):
+            if k.startswith(("web-", "nueva-", "sin-codigo-")):
                 casos.setdefault(k, []).append(x - medias["sin-codigo"])
     dice, mal = [], []
     for k, puntos in sorted(casos.items()):
         media = sum(puntos) / len(puntos)
         duda = (sum((x - media) ** 2 for x in puntos) / max(1, len(puntos) - 1) / len(puntos)) ** .5
         dice.append(f"{k:<14} {media:+.1f} ± {duda:.1f} puntos sobre la página sin código ({' · '.join(f'{x:+.1f}' for x in puntos)})")
-        if media > tope and (k.startswith("nueva-") or not any(x.startswith("nueva-") for x in casos)):      # al subir código juzga a la nueva; de noche, a la publicada
+        if media > tope and not k.startswith("sin-codigo") and (k.startswith("nueva-") or not any(x.startswith("nueva-") for x in casos)):      # al subir código juzga a la nueva; de noche, a la publicada
             mal.append(k)
     return dice, mal
 

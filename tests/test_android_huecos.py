@@ -43,3 +43,12 @@ def test_de_cada_maquina_cuenta_la_media_de_sus_pasadas(tmp_path):
     dice, mal = juicio([str(c)], 5)
     assert "+9.0" in dice[0]
     assert mal == ["web-portada"]
+
+
+def test_la_pagina_con_tiras_y_sin_codigo_se_ensena_pero_no_se_juzga(tmp_path):
+    c = tmp_path / "android-1"
+    c.mkdir()
+    (c / "huecos.json").write_text(json.dumps({f"{k}-normal": {"sin_dibujar_pct": v} for k, v in {"sin-codigo": 1, "sin-codigo-tiras": 9, "web-portada": 9}.items()}), encoding="utf-8")
+    dice, mal = juicio([str(c)], 5)
+    assert any(x.startswith("sin-codigo-tiras +8.0") for x in dice)
+    assert mal == ["web-portada"]
