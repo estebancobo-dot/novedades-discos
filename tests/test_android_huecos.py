@@ -1,0 +1,35 @@
+"""El veredicto de la prueba en Android (mensaje 724): cada lista contra una página sin nuestro código, en su misma máquina, y la media de todas."""
+import json
+
+import pytest
+
+pytest.importorskip("numpy")
+from tests.e2e.android_huecos import juicio  # noqa: E402
+
+
+def _maquinas(tmp_path, *medidas):
+    carpetas = []
+    for i, m in enumerate(medidas):
+        c = tmp_path / f"android-{i}"
+        c.mkdir()
+        (c / "huecos.json").write_text(json.dumps({f"{k}-normal": {"sin_dibujar_pct": v} for k, v in m.items()}), encoding="utf-8")
+        carpetas.append(str(c))
+    return carpetas
+
+
+def test_una_maquina_lenta_no_suspende_a_la_web(tmp_path):
+    lenta, buena = {"sin-codigo": 20, "web-portada": 22}, {"sin-codigo": 1, "web-portada": 2}
+    dice, mal = juicio(_maquinas(tmp_path, lenta, buena), 5)
+    assert not mal
+    assert "+1.5 puntos" in dice[0]
+
+
+def test_suspende_si_de_media_se_ve_peor_que_sin_codigo(tmp_path):
+    assert juicio(_maquinas(tmp_path, {"sin-codigo": 1, "web-portada": 23}, {"sin-codigo": 2, "web-portada": 5}), 5)[1] == ["web-portada"]
+
+
+def test_al_subir_codigo_se_juzga_el_nuevo_y_no_el_publicado(tmp_path):
+    assert juicio(_maquinas(tmp_path, {"sin-codigo": 1, "web-portada": 30, "nueva-portada": 2}), 5)[1] == []
+    otra = tmp_path / "otra"
+    otra.mkdir()
+    assert juicio(_maquinas(otra, {"sin-codigo": 1, "web-portada": 2, "nueva-portada": 30}), 5)[1] == ["nueva-portada"]

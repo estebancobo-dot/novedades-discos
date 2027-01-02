@@ -32,8 +32,38 @@ def mirar(video: str) -> dict:
             "peor_pct": round(100 * float(h.max()), 1), "peor_segundo": round(int(h.argmax()) / 30, 2)}
 
 
+def juicio(carpetas: list[str], tope: float) -> tuple[list[str], list[str]]:
+    """Con las medidas de varias máquinas: cada lista, comparada con los mismos discos en una página sin nuestro código en SU máquina. Una máquina sola engaña (la misma web dio de 1 a 23 %), la media de la
+    diferencia no. Devuelve lo que se dice y lo que no cumple: más de `tope` puntos por encima de la página sin código."""
+    casos: dict[str, list[float]] = {}
+    for c in carpetas:
+        with open(os.path.join(c, "huecos.json"), encoding="utf-8") as f:
+            medidas = json.load(f)
+        sin = medidas["sin-codigo-normal"]["sin_dibujar_pct"]
+        for k, x in medidas.items():
+            if k.endswith("-normal") and k.startswith(("web-", "nueva-")):
+                casos.setdefault(k.removesuffix("-normal"), []).append(x["sin_dibujar_pct"] - sin)
+    dice, mal = [], []
+    for k, l in sorted(casos.items()):
+        media = sum(l) / len(l)
+        dice.append(f"{k:<14} {media:+.1f} puntos sobre la página sin código ({' · '.join(f'{x:+.1f}' for x in l)})")
+        if media > tope and (k.startswith("nueva-") or not any(x.startswith("nueva-") for x in casos)):      # al subir código juzga a la nueva; de noche, a la publicada
+            mal.append(k)
+    return dice, mal
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--juicio":
+        import yaml
+        with open("data/presupuesto_rendimiento.yaml", encoding="utf-8") as f:
+            tope = yaml.safe_load(f)["android_sin_dibujar_puntos_max"]
+        dice, mal = juicio(sorted(glob.glob(os.path.join(sys.argv[2], "*/"))), tope)
+        print("\n".join(dice), f"\nNO CUMPLE (tope, {tope} puntos): {', '.join(mal)}" if mal else "\nEn el Android se dibuja como una página sin código")
+        sys.exit(1 if mal or not dice else 0)
+    todo = {}
     for v in sorted(glob.glob(os.path.join(sys.argv[1], "*.mp4"))):
-        x = mirar(v)
+        x = todo[os.path.basename(v)[:-4]] = mirar(v)
         print(os.path.basename(v), json.dumps(x))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(x["peor_segundo"]), "-i", v, "-frames:v", "1", v.replace(".mp4", "-peor.png")], check=False, timeout=60)
+    with open(os.path.join(sys.argv[1], "huecos.json"), "w", encoding="utf-8") as f:
+        json.dump(todo, f)

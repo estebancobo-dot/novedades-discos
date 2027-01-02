@@ -1,10 +1,14 @@
-# Dónde estamos (28-dic-2026)
+# Dónde estamos (2-ene-2027)
 
 **Qué sigue:** `python -m scraper.tareas --siguiente`. Enseña la tarea, qué documento leer antes y cómo se comprueba. La lista entera, en orden, está en `docs/tareas.md`.
 
 **Mensaje 716 (27-dic, noche):** cerrar solo todas las tareas de bugs, mejoras y bloques. Una tarea se cierra con las Pruebas de GitHub en verde **y** vista en la web publicada, nunca antes. La siguiente fase (N9.627, N9.647) espera a que él lo diga.
 Decide el usuario: N9.407 (discos que nadie ha reseñado; ahí van los 95 conciertos de Magoo), N9.103-3.13, N9.406 y N9.575. Más adelante: N9.101, N9.324 y N9.624. Al final, el tag `fase1` (N9.649).
 Trampa: la web publicada deja a veces de contestar unos minutos a una máquina de GitHub; un rojo en `publicar.yml` se repite desde otra antes de creerlo, y la prueba dice qué no llegó.
+
+**Mensajes 719 a 726 (1-ene): listas y fichas lentas en su móvil (N9.705).** No era la conexión ni el peso de las fotos (se quedan en HD): nuestro código paraba la página al bajar. Cargador de fotos rehecho y artista que sale entero (`docs/web.md`).
+Ahora un Android de verdad usa la web en GitHub (`movil.yml`, cuatro máquinas) y da un veredicto. Nada se da por arreglado sin verlo bien ahí **con la web publicada**. Decide él si se rehace la parte visible desde cero (N9.706).
+Trampa: las pruebas de huecos contaban solo fotos y una pantalla vacía salía al 0 %; ya cuentan también lo vacío y las pausas. Comprobar siempre que una prueba nueva falla con la web rota a propósito.
 
 **Mensajes 562 a 571 (24-dic): recogida rehecha con pruebas y números** (N9.651 a N9.657; `docs/fuentes-y-generos.md`).
 
@@ -18,10 +22,8 @@ Necesita su sí: la lista de géneros, borrar discos o datos, gastar dinero. **N
 
 **Mensaje 577 (24-dic), N9.658:** los discos van en `data/discos/AAAA-MM.jsonl` (`almacen.por_mes`); se leen con `candidatos_io.leer`, nunca abriendo `discos.json`. No cargar 2024 si no lo pide.
 
-**Mensaje 524:** `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
-**Mensaje 556:** acabar lo que está a medias (sellos) y poner el tag `fase1-candidata` (N9.649).
+**Modelo:** `data/modelo.yaml` se mira y se cambia antes de tocar una pantalla o un dato (N9.618). Lo antiguo del artista, detrás de un botón (N9.647, otra fase).
 Trampa: las capturas de `aspecto` se renuevan sin nada más corriendo en la máquina.
-**Mensaje 547 (24-dic):** disco, artista, listas de fin de año y sellos rehechos con las mismas piezas (N9.641 a N9.645), publicado y mirado en vivo. Mensajes 550 y 552: solo los años configurados; lo antiguo del artista, detrás de un botón (N9.647, para otra fase).
 
 **No subir nada a `portadas-2025` ni `portadas-2026` mientras copian**: su guardado final fallaría.
 Trampa: lo que llame la primera pintada no puede vivir en `09-novedades-artistas.js`, que a veces llega después de los datos (X309).

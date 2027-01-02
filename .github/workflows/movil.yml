@@ -1,7 +1,7 @@
 name: En un Android de verdad
 
 # Mensaje 724: un Android entero con su Chrome usa la web PUBLICADA; se graba la pantalla y los huecos se cuentan en el vídeo. Con cada cambio de la web se mide además la versión nueva, detrás de la publicada y en la misma
-# máquina; en cuatro máquinas, porque una sola vez engaña. Cada noche, la publicada.
+# máquina; en cuatro máquinas, porque una sola vez engaña: el veredicto sale de la media de las cuatro. Cada noche, la publicada.
 on:
   workflow_dispatch:
     inputs:
@@ -33,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        maquina: ${{ github.event_name == 'schedule' && fromJSON('[1]') || fromJSON('[1, 2, 3, 4]') }}
+        maquina: [1, 2, 3, 4]
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -95,3 +95,24 @@ jobs:
           name: android-${{ matrix.maquina }}
           path: /tmp/android
           if-no-files-found: ignore
+
+  veredicto:
+    name: veredicto
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read      # bajar lo que ha guardado cada máquina
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: {persist-credentials: false}
+      - name: Traer las medidas de las máquinas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --dir /tmp/medidas --pattern 'android-*'
+      - name: ¿Se dibuja como una página sin nuestro código?
+        run: |
+          set -o pipefail
+          timeout 120 sudo apt-get install -y -qq python3-numpy python3-yaml
+          /usr/bin/python3 tests/e2e/android_huecos.py --juicio /tmp/medidas | tee -a "$GITHUB_STEP_SUMMARY"

@@ -64,6 +64,7 @@ pantalla_portada_contenido_ms_max: 1300
 huecos_despacio_pct_max: 2        # bajando a 1.000 px/s
 huecos_normal_pct_max: 3          # a 3.000 px/s
 huecos_seguido_pct_max: 10       # N9.637: Country entero, 20 s seguidos con el dedo, en el peor tramo de 4 s y con las de Deezer; medido el 24-dic: 0-1 (antes, 41-69)
+android_sin_dibujar_puntos_max: 5   # N9.705: puntos de pantalla sin dibujar por encima de la misma lista sin nuestro código, media de cuatro Android. PROVISIONAL (2-ene): se ajusta con la primera medida buena, solo a la baja
 pausas_al_bajar_ms_max: 500       # N9.705: lo que se para la página en doce pasadas del dedo, procesador ×6, la mejor de tres; medido el 2-ene: 0-290 (con el código del 1-ene, la tabla 594-1.083 y la portada hasta 1.077)
 huecos_deprisa_pct_max: 5         # a 9.000 px/s (diez pantallas por segundo)
 # con 1.500 discos ya recorridos (24-dic, procesador 3 veces más lento): 55-60 fotogramas/s y 40-150 ms al volver; antes de los trozos, 4-13 y 1.200-1.600
