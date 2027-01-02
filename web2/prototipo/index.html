@@ -1,0 +1,11 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prueba de listado</title>
+<link rel="stylesheet" href="/styles.css"><script>window.process = { env: { NODE_ENV: "production" } };</script><script src="/js/00b-imagenes.js"></script>
+<style>
+/* la ficha mide siempre lo mismo: foto cuadrada + tres renglones fijos. Así el alto de la lista se calcula, no se adivina */
+.p-fila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.p-fila, .p-trozo { --foto: calc((100vw - 2 * var(--gutter) - 12px) / 2); }
+.p-trozo > .p-fila + .p-fila { margin-top: 26px; }
+.p-trozo { height: calc(var(--filas) * (var(--foto) + 90px + 26px)); box-sizing: border-box; padding-bottom: 26px; content-visibility: auto; contain-intrinsic-height: calc(var(--filas) * (var(--foto) + 90px + 26px)); }
+.p-trozo .tarjeta, .p-virtual .tarjeta { display: grid; grid-template-rows: var(--foto) 90px; height: calc(var(--foto) + 90px); overflow: hidden; }
+.p-virtual { position: relative; } .p-virtual > .p-fila { position: absolute; left: 0; right: 0; height: calc(var(--foto) + 90px); contain: strict; }
+</style><main id="contenido"></main><script type="module" src="prototipo.js"></script></html>
