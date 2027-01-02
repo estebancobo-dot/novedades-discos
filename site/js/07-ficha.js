@@ -487,7 +487,7 @@ function pintarFicha(d, dlg, { id, nivel, alto, entera }) {
     completarFicha(dlg, hoja.content);
     // (si aún no sabía la dirección de la grande, se añade encima y entra con su fundido)
     if (grande && !caja.querySelector("img.grande")) { vista.classList.add("base"); caja.append(grande); if (vista.complete) trasLaBase(vista); else for (const ev of ["load", "error"]) vista.addEventListener(ev, () => trasLaBase(vista), { once: true }); }
-  } else dlg.innerHTML = html;
+  } else { dlg.innerHTML = html; ponerLaBajada($(".f-portada img.base", dlg), true); }
   if (!TITULO_FICHA) TITULO_FICHA = document.title; document.title = `${d.titulo} · ${d.artista} · ${t("marca")}`;
   dlg.dataset.id = d.id;              // qué disco muestra la ficha (lo usan las pruebas al saltar de una a otra)
   $(".f-cerrar", dlg).onclick = () => cerrarFicha();
