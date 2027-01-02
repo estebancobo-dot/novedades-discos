@@ -105,8 +105,8 @@ test(`con mala conexión, al abrir ${que} solo se bajan su fichero y las fotos q
   expect(pide.filter(u => abajo.includes(u) && !ven.includes(u)), 'ninguna de más abajo mientras faltan las que se ven').toEqual([]);
   expect(json.filter(x => /^inicio|-20\d\d$/.test(x)), 'ni el inicio (150 KB) ni años enteros').toEqual([]);
   suelta = true; for (const r of espera) await r.fallback();
-  await expect.poll(async () => { const { abajo } = await de(); return pide.filter(u => abajo.includes(u)).length; }, 'y luego llegan').toBeGreaterThan(5);
-  await expect(page.locator('html')).not.toHaveClass(/abriendo/);
+  await expect(page.locator('html')).not.toHaveClass(/abriendo/); await page.evaluate(() => scrollBy(0, innerHeight));      // el iPhone adelanta menos fotos que los demás: se baja una pantalla
+  await expect.poll(() => pide.filter(u => abajo.includes(u)).length, 'y luego llegan').toBeGreaterThan(5);
 });
 test('si varios artistas se llaman igual, sus fotos también están preparadas al mirar el disco', async ({ page }) => {
   const fotos = new Set(); page.on('request', r => { if (r.resourceType() === 'image') fotos.add(r.url()); });

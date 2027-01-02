@@ -144,19 +144,24 @@ function vecinoDe(els, i, arriba) {      // `i`: el primero de `els` en SIN_ESCR
 }
 const primerHuecoDe = el => { const y = el.getBoundingClientRect().bottom; let i = primerHueco(y - .5); while (SIN_ESCRIBIR[i] && SIN_ESCRIBIR[i] !== el) i++; return i; };
 function nodosDeHueco(el) { const h = deHueco(el), nuevo = h && (h.hecho || plantilla(h.html())); HUECOS.delete(+el.dataset.hueco); return nuevo ? [...nuevo.children] : []; }
+// Lo escrito por encima de lo que se ve no lo mueve. Si arriba ya no queda ningún hueco que se quede la diferencia, la absorbe uno de abajo y el disco que se miraba se iba 281 px (2-ene); el navegador no siempre lo sujeta
+function sujetar(y, n) {
+  const d = n.length && y < innerHeight / 2 ? n.at(-1).getBoundingClientRect().bottom - y : 0; if (Math.abs(d) <= 1) return;
+  const s = scrollY; scrollBy({ top: d, behavior: "instant" }); PASO[1] += scrollY - s;      // no es que se haya bajado deprisa
+}
 function escribirHueco(i, arriba) {
-  const el = SIN_ESCRIBIR[i], vecino = vecinoDe([el], i, arriba), antes = el.getBoundingClientRect().height, n = nodosDeHueco(el); el.replaceWith(...n);
+  const el = SIN_ESCRIBIR[i], vecino = vecinoDe([el], i, arriba), { height: antes, bottom: y } = el.getBoundingClientRect(), n = nodosDeHueco(el); el.replaceWith(...n);
   const dif = n.length ? n.at(-1).getBoundingClientRect().bottom - n[0].getBoundingClientRect().top - antes : -antes;
-  cederAlto(vecino, dif, arriba ? -1 : 1);
+  cederAlto(vecino, dif, arriba ? -1 : 1); if (arriba) sujetar(y, n);
 }
 // Varios huecos seguidos de una vez: se miden todos, se escriben todos y se mide el resultado una sola vez. De uno en uno, el navegador recalculaba la página cinco veces por trozo y bajando
 // deprisa cada imagen de la pantalla tardaba 67 ms en vez de 17: no llegaba y se veía el fondo (mensaje 710)
 function escribirHuecos(els, arriba) {
   if (els.length === 1) return escribirHueco(primerHuecoDe(els[0]), arriba);
-  const i = primerHuecoDe(els[0]), vecino = vecinoDe(els, i, arriba), antes = els.at(-1).getBoundingClientRect().bottom - els[0].getBoundingClientRect().top, puestos = [];
+  const i = primerHuecoDe(els[0]), vecino = vecinoDe(els, i, arriba), y = els.at(-1).getBoundingClientRect().bottom, antes = y - els[0].getBoundingClientRect().top, puestos = [];
   for (const el of els) { const n = nodosDeHueco(el); el.replaceWith(...n); puestos.push(...n); }
   const dif = puestos.length ? puestos.at(-1).getBoundingClientRect().bottom - puestos[0].getBoundingClientRect().top - antes : -antes;
-  cederAlto(vecino, dif, arriba ? -1 : 1);
+  cederAlto(vecino, dif, arriba ? -1 : 1); if (arriba) sujetar(y, puestos);
 }
 function rellenar() {      // lo que se ve, ya; lo que viene, con el móvil libre y empezando por lo más cercano
   const alto = innerHeight, deprisa = FOTOS.ritmo > DEPRISA, abajo = alto * (deprisa ? 4 : 1.5), quitar = [];

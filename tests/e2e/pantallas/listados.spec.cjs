@@ -183,7 +183,7 @@ for (const [nombre, ruta, vista] of [['la portada', './'], ['todas las fechas', 
     await page.goto(ruta); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#mas, .hueco')); await page.waitForLoadState('networkidle');
     const r = await page.evaluate(async () => {
       const ids = () => { const l = [], ver = n => { for (const e of n.querySelectorAll('img, .vacia')) if (e.tagName === 'IMG' || !e.parentNode.querySelector('img')) l.push(e.closest('[data-id], tr')); for (const t of n.querySelectorAll('template')) ver(t.content); }; ver(document.querySelector('#contenido')); return l; };
-      observadorMas?.disconnect(); await cargarResto(true); const original = portadaHTML, pasos = [];
+      observadorMas?.disconnect(); await cargarResto(true); await avanzarPerezosa(6); const original = portadaHTML, pasos = [];
       for (let i = 0; i < 5 && (SIN_ESCRIBIR.length || document.querySelector('#mas')); i++) { if (!SIN_ESCRIBIR.length) { pintarMas(); observadorMas?.disconnect(); } const antes = new Set(ids()); let escritas = 0; window.portadaHTML = (...a) => { escritas++; return original(...a); };
         if (SIN_ESCRIBIR.length) escribirHueco(0, false); else pintarMas(); observadorMas?.disconnect(); window.portadaHTML = original; const ahora = ids(), quedan = new Set(ahora); pasos.push({ escritas, nuevas: ahora.filter(e => !antes.has(e)).length, quitadas: [...antes].filter(e => !quedan.has(e)).length }); }
       const todos = [...document.querySelectorAll('#contenido [data-seccion="resultados"] .tarjeta, #contenido [data-seccion="orden"] .tarjeta, #contenido [data-seccion="dia"] .tarjeta, #contenido tbody button[data-id]')].map(e => e.dataset.id);
@@ -191,6 +191,18 @@ for (const [nombre, ruta, vista] of [['la portada', './'], ['todas las fechas', 
     expect(r.pasos.length).toBeGreaterThan(1); expect(r.repetidos).toBe(0);
     for (const p of r.pasos) { expect(p.nuevas, JSON.stringify(r)).toBeGreaterThan(0); expect(p.escritas, JSON.stringify(r)).toBe(p.nuevas); expect(p.quitadas, JSON.stringify(r)).toBe(0); }
   });
+
+// 2-ene: al escribirse el último trozo que quedaba por encima de lo que se mira, el disco que se veía se iba 281 px. Sin la sujeción del navegador (`overflow-anchor`): no siempre actúa y algunos iPhone no la tienen
+for (const [nombre, ruta] of [['un género grande', './?familia=country&desde='], ['un subgénero', './?sub=indie-rock']]) test(`${nombre}: lo que se escribe por encima no mueve lo que se está viendo`, async ({ page }) => {
+  await page.route(/data\/genero\/.*-20\d\d\.json/, () => {}); await preparar(page, { vista: 'rejilla' }); await page.goto(ruta); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 2);
+  await page.addStyleTag({ content: '* { overflow-anchor: none !important; }' });
+  const r = await page.evaluate(async () => {
+    const dibujo = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok))); window.alVagar = () => 0; await dibujo();
+    scrollTo({ top: scrollY + SIN_ESCRIBIR[SIN_ESCRIBIR.length - 1].getBoundingClientRect().top - 300, behavior: 'instant' }); rellenar(); await dibujo();
+    const e = [...document.querySelectorAll('#contenido .tarjeta')].find(x => { const q = x.getBoundingClientRect(); return q.top >= 0 && q.height; }), donde = () => e.getBoundingClientRect().top, y = donde(), pasos = [];
+    while (primerHueco(0) > 0) { escribirHueco(primerHueco(0) - 1, true); await dibujo(); pasos.push(Math.round(donde() - y)); } return pasos; });
+  expect(r.length, 'había trozos por encima').toBeGreaterThan(1); expect(Math.max(...r.map(Math.abs)), `px que se mueve, trozo a trozo: ${r}`).toBeLessThanOrEqual(2);
+});
 
 // N9.668: al llegar el resto de los discos, la reserva de fotos seguía con la lista vieja y se quedaba sin nada que pedir hasta que se escribía otro trozo: bajando deprisa faltaba el 9 % de las fotos
 test('la reserva de fotos sigue con los discos que llegan después', async ({ page, datos }) => {
@@ -205,7 +217,7 @@ test('la reserva de fotos sigue con los discos que llegan después', async ({ pa
 
 test('con los datos llegando despacio, la vista cambia al tocarla y la lista se completa después', async ({ page }) => {
   let suelta; const llega = new Promise(f => { suelta = f; });
-  await preparar(page); await page.route(/data\/(genero|anio|mes|inicio_resto)/, async r => { await llega; await r.continue(); });
+  await preparar(page); await page.route(/data\/(genero\/.*-20|anio|mes|inicio_resto)/, async r => { await llega; await r.continue(); });
   await page.goto('./?familia=country'); await expect(page.locator('#contenido .tarjeta').first()).toBeVisible();
   const lista = page.locator(':is(#contenido, #mandos) [data-vista-sel]:visible').first();
   if (await lista.count()) await lista.selectOption('tabla'); else await page.locator('#contenido [data-vista="tabla"]:visible').first().click();
