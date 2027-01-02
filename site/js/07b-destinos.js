@@ -44,7 +44,10 @@ function esLigero() {
   if (estado.artista || estado.generos || enListas() || !necesitaCompleto()) return true;
   if (INICIO_PENDIENTE && !sobraInicio()) return false;
   if (bastaTop() || (estado.sello && bastaBuscar()) || (perezosaPosible() && listaParcialValida())) return true;
-  const k = clavesGenero(); return k.length === 1 && soloGeneros() && (DATOS.cuentas[k[0]]?.[HOY.slice(0, 4)] || 0) <= DISCOS_LIGEROS;
+  // los discos que se bajarían de verdad. Se contaban solo los de este año: el 1 de enero todos los géneros parecían pequeños y se bajaban sus años enteros (217 KB en indie rock)
+  const k = clavesGenero(); if (k.length !== 1 || !soloGeneros()) return false;
+  const anios = perezosaPosible() && !RECIENTE_FALLA && !tengo(urlGenero(k[0], "reciente")) ? [] : aniosNecesarios().filter(a => !anioListo(a));
+  return anios.reduce((n, a) => n + (DATOS.cuentas[k[0]]?.[a] || 0), 0) <= DISCOS_LIGEROS;
 }
 const DISCOS_LIGEROS = 300;      // unos 15 KB
 // El HTML de lo primero que se verá, hecho con las mismas piezas que la pantalla: de ahí salen sus fotos, con el mismo tamaño que se va a enseñar
@@ -77,7 +80,8 @@ async function preparar(donde, visto = false) {
   const n = EN_MOVIL.matches ? 6 : 12, l = fotosDe(comoSi(a, () => loPrimero(n)), n / 2);
   // quieta, solo lo que se vería al abrir (ocho, y las de menos de 120 px cuentan la cuarta parte): con 48 por página, la de sellos bajaba 8 MB de fotos sin tocar nada (27-dic)
   // Las pestañas del menú y las de arriba son pocas y es lo que más se toca: todo lo que se verá (el calendario de Próximos son 30 miniaturas y sus dos primeros discos)
-  let caben = !visto ? 8 * n : donde.closest(PESTANAS_DE_IR) ? 12 : 8; l.splice(l.findIndex(f => (caben -= parseInt(f.sizes) < 120 && f.sizes.endsWith("px") ? .25 : 1) < 0) >>> 0);
+  let caben = !visto ? 8 * n : donde.closest(PESTANAS_DE_IR) ? 12 : FOTOS.movida ? 1 : 8;      // quien ya va bajando, las fotos de «Ver todo» al apoyar el dedo: por cada semana que pasaba se bajaban ocho que casi nadie ve
+  l.splice(l.findIndex(f => (caben -= parseInt(f.sizes) < 120 && f.sizes.endsWith("px") ? .25 : 1) < 0) >>> 0);
   // la foto de un artista o de una discográfica es grande: a la cola de dos en dos. De ocho en ocho, las de la lista esperaban detrás al bajar
   if (visto && l.length && comoSi(a, () => estado.artista || estado.sello)) { FOTOS.grandes.push({ ...l.shift(), k }); pedirGrandes(); }
   if (visto) { FOTOS.previas.push(...l.map(f => ({ ...f, k }))); revisarFotos(); } else l.forEach(prepararFoto);
@@ -90,19 +94,33 @@ for (const ev of ["pointerdown", "mouseover", "focusin"]) document.addEventListe
 document.addEventListener("pointercancel", () => clearTimeout(esperaToque), { passive: true });
 // Con la pantalla quieta, lo que se ve: el detalle de los discos, los datos y la foto de los artistas, las primeras fotos de cada pestaña… sin quitar sitio a las fotos de la pantalla.
 // Con mala conexión o ahorro de datos, nada: solo al tocar
+// Los nombres de artistas y sellos, sin tildes ni signos, para encontrar los discos de uno: una vez por disco y con el móvil libre. Se hacía al tocar un artista, con los 7.000 discos, antes de enseñar nada
+let CON_NOMBRES = 0;
+function adelantarNombres(plazo) {
+  const l = DATOS.discos; if (CON_NOMBRES > l.length) CON_NOMBRES = 0;
+  do { for (const fin = Math.min(l.length, CON_NOMBRES + 50); CON_NOMBRES < fin; CON_NOMBRES++) { const d = l[CON_NOMBRES]; normArtista(d); if (d.sello) claveSello(d.sello); } } while (CON_NOMBRES < l.length && plazo?.timeRemaining?.() > 8);
+  if (CON_NOMBRES < l.length) alVagar(adelantarNombres);
+}
 const A_LA_VISTA = 24;      // como mucho en cada parada
+const NITIDAS_A_LA_VISTA = 6;      // la de 1.200 px, solo con la pantalla quieta de verdad: viene de un servidor de fuera y tarda de 2 a 4 segundos
 let QUIETA = 0, VUELTA = 0;
 const alQuedarQuieta = () => { VUELTA++; for (const f of [...FOTOS.previas, ...FOTOS.grandes]) PREPARADOS.delete(f.k); FOTOS.previas = []; FOTOS.grandes = [];      // se ha movido o ha cambiado de pantalla: lo que no dio tiempo ya no va delante
   LISTO_LO_VISTO = false; clearTimeout(QUIETA); QUIETA = setTimeout(prepararLoVisto, 200); };
 async function prepararLoVisto() {
   if (!DATOS || document.hidden || !conexionRapida() || redLenta()) return;
-  const v = VUELTA; await fotosVistas(false); await new Promise(alVagar); if (v !== VUELTA) return;
-  // primero lo que se ve y luego lo que asoma en la media pantalla siguiente, de cuatro en cuatro
-  const l = []; for (const e of ($("#ficha").open ? $("#ficha") : document.body).querySelectorAll(QUE_SE_TOCA)) { const r = e.getBoundingClientRect();
-    if (r.width && r.bottom > 0 && r.top < innerHeight * 1.5 && r.right > 0 && r.left < innerWidth) l.push([r.top > innerHeight ? 1 : 0, e]); }
+  // los datos de los discos que se ven (4 KB cada uno), sin esperar a las fotos: quien para y toca encontraba la ficha a medias, 427 letras y el resto 260 ms después (mensaje 719)
+  if (!$("#ficha").open) for (const e of aLaVista(".tarjeta[data-id], .abre-ficha[data-id]")) { const d = POR_ID[e.dataset.id]; if (d && !d._detalle) cargarDetalle(d).catch(() => {}); }
+  // lo demás (pestañas, géneros, sellos…) hace falta calcularlo: solo con la pantalla quieta de verdad. En cada pausa del dedo paraba la página de 70 a 240 ms y debajo no daba tiempo a dibujar (N9.705)
+  const v = VUELTA; await fotosVistas(false); if (v !== VUELTA) return;
+  // en cuanto están las de la lista, las de sus fichas: quien bajaba y tocaba nada más parar encontraba la foto sin bajar (mensajes 728 y 729)
+  const discos = $("#ficha").open ? [] : aLaVista(".tarjeta[data-id], .abre-ficha[data-id]").slice(0, A_LA_VISTA); for (const e of discos) preparar(e, true).catch(() => {});
+  await new Promise(r => setTimeout(r, FOTOS.movida ? 1000 : 0)); await new Promise(alVagar); if (v !== VUELTA) return;
+  // primero lo que se ve y luego lo que asoma en la media pantalla siguiente: de cuatro en cuatro al abrir y, si se está bajando, de una en una
+  const l = []; for (const e of aLaVista(QUE_SE_TOCA, $("#ficha").open ? $("#ficha") : document.body, innerHeight / 2)) l.push([e.getBoundingClientRect().top > innerHeight ? 1 : 0, e]);
   l.sort((a, b) => a[0] - b[0]); const tope = PREPARADOS.size + A_LA_VISTA;
-  while (l.length && PREPARADOS.size < tope) { await Promise.all(l.splice(0, 4).map(([, e]) => preparar(e, true).catch(() => {}))); if (v !== VUELTA) return; }
-  LISTO_LO_VISTO = true; revisarFotos();
+  while (l.length && PREPARADOS.size < tope) { await Promise.all(l.splice(0, FOTOS.movida ? 1 : 4).map(([, e]) => preparar(e, true).catch(() => {}))); await new Promise(alVagar); if (v !== VUELTA) return; }
+  for (const e of discos.slice(0, NITIDAS_A_LA_VISTA)) { const d = POR_ID[e.dataset.id], u = d?._detalle && innerWidth * (devicePixelRatio || 1) > 800 && EN_MOVIL.matches && urlNitida(d, urlGrande(d.portada_grande)); if (u && !FOTOS.listas.has(u)) FOTOS.grandes.push({ src: u, k: "nitida " + d.id }); }
+  pedirGrandes(); LISTO_LO_VISTO = true; revisarFotos(); seguirLista(); alVagar(adelantarNombres);
 }
 addEventListener("scroll", alQuedarQuieta, { passive: true, capture: true });
 for (const caja of ["#contenido", "#ficha", "#sugerencias"]) new MutationObserver(alQuedarQuieta).observe($(caja), { childList: true });

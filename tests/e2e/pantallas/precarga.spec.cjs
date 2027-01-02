@@ -28,7 +28,7 @@ test('lo que se ve en una pantalla quieta se abre sin pedir nada: sus datos y su
     const pedidos = [], ver = r => { if (/\/data\//.test(r.url())) pedidos.push(r.url().split('/data/')[1]); }; page.on('request', ver);
     const r = await page.evaluate(async que => { const e = [...document.querySelectorAll(que)].find(x => { const r = x.getBoundingClientRect(); return r.width && r.top >= 0 && r.top < innerHeight * 1.5 && r.left < innerWidth; }); if (!e) return { falta: true };
       const url = location.href, ya = new Set(performance.getEntriesByType('resource').map(x => x.name)), $f = document.querySelector('#ficha'), id = FICHA_ABIERTA;
-      prepararLoVisto = async () => {};      // lo que se prepara después desde la pantalla nueva no es de este toque
+      prepararLoVisto = async () => {}; if (que !== '#fichaArtista') adelantarArtista = () => {};      // lo que se prepara después desde la pantalla nueva no es de este toque
       e.click(); for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
       const caja = $f.open ? $f : document.querySelector('#contenido'), vistas = [...caja.querySelectorAll('img')].filter(i => { const r = i.getBoundingClientRect(); return r.width > 60 && r.top < innerHeight / 2 && r.left < innerWidth && r.bottom > 0; });
       return { ficha: $f.open && FICHA_ABIERTA, va: location.href !== url || FICHA_ABIERTA !== id, espera: caja.getAttribute('aria-busy') === 'true' || !!caja.querySelector('.a-foto-espera'), sin: vistas.slice(0, 2).map(i => i.currentSrc || i.src).filter(u => !ya.has(u)) }; }, que);
@@ -87,17 +87,26 @@ test('un género se abre con sus últimos meses; el año llega al bajar y no cam
   await page.evaluate(() => { scrollTo(0, 0); VISTAS.guardadas.clear(); if (VISTAS.actual) VISTAS.actual.ok = false; pintar(); });
   expect(await ve()).toEqual(antes);
 });
-test('con mala conexión, al abrir solo se bajan las fotos que se ven; las demás, después', async ({ page, datos }) => {
+// 2-ene-2027: desde el 1 de enero, entrar en un género por Explorar bajaba sus años enteros sin tocar nada: se tenían por pequeños los que llevaban pocos discos «este año»
+test('entrar en un género grande desde Explorar no baja sus años enteros mientras no se baje por la lista', async ({ page, datos }) => {
+  const k = masGrande(datos.base), pide = []; page.on('request', r => { const m = /data\/genero\/(.*)\.json/.exec(r.url()); if (m) pide.push(m[1]); });
+  await preparar(page); await page.goto('./?generos=1'); await lista(page); await siguio(page);
+  await page.evaluate(k => document.querySelector(`#contenido .genero[data-sub="${k.slice(2)}"]`).click(), k); await expect(page.locator('#contenido .tarjeta[data-id]').first()).toBeVisible(); await lista2(page);
+  expect(pide).toContain(k + '-reciente'); expect(pide.filter(x => x.startsWith(k + '-20'))).toEqual([]);
+});
+for (const [que, ruta] of [['un subgénero', b => '?sub=' + masGrande(b).slice(2)], ['un género grande', b => '?familia=' + Object.keys(b.familias).at(-1)]])
+test(`con mala conexión, al abrir ${que} solo se bajan su fichero y las fotos que se ven; las demás, después`, async ({ page, datos }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { configurable: true, value: { effectiveType: '3g', downlink: 1.5, saveData: false, addEventListener() {} } }));
-  const pide = [], espera = []; let suelta = false;
+  const pide = [], espera = []; let suelta = false; const json = []; page.on('request', r => { const m = r.url().match(/data\/(.+)\.json/); if (m) json.push(m[1]); });
   await page.route(u => /^https:/.test(u.href) && /\.(avif|webp|jpe?g|png)(\?|$)/.test(u.pathname), r => { pide.push(r.request().url()); if (suelta) return r.fallback(); espera.push(r); });
-  await preparar(page); await page.goto('./?sub=' + masGrande(datos.base).slice(2), { waitUntil: 'commit' }); await lista(page); await expect.poll(() => pide.length).toBeGreaterThan(2);
+  await preparar(page); await page.goto('./' + ruta(datos.base), { waitUntil: 'commit' }); await lista(page); await expect.poll(() => pide.length).toBeGreaterThan(2);
   const de = () => page.evaluate(() => { const l = [...document.querySelectorAll('#contenido img')], ve = i => { const r = i.parentNode.getBoundingClientRect(); return r.top < innerHeight && r.left < innerWidth; }; return { ven: l.filter(ve).map(i => i.currentSrc || i.src), abajo: l.filter(i => !ve(i)).map(i => i.currentSrc || i.src) }; });
   const { ven, abajo } = await de(); expect(ven.length).toBeGreaterThan(2); expect(abajo.length).toBeGreaterThan(10);
   expect(pide.filter(u => abajo.includes(u) && !ven.includes(u)), 'ninguna de más abajo mientras faltan las que se ven').toEqual([]);
+  expect(json.filter(x => /^inicio|-20\d\d$/.test(x)), 'ni el inicio (150 KB) ni años enteros').toEqual([]);
   suelta = true; for (const r of espera) await r.fallback();
-  await expect.poll(async () => { const { abajo } = await de(); return pide.filter(u => abajo.includes(u)).length; }, 'y luego llegan').toBeGreaterThan(5);
-  await expect(page.locator('html')).not.toHaveClass(/abriendo/);
+  await expect(page.locator('html')).not.toHaveClass(/abriendo/); await page.evaluate(() => scrollBy(0, innerHeight));      // el iPhone adelanta menos fotos que los demás: se baja una pantalla
+  await expect.poll(() => pide.filter(u => abajo.includes(u)).length, 'y luego llegan').toBeGreaterThan(5);
 });
 test('si varios artistas se llaman igual, sus fotos también están preparadas al mirar el disco', async ({ page }) => {
   const fotos = new Set(); page.on('request', r => { if (r.resourceType() === 'image') fotos.add(r.url()); });
@@ -124,4 +133,39 @@ test('con mala conexión, los datos que nadie ha pedido no quitan sitio a las fo
   await page.evaluate(async () => { for (let i = 0; i < 90; i++) { scrollBy(0, 40); await new Promise(requestAnimationFrame); } });
   await page.waitForFunction(() => scrollY > 2000 && !FOTOS.enCurso.size, null, { timeout: 15000 }); expect(resto, 'al bajar por la portada').toBe(0);
   await page.goto('./?familia=metal'); await lista(page); await page.evaluate(() => cargarInicio()); expect(await page.evaluate(() => RESTO_PENDIENTE)).toBe(false); expect(resto, 'cuando hace falta').toBeGreaterThan(0);
+});
+// N9.705: si se tocaba el artista antes de que llegara lo suyo, la página salía por partes: un dato cambiaba por otro y se movía todo, y la foto entraba por franjas
+const conArtista = () => DATOS.discos.find(d => d.portada && d.fecha <= HOY && d.sello && d._detalle !== null && d.nota != null && claveArtista(d.artista) && /^[a-z ]+$/i.test(d.artista)).id;
+test('al abrir un disco se pide ya lo de su artista, sin tocarlo', async ({ page }) => {
+  const pedido = []; page.on('request', r => { if (r.url().includes('/data/artistas/')) pedido.push(r.url()); });
+  await preparar(page); await page.goto('./'); await lista(page); await page.evaluate(() => { prepararLoVisto = async () => {}; }); pedido.length = 0;      // sin lo que se prepara con la pantalla quieta
+  await page.evaluate(f => abrirFicha(new Function('return (' + f + ')()')()), conArtista.toString()); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true');
+  await expect.poll(() => pedido.length).toBe(1);
+});
+test('el artista que aún no ha llegado deja el sitio de lo que falta y no enseña otra cosa; su foto, solo entera', async ({ page }) => {
+  let suelta; const espera = new Promise(r => { suelta = r; }); await page.route('**/data/artistas/*.json', async r => { await espera; await r.continue(); });
+  await preparar(page); await page.goto('./'); await lista(page); const id = await page.evaluate(f => new Function('return (' + f + ')()')(), conArtista.toString());
+  await page.evaluate(id => irArtista(POR_ID[id].artista), id); const datos = page.locator('.artista-cab .f-datos dt'); await expect(datos).toHaveCount(3);
+  const antes = (await datos.allTextContents()).map(x => x.trim()), alto = (await page.locator('.artista-cab .f-datos').boundingBox()).height; expect(antes[2]).toBe('');
+  suelta(); await expect(page.locator('.a-cargando')).toHaveCount(0); const luego = (await datos.allTextContents()).map(x => x.trim()); expect(luego.slice(0, 2)).toEqual(antes.slice(0, 2)); expect((await page.locator('.artista-cab .f-datos').boundingBox()).height).toBeCloseTo(alto, 0);
+  const foto = await page.evaluate(async () => { const c = document.createElement('div'); c.innerHTML = '<img src="./img/no-ha-llegado.png?1">'; const i = c.firstChild; entraEntera(i); const antes = i.style.opacity; await i.decode().catch(() => {}); await new Promise(r => setTimeout(r)); return [antes, i.style.opacity]; });
+  expect(foto).toEqual(['0', '']);
+});
+
+// Mensajes 728 y 729: la ficha salía a saltos. La foto se cambiaba por otra más nítida con la ficha ya abierta, el fondo cambiaba de color después y de una pantalla a otra había un corte seco
+for (const quieto of [false, true]) test(`al tocar un disco ya mirado${quieto ? ', con «menos movimiento»,' : ''} su ficha sale con su foto definitiva y nada cambia después a la vista`, async ({ page }) => {
+  if (quieto) await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route(/\/portadas-\d+\/|coverartarchive\.org/, r => { const n = +(r.request().url().match(/-(\d+)\.avif|front-(\d+)/) || []).slice(1).find(Boolean) || 1200; return r.fulfill({ body: `<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}"/>`, contentType: 'image/svg+xml', headers: { 'cache-control': 'max-age=600' } }); });
+  await preparar(page); await page.goto('./?familia=country'); await lista2(page);
+  await page.evaluate(() => document.querySelector('#contenido .tarjeta[data-id]').scrollIntoView({ block: 'center' })); await page.waitForTimeout(300); await lista2(page);
+  const r = await page.evaluate(() => new Promise(ok => {
+    const nitida = innerWidth * devicePixelRatio > 800 && EN_MOVIL.matches, t = [...document.querySelectorAll('#contenido .tarjeta[data-id]')].find(x => { const q = x.getBoundingClientRect(), d = POR_ID[x.dataset.id]; return q.top > 0 && q.top < innerHeight - 150 && x.querySelector('.portada img')?.naturalWidth && FOTOS.listas.get(urlGrande(d.portada_grande || ''))?.complete && (!nitida || FOTOS.listas.get(urlNitida(d, urlGrande(d.portada_grande)))?.complete); });
+    if (!t) return ok('ningún disco a la vista tiene su foto preparada');
+    const fotos = new Set(), fondos = new Set(), pasan = new Set(), t0 = performance.now(), ficha = document.querySelector('#ficha'); t.click();
+    const mira = () => { for (const a of document.getAnimations()) for (const c of ['.f-portada', '.f-id']) if (a.effect?.target?.matches(c)) pasan.add(c);
+      if (ficha.open) { fotos.add([...ficha.querySelectorAll('.f-portada img')].filter(i => i.complete && i.naturalWidth && +getComputedStyle(i).opacity > .5).at(-1)?.naturalWidth || 0); fondos.add(ficha.querySelector('.f-cab').style.getPropertyValue('--amb')); }
+      if (performance.now() - t0 < 1500) requestAnimationFrame(mira); else ok({ nitida, fotos: [...fotos], fondos: [...fondos], movil: EN_MOVIL.matches, portada: pasan.has('.f-portada'), texto: pasan.has('.f-id') }); };
+    requestAnimationFrame(mira); }));
+  expect(typeof r, String(r)).toBe('object'); expect(r.fotos, JSON.stringify(r)).toEqual([r.nitida ? 1200 : 800]); expect(r.fondos.length, JSON.stringify(r)).toBe(1);
+  expect([r.portada, r.texto], 'la portada va de la lista a la ficha y el texto aparece').toEqual([!quieto && r.movil, !quieto]);
 });

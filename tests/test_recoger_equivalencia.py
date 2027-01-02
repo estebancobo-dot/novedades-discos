@@ -8,7 +8,7 @@ import os
 
 import yaml
 
-from tests.test_extremo_a_extremo import RAIZ, _ejecutar, _montar, _rss_fecha
+from tests.test_extremo_a_extremo import RAIZ, _ejecutar, _montar, _rss_fecha, fuera_de_ventana
 from tests.red_falsa import sembrar
 from scraper import datos_io  # noqa: F401  (comprueba que el contrato existe)
 from scraper import candidatos_io
@@ -34,7 +34,7 @@ def _montar_15(tmp):
                   f"{f1} | Artista Solo {i} | Disco Propio {i} | Album",
                   f"{f1} | Artista Solo {i} | Mini {i} | EP",                  # EP: descartado
                   f"{f1} | Vieja Banda {i} | Clásicos {i} (Remastered) | Album",   # reedición
-                  f"{dt.date(hoy.year - 2, 3, 1 + i)} | Pasado {i} | Ayer {i} | Album"]    # fuera de ventana
+                  f"{fuera_de_ventana(3, 1 + i)} | Pasado {i} | Ayer {i} | Album"]    # fuera de ventana
         lineas = [l.replace("Artista Uno " + str(i), "Artista Uno") for l in lineas]
         sembrar(tmp, url, "<html><body>" + "".join(f"<p>{x}</p>" for x in lineas) + "</body></html>")
     for j in range(N_RESENAS):

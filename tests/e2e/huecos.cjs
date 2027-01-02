@@ -19,7 +19,9 @@ function INSTRUMENTO() {
   window.__m = { on: false, vistas: 0, faltan: 0, tarde: {} }; performance.setResourceTimingBufferSize(3000);
   window.__fotos = () => [...document.querySelectorAll('#ficha[open] img, #contenido img')].filter(i => { const r = i.getBoundingClientRect(); return r.width > 20 && r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0 && (i.currentSrc || i.src).includes('/portadas-'); });
   window.__hecha = i => i.complete && i.naturalWidth > 0;
-  const paso = () => { if (__m.on) { const v = __fotos(); __m.vistas += v.length; for (const x of v) if (!__hecha(x)) { __m.faltan++; const u = x.currentSrc || x.src; __m.tarde[u] = (__m.tarde[u] || 0) + 1; } } requestAnimationFrame(paso); }; requestAnimationFrame(paso);
+  // lo que se ve sin nada escrito: un trozo por poner, una semana por llegar o la rueda del final. Solo se contaban fotos, y una pantalla vacía no tiene ninguna (mensaje 710; visto en el Android el 2-ene)
+  window.__vacio = () => { let a = 0; if (document.querySelector('#ficha[open]')) return 0; for (const x of document.querySelectorAll('#contenido :is(.hueco, .semana-falta), #mas')) { const r = x.getBoundingClientRect(); a += Math.max(0, Math.min(r.bottom, innerHeight - 60) - Math.max(r.top, 60)); } return a / (innerHeight - 120); };
+  const paso = () => { if (__m.on) { __m.n++; if (__vacio() > .25) __m.sin++; const v = __fotos(); __m.vistas += v.length; for (const x of v) if (!__hecha(x)) { __m.faltan++; const u = x.currentSrc || x.src; __m.tarde[u] = (__m.tarde[u] || 0) + 1; } } requestAnimationFrame(paso); }; requestAnimationFrame(paso);
 }
 (async () => {
   const URL_BASE = /^https?:/.test(donde) ? donde.replace(/\/?$/, '/') : await servir(path.resolve(donde));
@@ -40,13 +42,13 @@ function INSTRUMENTO() {
       if (nombre === 'ficha') { await p.waitForTimeout(1500); await p.evaluate(() => document.querySelector('#contenido .tarjeta').click()); }
       const abrir = await p.evaluate(() => new Promise(ok => { const t0 = performance.now(), f = () => { const t = performance.now() - t0; if (t > 6000 || t > 50 && __fotos().every(__hecha)) ok(Math.round(t)); else requestAnimationFrame(f); }; f(); }));
       await p.waitForTimeout(1500); const pct = [];
-      for (const v of VELOCIDADES) pct.push(await p.evaluate(v => new Promise(ok => { Object.assign(__m, { on: true, vistas: 0, faltan: 0 }); const c = document.querySelector('#ficha[open]') || document.scrollingElement, y0 = c.scrollTop, t0 = performance.now(), tramo = Math.min(v * 1.6, 5000 + v);
-        const f = () => { const t = performance.now() - t0, y = Math.min(tramo, t / 1000 * v); c.scrollTop = y0 + y; if (y < tramo && !(t > 400 && c.scrollTop + c.clientHeight >= c.scrollHeight - 2)) requestAnimationFrame(f); else { __m.on = false; ok([__m.vistas, __m.faltan]); } }; f(); }), v));
+      for (const v of VELOCIDADES) pct.push(await p.evaluate(v => new Promise(ok => { Object.assign(__m, { on: true, vistas: 0, faltan: 0, n: 0, sin: 0 }); const c = document.querySelector('#ficha[open]') || document.scrollingElement, y0 = c.scrollTop, t0 = performance.now(), tramo = Math.min(v * 1.6, 5000 + v);
+        const f = () => { const t = performance.now() - t0, y = Math.min(tramo, t / 1000 * v); c.scrollTop = y0 + y; if (y < tramo && !(t > 400 && c.scrollTop + c.clientHeight >= c.scrollHeight - 2)) requestAnimationFrame(f); else { __m.on = false; ok([__m.vistas, __m.faltan, Math.round(100 * __m.sin / Math.max(1, __m.n))]); } }; f(); }), v));
       // cuáles llegan tarde y qué pasó con cada una: pedida, contestada y terminada (ms desde que se abrió la página), para no tener que adivinarlo
       const tarde = await p.evaluate(() => { const t = Object.fromEntries(performance.getEntriesByType('resource').map(e => [e.name, e]));
         return Object.entries(__m.tarde).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([u, n]) => { const e = t[u], g = e && (x => Math.round(e[x])); return `${u.split('/portadas-')[1]} ${n} fotogramas: ${e ? `pedida ${g('startTime')}, enviada ${g('requestStart')}, contesta ${g('responseStart')}, llega ${g('responseEnd')}` : 'sin terminar de llegar'}`; }); });
       if (!pct.some(x => x[0])) return { error: 'no se ve ninguna foto: no se ha podido medir' };
-      return { abrir, tarde, pct: pct.map(([vistas, faltan]) => vistas ? Math.round(100 * faltan / vistas) : 0) };
+      return { abrir, tarde, pct: pct.map(([vistas, faltan]) => vistas ? Math.round(100 * faltan / vistas) : 0), vacia: pct.map(x => x[2]) };
     } finally { await ctx.close(); }
   }
   // la misma lista con 1.500 discos ya recorridos: bajar por ella, irse a otra pestaña y volver donde se estaba (una lista de 120 discos no enseñaba que con miles iba a 10 fotogramas por segundo)
@@ -71,12 +73,12 @@ function INSTRUMENTO() {
   const mas = (f, n) => new Date(+f + n * 864e5).toISOString().slice(0, 10), pasado = new Date(ini.actualizado); pasado.setUTCDate(0);
   const datos = { semana: mas(lunes, 0), fin: mas(lunes, 6), mes: pasado.toISOString().slice(0, 7), discos: ini.discos.filter(d => d.portada).slice(0, 30) };
   const limite = [tope('huecos_despacio_pct_max'), tope('huecos_normal_pct_max'), tope('huecos_deprisa_pct_max')], abrirMax = tope('huecos_fotos_al_abrir_ms_max'), res = {};
-  const mal = r => r.error || r.abrir > abrirMax || r.pct.some((x, i) => x > limite[i]), una = async k => { try { return await medir(k, datos); } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) + queLlego() }; } };
+  const mal = r => r.error || r.abrir > abrirMax || r.pct.some((x, i) => x > limite[i]) || r.vacia.some((x, i) => x > limite[i]), una = async k => { try { return await medir(k, datos); } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) + queLlego() }; } };
   const cola = Object.keys(PANTALLAS).filter(k => !SOLO.length || SOLO.includes('pantallas') || SOLO.includes(k)), trabajar = async () => { for (let k; (k = cola.shift());) res[k] = await una(k); };
   await Promise.all([trabajar(), trabajar()]);      // dos a la vez: con más, el procesador falsea la medida
   const fallos = [];
   for (const k of Object.keys(PANTALLAS)) { let r = res[k]; if (!r) continue; if (mal(r)) r = await una(k);      // un pico de la máquina no se repite; un fallo de verdad, sí
-    console.log(k.padEnd(17), r.error || `fotos al abrir ${String(r.abrir).padStart(4)} ms · sin pintar al bajar: ${r.pct.map((x, i) => `${x} % a ${VELOCIDADES[i]} px/s`).join(' · ')}`); if (mal(r)) { fallos.push(k); (r.tarde || []).forEach(x => console.log('    tarde:', x)); } }
+    console.log(k.padEnd(17), r.error || `fotos al abrir ${String(r.abrir).padStart(4)} ms · sin pintar al bajar: ${r.pct.map((x, i) => `${x} % a ${VELOCIDADES[i]} px/s`).join(' · ')} · pantalla vacía ${r.vacia.join(' · ')} %`); if (mal(r)) { fallos.push(k); (r.tarde || []).forEach(x => console.log('    tarde:', x)); } }
   // La potencia de la máquina, con la misma cuenta que hace Lighthouse (unir textos durante medio segundo): con el mismo código las cuatro listas largas dieron de 19 a 51 fotogramas/s
   // según la que tocó (27 y 28-dic). Solo se escribe, para saber si un rojo es de la web o de la máquina; no cambia ningún tope
   if (!SOLO.length || SOLO.includes('larga')) { const p = await b.newPage(); console.log('potencia de la máquina', await p.evaluate(() => { const t = performance.now(); let n = 0; while (performance.now() - t < 500) { let s = ''; for (let i = 0; i < 1e4; i++) s += 'a'; n += s.length === 1 ? 0 : 1; } return Math.round(n / ((performance.now() - t) / 1000)); })); await p.close(); }
@@ -96,20 +98,44 @@ function INSTRUMENTO() {
         c.on('Network.responseReceived', e => { if (suyas.has(e.requestId)) dice[e.response.status] = (dice[e.response.status] || 0) + 1; }); c.on('Network.loadingFinished', e => { if (suyas.has(e.requestId)) dice.llegadas++; }); c.on('Network.loadingFailed', e => { if (suyas.has(e.requestId)) dice[e.errorText || 'cortada'] = (dice[e.errorText || 'cortada'] || 0) + 1; });
         await c.send('Network.emulateNetworkConditions', { offline: false, latency: 60, downloadThroughput: 5e6, uploadThroughput: 5e5 }); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 });
         await p.goto(URL_BASE + '?familia=country&desde=', { waitUntil: 'commit' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido .tarjeta'), null, { timeout: 30000 }); await p.waitForTimeout(1500);
-        const res = await p.evaluate(nuestras => new Promise(ok => { const t0 = performance.now(), tramos = []; const porque = { 'sin pedir': 0, 'sin llegar': 0, 'sin pintar': 0 }; let v = 0, ult = t0, sig = 0, ts = t0, vistas = 0, faltan = 0;
+        const res = await p.evaluate(nuestras => new Promise(ok => { const t0 = performance.now(), tramos = [], vacia = []; const porque = { 'sin pedir': 0, 'sin llegar': 0, 'sin pintar': 0 }; let v = 0, ult = t0, sig = 0, ts = t0, vistas = 0, faltan = 0, n = 0, sin = 0;
           const paso = now => { const dt = Math.min(100, now - ult); ult = now; if (now > sig) { v = Math.min(v + 7000, 11000); sig = now + 700; } v *= Math.exp(-dt / 900); scrollTo({ top: scrollY + v * dt / 1000, behavior: 'instant' });      // un empujón del dedo cada 0,7 s, que se va frenando
-            const f = [...document.querySelectorAll('#contenido img')].slice(-900).filter(i => { const r = i.getBoundingClientRect(); return r.width > 20 && r.top < innerHeight && r.bottom > 0 && !(nuestras && /dzcdn|deezer/.test(i.currentSrc || i.src)); }); vistas += f.length; const no = f.filter(i => !__hecha(i)); faltan += no.length; for (const i of no) porque[i.loading === 'lazy' ? 'sin pedir' : i.complete ? 'sin pintar' : 'sin llegar']++;
-            if (now - ts > 4000) { tramos.push(Math.round(100 * faltan / (vistas || 1))); vistas = faltan = 0; ts = now; } if (now - t0 < 20100) requestAnimationFrame(paso); else ok({ tramos, porque, discos: document.querySelectorAll('#contenido .tarjeta').length }); }; requestAnimationFrame(paso); }), !!lento); return { ...res, dice };
+            const f = [...document.querySelectorAll('#contenido img')].slice(-900).filter(i => { const r = i.getBoundingClientRect(); return r.width > 20 && r.top < innerHeight && r.bottom > 0 && !(nuestras && /dzcdn|deezer/.test(i.currentSrc || i.src)); }); vistas += f.length; n++; if (__vacio() > .25) sin++; const no = f.filter(i => !__hecha(i)); faltan += no.length; for (const i of no) porque[i.loading === 'lazy' ? 'sin pedir' : i.complete ? 'sin pintar' : 'sin llegar']++;
+            if (now - ts > 4000) { tramos.push(Math.round(100 * faltan / (vistas || 1))); vacia.push(Math.round(100 * sin / n)); vistas = faltan = n = sin = 0; ts = now; } if (now - t0 < 20100) requestAnimationFrame(paso); else ok({ tramos, vacia, porque, discos: document.querySelectorAll('#contenido .tarjeta').length }); }; requestAnimationFrame(paso); }), !!lento); return { ...res, dice };
       } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) + queLlego() }; } finally { await ctx.close(); } };
-    const mal = r => r.error || r.discos < 500 || r.tramos.some(x => x > tope('huecos_seguido_pct_max')); 
+    const mal = r => r.error || r.discos < 500 || [...r.tramos, ...r.vacia].some(x => x > tope('huecos_seguido_pct_max')); 
     // El sitio de las portadas (GitHub Pages) deja a veces de contestar a la máquina de las pruebas tras miles de fotos: pedidas y ninguna llega (27-dic, dos ejecuciones de doce, una con la web de antes).
     // Entonces se dice, se espera un minuto y se repite; el tope es el mismo y, si sigue faltando, falla
     const repetir = async lento => { let r = await seguido(lento); for (let n = 0; n < 3 && mal(r); n++) { const sin = r.dice ? r.dice.pedidas - r.dice.llegadas : 0; if (n && sin <= 100) break;
       if (sin > 100) { console.log(`    ${r.dice.pedidas} portadas pedidas y ${r.dice.llegadas} llegadas: su sitio no contesta; se repite en un minuto (${JSON.stringify(r.tramos)})`); await new Promise(ok => setTimeout(ok, 60000)); } r = await seguido(lento); } return r; };
     let r = await repetir();
-    console.log('20 s seguidos    ', r.error || `Country, todas las fechas (${r.discos} discos): sin pintar cada 4 s ${r.tramos.join(' · ')} % (${JSON.stringify({ ...r.porque, ...r.dice })})`); if (mal(r)) fallos.push('20 s seguidos');
+    console.log('20 s seguidos    ', r.error || `Country, todas las fechas (${r.discos} discos): sin pintar cada 4 s ${r.tramos.join(' · ')} %, pantalla vacía ${r.vacia.join(' · ')} % (${JSON.stringify({ ...r.porque, ...r.dice })})`); if (mal(r)) fallos.push('20 s seguidos');
     // Deezer tarda 1,5 s por foto: las suyas pueden faltar, las nuestras no. Compartían los huecos de descarga y faltaba hasta el 30 % (27-dic)
-    r = await repetir(1500); console.log('Deezer lento     ', r.error || `Country, solo las nuestras: sin pintar cada 4 s ${r.tramos.join(' · ')} % (${JSON.stringify({ ...r.porque, ...r.dice })})`); if (mal(r)) fallos.push('Deezer lento');
+    r = await repetir(1500); console.log('Deezer lento     ', r.error || `Country, solo las nuestras: sin pintar cada 4 s ${r.tramos.join(' · ')} %, pantalla vacía ${r.vacia.join(' · ')} % (${JSON.stringify({ ...r.porque, ...r.dice })})`); if (mal(r)) fallos.push('Deezer lento');
+  }
+  // Mensaje 719, 2-ene: bajar tres segundos a 9.000 px/s y parar. Las cuentas de arriba solo miran mientras se mueve; al parar, las portadas de delante esperaban detrás de todas las que se habían pasado (1,3-2,8 s)
+  if (!SOLO.length || SOLO.includes('parar')) for (const [nombre, ruta] of [['portada', ''], ['familia', '?familia=country'], ['un género', '?sub=doom-metal']]) {
+    const parar = async () => { const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, locale: 'es-ES', ignoreHTTPSErrors: true });
+      try { await ctx.addInitScript(INSTRUMENTO); const p = await ctx.newPage(), c = await ctx.newCDPSession(p); await c.send('Network.enable'); await c.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 2.5e6, uploadThroughput: 5e5 }); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 });
+        await p.goto(URL_BASE + ruta, { waitUntil: 'commit' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido .tarjeta'), null, { timeout: 30000 }); await p.waitForTimeout(3000);
+        return await p.evaluate(() => new Promise(ok => { const y0 = scrollY, t0 = performance.now(); let t1 = 0; const f = () => { const t = performance.now() - t0; if (t < 3000) scrollTo({ top: y0 + 9 * t, behavior: 'instant' }); else { t1 ||= performance.now(); const v = __fotos(), ms = Math.round(performance.now() - t1); if (v.length && v.every(__hecha) || ms > 9000) return ok({ ms, fotos: v.length, bajo: Math.round(scrollY - y0) }); } requestAnimationFrame(f); }; f(); }));
+      } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) + queLlego() }; } finally { await ctx.close(); } };
+    const mal = r => r.error || r.bajo < 15000 || r.ms > tope('huecos_al_parar_ms_max'); let r = await parar(); for (let i = 0; i < 2 && mal(r); i++) { const o = await parar(); if (r.error || o.ms < r.ms) r = o; }
+    console.log(`al parar          ${nombre.padEnd(9)}`, r.error || `las ${r.fotos} portadas que se ven, en ${r.ms} ms tras bajar ${r.bajo} px a 9.000 px/s`); if (mal(r)) fallos.push('al parar: ' + nombre);
+  }
+  // N9.705 (mensaje 719): cuánto se para el móvil mientras se baja con el dedo. Las fotos habían llegado y las cuentas de arriba daban 0 %, pero en un Android de verdad no daba tiempo a dibujarlas: nuestro
+  // código ocupaba el procesador. Se suman las pausas de más de 50 ms (Long Tasks, la medida del navegador) en doce pasadas del dedo, con el procesador 6 veces más lento. Mejor de tres: un pico es de la máquina
+  if (!SOLO.length || SOLO.includes('pausas')) for (const [nombre, ruta] of [['portada', ''], ['familia', '?familia=country'], ['tabla', '?desde=2026-01-01']]) {
+    const pausas = async () => { const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 1.75, isMobile: true, hasTouch: true, locale: 'es-ES', ignoreHTTPSErrors: true });
+      try { await ctx.addInitScript(t => { localStorage.setItem('nd:estilo', '"fanzine"'); if (t) localStorage.setItem('nd:vista', '"tabla"'); }, nombre === 'tabla');
+        const p = await ctx.newPage(), c = await ctx.newCDPSession(p), toca = (type, y) => c.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: 404, y }] }); await p.goto(URL_BASE + ruta, { waitUntil: 'commit' });
+        await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido [data-id]'), null, { timeout: 30000 }); await p.waitForTimeout(3000);
+        await c.send('Emulation.setCPUThrottlingRate', { rate: 6 }); await p.evaluate(() => { window.__l = []; new PerformanceObserver(l => __l.push(...l.getEntries().map(e => e.duration))).observe({ type: 'longtask' }); });
+        for (let i = 0; i < 12; i++) { await toca('touchStart', 640); for (let k = 1; k <= 8; k++) { await toca('touchMove', 640 - 36 * k); await new Promise(r => setTimeout(r, 16)); } await toca('touchEnd'); await p.waitForTimeout(450); }
+        return await p.evaluate(() => ({ suma: Math.round(__l.reduce((a, x) => a + x, 0)), peor: Math.round(Math.max(0, ...__l)), bajo: Math.round(scrollY) }));
+      } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) + queLlego() }; } finally { await ctx.close(); } };
+    const mal = r => r.error || r.bajo < 2000 || r.suma > tope('pausas_al_bajar_ms_max'); let r = await pausas(); for (let i = 0; i < 2 && mal(r); i++) { const o = await pausas(); if (r.error || o.suma < r.suma) r = o; }
+    console.log(`pausas al bajar   ${nombre.padEnd(8)}`, r.error || `${r.suma} ms parada en doce pasadas del dedo (la más larga, ${r.peor}) · bajó ${r.bajo} px`); if (mal(r)) fallos.push('pausas al bajar: ' + nombre);
   }
   await b.close(); console.log(fallos.length ? `NO CUMPLE: ${fallos.join(', ')} (topes en data/presupuesto_rendimiento.yaml)` : 'Ninguna pantalla enseña huecos'); process.exit(fallos.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

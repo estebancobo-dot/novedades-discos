@@ -17,7 +17,7 @@ module.exports = function tocables() {
     return `${sitio ? '#' + sitio.id + ' ' : ''}${e.localName}${datos}${!datos && e.classList[0] ? '.' + e.classList[0] : ''}`;
   }
 
-  const fuera = e => e.localName === 'a' && new URL(e.href, location.href).origin !== location.origin;
+  const fuera = e => e.localName === 'a' && (e.target === '_blank' || new URL(e.href, location.href).origin !== location.origin);
   window.__tocables = () => {
     const vistos = new Map(), caja = delante();
     for (const e of document.querySelectorAll(SE_TOCAN)) {

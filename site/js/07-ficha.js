@@ -282,6 +282,7 @@ const guardadosAhora = () => Object.keys(MI_LISTA).join();
 // N9.635: guardar o quitar un disco solo cambia su marca en la tarjeta; fuera de Mi música la lista no se rehace (con cientos de discos a la vista eran cientos de tarjetas por una marca)
 function ponerMarcas() {
   if (GUARDADOS_AL_ABRIR === guardadosAhora()) return;
+  for (const h of HUECOS.values()) h.hecho = null;      // los trozos preparados por adelantado, sin la marca nueva
   for (const c of document.querySelectorAll("#contenido .tarjeta[data-id]")) {
     const b = c.querySelector(".lista-badge"); if (!!b === !!MI_LISTA[c.dataset.id]) continue;
     if (b) b.remove(); else c.querySelector(".t-img")?.insertAdjacentHTML("beforeend", marcaLista(c.dataset.id));
@@ -292,6 +293,8 @@ function ponerMarcas() {
 // `visto`: nadie lo ha tocado aún (07b-destinos.js); espera su turno
 const adelantarFicha = async (id, visto = false) => { const d = POR_ID[id], x = d ? d._detalle ? d : await cargarDetalle(d) : (await datosDisco(id))?.f, u = urlGrande(x?.portada_grande); if (!u) return; const foto = { src: u, k: "disco " + id }; if (visto) { FOTOS.grandes.push(foto); pedirGrandes(); } else prepararFoto(foto); };
 // «←», Esc o tocar fuera: un nivel hacia atrás (la lista, o el disco desde el que se abrió este)
+// De un disco a otra pantalla: la nueva sale ya. Solo al volver a la lista, que sigue puesta, se funde: con una pantalla nueva debajo el móvil dibujaba las dos y tardaba 80 ms más
+function dejarFicha() { const d = $("#ficha"); FICHA_EN_HISTORIAL = false; d.classList.add("sin-fundir"); d.close(); }
 function cerrarFicha() { const d = $("#ficha"); if (d.open) { if (FICHA_EN_HISTORIAL && location.hash.includes("disco=")) atras(); else d.close(); } }
 // Cada disco abierto es un nivel. Con las flechas de anterior y siguiente se sigue en el mismo
 function pasoFicha(id, nivel) {
@@ -329,7 +332,7 @@ function alCerrarFicha() {
 }
 const ICO_VOLVER = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // Mensaje 506: el foco, a la ficha y no a su primer botón: salía un recuadro en «←»
-function mostrarFicha(dlg) { ABRIENDO = ""; dlg.tabIndex = -1; const lista = $("#contenido"); lista.style.containIntrinsicHeight = `${lista.offsetHeight}px`; dlg.showModal(); dlg.focus({ preventScroll: true }); }
+function mostrarFicha(dlg) { ABRIENDO = ""; dlg.classList.remove("sin-fundir"); dlg.tabIndex = -1; const lista = $("#contenido"); lista.style.containIntrinsicHeight = `${lista.offsetHeight}px`; dlg.showModal(); dlg.focus({ preventScroll: true }); }
 // Mensaje 711: al tocar un disco su ficha sale en el acto, con todo lo que la lista ya sabe de él (portada, título, artista, nota, sello y botones, en su sitio definitivo). Lo que falta es su
 // fichero (2 KB): mientras llega, el cuerpo lleva unas rayas. Nunca se espera a nada antes de abrir: hasta el 27-dic se esperaba hasta 0,25 s y parecía que el toque no había hecho nada
 const rayas = () => [[40, 18], [90], [75], [85], [60]].map(([w, h = 14]) => `<div style="height:${h}px;width:${w}%;border-radius:7px;background:var(--linea);opacity:.25;margin:14px 0"></div>`).join("");
@@ -357,6 +360,7 @@ async function abrirFicha(id, opciones) {
 async function ponerFicha(id, { nivel = false, sitio = null } = {}) {
   const dlg = $("#ficha"), alto = sitio?.ficha || 0; nivel &&= dlg.open && FICHA_EN_HISTORIAL;
   if (nivel) { apuntarSitio(); pasoFicha(id, true); }
+  ENTRA = !dlg.open && !sitio && seMueve() ? { de: EN_MOVIL.matches && fotoEnPantalla(id)?.getBoundingClientRect() } : null;
   if (!dlg.open) {
     FOCO_ORIGEN = !!document.activeElement?.closest?.("[data-id]");          // N9.22: si la ficha se abrió desde una tarjeta o fila, al cerrarla el foco vuelve a ella
     FICHA_PRIMERA = id; apuntarSitio(); NAV.bajo = NAV.sitios[NAV.paso];
@@ -367,7 +371,7 @@ async function ponerFicha(id, { nivel = false, sitio = null } = {}) {
   const antes = sitio?.lista; if (antes?.includes(id) && !(NAV_FICHA.includes(id) && NAV_FICHA.length >= antes.length)) NAV_FICHA = antes;
   let d = POR_ID[id];
   FICHA_ABIERTA = id;
-  if (!dlg.open) dejarPaso(urlGrande(d?.portada_grande) || "");
+  if (!dlg.open) dejarPaso(urlGrande(d?.portada_grande), d && urlNitida(d, urlGrande(d.portada_grande)));
   dlg.setAttribute("aria-busy", "true");          // N9.526: hasta que está entera (cabecera y cuerpo); las pruebas esperan a que se quite, igual que un lector de pantalla
   if (!d) {          // N9.102-4.5: un enlace a un disco se abre con su fichero (2 KB), sin bajar los años enteros; solo si la publicación no lo tiene se baja lo de siempre
     if (!dlg.open) abrirSinDatos(dlg, id);
@@ -383,6 +387,29 @@ async function ponerFicha(id, { nivel = false, sitio = null } = {}) {
   }
   pintarFicha(d, dlg, { id, nivel, alto, entera: true });
 }
+// Al abrirse desde una lista, la portada va de su sitio al de la ficha y el texto aparece; la ficha ya está puesta
+let ENTRA = null;
+function entrar(dlg) {
+  if (!ENTRA) return; const { de } = ENTRA, modo = { duration: 200, easing: "cubic-bezier(.2, 0, 0, 1)" }; ENTRA = null;
+  $(".f-id", dlg).animate([{ opacity: 0 }, { opacity: 1 }], modo);
+  const f = $(".f-portada:not(.sin)", dlg), b = f && de && f.getBoundingClientRect(); if (!b?.width) return;
+  const vuela = f.animate([{ transformOrigin: "0 0", transform: `translate(${de.left - b.left}px, ${de.top - b.top}px) scale(${de.width / b.width})` }, { transformOrigin: "0 0", transform: "none" }], modo);
+  dlg.classList.add("entrando"); vuela.onfinish = vuela.oncancel = () => dlg.classList.remove("entrando");
+}
+// Al llegar los datos del disco se pone lo que falta y lo demás se queda. Escribirla entera otra vez quitaba de debajo del dedo el botón que se estaba tocando, y en el iPhone ese toque se perdía (2-ene)
+function completarFicha(viejo, nuevo) {
+  let aqui = viejo.firstElementChild;
+  for (const x of [...nuevo.children]) {
+    let igual = aqui; while (igual && !igual.isEqualNode(x) && !(x.matches(".f-cab, .f-id") && igual.className === x.className)) igual = igual.nextElementSibling;
+    if (!igual) { viejo.insertBefore(x, aqui); continue; }
+    while (aqui !== igual) { const fuera = aqui; aqui = aqui.nextElementSibling; fuera.remove(); }
+    if (!igual.isEqualNode(x)) { for (const a of x.attributes) igual.setAttribute(a.name, a.value); completarFicha(igual, x); }
+    aqui = igual.nextElementSibling;
+  }
+  while (aqui) { const fuera = aqui; aqui = aqui.nextElementSibling; fuera.remove(); }
+}
+// la foto de ese disco que la lista ya tiene puesta
+const fotoCargada = d => { const i = document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"] .portada img`); return i?.complete && i.naturalWidth && i.currentSrc || ""; };
 function pintarFicha(d, dlg, { id, nivel, alto, entera }) {
   const deEsqueleto = dlg.open && dlg.dataset.esqueleto === "1";
   if (entera) delete dlg.dataset.esqueleto; else dlg.dataset.esqueleto = "1";
@@ -415,7 +442,7 @@ function pintarFicha(d, dlg, { id, nivel, alto, entera }) {
       <span class="f-barra-titulo">${esc(d.titulo)}</span>
       ${pos >= 0 ? `<div class="f-nav"><button id="fAnterior" aria-label="${t("ficha.anterior")}" title="${t("ficha.anterior")}"${pos > 0 ? "" : " disabled"}>‹</button><button id="fSiguiente" aria-label="${t("ficha.siguiente")}" title="${t("ficha.siguiente")}"${pos < NAV_FICHA.length - 1 ? "" : " disabled"}>›</button></div>` : ""}
     </div>
-    <div class="f-cab con-ambiente"${tonoDe(d, true)}>
+    <div class="f-cab con-ambiente"${tonoDe(d, true, fotoCargada(d))}>
       <div class="f-portada${d.portada ? "" : " sin"}">${portadaHTML(d, true)}</div>
       <div class="f-id">
         <nav class="migas" aria-label="${t("ficha.migas")}"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>
@@ -452,14 +479,15 @@ function pintarFicha(d, dlg, { id, nivel, alto, entera }) {
       ${d.confianza ? `<p class="aviso confianza" data-confianza="${esc(d.confianza)}">${t("ficha.confianza." + d.confianza, { n: d.confianza_n })}</p>` : ""}${d.idioma ? "" : `<p class="aviso">${t("ficha.idioma_sin_verificar")}</p>`}
       ${proximo && !d.resenas.length ? "" : `<h3>${t("ficha.ver_nota_en")}</h3><div class="enlaces">${otras}</div>`}
       <p class="a-enlaces">${d.enlaces?.musicbrainz ? `<a class="a-enl" href="${esc(d.enlaces.musicbrainz)}" target="_blank" rel="noopener">${t("ficha.musicbrainz")}</a>` : ""}${/^https:\/\/[a-z-]+\.wikipedia\.org\//.test(d.enlaces?.wikipedia || "") ? `<a class="a-enl" data-enlace="wikipedia" href="${esc(d.enlaces.wikipedia)}" target="_blank" rel="noopener">${t("ficha.wikipedia")}</a>` : ""}<a class="a-enl avisar-error" href="${esc(urlAvisoError(d))}" target="_blank" rel="noopener">${t("ficha.avisar_error")}</a></p>`);
-  const yaPintada = deEsqueleto && dlg.dataset.id === d.id ? $(".f-portada", dlg) : null;       // N9.500: la portada del esqueleto se queda tal cual (antes se tiraba y se pintaba otra: parpadeo)
-  dlg.innerHTML = htmlCab + `<div class="f-cuerpo"${entera ? "" : ' aria-busy="true"'}>${entera ? htmlCuerpo() : rayas()}</div>${menuFicha()}`;
-  const vista = yaPintada?.querySelector("img");
-  if (vista) {          // (el esqueleto aún no sabía la dirección de la grande: se añade encima y entra con su fundido)
-    const nueva = $(".f-portada", dlg), grande = nueva.querySelector("img.grande");
-    if (grande && !yaPintada.querySelector("img.grande")) { vista.classList.add("base"); yaPintada.append(grande); if (vista.complete) trasLaBase(vista); else for (const ev of ["load", "error"]) vista.addEventListener(ev, () => trasLaBase(vista), { once: true }); }
-    nueva.replaceWith(yaPintada);
-  }
+  const html = htmlCab + `<div class="f-cuerpo"${entera ? "" : ' aria-busy="true"'}>${entera ? htmlCuerpo() : rayas()}</div>${menuFicha()}`;
+  const vista = deEsqueleto && dlg.dataset.id === d.id && $(".f-portada img", dlg);
+  if (vista) {
+    const hoja = document.createElement("template"), caja = vista.closest(".f-portada"); hoja.innerHTML = html; const nueva = $(".f-portada", hoja.content), grande = nueva.querySelector("img.grande");
+    nueva.replaceWith(caja.cloneNode(true));       // N9.500: la portada se queda tal cual (antes se tiraba y se pintaba otra: parpadeo)
+    completarFicha(dlg, hoja.content);
+    // (si aún no sabía la dirección de la grande, se añade encima y entra con su fundido)
+    if (grande && !caja.querySelector("img.grande")) { vista.classList.add("base"); caja.append(grande); if (vista.complete) trasLaBase(vista); else for (const ev of ["load", "error"]) vista.addEventListener(ev, () => trasLaBase(vista), { once: true }); }
+  } else { dlg.innerHTML = html; ponerLaBajada($(".f-portada img.base", dlg), true); }
   if (!TITULO_FICHA) TITULO_FICHA = document.title; document.title = `${d.titulo} · ${d.artista} · ${t("marca")}`;
   dlg.dataset.id = d.id;              // qué disco muestra la ficha (lo usan las pruebas al saltar de una a otra)
   $(".f-cerrar", dlg).onclick = () => cerrarFicha();
@@ -484,8 +512,7 @@ function pintarFicha(d, dlg, { id, nivel, alto, entera }) {
     nuevoPaso();      // N9.605: el disco conserva su paso: «atrás» vuelve a él y no directamente a la lista
     Object.assign(estado, IR[campo](valor));
     $("#q").value = estado.q;
-    FICHA_EN_HISTORIAL = false;
-    dlg.close(); mostrar();
+    dejarFicha(); mostrar();
     toast(t(campo === "q" ? "ficha.discos_de" : campo === "sub" ? "ficha.discos_sub" : "ficha.discos_sello",
       { nombre: campo === "sub" ? nombreSub(valor) : valor }));
   };
@@ -537,10 +564,9 @@ function pintarFicha(d, dlg, { id, nivel, alto, entera }) {
   dlg.onclose = alCerrarFicha;
   dlg.onclick = e => { if (e.target === dlg) cerrarFicha(); };
   if (!dlg.open) mostrarFicha(dlg);
-  $(".saltos", dlg)?.marcar?.();      // en qué parte se está: sin abrir, todo mide 0
   if (!deEsqueleto || alto) dlg.scrollTop = alto; dlg.querySelectorAll(".f-cuerpo").forEach(x => { x.scrollTop = 0; });   // N8.5: cada disco empieza arriba (antes heredaba el scroll del anterior)
   if (!nivel) pasoFicha(id);
-  if (entera) dlg.removeAttribute("aria-busy");
+  entrar(dlg); if (entera) { dlg.removeAttribute("aria-busy"); adelantarArtista(d.artista); }
   // al volver, por donde se iba leyendo; «Parecidos» llega después y hasta entonces puede no haber bastante página
   if (alto) { const fin = new AbortController(), crece = new ResizeObserver(() => { if (!dlg.open || FICHA_ABIERTA !== id) return fin.abort(); if (dlg.scrollTop < alto) dlg.scrollTop = alto; });
     fin.signal.addEventListener("abort", () => crece.disconnect()); for (const ev of ["wheel", "touchmove", "keydown", "close"]) dlg.addEventListener(ev, () => fin.abort(), { passive: true, signal: fin.signal });

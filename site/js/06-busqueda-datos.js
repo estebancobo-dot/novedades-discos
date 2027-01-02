@@ -314,10 +314,9 @@ function pintarSuscribir() {
   const fam = estado.familia === "todas" ? "todo" : estado.familia;
   const nombreFam = fam === "todo" ? t("panel.todas_novedades") : tx(DATOS.familias[fam], "nombre");
   const base_url = new URL(".", location.href).href;
-  let sus = `<a href="rss/${fam}.xml">RSS · ${esc(nombreFam)}</a>
+  // en otra pestaña: el navegador enseña el RSS como código, y en la misma se perdía la pantalla en la que se estaba
+  $("#suscribir").innerHTML = `<a href="rss/${fam}.xml" target="_blank" rel="noopener">RSS · ${esc(nombreFam)}</a>
     <a href="${esc(base_url.replace(/^https?:/, "webcal:"))}cal/${fam}.ics">${esc(t("panel.proximos", { nombre: nombreFam }))}</a>`;
-  // El RSS por subgénero solo existe para los grandes (web.rss.subgeneros_min_discos): enlazar a uno pequeño daría 404.
-  $("#suscribir").innerHTML = sus;
 }
 let PANEL_PIDE = "";
 // El panel abierto se pone al día en su propia tarea, detrás de la lista, y una sola vez aunque lo pidan varios a la vez
@@ -567,7 +566,7 @@ function mesesTramo() {
 const cargarTramo = (ms, anios) => Promise.all(ms.map(m => mesListo(m) || cargarMes(m))).then(() => MES_FALLA ? cargarAnios(anios) : undefined);
 const cargarMes = m => pedirDatos(urlMes(m), { alLlegar: x => mezclarDiscos(x.discos, true) }).catch(() => { MES_FALLA = true; });      // sin él, el año entero, como siempre
 // ¿lo que se abre sale entero de su propio fichero, sin el índice de inicio? «Lo mejor», Mi música, un género, o fechas anteriores a la ventana de inicio
-const soloGeneros = () => { const ks = clavesGenero(); return ks.length > 0 && ks.every(k => k.startsWith("s-")); };
+const soloGeneros = () => clavesGenero().length > 0;      // también un género grande: bajaba el inicio entero (150 KB) y con mala conexión sus fotos tardaban medio segundo más (N9.633)
 const soloAntiguo = () => !!estado.hasta && estado.hasta < DATOS.desde_inicio && estado.orden === "fecha" && !estado.q && !estado.sello && !estado.milista && !estado.artista && !estado.generos;
 const sobraInicio = () => enListas() || bastaTop() || (bastaMias() && !Object.keys(SELLOS_SEGUIDOS).length) || soloGeneros() || soloAntiguo();
 const cargarCompleto = () => COMPLETO ? Promise.resolve() : Promise.all([cargarInicio(), cargarAnios(todosLosAnios())]);
@@ -596,7 +595,7 @@ const enVentana = d => !DATOS.desde_primera || d.fecha >= DATOS.desde_primera;  
 let SIN_ESPERAR = null;      // quien llega abajo del todo ya quiere el resto: no espera a las fotos
 const fotosVistas = (cortar = true) => {      // `cortar`: quien espera al resto del índice puede dejar de esperar (SIN_ESPERAR); las filas no, y pisaban su aviso
   const fondo = EN_MOVIL.matches ? $("#secciones").getBoundingClientRect().top : innerHeight;      // lo que asoma unos píxeles por encima de la barra no retrasa los datos: «Próximos» salía medio segundo más tarde
-  const v = pideResto() ? [] : [...document.querySelectorAll("#contenido img")].filter(i => { if (i.complete) return false; const r = i.getBoundingClientRect(); return r.top + r.height / 4 < fondo; });
+  const v = pideResto() ? [] : aLaVista("img").filter(i => { if (i.complete) return false; const r = i.getBoundingClientRect(); return r.top + r.height / 4 < fondo; });
   return v.length ? Promise.race([new Promise(r => { if (cortar) SIN_ESPERAR = r; }), Promise.all(v.map(i => new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }))), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve(); };
 function cargarResto(ya) {
   if (!RESTO_PENDIENTE) return Promise.resolve();
@@ -757,9 +756,9 @@ function faltaDeSemanaEntera(k) {
 }
 function pasoPerezosa(mas = 1) {          // lo siguiente que hace falta para una tanda más (null: nada): primero el resto del inicio y luego un año cada vez, del más reciente al más antiguo
   if (!necesitaCompleto() || listaParcialValida(estado.tandas + mas)) return null;
+  const [k] = clavesGenero(); if (k && !RECIENTE_FALLA && !tengo(urlGenero(k, "reciente")) && (!estado.hasta || estado.hasta >= HOY)) return cargarReciente(k);      // antes que el resto del índice: 10-25 KB y no 380; el primer cambio de género esperaba 2 s (N9.705)
   if ((INICIO_PENDIENTE || RESTO_PENDIENTE) && !sobraInicio()) return cargarInicio();
   const m = mesQueFalta(); if (m) return cargarMes(m);
-  const [k] = clavesGenero(); if (k && !RECIENTE_FALLA && !tengo(urlGenero(k, "reciente")) && (!estado.hasta || estado.hasta >= HOY)) return cargarReciente(k);
   const faltan = aniosNecesarios().filter(a => !anioListo(a)).reverse(), hoy = HOY.slice(0, 4);
   const reciente = faltan.find(a => a <= hoy) || faltan[0];
   return cargarNecesario(sobraInicio() ? faltan.filter(a => a >= reciente) : [reciente]);      // sin el índice de inicio, con lo anunciado (~10 KB): si no, la lista no se podía pintar hasta tener también los años viejos
@@ -809,7 +808,7 @@ function actualizar() {
       escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); seguirPerezosa(); contarFiltros();
       return;
     }
-    const carga = Promise.all([sobraInicio() ? null : cargarInicio(), perezosaPosible() ? avanzarPerezosa(0) : cargarNecesario()]);
+    const carga = perezosaPosible() ? avanzarPerezosa(0) : Promise.all([sobraInicio() ? null : cargarInicio(), cargarNecesario()]);
     if (listaParcialValida()) {      // N9.124: «Todas», un año…: lo primero que se ve ya está cargado (lo reciente); los años viejos llegan detrás y no mueven nada
       escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
       repasarPanel();

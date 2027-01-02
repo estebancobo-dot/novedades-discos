@@ -85,9 +85,10 @@ test('al tocar un disco y su artista, su ficha está en el dibujo siguiente aunq
 });
 
 // 27-dic: a los 1,2 s el dibujo de carga se ponía encima de los discos que ya se veían, y no se podían tocar hasta que llegaba el resto
-test('al pasar a la tabla con los datos lentos, los discos que ya salen se pueden tocar', async ({ page }) => {
+test('al pasar a la tabla con los datos lentos, los discos que ya salen se pueden tocar', async ({ page, datos }) => {
+  const total = f => Object.values(datos.base.cuentas['f-' + f] || {}).reduce((x, y) => x + y, 0), menor = Object.keys(datos.base.familias).sort((a, b) => total(a) - total(b))[0];      // los demás ya tienen sus cien filas y no esperan nada
   await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, addEventListener() {} } }));      // con ahorro de datos no llega nada por adelantado
-  await preparar(page); await page.goto('./?familia=metal'); await lista(page); await quieto(page);
+  await preparar(page); await page.goto('./?familia=' + menor); await lista(page); await quieto(page);
   let soltar; const espera = new Promise(r => { soltar = r; }); await page.route(/\/data\/(?!d\/).*\.json/, async r => { await espera; await r.continue().catch(() => {}); });
   await page.evaluate(() => ponerVista('tabla'));
   await page.waitForTimeout(1800);
@@ -130,6 +131,22 @@ test('una lista larga no se rehace al guardar un disco: solo sale su marca: ni u
     expect(await page.evaluate(() => VIEJAS.every(x => x.isConnected))).toBe(true); expect((await sitio(page)).id).toBe(antes.id);
   }
   await page.evaluate(() => scrollBy(0, 9000)); await expect.poll(() => page.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length > VIEJAS.length)).toBe(true); expect(await page.evaluate(() => VIEJAS.every(x => x.isConnected))).toBe(true);
+});
+
+test('mientras entra una ficha, lo que se toca funciona', async ({ page, isMobile }) => {      // en el móvil, el menú de abajo; en el ordenador queda tapado: el botón de guardar
+  await preparar(page); await page.goto('./'); await lista(page);
+  const [x, y, id] = await page.evaluate(movil => { const id = document.querySelector('#contenido .tarjeta[data-id]').dataset.id; abrirFicha(id);
+    const q = [...document.querySelectorAll(movil ? '#ficha [data-destino="explorar"]' : '#fGuardar')].find(e => e.getClientRects().length).getBoundingClientRect(); return [q.x + q.width / 2, q.y + q.height / 2, id]; }, isMobile);
+  await page.mouse.click(x, y); if (isMobile) await expect(page.locator('#contenido .genero').first()).toBeVisible(); else await expect.poll(() => page.evaluate(i => !!MI_LISTA[i], id)).toBe(true);
+});
+
+test('si los datos del disco llegan entre apretar y soltar, el toque no se pierde', async ({ page, isMobile }) => {      // en el iPhone se perdía: la ficha se escribía otra vez y el botón tocado ya no estaba
+  await preparar(page); await page.goto('./'); await lista(page);
+  const [x, y] = await page.evaluate(async movil => { const d = DATOS.discos.find(d => !d._detalle && d.portada && document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"]`)) || DATOS.discos.find(d => !d._detalle); const real = cargarDetalle;
+    window.cargarDetalle = x => x === d ? new Promise(si => { window.LLEGA = () => real(x).then(si); }) : real(x); abrirFicha(d.id); await new Promise(si => setTimeout(si, 300));
+    const q = [...document.querySelectorAll(movil ? '#ficha [data-destino="explorar"]' : '#fichaArtista')].find(e => e.getClientRects().length).getBoundingClientRect(); return [q.x + q.width / 2, q.y + q.height / 2]; }, isMobile);
+  await page.mouse.move(x, y); await page.mouse.down(); await page.evaluate(() => LLEGA()); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); await page.mouse.up();
+  await expect(page.locator(isMobile ? '#contenido .genero' : '.a-nombre').first()).toBeVisible();
 });
 
 test('dos «atrás» seguidos, sin esperar a que se cierre la ficha: ninguno se pierde', async ({ page }) => {

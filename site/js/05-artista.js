@@ -114,7 +114,7 @@ function discoDe(x) {
   const d = x.id ? POR_ID[x.id] : null;
   // N9.554: la portada de un disco que no es nuestro se pide a Cover Art Archive al acercarse a ella (N9.531)
   const cara = d && d.portada ? d : x.rg ? { id: "", portada: expandirPortada("caa:" + x.rg) } : {};
-  return `<li class="${x.id ? "nuestro" : ""}" data-clase="${claseDisco(x)}"${x.id ? ` data-id="${esc(x.id)}"` : ""}><span class="t-img"><span class="portada d-port">${portadaHTML(cara, false, tamanosVista())}</span><span class="d-nota">${d ? cajaNota(d) : ""}</span></span>
+  return `<li class="${x.id ? "nuestro" : ""}" data-clase="${claseDisco(x)}"${x.id ? ` data-id="${esc(x.id)}"` : ""}><span class="t-img"><span class="portada d-port">${portadaHTML(cara, false, tamanosCarta())}</span><span class="d-nota">${d ? cajaNota(d) : ""}</span></span>
       <span class="d-cuerpo">${x.id ? `<button class="enlace-filtro abre-ficha" data-id="${esc(x.id)}">${esc(x.t)}</button>` : x.rg ? `<a class="d-titulo d-ext" href="https://musicbrainz.org/release-group/${enc(x.rg)}" target="_blank" rel="noopener" aria-label="${esc(t("artista.ext_mb", { titulo: x.t }))}">${esc(x.t)}</a>` : `<span class="d-titulo">${esc(x.t)}</span>`}
       <small><span class="d-anio">${x.a || t("artista.sin_anio")}</span>${["ep", "otro"].includes(claseDisco(x)) ? ` · <span class="d-tipo">${tipoDisco(x)}</span>` : ""}</small>
       ${d && d.n_resenas && VISTA !== "rejilla" ? `<small class="d-resenas">${t("resenas.n", { n: d.n_resenas })}</small>` : ""}
@@ -235,6 +235,17 @@ function pedirFotoArtista(nombre, discos = [], tocado = false) {
   prepararFoto(foto);
   return FOTOS.listas.get(claveFoto(foto))?.decode().catch(() => {});
 }
+// Con un disco abierto, lo siguiente que se toca es su artista: sus datos (unos KB) y su foto, desde el primer momento (N9.705)
+function adelantarArtista(nombre) {
+  if (!nombre || !DATOS || !conexionRapida() || redLenta()) return;
+  const foto = () => { if (artistaDe(nombre)) pedirFotoArtista(nombre, DATOS.discos.filter(d => d.artista === nombre).sort((a, b) => b.fecha.localeCompare(a.fecha))); };
+  if (artistaDe(nombre) === undefined) datosArtista(nombre).then(foto); else foto();
+}
+// La foto que aún se está bajando se enseña cuando está entera: entraba por franjas, media foto y luego la otra media
+function entraEntera(img) {
+  if (!img || img.complete || FOTOS.listas.get(claveFoto({ src: img.getAttribute("src"), srcset: img.getAttribute("srcset") || "", sizes: img.sizes }))?.complete) return;
+  img.style.opacity = 0; img.decode().catch(() => {}).then(() => { img.style.opacity = ""; });
+}
 // Se ha tocado su nombre: su foto, delante de todo lo que se estaba bajando
 function pedirArtista(nombre) {
   const suya = () => pedirFotoArtista(nombre, DATOS.discos.filter(d => d.artista === nombre).sort((a, b) => b.fecha.localeCompare(a.fecha)), true);
@@ -242,6 +253,7 @@ function pedirArtista(nombre) {
 }
 // quién es: los que se llaman así, él si es uno solo, y su ficha de Deezer (N9.35) o su foto de Commons
 function quienEs(nombre, info) { const homonimos = info?.artistas || [], unico = homonimos.length === 1 ? homonimos[0] : null; return { homonimos, unico, dz: unico ? unico.dz : homonimos.length ? null : info?.dz, commons: unico?.commons }; }
+const fotoLista = f => { const i = f && FOTOS.listas.get(claveFoto(f)); return i?.complete && i.naturalWidth && i.currentSrc || ""; };
 function pintarArtista(lista, main) {
   const ds = [...lista].sort((a, b) => b.fecha.localeCompare(a.fecha));
   const nombre = ds[0]?.artista || estado.artista;
@@ -265,11 +277,11 @@ function pintarArtista(lista, main) {
       `<button class="a-par" data-inicial="${esc(inicialArtista(x.n))}" data-ir-artista="${esc(x.n)}">${x.dz && x.foto !== "" ? `<img ${fotosDz(x.dz, x.foto, [120, 264])} sizes="88px" alt="" width="88" height="88" loading="lazy" decoding="async" onerror="this.remove()">` : ""}<span class="a-par-nombre"${LE()}>${esc(x.n)}</span></button>`).join("")}</div>`);
   const entera = !estado.discoTipo ? "" : homonimos.length ? homonimos.map(a => (unico ? "" : lineaOrigen(a, true)) + htmlDiscografia(a, a.mbid)).join("") : cargada ? "" : esperaDiscos();      // mientras llega, el hueco es ya el de esta pantalla y no el de la página del artista
   if (entera) { pintarEntera(entera, nombre, main); return; }
-  let html = `<section class="artista-cab con-ambiente" data-seccion="artista"${tonoDe({ tono: ordenFama(lista.filter(d => d.portada))[0]?.tono, portada: dzA?.foto ? urlFotoDz(dzA.id, dzA.foto, 56) : ordenFama(lista.filter(d => d.portada))[0]?.portada }, true)}><div class="a-izq">${!cargada ? esperaFoto() : homonimos.length > 1 ? "" : fotoArtista({ dz: dzA, commons: unico?.commons }, nombre, ds)}
+  let html = `<section class="artista-cab con-ambiente" data-seccion="artista"${tonoDe({ tono: ordenFama(lista.filter(d => d.portada))[0]?.tono, portada: dzA?.foto ? urlFotoDz(dzA.id, dzA.foto, 56) : ordenFama(lista.filter(d => d.portada))[0]?.portada }, true, cargada && homonimos.length < 2 ? fotoLista(fotosDe(fotoArtista({ dz: dzA, commons: unico?.commons }, nombre, ds))[0]) : "")}><div class="a-izq">${!cargada ? esperaFoto() : homonimos.length > 1 ? "" : fotoArtista({ dz: dzA, commons: unico?.commons }, nombre, ds)}
     <div class="a-titulo"><h1 class="a-nombre" tabindex="-1"${LE()}>${esc(nombre)}</h1>
     ${!cargada ? `<p class="a-origen a-cargando" aria-busy="true"><span class="sr">${t("artista.cargando_ficha")}</span></p>`
       : unico ? lineaOrigen(unico, true) : homonimos.length > 1 ? `<p class="a-origen">${t("artista.homonimos", { n: homonimos.length })}</p>` : ""}</div>
-    ${falloFicha && !ds.length ? "" : datosPagina([dato("cara_a", FMT.num.format(ds.length)), dato("nota", media != null && nota1(media)), dzA?.fans > 0 ? dato("fans", `<span class="a-fans" title="${esc(t("artista.fans_tip"))}">${FMT.num.format(dzA.fans)}</span>`) : unico?.lb > 0 ? dato("oyentes", FMT.num.format(unico.lb)) : dato("sello", esc(sellos[0] || ""))])}
+    ${falloFicha && !ds.length ? "" : datosPagina([dato("cara_a", FMT.num.format(ds.length)), dato("nota", media != null && nota1(media)), !cargada ? `<div aria-hidden="true"><dt>&nbsp;</dt><dd>&nbsp;</dd></div>` : dzA?.fans > 0 ? dato("fans", `<span class="a-fans" title="${esc(t("artista.fans_tip"))}">${FMT.num.format(dzA.fans)}</span>`) : unico?.lb > 0 ? dato("oyentes", FMT.num.format(unico.lb)) : dato("sello", esc(sellos[0] || ""))])}
     <div class="a-acciones f-acciones">${botonSeguir(nombre, "seguirArtista")}
       <button class="b-compartir" id="aCompartir">${t("ficha.compartir")}</button></div></div></section>
     <nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav>
@@ -300,7 +312,7 @@ function pintarArtista(lista, main) {
   html += parecidos() + (cargada ? parte("a-datos", t("artista.en_datos"), resumenArtista(ds, unico)) : "")
     + (redArtista(unico) ? parte("a-red", t("artista.en_la_red"), redArtista(unico)) : "")
     + parte("a-fuentes", t("ficha.fuentes"), otrasWebs(nombre, dzA) + (homonimos.length || info?.parecidos?.length ? `<p class="aviso">${t("artista.fuentes_txt")}${unico?.commons ? ` ${t("artista.foto_commons")} <a href="${esc(paginaCommons(unico.commons))}" target="_blank" rel="noopener">Wikimedia Commons</a>.` : ""}</p>` : "") + enlacesArtista(unico, avisar));      // al final, como el «Submit corrections» de AllMusic (N9.567)
-  main.innerHTML = html;
+  main.innerHTML = html; entraEntera($(".artista-cab .a-foto img", main));
   ponerSaltos(main, homonimos.length > 1 ? [] : [["[data-seccion=artista-discos]", t("artista.en_cara_a")], ["[data-seccion=a-canciones]", t("ficha.canciones")], ["[data-seccion=a-bio]", t(unico?.bio ? "salto.bio" : "artista.sobre")],
     ["[data-seccion=a-miembros]", t("artista.miembros")], ["[data-seccion=a-parecidos]", t("salto.parecidos")]]);
   if (cargada) anunciar(main.querySelector(".vacio-disco") ? main.querySelector(".vacio-disco").textContent.trim() : t("artista.n_cara_a", { n: ds.length }) + (estado.discoQ || estado.discoTipo ? " · " + [...main.querySelectorAll("[data-disco-n]")].map(e => e.textContent).join(" + ") : ""));

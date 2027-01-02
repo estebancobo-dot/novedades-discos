@@ -6,7 +6,7 @@ test('ficha: portada a todo el ancho y fotos en los otros discos', async ({ page
   await preparar(page); await abrir(page, 'mejor', datos);
   await abrirConParecidos(page);
   const ficha = page.locator('#ficha'), otros = ficha.locator('.mini');
-  await expect(ficha).toBeVisible(); await expect(ficha).not.toHaveAttribute('aria-busy', 'true'); await expect(otros.first()).toBeAttached();
+  await expect(ficha).toBeVisible(); await expect(ficha).not.toHaveAttribute('aria-busy', 'true'); await expect(otros.first()).toBeAttached(); await expect(ficha).not.toHaveClass(/entrando/);      // (la portada llega a su sitio en 0,2 s)
   if (isMobile) expect.soft((await ficha.locator('.f-portada').boundingBox()).width, 'ancho de la portada').toBeGreaterThanOrEqual(page.viewportSize().width - 40);
   if (isMobile && page.viewportSize().height > 700) {      // N9.569: guardar, sin bajar
     const b = await ficha.locator('#fGuardar').boundingBox(); expect.soft(b.y + b.height, 'los botones de guardar caben en la primera pantalla').toBeLessThanOrEqual(page.viewportSize().height);

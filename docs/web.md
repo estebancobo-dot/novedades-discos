@@ -40,7 +40,7 @@ Los 11 ficheros son scripts normales con `defer` y comparten variables globales:
   Cinco destinos: Novedades, Lo mejor, Explorar (géneros y sellos), Próximos, Mi música. Barra inferior por debajo de 760 px; dentro de la cabecera desde ahí.
 - **Navegación** (N9.616, N9.636; mensajes 545 y 546; `01-base.js`, `NAV` y `mostrar()`, la única puerta para cambiar de pantalla). Dos direcciones. *Hacia dentro*: lista → disco → otro disco → artista; cada uno es un paso y «atrás» (la flecha de la web y la del móvil) deshace
   uno, con sus filtros, el mismo disco a la misma altura y lo leído de la ficha. *Hacia los lados*: el menú, visible también en un disco y en un artista, con la sección de la que cuelgan marcada. **Cada sección guarda su lista, sus filtros y su sitio y no se los pasa a las demás**; tocar la que ya está abierta cierra lo de dentro y, si no hay nada, sube arriba. Un filtro nuevo es un paso y empieza arriba.
-  Filtros, leyenda y foto ampliada son capas (`abrirCapa`): atrás las cierra. Todo sobrevive a recargar (`sessionStorage`, `nd:nav`). Sin fundidos: el cambio es en un fotograma. Lo prueba `paseo.spec.cjs`: paseos largos al azar, siempre los mismos; antes fallaban 18 de 71 vueltas.
+  Filtros, leyenda y foto ampliada son capas (`abrirCapa`): atrás las cierra. Todo sobrevive a recargar (`sessionStorage`, `nd:nav`). Solo se mueve la portada al abrir un disco (sin View Transitions). Lo prueba `paseo.spec.cjs`: paseos largos al azar, siempre los mismos; antes fallaban 18 de 71 vueltas.
 - **Novedades**: el disco de la semana a todo el ancho y, en filas que se deslizan, tus artistas, esta semana, mejores notas del mes, imprescindibles, poco conocidos, a seguir, sellos, próximos y semanas anteriores.
   Con filtros: por meses, o por días si el tramo es de 31 días o menos, con su alto entero desde el principio (N9.688). Cuatro vistas, iguales en todas las pantallas (N9.645):
   **Rejilla**, para hojear: título, artista, nota, fecha y nº de reseñas si cabe. **Grande** y **Lista**, para decidir: además género, sello, país y la frase de la mejor reseña. **Tabla**, para comparar: columnas que se ordenan (con el puesto en «Lo mejor»); en móvil, dos líneas. Es el reparto habitual: [tarjetas, listas y tablas](https://smart-interface-design-patterns.com/articles/cards-vs-lists-vs-tables-vs-data-grids/), [Discogs](https://support.discogs.com/hc/en-us/articles/360003622014-How-To-Browse-Search-In-The-Database).
@@ -60,8 +60,8 @@ Los 11 ficheros son scripts normales con `defer` y comparten variables globales:
 
 ### Cómo se cargan las portadas
 1. `portadaHTML` (01-base.js, `00b-imagenes.js`) pone la dirección y los tamaños: copia de Cover Art Archive 400/800, copia de revistas 200/600, Deezer 250/350/500 en WebP. Solo 4 servidores permitidos (`data/imagenes.yaml`); una portada de revista sin copia propia no se pide.
-2. Una sola reserva para todas las pantallas (`pedirFotos`, `02-portadas.js`, N9.635): 24 a la vez de cada web, para que Deezer no frene a las nuestras (N9.637); primero las que se ven, luego las que vienen al bajar (12 hasta preparar lo que se puede tocar, 90 después, 360 desde que se baja) y lo que se dejó atrás. Siempre la foto que se va a enseñar, nunca otra más pequeña (mensaje 535). Con mala conexión o ahorro de datos, solo al bajar.
-   Lo vigila `tests/e2e/huecos.cjs`: 18 pantallas a 1.000, 3.000 y 9.000 px/s, en cada subida y en la web publicada. Sin la reserva, 75 % de huecos en un mes a 9.000 px/s; con ella, 0. También 20 s seguidos por Country entero, con las de Deezer: 41–69 % en el peor tramo antes, 0–8 ahora.
+2. Cada foto se pide unas tres pantallas antes: lo avisa el navegador (`CERCA`, IntersectionObserver por bloques, `02-portadas.js`) y él decide el orden, primero las que se ven. Mientras se baja, los trozos que vienen se montan fuera de la página, una sola vez, y se piden sus fotos (`adelantar`, 15.000 px, 20 a la vez sin contar las de Deezer). Las de «por si acaso» van aparte, seis a la vez. Siempre la foto que se va a enseñar, nunca otra más pequeña (mensaje 535).
+   Hasta el 1-ene se recorría la página con cada foto que llegaba y se calculaban pantallas enteras en cada pausa del dedo: eso paraba el móvil y, **aunque la foto hubiera llegado, no daba tiempo a dibujarla** (N9.705). Lo vigilan `huecos.cjs` (18 pantallas a 1.000, 3.000 y 9.000 px/s) y `movil.yml`.
 3. Las tarjetas no se quitan al bajar. Hasta 400 imágenes se reutilizan entre pantallas.
 4. Mientras llega se ve el color medio (`tono`), solo si hay copia propia. En la segunda visita, las propias salen de la caché del móvil (`sw.js`, tope 3.000).
 5. Al recargar o volver desde otra web sigue en pantalla lo de antes hasta que la página nueva está en su sitio y con sus fotos (0,9 s como mucho): hoja `espera.css` con `blocking="render"`, que `sw.js` tarda en dar y el guion de `index.html` quita. `sw.js` guarda también las fotos de Cover Art Archive: sin eso, un solo disco sin copiar hacía esperar a toda la pantalla (136 ms en lugar de 900). Ocultar la página no sirve: deja un fotograma en blanco. Sin trabajador de la web sale la última pantalla guardada (`nd:foto`).
@@ -87,7 +87,6 @@ falla al 90 %. Cloudflare Pages gratis no vale: 20.000 ficheros como máximo y h
 ### Trampas (para no volver a caer)
 - **GitHub Pages corta a quien pide demasiado seguido** (429, «Rate limit exceeded»; no publica la cifra). Le pasó a la prueba de pantallas el 22-dic tras 40 pantallas en 40 s sin guardar nada. Un visitante pide
   de 14 a 31 ficheros por pantalla. Las pruebas contra la web publicada piden cada fichero una vez (`tests/e2e/pantallas/web.cjs`).
-- La web **se comporta distinto con un robot**: sin esqueleto de ficha (07-ficha.js:292) y sin transición (01-base.js:89) si `navigator.webdriver`. Ya escondió un parpadeo que el usuario sí veía.
 - El indicador oficial de saltos (CLS) **no ve el parpadeo**: hay que mirar fotogramas y contar imágenes quitadas y repetidas.
 - El Lighthouse simulado dice 3,0-4,1 s donde lo observado es 0,3-0,6 s: no perseguir esa cifra.
 - Un artista cuyo nombre no tiene letras latinas entraba en bucle; se guarda `null` para no volver a pedirlo.
@@ -113,7 +112,11 @@ falla al 90 %. Cloudflare Pages gratis no vale: 20.000 ficheros como máximo y h
 | «Todas» sin esperar a los años | Antes 5,7 s | Se queda (N9.488); falta medirlo otra vez |
 | Tamaños de Deezer | JPG 250/350/500/1000 px = 24/39/68/188 KB; WebP pesa 41-46 % menos; AVIF da error 403 | WebP |
 | Copia propia frente a Deezer | 252 ms frente a 688 ms de mediana | Copiar desde Cover Art Archive (N9.503): Deezer no permite copias |
-| JavaScript | Dibujar la lista 26-53 ms; filtrar 7.125 discos, casi 0 (móvil frenado ×4) | No es el cuello: no partir ficheros por eso |
+| Android entero en GitHub (`movil.yml`, 2-ene): tres bajadas por lista, cuatro máquinas; lo que queda sin dibujar | Sobre la misma lista sin nuestro código: género +1,6, fanzine +0,8, portada +3 a +6; una página con tiras y sin código, +20 | Tope, 5 puntos. Sin tarjeta gráfica, cada tira es una capa más: sirve para comparar, no como cifra suelta |
+| Peso y formato de las fotos (AVIF, WebP, JPG, 500 y 800 px) en ese Android | Igual con todos | No era la causa: se quedan en HD |
+| Pedir las fotos según lo deprisa que llegan (1-ene) | Portada, de 0-2 a 8 % sin pintar a 9.000 px/s | **No sirvió**, retirado el mismo día |
+| `contain` en las filas que se deslizan | Pausas largas al bajar por la portada, de 2.613 a 925 ms (procesador ×6) | Se queda |
+| JavaScript | Dibujar la lista 26-53 ms; filtrar 7.125 discos, casi 0 (móvil frenado ×4) | No es el cuello al filtrar; al bajar sí lo era (N9.705) |
 
 **Lección**: cada mejora medida en un solo caso (deslizar a tope) estropeó el normal. Medir siempre a ritmo normal, con red lenta y también con copias propias.
 

@@ -1,4 +1,6 @@
 """Consolidación: duplicados que la recogida dejó separados y lo que no es un disco nuevo."""
+import json
+
 import yaml
 
 from scraper.consolidar import motivo_no_nuevo, unir_duplicados
@@ -579,6 +581,19 @@ def test_al_unir_dos_fichas_queda_el_titulo_del_disco_y_no_el_de_la_edicion():
     for orden in (1, -1):
         r, n = unir_duplicados([disco("a", "Noemi Aurora", "Kintsugi (Disaster Version)", fuentes=2), disco("b", "Noemi Aurora", "Kintsugi")][::orden])
         assert n == 1 and r[0]["titulo"] == "Kintsugi" and motivo_no_nuevo(r[0], REGLAS) is None
+
+
+def test_un_enlace_a_una_pagina_que_ya_no_existe_no_se_publica(tmp_path):
+    from scraper.consolidar import enlaces_muertos, quitar_enlaces_muertos
+    (tmp_path / "b.json").write_text(json.dumps({"https://a.bandcamp.com/album/ido": {"_no_existe": "2026-12-28"}, "https://a.bandcamp.com/album/vivo": {"pistas": 3}, "https://a.bandcamp.com/album/vacio": {}}))
+    (tmp_path / "e.json").write_text(json.dumps({"tidal:https://tidal.com/album/1": {"vivo": False, "hasta": "2027-01-01"}, "tidal:https://tidal.com/album/2": {"vivo": True, "hasta": "2027-01-01"}, "dz:tidal": {"_no": "x"}}))
+    muertos = enlaces_muertos({"rutas": {"cache_bandcamp": str(tmp_path / "b.json"), "cache_etiquetas_extra": str(tmp_path / "e.json")}})
+    assert muertos == {"https://a.bandcamp.com/album/ido", "https://tidal.com/album/1"} and enlaces_muertos({}) == set()
+    hoy, guardado = disco("a", "Banda", "Disco", mbid="m1"), disco("b", "Banda", "Disco", mbid="m1")
+    hoy["enlaces"], guardado["enlaces"] = {"musicbrainz": "mb"}, {"bandcamp": "https://a.bandcamp.com/album/ido", "tidal": "https://tidal.com/album/1", "qobuz": "q"}
+    (d,), _ = unir_duplicados([hoy, guardado])
+    assert "bandcamp" in d["enlaces"]                # al juntarlos vuelve: por eso se mira después
+    assert quitar_enlaces_muertos([d, {"enlaces": None}], muertos) == 2 and d["enlaces"] == {"musicbrainz": "mb", "qobuz": "q"}
 
 
 def test_la_pagina_de_bandcamp_de_otro_disco_se_quita_con_su_portada():

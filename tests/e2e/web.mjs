@@ -2817,7 +2817,7 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
   const p = await ctx.newPage(); await listoN9(p); await p.waitForTimeout(800);
   const foto = () => p.evaluate(() => ({ cab: ['secciones', 'familias', 'rapidos'].map(k => document.getElementById(k).innerText.replace(/\s+/g, ' ').trim()).join(' | '),
     sem: document.querySelector('#contenido > .semana')?.querySelector('h2, .sub-semana')?.innerText.replace(/\s+/g, ' ').trim(),
-    tar: [...document.querySelectorAll('#contenido > .semana .tarjeta')].slice(0, 4).map(c => c.innerText.replace(/\s+/g, ' ').trim() + (c.querySelector('img') ? '#' : '')), y: Math.round(document.querySelector('.tarjeta')?.getBoundingClientRect().top) }));
+    tar: [...document.querySelectorAll('#contenido > .semana .tarjeta')].filter(c => c.getBoundingClientRect().top < innerHeight).slice(0, 4).map(c => c.innerText.replace(/\s+/g, ' ').trim() + (c.querySelector('img') ? '#' : '')), y: Math.round(document.querySelector('.tarjeta')?.getBoundingClientRect().top) }));
   const antes = await foto(); let soltar; const espera = new Promise(r => { soltar = r; });
   await ctx.route(u => u.pathname.endsWith('/data/inicio.json'), async r => { await espera; r.continue().catch(() => {}); });        // la recarga, parada justo antes de tener datos
   await p.reload({ waitUntil: 'commit' }); await p.waitForSelector('section.previa .tarjeta'); await p.waitForTimeout(300);

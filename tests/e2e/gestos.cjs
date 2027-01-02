@@ -50,7 +50,10 @@ const MIRAR = () => {
       await ctx.close();
     }
     { const { ctx, p, c } = await nueva(); console.log('tira horizontal'); await p.goto(URL_BASE); await lista(p);
-      for (const q of ['[data-seccion="semana"] .carril', '.sellos-carril']) {
+      // una semana de tres discos cabe entera y no hay nada que arrastrar (1-ene): la primera tira de discos que se sale de la pantalla
+      await p.evaluate(() => [...document.querySelectorAll('#contenido .carril:not(.sellos-carril)')].find(x => x.scrollWidth - x.clientWidth > 130)?.setAttribute('data-tira', ''));
+      comprobar(await p.$('[data-tira]'), 'hay una tira de discos que se puede arrastrar');
+      for (const q of ['[data-tira]', '.sellos-carril']) {
         if (!await p.$(q)) continue;
         await p.evaluate(q => document.querySelector(q).scrollIntoView({ block: 'center', behavior: 'instant' }), q); await p.waitForTimeout(1100);
         const m = () => p.evaluate(q => { const x = document.querySelector(q), r = x.getBoundingClientRect(); return { ancho: x.scrollWidth, x: x.scrollLeft, y: r.top + r.height / 2 }; }, q), a = await m();
@@ -66,7 +69,8 @@ const MIRAR = () => {
       let soltar, pedidos = 0; const orden = new Promise(ok => { soltar = ok; }); await ctx.route(/data\/genero\/.*-20\d\d\.json/, async r => { pedidos++; await orden; await r.continue().catch(() => 0); });
       await p.goto(URL_BASE + '?familia=country&desde='); await lista(p); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 });
       for (let i = 0; i < 6; i++) { await dedo(c, 200, 700, 200, 150); await p.waitForTimeout(260); } await p.waitForTimeout(1500);
-      await p.evaluate(() => scrollTo({ top: scrollY + document.querySelector('#mas').getBoundingClientRect().top - 5000, behavior: 'instant' })); await p.waitForTimeout(1500);      // cerca de donde se piden
+      // cerca de donde se piden. La lista sale con lo primero que llega y crece al acercarse al final: hay que acercarse otra vez hasta que el final sea ya el de los años que faltan (2-ene). Si la inercia la ha pasado de largo, se vuelve: llenarse el sitio vacío no es que los discos salten
+      for (let i = 0; i < 6 && await p.evaluate(() => Math.abs(document.querySelector('#mas').getBoundingClientRect().top - 4500) > 1500); i++) { await p.evaluate(() => scrollTo({ top: scrollY + document.querySelector('#mas').getBoundingClientRect().top - 5000, behavior: 'instant' })); await p.waitForTimeout(1500); }
       await p.evaluate(() => { __saltos = 0; const d = document.scrollingElement; let antes = d.scrollHeight; window.__encoge = 0; window.__blanco = 0; window.__cuadros = 0; window.__sigue = true;
         requestAnimationFrame(function f() { const h = d.scrollHeight; if (Math.abs(h - antes) > 1) __encoge++; antes = h; __cuadros++;
           // trozos a menos de tres pantallas que el navegador puede soltar: vuelve a dibujarlos cuando ya se ven y la pantalla se queda en blanco (hasta el 90 % de un fotograma, medido grabándola)
