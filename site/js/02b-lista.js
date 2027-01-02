@@ -21,7 +21,7 @@ function sondaHTML() {
 function medirSonda(L) {
   const [mes, conGrande, normal] = L.sonda.children, caja = x => x.getBoundingClientRect(), c = getComputedStyle(normal), g = caja(conGrande.firstElementChild), n = caja(normal.firstElementChild), hueco = parseFloat(c.columnGap) || 0;
   const col = c.gridTemplateColumns.split(" ").length, arriba = caja(L.sonda).top, titulo = caja(conGrande).top - arriba;
-  return { col, aire: Math.round(parseFloat(c.rowGap) || 0), carta: Math.ceil(n.height), grande: Math.ceil(g.height), ocupa: Math.min(col, Math.round((g.width + hueco) / (n.width + hueco))), titulo: Math.ceil(titulo), primero: Math.ceil(titulo - parseFloat(getComputedStyle(mes).marginTop) + 2) };
+  return { col, aire: Math.round(parseFloat(c.rowGap) || 0), carta: Math.ceil(n.height), grande: Math.ceil(g.height), ocupa: Math.min(col, Math.round((g.width + hueco) / (n.width + hueco))), titulo: Math.ceil(titulo), primero: Math.ceil(titulo - parseFloat(getComputedStyle(mes).marginTop)) };
 }
 
 // ------------------------------------------------------------ qué lleva cada fila, desde los datos
@@ -79,9 +79,9 @@ function rehacer(L, m = L.m) {
   L.m = m; L.filas = filasDeDatos(m); L.discos = L.filas.reduce((s, f) => s + f.n, 0);
   L.v.setOptions({ ...L.v.options, count: L.filas.length, estimateSize: i => L.filas[i].h, getItemKey: i => L.filas[i].k }); L.v.measure(); L.v.getMeasurements();
   L.caja.style.height = `${L.v.getTotalSize()}px`;
-  if (L.ancla) {
-    const { id, k, top } = L.ancla; let i = id ? L.filas.findIndex(f => f.ds?.some(d => d.id === id)) : -1; if (i < 0) i = L.filas.findIndex(f => f.k === k);
-    if (i >= 0) { const dif = L.caja.getBoundingClientRect().top + L.v.measurementsCache[i].start - top; if (Math.abs(dif) > 1) scrollBy({ top: dif, behavior: "instant" }); }
+  if (L.ancla) {      // (de una fila que asoma a medias, la misma parte)
+    const { id, k, top, h } = L.ancla; let i = id ? L.filas.findIndex(f => f.ds?.some(d => d.id === id)) : -1; if (i < 0) i = L.filas.findIndex(f => f.k === k);
+    if (i >= 0) { const tapa = CAB.alto || 0, sitio = top < tapa ? tapa - (tapa - top) * L.filas[i].h / h : top, dif = L.caja.getBoundingClientRect().top + L.v.measurementsCache[i].start - sitio; if (Math.abs(dif) > 1) scrollBy({ top: dif, behavior: "instant" }); }
   }
   if (L.y >= 0 || L.ancla) mirarLista(L);
 }
@@ -89,8 +89,8 @@ function mirarLista(L) {
   if (!L.caja.isConnected) return;
   const y = -L.caja.getBoundingClientRect().top, salto = L.y >= 0 && L.quieta && Math.abs(y - L.y) > innerHeight; L.alto(); L.mueve(y, y !== L.y); if (y !== L.y) { L.y = y; seguirQuieta(L); }
   ponerFilas(L); const r = L.v.range; if (!r) return;
-  const tapa = CAB.alto || 0; let a = r.startIndex; while (a < r.endIndex && L.v.measurementsCache[a].end < y + tapa) a++;
-  L.ancla = { id: L.filas[a].ds?.[0].id, k: L.filas[a].k, top: L.v.measurementsCache[a].start - y };
+  const tapa = CAB.alto || 0; let a = r.startIndex; while (a < r.endIndex && L.v.measurementsCache[a].end < y + tapa + L.filas[a].h / 2) a++;      // la primera que se ve más de la mitad
+  const ds = L.filas[a].ds; L.ancla = { id: ds?.some(d => d.id === L.ancla?.id) ? L.ancla.id : ds?.[0].id, k: L.filas[a].k, top: L.v.measurementsCache[a].start - y, h: L.filas[a].h };
   traerLoQueFalta(L); if (salto) cortarLejos(L); fotosDeLista(L);
 }
 // En la página, lo que se ve y una pantalla a cada lado; en movimiento, tres hacia donde se va. Y la fila que tiene el foco o el disco abierto, esté donde esté

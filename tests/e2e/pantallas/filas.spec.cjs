@@ -1,0 +1,109 @@
+// N9.706: la lista por filas (02b-lista.js), por lo que ve la persona: todo en su sitio, entero, sin moverse y con sus fotos.
+const { test, expect, preparar, fotosDeFuera } = require('./web.cjs');
+const FAMILIA = './?familia=country';
+test.beforeEach(({ page, baseURL }) => fotosDeFuera(page, baseURL));
+// Lo que se ve ahora: los discos (con su sitio), cuántos siguen sin foto o sin datos, y si la lista deja algún trozo sin nada
+const ver = page => page.evaluate(() => {
+  const r = x => x.getBoundingClientRect(), seve = x => { const q = r(x); return q.width && q.bottom > 0 && q.top < innerHeight; }, caja = document.querySelector('.filas'), cartas = [...caja.querySelectorAll('.renglon .tarjeta')].filter(seve);
+  let y = Math.max(0, r(caja).top), hueco = 0; const fin = Math.min(innerHeight, r(caja).bottom);
+  for (const f of caja.querySelectorAll('.renglon')) { const q = r(f); if (q.bottom <= y || q.top >= fin) continue; hueco = Math.max(hueco, q.top - y); y = q.bottom; }
+  return { ids: cartas.map(c => c.dataset.id).filter(Boolean), tops: Object.fromEntries(cartas.filter(c => c.dataset.id).map(c => [c.dataset.id, Math.round(r(c).top)])), sinDatos: cartas.filter(c => !c.dataset.id).length,
+    sinFoto: cartas.filter(c => c.hasAttribute('data-portada') && !(i => i?.complete && i.naturalWidth)(c.querySelector('img'))).length, hueco: Math.max(hueco, fin - y), alto: document.documentElement.scrollHeight };
+});
+const listo = page => expect.poll(async () => { const v = await ver(page); return v.ids.length && !v.sinDatos && !v.sinFoto && v.hueco < 2; }, { timeout: 15000 }).toBeTruthy();
+const abrir = async (page, url = FAMILIA) => { await preparar(page); await page.goto(url); await page.waitForFunction(() => document.querySelector('.filas .renglon [data-id]')); await listo(page); };
+const aMitad = async (page, parte = .5) => { await page.evaluate(p => scrollTo(0, document.documentElement.scrollHeight * p), parte); await listo(page); };
+// El primer disco que se ve entero, y a qué altura
+const primero = page => page.evaluate(() => { const c = [...document.querySelectorAll('.renglon [data-id]')].find(c => c.getBoundingClientRect().top > 100); return { id: c.dataset.id, top: Math.round(c.getBoundingClientRect().top) }; });
+const donde = (page, id) => page.evaluate(id => { const c = document.querySelector(`.renglon [data-id="${CSS.escape(id)}"]`); return c && Math.round(c.getBoundingClientRect().top); }, id);
+
+test('la lista mide lo mismo desde el principio, al saltar al final y al volver, y acaba en el disco más antiguo', async ({ page }) => {
+  await abrir(page); const { alto } = await ver(page), pedidos = []; page.on('request', r => { const m = /f-country-(\w+)\.json/.exec(r.url()); if (m) pedidos.push(m[1]); });
+  await page.evaluate(() => scrollTo(0, 1e7)); await page.evaluate(() => { const c = document.querySelector('.filas'); scrollBy(0, c.getBoundingClientRect().bottom - innerHeight); }); await listo(page);
+  expect(pedidos[0], 'al saltar al final se pide primero lo del final').toBe('2025');
+  const v = await ver(page), ultimo = await page.evaluate(() => { const o = DATOS.discos.filter(d => pasa(d) && d.fecha.startsWith('2025-01')); return ordenFama(o).at(-1).id; });
+  expect(v.ids.at(-1)).toBe(ultimo); expect(v.alto).toBe(alto);
+  await aMitad(page, .3); expect((await ver(page)).alto).toBe(alto); await page.evaluate(() => scrollTo(0, 0)); await listo(page); expect((await ver(page)).alto).toBe(alto);
+});
+test('todos los discos están, una vez cada uno, en su orden y con su número', async ({ page }) => {
+  test.slow();
+  await abrir(page); const sale = await page.evaluate(async () => {
+    const ids = [], pausa = () => new Promise(r => requestAnimationFrame(() => r())), puestos = new Map();
+    for (let y = 0; ; y += innerHeight * 1.8) { scrollTo(0, y); await pausa(); for (let i = 0; i < 200 && document.querySelector('.renglon .tarjeta:not([data-id])'); i++) await new Promise(r => setTimeout(r, 20));
+      for (const f of document.querySelectorAll('.renglon')) { const l = [...f.querySelectorAll('[data-id]')].map(c => c.dataset.id); if (l.length) puestos.set(+f.ariaPosInSet, l); } if (y > document.documentElement.scrollHeight) break; }
+    for (const [p, l] of [...puestos].sort((a, b) => a[0] - b[0])) { if (p !== ids.length + 1) return { roto: p, van: ids.length }; ids.push(...l); }
+    const tocan = []; const m = new Map(); for (const d of DATOS.discos.filter(d => pasa(d))) { const k = d.fecha.slice(0, 7); m.has(k) || m.set(k, []); m.get(k).push(d); } for (const k of [...m.keys()].sort().reverse()) tocan.push(...ordenFama(m.get(k)).map(d => d.id));
+    return { iguales: JSON.stringify(ids) === JSON.stringify(tocan), ids: ids.length, tocan: tocan.length, dice: +document.querySelector('.renglon').ariaSetSize, flechas: JSON.stringify(idsLista()) === JSON.stringify(ids) };
+  });
+  expect(sale).toEqual({ iguales: true, ids: sale.tocan, tocan: sale.tocan, dice: sale.tocan, flechas: true });
+});
+for (const lang of ['es', 'en']) test(`ningún texto se corta ni se pisa, en los cuatro estilos y con la letra normal y grande (${lang})`, async ({ page }, info) => {
+  test.slow();  test.skip(info.project.name.startsWith('movil-e') && info.project.name !== `movil-${lang}` && info.project.name !== 'movil-estrecho', 'ya lo mira el otro idioma'); await abrir(page, `${FAMILIA}&lang=${lang}`);
+  for (const estilo of ['revista', 'vinilo', 'escenario', 'fanzine']) for (const letra of ['100%', '130%']) {
+    await page.evaluate(([e, l]) => { ponerEstilo(e); document.documentElement.style.textSizeAdjust = l; pintar(); }, [estilo, letra]);
+    for (const parte of [0, .22, .6, .95]) {
+      await aMitad(page, parte); const mal = await page.evaluate(() => {
+        const r = x => x.getBoundingClientRect(), l = [...document.querySelectorAll('.renglon')], mal = [];
+        l.forEach((f, i) => { const abajo = Math.max(...[...f.querySelectorAll('.tarjeta')].map(c => r(c).bottom)); if (abajo > r(f).bottom + 1) mal.push(['se sale', Math.round(abajo - r(f).bottom), f.textContent.slice(0, 60)]); if (l[i + 1] && r(l[i + 1]).top < r(f).bottom - 1) mal.push(['se pisan', f.textContent.slice(0, 60)]); });
+        return mal; });
+      expect.soft(mal, `${estilo} ${letra} ${parte}`).toEqual([]);
+    }
+  }
+});
+test('abrir un disco y volver deja la lista igual: mismos elementos, mismo sitio', async ({ page }) => {
+  await abrir(page); await aMitad(page, .4); const a = await primero(page);
+  await page.evaluate(() => { window.__antes = [...document.querySelectorAll('.renglon')]; }); await page.locator(`.renglon [data-id="${a.id}"]`).click(); await expect(page.locator('#ficha')).toHaveJSProperty('open', true); await page.waitForTimeout(400);
+  await page.goBack(); await expect(page.locator('#ficha')).toHaveJSProperty('open', false); await page.waitForTimeout(400);
+  expect(await donde(page, a.id)).toBe(a.top); expect(await page.evaluate(() => __antes.every(x => x.isConnected))).toBe(true); await listo(page);
+});
+test('pasar treinta discos con las flechas y cerrar: se ve el último', async ({ page }) => {
+  await abrir(page); await aMitad(page, .1); const a = await primero(page); await page.locator(`.renglon [data-id="${a.id}"]`).click(); await expect(page.locator('#fSiguiente')).toBeVisible();
+  const toca = await page.evaluate(id => idsLista()[idsLista().indexOf(id) + 30], a.id);
+  for (let i = 0; i < 30; i++) { const antes = await page.evaluate(() => FICHA_ABIERTA); await page.keyboard.press('ArrowRight'); await page.waitForFunction(x => FICHA_ABIERTA !== x, antes); }
+  expect(await page.evaluate(() => FICHA_ABIERTA)).toBe(toca); await page.goBack(); await expect(page.locator('#ficha')).toHaveJSProperty('open', false); await page.waitForTimeout(500);
+  const top = await donde(page, toca); expect(top).toBeGreaterThan(0); expect(top).toBeLessThan(page.viewportSize().height - 40); await listo(page);
+});
+test('ir a un artista y volver: el mismo disco en el mismo sitio, con su foto desde el primer momento', async ({ page }) => {
+  await abrir(page); await aMitad(page, .4); const a = await primero(page);
+  await page.evaluate(() => irArtista(POR_ID[document.querySelector('.renglon [data-id]').dataset.id].artista)); await expect(page.locator('.a-nombre')).toBeVisible(); await page.goBack();
+  await expect.poll(() => donde(page, a.id)).toBe(a.top); const v = await ver(page); expect([v.sinFoto, v.sinDatos]).toEqual([0, 0]);
+});
+test('recargar a mitad vuelve al mismo sitio', async ({ page }) => {
+  await abrir(page); await aMitad(page, .6); const a = await primero(page); await page.waitForTimeout(300); await page.reload(); await page.waitForFunction(() => document.querySelector('.filas .renglon')); await listo(page); expect(Math.abs(await donde(page, a.id) - a.top)).toBeLessThanOrEqual(2);
+});
+test('girar, cambiar de estilo o agrandar la letra: el disco que se miraba sigue a la vista', async ({ page }) => {
+  await abrir(page); await aMitad(page, .5); const t = page.viewportSize(), alPrincipio = () => page.evaluate(() => laLista().ancla.id), seVe = async id => { const y = await donde(page, id); return y != null && y > -page.viewportSize().height / 2 && y < page.viewportSize().height; };
+  let id = await alPrincipio(); await page.setViewportSize({ width: t.height, height: t.width }); await listo(page); expect(await seVe(id), 'al girar').toBe(true); expect(await alPrincipio()).toBe(id);
+  await page.setViewportSize(t); await listo(page); expect(await alPrincipio(), 'al volver a girar').toBe(id);
+  for (const e of ['escenario', 'fanzine', 'vinilo', 'revista']) { await page.evaluate(e => { ponerEstilo(e); pintar(); }, e); await listo(page); expect(await seVe(id), e).toBe(true); }
+  id = await alPrincipio(); await page.addStyleTag({ content: '.t-titulo, .t-artista, .t-meta { font-size: 24px !important }' }); await listo(page); expect(await seVe(id), 'letra').toBe(true);
+});
+test('una foto que ya se vio no vuelve a salir vacía al volver a pasar', async ({ page }) => {
+  await abrir(page); const antes = await page.evaluate(() => { window.__fotos = new Map([...document.querySelectorAll('.renglon [data-id][data-portada]')].slice(0, 6).map(c => [c.dataset.id, c.querySelector('img')])); return __fotos.size; }); expect(antes).toBeGreaterThan(0);
+  const vacias = await page.evaluate(async () => { const pausa = () => new Promise(r => requestAnimationFrame(() => r())); for (let y = 0; y < 15000; y += 400) { scrollTo(0, y); await pausa(); } let mal = 0;
+    for (let y = 15000; y >= 0; y -= 400) { scrollTo(0, y); await pausa(); for (const [id, img] of __fotos) { const c = document.querySelector(`.renglon [data-id="${CSS.escape(id)}"]`); if (c && (c.querySelector('img') !== img || !img.complete || !img.naturalWidth)) mal++; } } return mal; });
+  expect(vacias).toBe(0);
+});
+test('con el teclado: Fin, Inicio, página arriba y el tabulador de un disco al siguiente', async ({ page, isMobile }, info) => {
+  test.skip(isMobile || info.project.name === 'iphone', 'con teclado'); await abrir(page); await page.locator('.renglon [data-id]').first().focus();
+  const orden = []; for (let i = 0; i < 25; i++) { orden.push(await page.evaluate(() => document.activeElement.dataset.id)); await page.keyboard.press('Tab'); }
+  expect(orden).toEqual(await page.evaluate(() => idsLista().slice(0, 25)));
+  await page.keyboard.press('End'); await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight - innerHeight - scrollY)).toBeLessThan(5); expect(await page.evaluate(() => !!document.activeElement.dataset.id), 'el foco no se pierde').toBe(true);
+  await page.keyboard.press('PageUp'); await page.keyboard.press('PageUp'); await listo(page); await page.keyboard.press('Home'); await expect.poll(() => page.evaluate(() => scrollY)).toBe(0); await listo(page);
+});
+test('sin conexión a mitad: los discos que faltan guardan su sitio y llegan al volver la conexión', async ({ page }) => {
+  await abrir(page); const { alto } = await ver(page); let cortada = true; await page.route(/data\/genero\//, r => cortada ? r.abort() : r.continue());
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight * .7)); await expect(page.locator('#toast')).toBeVisible(); const v = await ver(page); expect(v.sinDatos).toBeGreaterThan(0); expect(v.hueco).toBeLessThan(2); expect(v.alto).toBe(alto);
+  cortada = false; await page.evaluate(() => dispatchEvent(new Event('online'))); await listo(page); expect((await ver(page)).alto).toBe(alto);
+});
+test('lo que se guarda en Mi música se marca también en los discos que no estaban a la vista', async ({ page }) => {
+  await abrir(page); const id = await page.evaluate(() => document.querySelector('.renglon [data-id]').dataset.id); await page.evaluate(() => scrollTo(0, 9000)); await listo(page);
+  await page.evaluate(id => { GUARDADOS_AL_ABRIR = guardadosAhora(); const d = POR_ID[id]; MI_LISTA[id] = { a: d.artista, t: d.titulo, e: {} }; ponerMarcas(); }, id);
+  await page.evaluate(() => scrollTo(0, 0)); await expect(page.locator(`.renglon [data-id="${id}"] .lista-badge`)).toBeVisible();
+});
+test('por mucho que se baje, la página no se llena: menos de mil elementos parada', async ({ page }) => {
+  await abrir(page); for (const p of [.2, .5, .9]) await aMitad(page, p); await page.waitForTimeout(400); expect(await page.evaluate(() => document.querySelectorAll('*').length)).toBeLessThan(1000);
+});
+test('las demás familias también, y un año suelto', async ({ page }) => {
+  await preparar(page); for (const q of ['metal', 'rock', 'blues', 'folk&desde=2025-01-01&hasta=2025-12-31', 'country&nmin=8']) { await page.goto('./?familia=' + q); await page.waitForFunction(() => document.querySelector('.filas .renglon [data-id]')); await listo(page); await aMitad(page, .5); await aMitad(page, 1e-9); }
+});

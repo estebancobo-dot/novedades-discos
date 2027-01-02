@@ -1563,4 +1563,4 @@ dialog#ficha:not([open])::backdrop { opacity: 0; pointer-events: none; }
 .filas { position: relative; overflow-anchor: none; }
 .filas > * { position: absolute; left: 0; right: 0; contain: size layout style; }
 .filas > .sonda { top: 0; contain: layout style; visibility: hidden; }
-.renglon.primera > .mes-grupo { margin-top: 2px; }
+.renglon.primera > .mes-grupo { margin-top: 0; }
