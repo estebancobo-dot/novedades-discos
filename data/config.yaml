@@ -778,7 +778,7 @@ portadas_anio:
   repositorios: ["2025", "2026"]
   lados: [400, 800]        # tarjeta y vista grande (Pixel 9a: 184 y 380 px × 2,6)
   calidad: 50              # AVIF: 14,7 y 46,5 KB de media en 39 portadas (22-dic)
-  lado_min: 600            # una copia de Bandcamp o de una reseña más pequeña no se enseña si Deezer tiene la portada (27-dic: 28 de 28 al azar eran la buena; las de una revista miden 450 y se verían borrosas)
+  lado_min: 400            # mensaje 739 (2-ene): si la foto está en nuestro servidor se enseña la nuestra, y Deezer solo si no hay otra. Excepción: la copia de Bandcamp o de una reseña más pequeña que esto (78 discos) se vería borrosa ya en la lista, donde una tarjeta pide unos 480 px. Antes, 600: 388 discos pedían la de Deezer
   lado_borroso: 300        # N9.596: una copia más pequeña se ve borrosa en la lista: se prueban las demás ediciones del disco
   margen_cuadrada: 1.05    # N9.681: una portada con un lado más de un 5 % mayor que el otro no es cuadrada: se copia y se enseña entera (igual que `verEntera`, 01-base.js)
   copias_antiguas: https://estebancobo-dot.github.io/novedades-discos/img/p/   # N9.681: si la revista ya no deja pedir la foto, se aprovecha la copia de 600 px de la vía anterior

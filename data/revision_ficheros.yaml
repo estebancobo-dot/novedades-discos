@@ -51,7 +51,7 @@ bloques:
     scraper/recogida/disco.py: {leido: 2026-12-28, huella: "20335f5720", veredicto: se_queda, alternativa: "Junta lo que dice cada fuente en una ficha: reglas de este catálogo"}
     scraper/recogida/menciones.py: {leido: 2026-12-24, huella: "265768141b", veredicto: se_queda, alternativa: "Titular con su disco: coincidencia exacta de palabras. Splink y dedupe se miraron para discos repetidos, no para titulares (docs/fuentes-y-generos.md)"}
   "3. Enriquecer e identificar":
-    data/config.yaml: {leido: 2027-01-01, huella: "3668b040f9", veredicto: se_queda, alternativa: "Fuera los comentarios de historia (23-dic, N9.625). Decía: 723 líneas; muchos comentarios cuentan la historia en vez de explicar el valor. Las caducidades están repartidas entre varias secciones", tareas: [N9.625]}
+    data/config.yaml: {leido: 2027-01-02, huella: "0b88c50c13", veredicto: se_queda, alternativa: "Fuera los comentarios de historia (23-dic, N9.625). Decía: 723 líneas; muchos comentarios cuentan la historia en vez de explicar el valor. Las caducidades están repartidas entre varias secciones", tareas: [N9.625]}
     scraper/config.py: {leido: 2026-12-27, huella: "68b8b797d1", veredicto: se_queda, alternativa: "PyYAML; 47 líneas", tareas: []}
     scraper/enriquecer.py: {leido: 2026-12-28, huella: "3f2a4fea5a", veredicto: se_queda, alternativa: "Solo el recorrido y sus pasos. beets y MusicMetaLinker miran canciones de archivos propios: no sirven aquí (docs/arquitectura.md)"}
     scraper/portada_buscada.py: {leido: 2026-12-27, huella: "a8eab6726c", veredicto: se_queda, alternativa: "Portada de la reseña o de Bandcamp; no hay API que la dé"}
