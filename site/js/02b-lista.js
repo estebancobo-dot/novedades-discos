@@ -5,7 +5,7 @@
 // 3. Una sola cola de fotos: las que se ven, al momento; después las que vienen, hacia donde se va.
 // Script clásico (no módulo): comparte el ámbito global con los demás de site/js/.
 const CAJAS_FILAS = $("#contenido").getElementsByClassName("filas"), laLista = () => CAJAS_FILAS[0]?.lista;
-const FILAS_HECHAS = 300;      // cuántas se guardan, a la vista o no
+const DISCOS_HECHOS = 600;      // de cuántos discos se guardan las filas ya hechas, a la vista o no
 const mesesDeGenero = () => { const [k] = clavesGenero(); return k && tengo(urlGenero(k, "reciente"))?.meses; };
 // Con filas, si se sabe cuántos discos hay en cada mes que falta por bajar (o no falta ninguno)
 const conFilas = () => VISTA === "rejilla" && estado.familia !== "todas" && !estado.subs.size && !estado.sello && !estado.milista && (totalPerezoso() == null || !!mesesDeGenero());
@@ -48,7 +48,7 @@ function marcarGuardados(el) { for (const c of el.querySelectorAll("[data-id]"))
 // La fila hecha: la que ya había o una nueva. Sus fotos llevan apuntado de dónde salen y aún no piden nada
 function filaHecha(L, i) {
   const f = L.filas[i], firma = (f.ds ? f.ds.map(d => d.id).join() : f.n) + L.discos; let h = L.hechas.get(f.k); L.hechas.delete(f.k);
-  if (h?.firma === firma) marcarGuardados(h.el);
+  if (h?.firma === firma) { if (!h.el.isConnected) marcarGuardados(h.el); }
   else {
     const dentro = plantilla(`${f.titulo ? tituloMes(f.m, f.del, f.grande) : ""}<div class="rejilla">${f.ds ? f.ds.map((d, j) => f.grande && !j ? enCarril(d) : tarjeta(d)).join("") : SIN_DATOS.repeat(f.n)}</div>`), fotos = [];
     for (const x of dentro.querySelectorAll("img")) {
@@ -101,13 +101,13 @@ function ponerFilas(L) {
   const foco = L.caja.contains(document.activeElement) && document.activeElement.dataset.id; for (const id of [foco, L.fija]) if (id) { const i = L.filas.findIndex(f => f.ds?.some(d => d.id === id)); if (i >= 0) van.add(i); }
   const puestas = [...van].sort((x, y) => x - y).map(i => [i, filaHecha(L, i).el]), siguen = new Set(puestas.map(x => x[1]));
   for (const el of L.puestas) if (!siguen.has(el)) el.remove();
-  let previa = L.sonda;
+  let sitio = L.caja.firstChild;      // las filas, en su orden (el del tabulador y el lector de pantalla); la sonda, al final
   for (const [i, el] of puestas) {
     const { start, size } = L.v.measurementsCache[i], top = `${start}px`, alto = `${size}px`; if (el.style.top !== top) el.style.top = top; if (el.style.height !== alto) el.style.height = alto;
-    if (el.parentNode !== L.caja) { if (i >= r.startIndex && i <= r.endIndex) for (const x of el.querySelectorAll("img")) x.decoding = "sync"; previa.after(el); } previa = el;
+    if (el.parentNode !== L.caja) { if (i >= r.startIndex && i <= r.endIndex) for (const x of el.querySelectorAll("img")) x.decoding = "sync"; L.caja.insertBefore(el, sitio); } else sitio = el.nextSibling;
   }
   L.puestas = puestas.map(x => x[1]);
-  for (const k of L.hechas.keys()) { if (L.hechas.size <= FILAS_HECHAS) break; if (!L.hechas.get(k).el.isConnected) L.hechas.delete(k); }
+  for (const k of L.hechas.keys()) { if (L.hechas.size * L.m.col <= DISCOS_HECHOS) break; if (!L.hechas.get(k).el.isConnected) L.hechas.delete(k); }
 }
 // Cuándo se ha quedado quieta la página: menos de 40 px en 150 ms (PARADA). Entre dos golpes de dedo o de rueda hay una décima quieta
 function seguirQuieta(L) {

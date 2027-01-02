@@ -176,7 +176,7 @@ test('el número de discos de un título no toca el botón de al lado', async ({
 });
 
 // N9.635 (mensaje 536): cada tanda volvía a escribir la lista entera para quedarse con lo nuevo; con la portada, 10 parones de 300 ms en una bajada
-for (const [nombre, ruta, vista] of [['la portada', './'], ['todas las fechas', './?desde=2025-01-01'], ['un género', './?familia=country'], ['por nota', './?orden=nota'], ['un mes por días', './?desde=2026-11-01&hasta=2026-11-30'], ['la tabla', './?desde=2026-01-01', 'tabla']])
+for (const [nombre, ruta, vista] of [['la portada', './'], ['todas las fechas', './?desde=2025-01-01'], ['un subgénero', './?sub=indie-rock'], ['por nota', './?orden=nota'], ['un mes por días', './?desde=2026-11-01&hasta=2026-11-30'], ['la tabla', './?desde=2026-01-01', 'tabla']])
   test(`al bajar por ${nombre} solo se escribe lo que se añade`, async ({ page }, info) => {
     test.skip(!/^(movil-es|escritorio)$/.test(info.project.name), 'ni el idioma ni el motor cambian lo que se escribe');
     if (vista) await page.addInitScript(v => localStorage.setItem('nd:vista', JSON.stringify(v)), vista);
@@ -194,7 +194,7 @@ for (const [nombre, ruta, vista] of [['la portada', './'], ['todas las fechas', 
 
 // 2-ene: al escribirse el último trozo que quedaba por encima de lo que se mira, el disco que se veía se iba 281 px; al escribirse el último de abajo, 509. Sin la sujeción del navegador (`overflow-anchor`): no siempre
 // actúa y algunos iPhone no la tienen
-for (const [nombre, ruta] of [['un género grande', './?familia=country&desde='], ['un subgénero', './?sub=indie-rock']]) for (const lado of ['encima', 'debajo'])
+for (const [nombre, ruta] of [['un subgénero', './?sub=indie-rock'], ['otro subgénero', './?sub=indie-folk']]) for (const lado of ['encima', 'debajo'])
   test(`${nombre}: lo que se escribe por ${lado} no mueve lo que se está viendo`, async ({ page }) => {
     await page.route(/data\/genero\/.*-20\d\d\.json/, () => {}); await preparar(page, { vista: 'rejilla' }); await page.goto(ruta); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 5);
     await page.addStyleTag({ content: '* { overflow-anchor: none !important; }' });
@@ -261,7 +261,7 @@ test('la reserva de fotos sigue con los discos que llegan después', async ({ pa
   let soltar; const espera = new Promise(r => { soltar = r; });
   await page.route(u => u.pathname.endsWith('/data/inicio_resto.json'), async r => { await espera; await r.continue().catch(() => {}); });
   await preparar(page, {}); await page.goto('?familia=country');
-  await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && VISTAS.actual?.lista);
+  await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && (VISTAS.actual?.lista || document.querySelector('.renglon')));
   const mira = () => page.evaluate(() => ({ hay: idsLista().length, tocan: aSalvo(DATOS.discos.filter(d => pasa(d))).length, pendiente: RESTO_PENDIENTE }));
   const antes = await mira(); expect(antes.pendiente).toBe(true); expect(antes.hay).toBe(antes.tocan); soltar(); await page.waitForFunction(() => !RESTO_PENDIENTE); await page.evaluate(() => scrollBy(0, 3000));
   await expect.poll(async () => { const d = await mira(); return d.hay === d.tocan && d.hay > antes.hay; }).toBe(true);
@@ -283,7 +283,7 @@ test('con los datos llegando despacio, la vista cambia al tocarla y la lista se 
 for (const estilo of ['revista', 'vinilo', 'escenario', 'fanzine']) test(`${estilo}: escribir más lista no obliga a repasar lo que ya está escrito`, async ({ page, browser, browserName }, info) => {
   test.skip(browserName !== 'chromium' || info.project.name !== 'movil-es', 'la cuenta la da Chromium');
   await page.addInitScript(e => localStorage.setItem('nd:estilo', JSON.stringify(e)), estilo);
-  await preparar(page); await page.goto('./?familia=country'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 40);
+  await preparar(page); await page.goto('./?desde=2025-01-01'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 40);
   expect(await page.evaluate(() => document.documentElement.dataset.estilo || 'revista')).toBe(estilo);
   const discos = await page.evaluate(() => { for (let i = 0; i < 25; i++) escribirHueco(0, false); return document.body.offsetHeight && document.querySelectorAll('#contenido .tarjeta').length; }); expect(discos).toBeGreaterThan(200);
   await page.waitForLoadState('networkidle'); await browser.startTracing(page, { categories: ['devtools.timeline'] });
@@ -345,7 +345,7 @@ test('«Lo mejor» del mes, con un país cuyos discos no tienen ninguna reseña:
 });
 
 test('al cambiar de lista, lo que cae fuera de la pantalla se coloca después o al bajar, y nada cambia de sitio', async ({ page }, info) => {
-  test.skip(!/movil/.test(info.project.name), 'solo con una pantalla estrecha'); await preparar(page); await page.goto('./'); await siguio(page);
+  test.skip(!/movil/.test(info.project.name), 'solo con una pantalla estrecha'); await preparar(page, { vista: 'lista' }); await page.goto('./'); await siguio(page);
   const r = await page.evaluate(async () => {
     const cambia = f => document.querySelector(`#familias [data-f="${f}"]`).click(), hay = () => document.querySelectorAll('#contenido .tarjeta').length;
     cambia('metal'); const alTocar = { sin: NUEVOS.length, discos: hay() }, alto = document.body.scrollHeight;
@@ -359,7 +359,7 @@ test('al cambiar de lista, lo que cae fuera de la pantalla se coloca después o 
 
 // N9.705: al bajar, los trozos que vienen se preparan fuera de la página y se ponen ya hechos. Si entre tanto se guarda uno de sus discos, tiene que salir con su marca
 test('un trozo preparado por adelantado sale con lo que se haya guardado entre tanto', async ({ page }) => {
-  await preparar(page); await page.goto('./?familia=country'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 5);
+  await preparar(page); await page.goto('./?sub=indie-rock'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 5);
   await page.evaluate(() => scrollBy(0, 300)); await page.waitForFunction(() => [...SIN_ESCRIBIR].filter(x => deHueco(x)?.hecho).length > 0);
   const id = await page.evaluate(() => { GUARDADOS_AL_ABRIR = guardadosAhora(); const d = deHueco([...SIN_ESCRIBIR].findLast(x => deHueco(x).hecho)).ds[0]; MI_LISTA[d.id] = { a: d.artista, t: d.titulo, e: {} }; ponerMarcas(); escribirDisco(d.id); return d.id; });
   await expect(page.locator(`#contenido .tarjeta[data-id="${id}"] .lista-badge`)).toHaveCount(1);

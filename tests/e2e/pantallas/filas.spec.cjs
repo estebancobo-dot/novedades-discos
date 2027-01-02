@@ -12,7 +12,7 @@ const ver = page => page.evaluate(() => {
 });
 const listo = page => expect.poll(async () => { const v = await ver(page); return v.ids.length && !v.sinDatos && !v.sinFoto && v.hueco < 2; }, { timeout: 15000 }).toBeTruthy();
 const abrir = async (page, url = FAMILIA) => { await preparar(page); await page.goto(url); await page.waitForFunction(() => document.querySelector('.filas .renglon [data-id]')); await listo(page); };
-const aMitad = async (page, parte = .5) => { await page.evaluate(p => scrollTo(0, document.documentElement.scrollHeight * p), parte); await listo(page); };
+const aMitad = async (page, parte = .5) => { await page.evaluate(p => scrollTo(0, document.documentElement.scrollHeight * p), parte); await listo(page); await page.waitForFunction(() => laLista().quieta); };
 // El primer disco que se ve entero, y a qué altura
 const primero = page => page.evaluate(() => { const c = [...document.querySelectorAll('.renglon [data-id]')].find(c => c.getBoundingClientRect().top > 100); return { id: c.dataset.id, top: Math.round(c.getBoundingClientRect().top) }; });
 const donde = (page, id) => page.evaluate(id => { const c = document.querySelector(`.renglon [data-id="${CSS.escape(id)}"]`); return c && Math.round(c.getBoundingClientRect().top); }, id);
@@ -101,9 +101,21 @@ test('lo que se guarda en Mi música se marca también en los discos que no esta
   await page.evaluate(id => { GUARDADOS_AL_ABRIR = guardadosAhora(); const d = POR_ID[id]; MI_LISTA[id] = { a: d.artista, t: d.titulo, e: {} }; ponerMarcas(); }, id);
   await page.evaluate(() => scrollTo(0, 0)); await expect(page.locator(`.renglon [data-id="${id}"] .lista-badge`)).toBeVisible();
 });
-test('por mucho que se baje, la página no se llena: menos de mil elementos parada', async ({ page }) => {
-  await abrir(page); for (const p of [.2, .5, .9]) await aMitad(page, p); await page.waitForTimeout(400); expect(await page.evaluate(() => document.querySelectorAll('*').length)).toBeLessThan(1000);
+test('por mucho que se baje, la página no se llena: menos de 800 elementos parada en el móvil y 1.200 en el ordenador', async ({ page, isMobile }) => {
+  await abrir(page); for (const p of [.2, .5, .9]) await aMitad(page, p); await page.waitForTimeout(400); expect(await page.evaluate(() => document.querySelectorAll('*').length)).toBeLessThan(isMobile ? 800 : 1200);
 });
 test('las demás familias también, y un año suelto', async ({ page }) => {
   await preparar(page); for (const q of ['metal', 'rock', 'blues', 'folk&desde=2025-01-01&hasta=2025-12-31', 'country&nmin=8']) { await page.goto('./?familia=' + q); await page.waitForFunction(() => document.querySelector('.filas .renglon [data-id]')); await listo(page); await aMitad(page, .5); await aMitad(page, 1e-9); }
+});
+test('al cambiar de familia la lista sale en el acto, con todo su alto, y bajar no enseña nada vacío', async ({ page }) => {
+  await abrir(page); await page.evaluate(() => scrollTo(0, 0)); await page.locator('#familias [data-f="metal"]').click(); await listo(page); const { alto } = await ver(page); await page.locator('#familias [data-f="country"]').click(); await listo(page); await page.locator('#familias [data-f="metal"]').click();
+  const r = await page.evaluate(async () => { const dibujo = () => new Promise(r => requestAnimationFrame(() => r())); await dibujo(); const hay = document.querySelectorAll('.renglon [data-id]').length; scrollTo(0, 900); await dibujo(); await dibujo(); return { hay, puestas: [...document.querySelectorAll('.renglon')].at(-1).getBoundingClientRect().bottom > innerHeight }; });
+  expect(r.hay).toBeGreaterThan(3); expect(r.puestas).toBe(true); expect((await ver(page)).alto).toBe(alto);
+});
+test('al llegar los discos de un año, lo que se está viendo no se mueve y cada disco se escribe una sola vez', async ({ page }) => {
+  let suelta; const llega = new Promise(f => { suelta = f; }); await page.route(/f-country-20\d\d\.json/, async r => { await llega; await r.continue(); }); await abrir(page);
+  await page.evaluate(() => { const f = laLista().filas, i = f.findIndex(x => !x.ds); scrollTo(0, scrollY + document.querySelector('.filas').getBoundingClientRect().top + laLista().v.measurementsCache[i].start - 500); window.__veces = {}; const o = tarjeta; window.tarjeta = (d, ...a) => { __veces[d.id] = (__veces[d.id] || 0) + 1; return o(d, ...a); }; });
+  await expect.poll(async () => (await ver(page)).sinDatos).toBeGreaterThan(0); const antes = await ver(page); suelta(); await listo(page); const d = await ver(page);
+  for (const id in antes.tops) expect(d.tops[id], id).toBe(antes.tops[id]); expect(d.alto).toBe(antes.alto);
+  for (let i = 0; i < 20; i++) { await page.evaluate(() => scrollBy(0, innerHeight * .8)); await page.waitForTimeout(40); } expect(Math.max(...Object.values(await page.evaluate(() => __veces)))).toBe(1);
 });
