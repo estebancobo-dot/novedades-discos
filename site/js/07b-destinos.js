@@ -123,4 +123,4 @@ async function prepararLoVisto() {
   pedirGrandes(); LISTO_LO_VISTO = true; revisarFotos(); seguirLista(); alVagar(adelantarNombres);
 }
 addEventListener("scroll", alQuedarQuieta, { passive: true, capture: true });
-for (const caja of ["#contenido", "#ficha", "#sugerencias"]) new MutationObserver(alQuedarQuieta).observe($(caja), { childList: true });
+for (const caja of ["#contenido", "#sugerencias"]) new MutationObserver(alQuedarQuieta).observe($(caja), { childList: true });

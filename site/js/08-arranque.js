@@ -309,7 +309,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     leerURL();
     if (estado.orden === "mejor" && !DATOS.mejores?.[estado.anio]) estado.anio = anioPorDefecto();   // enlace sin año (o con uno sin datos)
 
-    eventos(); NAV.sitio = NAV.sitios[NAV.paso] || null; if (NAV.sitio) estado.tandas = NAV.sitio.tandas || 1;      // al recargar, por donde iba
+    eventos(); prepararFicha(); NAV.sitio = NAV.sitios[NAV.paso] || null; if (NAV.sitio) estado.tandas = NAV.sitio.tandas || 1;      // al recargar, por donde iba
     const { sitio } = NAV; actualizar();
     vigilarVersion();
     if (typeof iniciarNovedadesArtistas === "function") iniciarNovedadesArtistas();      // N9.118 / N9.106-C11 (09-novedades-artistas.js)
@@ -319,25 +319,23 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     if (INICIO_PENDIENTE && conexionRapida()) setTimeout(() => { if (INICIO_PENDIENTE) cargarInicio(); }, 10000);      // N9.95: el inicio, ya a mano por si se sale del artista
     const m = location.hash.match(/disco=([^&]+)/);
     if (m) {
-      if (history.state?.ficha) FICHA_EN_HISTORIAL = true;      // se recarga con el disco abierto: su paso ya existe
-      else history.replaceState(estadoPaso(), "", location.pathname + location.search);      // enlace a un disco: debajo queda la portada, para que «atrás» cierre la ficha y no la web
+      if (!history.state?.ficha) history.replaceState(estadoPaso(), "", location.pathname + location.search);      // enlace a un disco: debajo queda la portada, para que «atrás» cierre la ficha y no la web
       abrirFicha(decodeURIComponent(m[1]), { sitio });
     }
     addEventListener("popstate", e => {
-      const deHoja = VOLVIENDO_CAPA, vuelta = VOLVIENDO; VOLVIENDO_CAPA = VOLVIENDO = false; NAV.volviendo = 0; if (!vuelta && !deHoja) NAV.idas++;
+      const deHoja = VOLVIENDO_CAPA; VOLVIENDO_CAPA = false; NAV.volviendo = 0;
       if (!deHoja) apuntarSitio();
       const p = e.state || {}; PASOS = p.app || 0; NAV.paso = p.paso || ++NAV.ultimo; NAV.sec = p.sec || "";
       if (deHoja) { escribirURL(); return; }      // se cerró una hoja con su botón: debajo está todo igual
       if (CAPA) { const { cerrar } = CAPA; CAPA = null; cerrar(); }      // y sigue: si en la hoja se eligió algo, se vuelve a lo de antes
-      const dlg = $("#ficha"), disco = decodeURIComponent(location.hash.match(/disco=([^&]+)/)?.[1] || "");
-      if (vuelta && dlg.open) { FICHA_EN_HISTORIAL = !!disco; pasoFicha(FICHA_ABIERTA); return; }      // se abrió otro disco mientras se volvía del anterior: se queda, con su propio paso
-      if (vuelta && NAV.nuevo) { escribirURL(); return; }      // o se fue a otra pantalla
-      if (dlg.open && !disco) { FICHA_EN_HISTORIAL = false; dlg.close(); }
+      const disco = decodeURIComponent(location.hash.match(/disco=([^&]+)/)?.[1] || ""), cierra = FICHA.open && !disco; if (cierra) quitarFicha();
       // Si debajo está la misma lista no se toca (N9.113); si es otra, vuelve entera y a su sitio
       const antes = urlEstado(); leerURL(); RANGO_PREVIO = null;      // N9.578: al volver, la dirección manda: sin esto, otras fechas apagaban «Destacados»
       const igual = urlEstado() === antes && $("#contenido").childElementCount && !$("#contenido[aria-busy]") && VISTAS.actual?.ok, sitio = NAV.sitios[NAV.paso];
       $("#q").value = estado.q; if (igual) pintarSecciones(); else mostrar(sitio);
-      if (disco && !(dlg.open && FICHA_ABIERTA === disco)) { FICHA_EN_HISTORIAL = true; abrirFicha(disco, { sitio }); }
+      if (cierra) volverALaLista(igual);
+      if (disco && !p.ficha) history.replaceState(estadoPaso({ ficha: true }), "", location.href);      // un enlace a otro disco en la misma pestaña
+      if (disco && !(FICHA.open && FICHA_ABIERTA === disco)) abrirFicha(disco, { sitio });
     });
     // un enlace a otro disco abierto con la web ya cargada (misma pestaña) también abre su ficha
     addEventListener("hashchange", () => {

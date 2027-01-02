@@ -129,7 +129,7 @@ function focoEncabezado() {
 //    su lista y, si ya se está en ella, sube arriba; no deja pasos repetidos.
 // Hacia los lados el cambio es un corte, en el acto: con una transición el menú «no funcionaba» al tocarlo seguido (mensaje 545).
 history.scrollRestoration = "manual";
-const NAV = { paso: history.state?.paso || 0, sec: history.state?.sec || "", ultimo: history.state?.paso || 0, sitios: {}, listas: {}, nuevo: false, busca: false, sitio: null, bajo: null, volviendo: 0, idas: 0 };      // `idas`: veces que la persona ha ido a otro sitio (el aviso de que se cerró un disco no cuenta)
+const NAV = { paso: history.state?.paso || 0, sec: history.state?.sec || "", ultimo: history.state?.paso || 0, sitios: {}, listas: {}, nuevo: false, busca: false, sitio: null, bajo: null, volviendo: 0 };
 try { const g = JSON.parse(sessionStorage.getItem("nd:nav")); if (g) Object.assign(NAV, { sitios: g.sitios, listas: g.listas, ultimo: Math.max(NAV.ultimo, g.ultimo) }); } catch (e) { /* modo privado: no recuerda al recargar */ }
 NAV.paso ||= ++NAV.ultimo;      // se numeran desde el 1
 const guardarNav = () => { apuntarSitio(); try { sessionStorage.setItem("nd:nav", JSON.stringify({ sitios: NAV.sitios, listas: NAV.listas, ultimo: NAV.ultimo })); } catch (e) { /* modo privado */ } };
@@ -168,7 +168,7 @@ for (const ev of ["wheel", "touchmove", "keydown"]) addEventListener(ev, () => {
 // La única puerta para cambiar de pantalla: arriba del todo si es nueva, en su sitio si se vuelve
 function mostrar(sitio) { NAV.sitio = sitio?.y ? sitio : { y: 0 }; estado.tandas = sitio?.tandas || 1; actualizar(); }
 // Al entrar en una ficha y al salir (mensaje 728). La pantalla cambia en el acto y solo después se mueve algo, encima de lo que ya se puede tocar. Con la transición del navegador (View Transitions), que
-// antes copia la pantalla entera, abrir un disco pasaba de 100-150 ms a 230-550 en el Android de las pruebas y se perdían toques (2-ene). Al cerrar, el fundido es solo CSS (styles.css, dialog#ficha)
+// antes copia la pantalla entera, abrir un disco pasaba de 100-150 ms a 230-550 en el Android de las pruebas y se perdían toques (2-ene). La portada la mueve `viajar` (07-ficha.js); al cerrar, el fundido es solo CSS (styles.css, #ficha)
 const MENOS_MOVIMIENTO = matchMedia("(prefers-reduced-motion: reduce)");
 const seMueve = () => !MENOS_MOVIMIENTO.matches && !document.hidden && !document.documentElement.classList.contains("recarga");
 // La portada de ese disco en la lista, si se ve
@@ -179,10 +179,10 @@ function fotoEnPantalla(id) {
 // Lo que se va escribiendo en el buscador tiene su paso; al elegir una sugerencia, la página elegida ocupa ese mismo paso: «atrás» vuelve a donde se empezó a buscar,
 // no a una lista de resultados que nadie abrió (N9.616)
 let SUSTITUYE_PASO = false;
-function nuevoPaso() { NAV.idas++; apuntarSitio(); clearTimeout(TEMP_Q); ESCRIBIENDO = false; NAV.sitio = null; NAV.nuevo = true; }      // el paso se escribe con su dirección, en escribirURL()
+function nuevoPaso() { apuntarSitio(); clearTimeout(TEMP_Q); ESCRIBIENDO = false; NAV.sitio = null; NAV.nuevo = true; }      // el paso se escribe con su dirección, en escribirURL()
 function escribirURL() {
   if (!paginaActual()) NAV.sec = seccionActual(); else NAV.sec ||= estado.lista ? "mejor" : estado.artista || estado.q ? "novedades" : "explorar";      // de qué sección cuelga lo que se ve
-  if (VOLVIENDO_CAPA || VOLVIENDO) return;      // se está volviendo: se escribe al llegar (popstate)
+  if (VOLVIENDO_CAPA) return;      // se está volviendo: se escribe al llegar (popstate)
   const url = urlEstado(), extra = NAV.busca ? { busca: true } : {}; NAV.busca = false;
   if (!NAV.nuevo) { history.replaceState({ ...history.state, ...estadoPaso(extra) }, "", url + location.hash); return; }
   NAV.nuevo = false;
@@ -424,7 +424,7 @@ function restarMeses(iso, n) {
 const TAMANOS_GRANDE = "(min-width: 900px) 380px, (min-width: 560px) 46vw, 92vw";
 const TAMANOS = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw";
 function portadaHTML(d, grande = false, tamanos = TAMANOS) {
-  const url = grande ? (imagenPermitida(d.portada_grande) || d.portada) : d.portada;
+  const url = d.portada;
   // sin portada: marcador neutro, sin texto. N9.500: con portada, el color medio de la foto (`tono`, scraper/web/portadas.py) mientras llega, en vez de un hueco gris
   const vacia = url && /^[0-9a-f]{6}$/.test(d.tono || "") ? `<div class="vacia tono" style="background:#${d.tono}" aria-hidden="true"></div>` : `<div class="vacia${url ? " tono" : ""}" aria-hidden="true"></div>`;      // el vinilo, solo si no hay foto: mientras llega una parpadeaba (mensaje 597)
   const alt = d.portada_alt ? ` data-alt="${esc(d.portada_alt)}"` : "";
@@ -434,45 +434,17 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   if (!grande && PRIORITARIAS > 0) PRIORITARIAS--;
   const alta = grande || (prioritaria && ALTAS++ < 2);
   const carga = alta ? ' loading="eager" fetchpriority="high"' : prioritaria ? ' loading="eager"' : "";   // la de la ficha nunca es perezosa: es lo primero que se mira
-  if (grande && url) {
-    // ficha (N9.94, F5): la portada «base» es EXACTAMENTE la que ya se ve en el listado (misma dirección, ya en la caché: sale pintada en el primer
-    // fotograma); la grande (600 px) se pide detrás y entra con un fundido cuando está descodificada, no por franjas
-    const lista = document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"] .portada img`);
-    const ya = FOTOS.listas.get(urlGrande(url)), vista = ya?.complete && ya.naturalWidth > 0 ? urlGrande(url) : lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc;      // si la grande ya está bajada (07b-destinos.js), sale ella y no se pide otra
-    // y si también está la de 1.200 (masNitida) y es la misma foto, ella sola desde el primer dibujo: nada cambia después a la vista (mensajes 728 y 729)
-    const n = ya?.naturalWidth >= 800 && FOTOS.listas.get(urlNitida(d, ya.src)), forma = i => i.naturalWidth / i.naturalHeight;
-    if (n?.complete && n.naturalWidth > ya.naturalWidth && Math.abs(forma(n) / forma(ya) - 1) < .02) return `${vacia}<img class="base" src="${esc(n.getAttribute("src"))}"${alt} alt="" decoding="sync" onerror="portadaFallida(this)">`;
-    const base = `<img class="base" src="${esc(vista || portadaMediana(d.portada || url))}" alt="" decoding="${vista ? "sync" : "async"}"`;
-    // sin foto que enseñar ya (la tabla las tiene de 48 px), la mediana va sola y la grande detrás: a la vez, la grande (188 KB) le quitaba la línea y se veía el hueco 0,3 s
-    if (d.portada && url !== d.portada) return `${vacia}${base}${vista ? "" : ' fetchpriority="high" onload="trasLaBase(this)" onerror="trasLaBase(this)"'}><img class="grande" ${vista ? "" : "data-"}src="${esc(urlGrande(url))}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
-    if (vista) return `${vacia}${base}${alt} onerror="portadaFallida(this)">`;          // N9.526: el esqueleto aún no sabe la grande: la misma foto del listado, no otra versión
-  }
   if (!url) return vacia;
   // N9.94 (F6): las portadas que no están en la primera pantalla no llevan «src»: las pide el cargador (más abajo) solo si se quedan a la vista
   if (!prioritaria) return `${vacia}<img loading="lazy" src="${esc(url)}"${srcset}${alt} alt="" decoding="async" onerror="portadaFallida(this)">`;
   // N9.680: las que se ven al abrir se pintan con su tarjeta. Con «async», el iPhone enseñaba el vinilo gris de 0,8 a 2,4 s con la foto ya descargada (9 de 9 vídeos)
   return `${vacia}<img src="${esc(url)}"${srcset}${alt} alt=""${carga} decoding="sync" onerror="portadaFallida(this)">`;
 }
-function trasLaBase(base) { const g = base.parentNode?.querySelector("img.grande[data-src]"); if (g) { g.src = g.dataset.src; g.removeAttribute("data-src"); } }
-window.trasLaBase = trasLaBase;
 // la versión mediana (≥ 350 px) del juego de imágenes de una portada: la que se usa cuando no hay otra ya descargada
 function portadaMediana(url) {
   const juego = srcsetPortada(url); if (!juego) return url;
   const c = juego.split(", ").map(x => { const [u, w] = x.split(" "); return [u, parseInt(w)]; }).sort((a, b) => a[1] - b[1]);
   return (c.find(x => x[1] >= 350) || c[c.length - 1])[0];
-}
-// la portada grande de la ficha entra cuando está descodificada (sin pintarse por franjas)
-// N9.577: si Deezer ha retirado una foto, no da error: redirige a su dibujo genérico (el md5 de «nada»), que taparía nuestra portada buena
-const VACIA_DZ = "/d41d8cd98f00b204e9800998ecf8427e/";
-function portadaLista(img) {
-  const esFoto = esDeezer(img.src) ? fetch(img.src, { method: "HEAD" }).then(r => !r.url.includes(VACIA_DZ), () => true) : true;
-  Promise.all([esFoto, img.decode().catch(() => {})]).then(([si]) => { if (!si) { img.remove(); return; }
-    img.classList.add("lista");
-    const d = POR_ID[$("#ficha").dataset.id];      // N9.681: con la ficha quieta, la de 1.200 px entra encima con el mismo fundido. Al pasar de un disco a otro no se pide
-    const pedir = () => { if (!img.isConnected) return; const lista = FOTOS.listas.get(urlNitida(d, img.currentSrc || img.src))?.complete;
-      if (!lista && FOTOS.enCurso.size) { setTimeout(pedir, 300); return; }      // antes, las demás fotos que se ven
-      masNitida(img, d, n => { n.className = "grande"; n.alt = ""; img.after(n); requestAnimationFrame(() => n.classList.add("lista")); }); };
-    if (d && FOTOS.listas.get(urlNitida(d, img.currentSrc || img.src))?.complete) pedir(); else if (d) setTimeout(pedir, 400); });      // ya bajada (prepararLoVisto), entra con la ficha
 }
 // N9.681: nuestra copia mide 800 px y un móvil enseña más (998 en un Pixel 9a). La nuestra se ve al momento y, por detrás, se pide la de 1.200 del original: `poner` la recibe ya
 // descodificada. No se pide con mala conexión, si la pantalla no la aprovecha o si la nuestra ya es la original; ni se pone si no es la misma foto (una copia antigua, recortada)
@@ -483,7 +455,6 @@ function masNitida(img, d, poner) {
   const ya = FOTOS.listas.get(url), n = ya?.complete && ya.naturalWidth ? ya.cloneNode() : new Image(); if (!n.src) { n.fetchPriority = "low"; n.src = url; }
   n.decode().then(() => { if (img.isConnected && n.naturalWidth > img.naturalWidth && Math.abs(forma(n) / forma(img) - 1) < .02) poner(n); }, () => {});
 }
-window.portadaLista = portadaLista;
 // N9.612: una portada que no es cuadrada se ve entera, con el fondo a los lados, en vez de recortada (perdían hasta la mitad)
 const verEntera = i => { if (i.naturalWidth && Math.max(i.naturalWidth / i.naturalHeight, i.naturalHeight / i.naturalWidth) > 1.05) i.classList.add("entera"); };
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") verEntera(e.target); }, true);      // en `document`: el «load» de una foto no llega a `window`, y ninguna se enseñaba entera

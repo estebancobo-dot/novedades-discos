@@ -153,7 +153,7 @@ function ponerTema(v){var fijo=v==="light"||v==="dark",r=document.documentElemen
   </div>
 </aside>
 
-<dialog id="ficha" aria-labelledby="fichaTitulo"></dialog>
+<div id="ficha" role="dialog" aria-modal="true" aria-labelledby="fichaTitulo" tabindex="-1"></div><div id="fichaFondo"></div>
 <!-- X12: qué significa cada marca de las tarjetas -->
 <dialog id="leyenda" class="leyenda" aria-labelledby="leyendaTitulo">
   <div class="leyenda-cab"><h2 id="leyendaTitulo" data-i18n="leyenda.titulo">Qué significa cada marca</h2>

@@ -16,9 +16,9 @@ function guardarImagenes(main) {
   for (let n = [...PISCINA_IMG.values()].reduce((a, l) => a + l.length, 0); n > 400; n--) { const [k, l] = PISCINA_IMG.entries().next().value; l.shift(); if (!l.length) PISCINA_IMG.delete(k); }
 }
 // La foto que ya está bajada (prepararFoto) se pone ella misma. Otra igual recién escrita salía vacía en el primer dibujo, aunque estuviera en la caché: así lo hace Chrome 161 (el 158 no; 2-ene).
-// Si ya está puesta en otra pantalla no se le quita; a una ficha anterior, sí
-function ponerLaBajada(img, ficha = false) {
-  const ya = img && FOTOS.listas.get(claveFoto({ src: img.getAttribute("src"), srcset: img.getAttribute("srcset") || "", sizes: img.sizes })); if (!ya?.complete || !ya.naturalWidth || ya.parentNode && !(ficha && ya.closest(".f-portada"))) return;
+// Si ya está puesta en otra pantalla no se le quita
+function ponerLaBajada(img) {
+  const ya = img && FOTOS.listas.get(claveFoto({ src: img.getAttribute("src"), srcset: img.getAttribute("srcset") || "", sizes: img.sizes })); if (!ya?.complete || !ya.naturalWidth || ya.parentNode) return;
   for (const { name, value } of [...img.attributes]) if (!/^(src|srcset|sizes)$/.test(name)) ya.setAttribute(name, value);
   img.replaceWith(ya); verEntera(ya);
 }
@@ -337,9 +337,9 @@ function enCurso(img) {
   FOTOS.enCurso.add(img); img.addEventListener("load", fin, { once: true }); img.addEventListener("error", fin, { once: true });
 }
 const claveFoto = ({ src, srcset, sizes }) => srcset ? `${srcset}|${sizes}` : src;      // con su medida: la misma portada en el calendario y en su tarjeta son dos ficheros
-function prepararFoto({ src, srcset = "", sizes = "" }) {
+function prepararFoto({ src, srcset = "", sizes = "", prioridad }) {
   const k = claveFoto({ src, srcset, sizes }); if (!src || FOTOS.listas.has(k)) return;
-  const im = new Image(); if (srcset) { im.sizes = sizes; im.srcset = srcset; } im.src = src;
+  const im = new Image(); if (prioridad) im.fetchPriority = prioridad; if (srcset) { im.sizes = sizes; im.srcset = srcset; } im.src = src;
   FOTOS.listas.set(k, im); if (FOTOS.listas.size > 800) FOTOS.listas.delete(FOTOS.listas.keys().next().value);
   im.foto = { src, srcset, sizes }; enCurso(im); return im;
 }
