@@ -114,10 +114,10 @@ def test_la_lista_dice_cuales_son_pequenas(tmp_path, monkeypatch):
         def get(self, url, **kw):
             if "ediciones" in url:
                 raise ConnectionError("caido")
-            return type("R", (), {"texto": json.dumps({A: 300, chica: 450, buena: 600} if "indice" in url else {chica: "aabbcc"})})()
+            return type("R", (), {"texto": json.dumps({A: 300, chica: 399, buena: 400} if "indice" in url else {chica: "aabbcc"})})()
     monkeypatch.setattr(portadas_anio, "ruta", lambda r: str(tmp_path / "listas.json"))
     portadas_anio.bajar_listas(cargar_config(), N())
-    assert json.loads((tmp_path / "listas.json").read_text())["2025"] == {A: "", chica: "aabbcc||450", buena: ""}
+    assert json.loads((tmp_path / "listas.json").read_text())["2025"] == {A: "", chica: "aabbcc||399", buena: ""}
 
 
 def test_la_web_usa_la_copia_del_anio_y_si_no_esta_sigue_como_antes(tmp_path, monkeypatch):
