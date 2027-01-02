@@ -289,12 +289,16 @@ function anadirHTML(main, html) { main.append(plantilla(html)); }
 // al bajar a ritmo normal, la portada se quedaba del color del fondo el 30 % del tiempo (mensajes 719 y 720). Con mala conexión, lo que haga el navegador por su cuenta.
 const MARGEN_LISTA = 3000;      // cuánto antes se piden las fotos y se escribe el trozo siguiente de una lista
 // Se vigila cada bloque (un trozo, una tira…) y no cada foto: vigilar mil fotos costaba más que pedirlas. De una tira, primero las que caben; el resto, cuando la tira ya se ve
-const pedirDe = (bloque, hasta) => { for (const i of bloque.getElementsByTagName("img")) if (i.loading === "lazy" && (hasta === Infinity || i.getBoundingClientRect().left < hasta)) i.loading = "eager"; };
-// Mientras bajan solas las que se ven tras frenar (primeroLoQueSeVe), los bloques más lejanos se apuntan y se vuelven a mirar después
-const espera = ({ target: x, boundingClientRect: q }) => CORTADAS && (q.bottom < 0 || q.top > innerHeight) && !!CORTADAS.bloques.add(x);
-const CERCA = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && !espera(e)) { CERCA.unobserve(e.target); const tira = e.target.matches(".carril"); pedirDe(e.target, tira ? innerWidth : Infinity); if (tira) A_LA_VISTA_TIRA.observe(e.target); } }, { rootMargin: `${MARGEN_LISTA}px 0px` });
+// Mientras bajan solas las que se ven tras frenar (primeroLoQueSeVe), las demás no: su bloque se apunta y se vuelve a mirar después. Portada a portada, porque un bloque que se ve puede medir varias pantallas
+const pedirDe = (bloque, hasta) => {
+  for (const i of bloque.getElementsByTagName("img")) {
+    if (i.loading !== "lazy") continue; const r = (CORTADAS || hasta !== Infinity) && i.getBoundingClientRect();
+    if (CORTADAS && (r.bottom < 0 || r.top > innerHeight)) CORTADAS.bloques.add(bloque); else if (!r || r.left < hasta) i.loading = "eager";
+  }
+};
+const CERCA = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { CERCA.unobserve(e.target); const tira = e.target.matches(".carril"); pedirDe(e.target, tira ? innerWidth : Infinity); if (tira) A_LA_VISTA_TIRA.observe(e.target); } }, { rootMargin: `${MARGEN_LISTA}px 0px` });
 const A_LA_VISTA_TIRA = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { A_LA_VISTA_TIRA.unobserve(e.target); pedirDe(e.target, Infinity); } });
-const CERCA_FILA = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && !espera(e)) { CERCA_FILA.unobserve(e.target); pedirDe(e.target, Infinity); } }, { rootMargin: `${MARGEN_LISTA * 2 / 3}px 0px` });      // en la tabla caben el triple de discos en el mismo sitio: con el margen de las tarjetas, las que se ven esperaban detrás de otras cien
+const CERCA_FILA = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { CERCA_FILA.unobserve(e.target); pedirDe(e.target, Infinity); } }, { rootMargin: `${MARGEN_LISTA * 2 / 3}px 0px` });      // en la tabla caben el triple de discos en el mismo sitio: con el margen de las tarjetas, las que se ven esperaban detrás de otras cien
 const BLOQUES = ".carril, .rejilla, tr, .ranking-lista > li, .portada";
 function vigilarFotos(nodo) {
   if (!ABIERTA || redLenta() || document.documentElement.classList.contains("abriendo") || !nodo.querySelectorAll) return;
@@ -353,8 +357,8 @@ let CORTADAS = null;
 function primeroLoQueSeVe() {
   const alto = innerHeight, delante = [], lejos = []; if (CORTADAS || $("#ficha").open) return;
   for (const i of $("#contenido").getElementsByTagName("img")) {
-    if (i.complete || i.loading === "lazy" && !redLenta()) continue;      // (con mala conexión las pide el navegador y todas son «lazy»)
-    const r = i.getBoundingClientRect(); if (r.bottom < -alto / 2 || r.top > alto * 1.5) lejos.push(i); else if (r.bottom > 0 && r.top < alto && r.left < innerWidth && r.right > 0) delante.push(i);
+    if (i.complete) continue;
+    const r = i.getBoundingClientRect(); if (r.bottom < -alto / 2 || r.top > alto * 1.5) { if (i.loading === "eager" || redLenta()) lejos.push(i); } else if (r.bottom > 0 && r.top < alto && r.left < innerWidth && r.right > 0) delante.push(i);      // las que se ven cuentan todas: también las «lazy», que las pide el navegador
   }
   const seVe = e => { const r = e?.getBoundingClientRect(); return r && r.bottom > 0 && r.top < alto; };
   if (!delante.length && ![...SEM_FALTAN, $("#mas")].some(seVe)) return;      // ni falta una foto ni se esperan los datos de los discos que tocan aquí

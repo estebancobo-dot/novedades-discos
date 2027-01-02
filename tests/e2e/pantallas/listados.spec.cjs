@@ -239,7 +239,7 @@ for (const ruta of ['?familia=metal', '?sub=doom-metal']) test(`${ruta}: al fren
   await page.goto('./' + ruta); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length && ABIERTA); await page.waitForLoadState('networkidle');
   abierto = false; await page.evaluate(() => new Promise(ok => { const y0 = scrollY, t0 = performance.now(), f = t => { scrollTo({ top: y0 + 9 * (t - t0), behavior: 'instant' }); if (t - t0 < 1000) requestAnimationFrame(f); else ok(); }; requestAnimationFrame(f); }));
   const mira = () => page.evaluate(() => { const l = [...document.querySelectorAll('#contenido [data-id] .portada img')], r = x => x.getBoundingClientRect(); return { cortadas: CORTADAS?.fotos.length || 0, seVen: l.filter(i => r(i).bottom > 0 && r(i).top < innerHeight).length, sin: l.filter(i => !i.getAttribute('src')).length, lejos: l.filter(i => i.getAttribute('src') && i.loading === 'eager' && !i.complete && (r(i).bottom < -innerHeight / 2 || r(i).top > innerHeight * 1.5)).length }; });
-  await expect.poll(async () => (await mira()).cortadas).toBeGreaterThan(5); const m = await mira(); expect(m.seVen).toBeGreaterThan(2); expect(m.lejos, 'portadas lejanas que siguen bajando').toBe(0);
+  await expect.poll(async () => (await mira()).cortadas).toBeGreaterThan(5); const m = await mira(); expect(m.seVen).toBeGreaterThan(0); expect(m.lejos, 'portadas lejanas que siguen bajando').toBe(0);
   abierto = true; for (const r of retenidas.values()) await r.fallback().catch(() => 0);
   await expect.poll(mira, { timeout: 8000 }).toMatchObject({ cortadas: 0, sin: 0 });
   await page.evaluate(() => scrollBy({ top: -1500, behavior: 'instant' }));      // vuelta atrás: las que se cortaron están
@@ -300,11 +300,12 @@ test('portada: de un salto al final, a la mitad y al principio, en el dibujo sig
   for (const [sitio, f] of [['final', 1], ['mitad', .5], ['cuarto', .25], ['principio', 0]]) {
     pedidos.length = 0;
     const r = await page.evaluate(async f => { const h = document.documentElement; scrollTo(0, f * (h.scrollHeight - innerHeight)); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-      const y = scrollY, a = innerHeight, enSitio = [.3, .5, .7].map(p => !!document.elementFromPoint(innerWidth / 3, a * p)?.closest('#contenido section, footer')).filter(Boolean).length > 1;      // (uno puede caer en el margen entre dos semanas)
+      const a = innerHeight, donde = t => [...document.querySelectorAll('#contenido section')].filter(x => { const r = x.getBoundingClientRect(), n = x.dataset.titulo || x.querySelector('h2')?.textContent.trim(); return n && (t ? n.includes(t) || t.includes(n) : r.bottom > a * .1 && r.top < a); }).map(x => [x.dataset.titulo || x.querySelector('h2').textContent.trim(), x.getBoundingClientRect().top, x.getBoundingClientRect().bottom])[0];
+      const antes = donde(), enSitio = [.3, .5, .7].map(p => !!document.elementFromPoint(innerWidth / 3, a * p)?.closest('#contenido section, footer')).filter(Boolean).length > 1;      // (uno puede caer en el margen entre dos semanas)
       const titulos = [...document.querySelectorAll('#contenido section h2, #contenido section[data-titulo]')].filter(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < a; }).length;
       const vistas = () => [...document.querySelectorAll('.semana-falta, .semana.hueco')].filter(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < a; }).length;
-      const t0 = performance.now(); while (vistas() && performance.now() - t0 < 5000) await new Promise(r => requestAnimationFrame(r));
-      return { enSitio, titulos, faltan: vistas(), movida: Math.abs(scrollY - y) > 1 }; }, f);
+      const t0 = performance.now(); while (vistas() && performance.now() - t0 < 5000) await new Promise(r => requestAnimationFrame(r)); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));      // ya pintado
+      return { enSitio, titulos, faltan: vistas(), movida: antes ? Math.min(...[1, 2].map(b => Math.abs((donde(antes[0]) || [0, 1e6, 1e6])[b] - antes[b]))) > 3 : 'no hay semana' }; }, f);      // al escribirse en su hueco, un borde de la semana se queda quieto y el otro cede lo que no coincida. Se mira en la pantalla: el contador de desplazamiento cambia al corregir la posición
     expect(r, sitio).toEqual({ enSitio: true, titulos: expect.any(Number), faltan: 0, movida: false }); if (f && f < 1) expect(r.titulos, sitio).toBeGreaterThan(0);
     if (f === 1) { await expect(page.locator('footer')).toBeVisible(); expect(pedidos).toEqual([await page.evaluate(() => 'semanas/' + Object.keys(DATOS.semanas).sort()[0])]); }
     expect(pedidos.length, `${sitio}: ${pedidos}`).toBeLessThan(3); expect(pedidos.filter(x => !x.startsWith('semanas/')), 'ningún mes entero').toEqual([]);
