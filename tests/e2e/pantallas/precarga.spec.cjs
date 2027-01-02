@@ -162,7 +162,7 @@ for (const quieto of [false, true]) test(`al tocar un disco ya mirado${quieto ? 
     const nitida = innerWidth * devicePixelRatio > 800 && EN_MOVIL.matches, t = [...document.querySelectorAll('#contenido .tarjeta[data-id]')].find(x => { const q = x.getBoundingClientRect(), d = POR_ID[x.dataset.id]; return q.top > 0 && q.top < innerHeight - 150 && x.querySelector('.portada img')?.naturalWidth && FOTOS.listas.get(urlGrande(d.portada_grande || ''))?.complete && (!nitida || FOTOS.listas.get(urlNitida(d, urlGrande(d.portada_grande)))?.complete); });
     if (!t) return ok('ningún disco a la vista tiene su foto preparada');
     const fotos = new Set(), fondos = new Set(), pasan = new Set(), t0 = performance.now(), ficha = document.querySelector('#ficha'); t.click();
-    const mira = () => { for (const a of document.getAnimations()) for (const c of ['.f-portada', '.f-id']) if (a.effect?.target?.matches(c)) pasan.add(c);
+    const mira = () => { for (const a of document.getAnimations()) for (const c of ['.f-portada', '.f-id']) if (a.effect?.target?.closest?.(c) && a.effect.getKeyframes().length > 1 && !(a instanceof CSSTransition)) pasan.add(c);
       if (ficha.open) { fotos.add([...ficha.querySelectorAll('.f-portada img')].filter(i => i.complete && i.naturalWidth && +getComputedStyle(i).opacity > .5).at(-1)?.naturalWidth || 0); fondos.add(ficha.querySelector('.f-cab').style.getPropertyValue('--amb')); }
       if (performance.now() - t0 < 1500) requestAnimationFrame(mira); else ok({ nitida, fotos: [...fotos], fondos: [...fondos], movil: EN_MOVIL.matches, portada: pasan.has('.f-portada'), texto: pasan.has('.f-id') }); };
     requestAnimationFrame(mira); }));

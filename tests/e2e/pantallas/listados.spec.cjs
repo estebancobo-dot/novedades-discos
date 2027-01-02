@@ -147,7 +147,7 @@ test('al recargar, una foto que falla antes de que llegue el código no da error
 // N9.611 (mensaje 517): «Favorito» y «Un disco por artista» salían cortados por el borde, el texto del buscador también, y la portada de la ficha recortada. Las
 // únicas filas que se deslizan a propósito son los géneros (se difuminan), los accesos directos, las fotos de artistas parecidos y, desde N9.629, las filas de la portada (enseñan un trozo de la siguiente para que se vea que siguen).
 const cortados = page => page.evaluate(() => {
-  const raiz = document.querySelector('dialog[open]') || document, malos = [];
+  const raiz = document.querySelector('#ficha[open], dialog[open]') || document, malos = [];
   for (const e of raiz.querySelectorAll('button, a, select, label, input')) {
     const r = e.getBoundingClientRect();
     if (r.width < 2 || r.height < 2 || r.left >= innerWidth || r.right <= 0 || !e.checkVisibility() || e.closest('.familias, .saltos, .a-pares, .carril, .lista-notas, .mini-tarjetas, .resenas, .g-saltos')) continue;

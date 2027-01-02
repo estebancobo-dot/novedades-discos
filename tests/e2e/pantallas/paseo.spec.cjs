@@ -89,12 +89,12 @@ test('cerrar un disco y tocar enseguida otro, o un artista, no pierde el toque',
   await preparar(page); await page.goto('./?orden=mejor&anio=2025'); await page.locator('#contenido [data-id]').first().waitFor();
   const [a, b] = datos.top.slice(0, 2), ficha = page.locator('#ficha'), abierta = () => page.evaluate(() => document.querySelector('#ficha').open && FICHA_ABIERTA);
   // se cierra como una persona (con «←» o con Escape) y se toca en cuanto la lista está a la vista
-  const cerrarYTocar = (tecla, ms, disco, artista) => page.evaluate(async ([tecla, ms, disco, artista]) => {
+  const cerrarYTocar = async (tecla, ms, disco, artista) => { const hecho = page.evaluate(async ([tecla, ms, disco, artista]) => {
     const dlg = document.querySelector('#ficha'), cerrada = new Promise(ok => { const mira = () => dlg.open ? requestAnimationFrame(mira) : ok(); requestAnimationFrame(mira); });
-    if (tecla) dlg.requestClose ? dlg.requestClose() : dlg.close(); else dlg.querySelector('.f-cerrar').click();
+    if (!tecla) dlg.querySelector('.f-cerrar').click();
     await cerrada; if (ms) await new Promise(ok => setTimeout(ok, ms));
     if (disco) abrirFicha(disco); else irArtista(artista);
-  }, [tecla, ms, disco, artista]);
+  }, [tecla, ms, disco, artista]); if (tecla) await page.keyboard.press('Escape'); await hecho; };
   for (const tecla of [false, true]) for (const ms of [0, 20, 60, 120]) {
     const caso = `${tecla ? 'Escape' : '«←»'}, ${ms} ms`;
     await page.evaluate(id => abrirFicha(id), a.id); await expect.poll(abierta).toBe(a.id); await page.waitForTimeout(450);      // quien cierra ha mirado el disco un momento

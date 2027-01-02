@@ -36,14 +36,13 @@ test('una foto que Deezer ha retirado no tapa la portada de la ficha', async ({ 
   // N9.577: Deezer no da error: redirige a un dibujo genérico. Se simula la dirección final, que es lo que mira la web
   await page.addInitScript(() => { const pedir = window.fetch; window.fetch = (u, o) => o?.method === 'HEAD' && String(u).includes('dzcdn.net/')
     ? Promise.resolve({ url: window.RETIRADA ? 'https://cdn-images.dzcdn.net/images/cover/d41d8cd98f00b204e9800998ecf8427e/1000x1000-000000-80-0-0.webp' : String(u) }) : pedir(u, o); });
-  await preparar(page); await abrir(page, 'mejor', datos);
-  const foto = page.locator('#ficha .f-portada img');
-  for (const retirada of [false, true]) {
-    await page.evaluate(r => { window.RETIRADA = r; }, retirada);
-    await page.evaluate(() => { const d = document.createElement('div'); d.className = 'f-portada'; d.innerHTML = portadaHTML({ id: 'x', portada: 'img/p/x.webp', portada_grande: 'https://cdn-images.dzcdn.net/images/cover/0a/1000x1000-000000-80-0-0.jpg' }, true); const f = document.querySelector('#ficha'); f.replaceChildren(d); });
-    await expect(foto).toHaveCount(retirada ? 1 : 2);
-    if (!retirada) await expect(foto.last()).toHaveClass(/lista/);
-  }
+  const ds = datos.top.filter(d => d.portada?.startsWith('pa:')).slice(0, 2), deezer = 'https://cdn-images.dzcdn.net/images/cover/0a/1000x1000-000000-80-0-0.jpg';
+  await page.route('**/data/d/*.json', async r => { const x = await (await r.fetch()).json(); x.f.portada_grande = deezer; await r.fulfill({ json: x }); });
+  await page.addInitScript(() => { window.RETIRADA = true; }); await preparar(page);
+  // lo que se ve, con la ficha ya entera: nuestra portada, y grande
+  const seVe = () => page.locator('#ficha .f-portada img').evaluateAll(l => l.filter(i => i.complete && +getComputedStyle(i).opacity > .5).at(-1)?.src || '');
+  for (const d of ds) { await page.goto('./?x=' + ds.indexOf(d) + '#disco=' + d.id); await expect(page.locator('#ficha')).toBeVisible(); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true');
+    await expect.poll(seVe).toMatch(/portadas-\d+/); await page.waitForTimeout(600); expect(await seVe()).not.toContain('dzcdn'); }
 });
 
 test('una lista del año: sus discos con foto y, aparte, los que no están en la web', async ({ page, datos }) => {
@@ -98,7 +97,7 @@ test('mensaje 669 · quien no está en MusicBrainz lleva la foto que ya tenemos,
 test('nada se corta por la derecha, del móvil estrecho a la tableta y el ordenador', async ({ page, datos }, info) => {
   test.skip(info.project.name !== 'movil-es', 'cambia el ancho ella misma: una vez basta'); test.setTimeout(120000);
   const cortados = () => page.evaluate(() => {
-    const raiz = document.querySelector('dialog[open]') || document.body, tope = Math.min(innerWidth, raiz.getBoundingClientRect().right) + 1, mal = [];
+    const raiz = document.querySelector('#ficha[open], dialog[open]') || document.body, tope = Math.min(innerWidth, raiz.getBoundingClientRect().right) + 1, mal = [];
     for (const e of raiz.querySelectorAll('*')) {
       const r = e.getBoundingClientRect(); if (!r.width || !r.height || r.right <= tope || getComputedStyle(e).position === 'fixed' || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
       // lo que se desliza con el dedo (géneros, botones de la ficha) no está cortado; lo que solo se esconde (overflow: hidden), sí

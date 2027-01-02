@@ -335,11 +335,11 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
   if (entra || nivel) apuntarSitio();
   if (entra) { NAV.bajo = NAV.sitios[NAV.paso]; NAV_FICHA = idsLista(); AL_ABRIR = { primera: id, firma: firmaLista(), guardados: guardadosAhora(), foco: !!document.activeElement?.closest?.("[data-id]") }; }
   const antes = sitio?.lista; if (antes?.includes(id) && !(NAV_FICHA.includes(id) && NAV_FICHA.length >= antes.length)) NAV_FICHA = antes;      // mensaje 559: al recargar, la lista de debajo aún no está pintada y las flechas se perdían
-  let d = discoConocido(id); const vista = fotoVista(id), de = entra && !sitio && seMueve() && EN_MOVIL.matches && fotoEnPantalla(id)?.getBoundingClientRect(), cuerpo = $(".f-cuerpo", FICHA);
+  let d = discoConocido(id); const vista = fotoVista(id), de = entra && !sitio && EN_MOVIL.matches && fotoEnPantalla(id)?.getBoundingClientRect(), cuerpo = $(".f-cuerpo", FICHA);
   FICHA_ABIERTA = id; if (d) dejarPaso(grandeDe(d), portadaMediana(d.portada || ""), urlNitida(d, grandeDe(d)));
   FICHA.setAttribute("aria-busy", "true"); ponerCabecera(d || { id, titulo: "", artista: "", fecha: "", subgeneros: [] }, vista); cuerpo.innerHTML = rayas(); $(".saltos", FICHA).replaceChildren();
   if (entra) { FICHA.classList.remove("sin-fundir"); FICHA.setAttribute("open", ""); FICHA.focus({ preventScroll: true }); trasPintar().then(apartarLista); }      // mensaje 506: el foco, a la ficha y no a su primer botón
-  FICHA.scrollTop = 0; pasoFicha(id, nivel && !entra); if (de) viajar(de);
+  FICHA.scrollTop = 0; pasoFicha(id, nivel && !entra); if (entra && !sitio && seMueve()) { $(".f-id", FICHA).animate([{ opacity: .35 }, {}], { duration: 200 }); if (de) viajar(de); }
   if (!d) {          // N9.102-4.5: un enlace a un disco se abre con su fichero, sin bajar los años enteros; solo si la publicación no lo tiene se baja lo de siempre
     const x = await datosDisco(id); if (x?.r) mezclarDiscos([x.r]); else await cargarCompleto();
     if (!sigue()) return; d = POR_ID[id]; if (!d) { cerrarFicha(); toast(t("ficha.no_abre")); return; }      // N9.484
@@ -357,7 +357,7 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
 // El encargado de bajar es uno (FOTOS, 02-portadas.js): cada foto se pide una vez y se enseña esa misma imagen. Chrome 161 pinta vacía por un instante una <img> nueva aunque esté en la caché
 const yaBajada = u => { const i = FOTOS.listas.get(u); return i?.complete && i.naturalWidth ? i : null; };
 function pedirFoto(u, prioridad) { const ya = FOTOS.listas.get(u); if (ya && (!ya.complete || ya.naturalWidth)) return ya; FOTOS.listas.delete(u); return prepararFoto({ src: u, prioridad }); }
-const grandeDe = d => d.portada || d.portada_grande ? urlGrande(imagenPermitida(d.portada_grande) || conLado(d.portada, "grande")) : "";      // se sabe por la de la lista: no espera a su fichero
+const grandeDe = d => urlGrande(d.portada ? conLado(d.portada, "grande") : imagenPermitida(d.portada_grande));      // siempre la misma foto que la de la lista: se sabe sin esperar a su fichero, y una de Deezer retirada no tapa la nuestra (N9.577)
 // La foto de ese disco que ya se está viendo, en la lista, en el buscador o en otra ficha: la de más puntos
 function fotoVista(id) {
   const k = CSS.escape(id); let mejor = null;
