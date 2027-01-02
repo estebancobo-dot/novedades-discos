@@ -192,15 +192,22 @@ class Recorrido {
     await this.volver('disco', sitio);
   }
 
+  // El 2-ene un recorrido se quedó colgado y se llevó los 15 minutos de su máquina sin decir cuál: con tope, falla y enseña en qué paso iba
+  conTope(que, ms, paso) {
+    let reloj;
+    return Promise.race([que, new Promise((_, mal) => { reloj = setTimeout(() => mal(new Error(`colgado ${ms / 1000} s ${paso()}`)), ms); })]).finally(() => clearTimeout(reloj));
+  }
+
   async correr({ cobertura = null } = {}) {
     try {
       await this.preparar();
       this.apuntarCodigo = await cobertura?.seguir(this.pagina);
-      await this.hacer(await leerDatos(this.base, this.elegir));
+      const haciendo = this.hacer(await leerDatos(this.base, this.elegir)); haciendo.catch(() => {});      // si se cuelga y luego falla al cerrarle la página, ya está contado
+      await this.conTope(haciendo, this.config.recorrido_max_ms, () => `después de: ${Object.keys(this.medidas).join(', ') || 'abrir la pantalla'}`);
     } catch (x) { this.falla('el recorrido no termina', x.message.split('\n')[0].slice(0, 200), 0); }
-    const sinDatos = await this.pagina?.evaluate(() => typeof FALLOS === 'undefined' ? [] : [...FALLOS]).catch(() => []) || [];
+    const sinDatos = await this.conTope(Promise.resolve(this.pagina?.evaluate(() => typeof FALLOS === 'undefined' ? [] : [...FALLOS])), 5000, () => 'al leer los fallos').catch(() => []) || [];
     if (sinDatos.length) this.falla(`la web da por fallidos estos datos: ${sinDatos.join(', ')}`, sinDatos.length, 0);
-    await this.apuntarCodigo?.();
+    await this.conTope(Promise.resolve(this.apuntarCodigo?.()), 10000, () => 'al apuntar el código').catch(() => 0);
     await this.contexto?.close();
     return { fallos: this.fallos, medidas: this.medidas };
   }

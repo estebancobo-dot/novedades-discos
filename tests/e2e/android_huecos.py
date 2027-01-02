@@ -74,8 +74,12 @@ if __name__ == "__main__":
         import yaml
         with open("data/presupuesto_rendimiento.yaml", encoding="utf-8") as f:
             tope = yaml.safe_load(f)["android_sin_dibujar_puntos_max"]
-        dice, mal = juicio(sorted(glob.glob(os.path.join(sys.argv[2], "*/"))), tope)
-        print("\n".join(fichas(sorted(glob.glob(os.path.join(sys.argv[2], "*/"))))), "\n")
+        # un emulador que no arranca no deja sin veredicto a los demás, pero con menos de tres no se juzga
+        listas = [c for c in sorted(glob.glob(os.path.join(sys.argv[2], "*/"))) if all(os.path.exists(os.path.join(c, f)) for f in ("huecos.json", "medidas.json"))]
+        if len(listas) < 3:
+            sys.exit(f"Solo han acabado {len(listas)} móviles: con menos de tres no se puede juzgar")
+        dice, mal = juicio(listas, tope)
+        print("\n".join(fichas(listas)), "\n")
         print("\n".join(dice), f"\nNO CUMPLE (tope, {tope} puntos): {', '.join(mal)}" if mal else "\nEn el Android se dibuja como una página sin código")
         sys.exit(1 if mal or not dice else 0)
     todo = {}
