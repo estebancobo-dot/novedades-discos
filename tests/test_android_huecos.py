@@ -4,7 +4,7 @@ import json
 import pytest
 
 pytest.importorskip("numpy")
-from tests.e2e.android_huecos import juicio  # noqa: E402
+from tests.e2e.android_huecos import fichas, juicio  # noqa: E402
 
 
 def _maquinas(tmp_path, *medidas):
@@ -52,3 +52,11 @@ def test_la_pagina_con_tiras_y_sin_codigo_se_ensena_pero_no_se_juzga(tmp_path):
     dice, mal = juicio([str(c)], 5)
     assert any(x.startswith("sin-codigo-tiras +8.0") for x in dice)
     assert mal == ["web-portada"]
+
+
+def test_lo_que_tarda_en_abrirse_un_disco_se_ensena_por_maquina(tmp_path):
+    c = tmp_path / "android-1"
+    c.mkdir()
+    filas = [{"nombre": "web-country", "disco": [[0, "nada"], [3428, "1350 letras"]]}, {"nombre": "sin-codigo", "disco": [[0, "nada"]]}, {"nombre": "sin-codigo-tiras"}]
+    (c / "medidas.json").write_text(json.dumps(filas), encoding="utf-8")
+    assert [x.split(":")[1].strip() for x in fichas([str(c)])] == ["no se abrió", "3428 ms"]

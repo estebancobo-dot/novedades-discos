@@ -32,6 +32,17 @@ def mirar(video: str) -> dict:
             "peor_pct": round(100 * float(h.max()), 1), "peor_segundo": round(int(h.argmax()) / 30, 2)}
 
 
+def fichas(carpetas: list[str]) -> list[str]:
+    """Lo que tarda en abrirse un disco tocado justo después de bajar deprisa, en cada máquina, con y sin nuestro código. Solo se enseña: con cuatro toques no se puede juzgar."""
+    casos: dict[str, list[int | None]] = {}
+    for c in carpetas:
+        with open(os.path.join(c, "medidas.json"), encoding="utf-8") as f:
+            for r in json.load(f):
+                if "disco" in r:
+                    casos.setdefault(r["nombre"], []).append(next((t for t, que in r["disco"] or [] if que != "nada"), None))
+    return [f"{k:<14} abrir un disco: {' · '.join('no se abrió' if x is None else f'{x} ms' for x in v)}" for k, v in sorted(casos.items())]
+
+
 def juicio(carpetas: list[str], tope: float) -> tuple[list[str], list[str]]:
     """Con las medidas de varias máquinas: cada lista, comparada con los mismos discos en una página sin nuestro código en SU máquina. Una máquina sola engaña (la misma web dio de 1 a 23 %), la media de la
     diferencia no. Devuelve lo que se dice y lo que no cumple: más de `tope` puntos por encima de la página sin código."""
@@ -64,6 +75,7 @@ if __name__ == "__main__":
         with open("data/presupuesto_rendimiento.yaml", encoding="utf-8") as f:
             tope = yaml.safe_load(f)["android_sin_dibujar_puntos_max"]
         dice, mal = juicio(sorted(glob.glob(os.path.join(sys.argv[2], "*/"))), tope)
+        print("\n".join(fichas(sorted(glob.glob(os.path.join(sys.argv[2], "*/"))))), "\n")
         print("\n".join(dice), f"\nNO CUMPLE (tope, {tope} puntos): {', '.join(mal)}" if mal else "\nEn el Android se dibuja como una página sin código")
         sys.exit(1 if mal or not dice else 0)
     todo = {}

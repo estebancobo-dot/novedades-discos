@@ -102,7 +102,11 @@ module.exports = function sonda() {
     const vistas = [...caja.querySelectorAll('img')].filter(i => seVe(i.getBoundingClientRect()) && i.clientWidth >= 40 && opacidad(i, caja) > .5);
     await Promise.all(vistas.map(async i => {
       const cual = i.currentSrc || i.src;
-      if (!i.complete) return malas.push(['no ha llegado', cual]);
+      if (!i.complete) {      // ¿tarde o nunca? No es lo mismo un servidor lento que una foto que nadie pide
+        const desde = performance.now(), pedida = performance.getEntriesByName(cual).length || i.loading !== 'lazy' ? '' : ', sin pedir';
+        while (!i.complete && performance.now() - desde < 8000) await new Promise(r => setTimeout(r, 50));
+        return malas.push([`no ha llegado (${i.complete ? `${Math.round(performance.now() - desde)} ms más tarde` : 'ni en 8 s'}${pedida})`, cual]);
+      }
       if (!i.naturalWidth) return malas.push(['da error', cual]);
       if (cual.endsWith('.svg') || i.closest('.f-portada, .con-grande')?.querySelector('img.grande.lista')) return null;      // debajo hay una nítida
       const tiene = await puntos(cual);
