@@ -1204,10 +1204,6 @@
 "fecha_resena": "2026-03-04",
 "url": "https://twangville.com/2026/03/04/alan-williams-floating-on-the-dreamline/"
 },
-"alarm-transformation|musicomh": {
-"fecha_resena": "2026-06-02",
-"url": "https://www.musicomh.com/reviews/albums/the-alarm-transformation"
-},
 "alas-de-liona-noble-rot|joyzine": {
 "fecha_resena": "2026-10-31",
 "url": "https://joyzine.org/2026/10/31/album-review-alas-de-liona-noble-rot/"
@@ -4760,6 +4756,10 @@
 "fecha_resena": "2025-04-13",
 "url": "https://theprogressivesubway.com/2025/04/13/review-baku-soma/"
 },
+"baldruin-aventuren|igloo": {
+"fecha_resena": "2027-01-01",
+"url": "https://igloomag.com/reviews/baldruin-aventuren-kythibong"
+},
 "baldruin-aventuren|klof": {
 "fecha_resena": "2026-12-09",
 "url": "https://klofmag.com/2026/12/baldruin-aventuren/"
@@ -6511,6 +6511,10 @@
 "bill-kirchen-cat-out-of-the-bag|americanahighways": {
 "fecha_resena": "2026-05-27",
 "url": "https://americanahighways.org/2026/05/27/review-bill-kirchen-cat-out-of-the-bag/"
+},
+"bill-laurance-close-to-home|backseatmafia": {
+"fecha_resena": "2026-11-22",
+"url": "https://www.backseatmafia.com/album-review-bill-laurance-michael-league-close-to-home-a-stunning-album-that-thrives-on-closeness-and-connection/"
 },
 "bill-morris-in-the-limestone-country|americanahighways": {
 "fecha_resena": "2025-08-29",
@@ -8755,6 +8759,10 @@
 "brandon-flowers-thrasher|thesoundboard": {
 "fecha_resena": "2026-08-21",
 "url": "https://thesoundboardreviews.com/2026/08/21/album-review-brandon-flowers-thrasher/"
+},
+"brandon-hixson-things-we-leave-behind|americanahighways": {
+"fecha_resena": "2026-12-28",
+"url": "https://americanahighways.org/2026/12/28/review-brandon-hixson-the-things-we-leave-behind/"
 },
 "brandon-sanders-game-changer|makingascene": {
 "fecha_resena": "2026-10-30",
@@ -11775,6 +11783,10 @@
 "chris-gantry-worth-every-nail|americanauk": {
 "fecha_resena": "2026-10-21",
 "url": "https://americana-uk.com/chris-gantry-worth-every-nail"
+},
+"chris-gardner-cant-go-home|makingascene": {
+"fecha_resena": "2026-05-24",
+"url": "https://www.makingascene.org/chris-gardner-cant-go-home/"
 },
 "chris-murphy-live-in-england|americanauk": {
 "fecha_resena": "2025-07-01",
@@ -15332,6 +15344,14 @@
 "fecha_resena": "2026-06-20",
 "url": "https://www.makingascene.org/david-g-smith-hero-street/"
 },
+"david-g-smith-witness-trees|americanahighways": {
+"fecha_resena": "2023-05-30",
+"url": "https://americanahighways.org/2023/05/30/review-david-g-smith-witness-trees/"
+},
+"david-g-smith-witness-trees|americanauk": {
+"fecha_resena": "2023-06-05",
+"url": "https://americana-uk.com/david-g-smith-witness-trees"
+},
 "david-galas-nihilist|idieyoudie": {
 "fecha_resena": "2026-01-21",
 "url": "https://www.idieyoudie.com/2026/01/21/david-galas-the-nihilist/"
@@ -16200,10 +16220,6 @@
 "fecha_resena": null,
 "url": "https://diymag.com/review/album/deb-never-arcade"
 },
-"deb-never-arcade|everythingisnoise": {
-"fecha_resena": "2026-06-18",
-"url": "https://everythingisnoise.net/reviews/deb-never-arcade/"
-},
 "debbie-bond-live-at-the-song-theater|americanahighways": {
 "fecha_resena": "2025-07-29",
 "url": "https://americanahighways.org/2025/07/29/review-debbie-bond-live-at-the-song-theater/"
@@ -16363,6 +16379,10 @@
 "deerhoof-noble-and-godlike-in-ruin|quietus": {
 "fecha_resena": "2025-05-01",
 "url": "https://thequietus.com/quietus-reviews/deerhoof-noble-and-godlike-in-ruin-review/"
+},
+"deers-cry-heal-the-heart|americanahighways": {
+"fecha_resena": "2022-09-28",
+"url": "https://americanahighways.org/2022/09/28/review-the-deers-cry-heal-the-heart/"
 },
 "defacement-doomed|everythingisnoise": {
 "fecha_resena": "2025-09-22",
@@ -18176,6 +18196,10 @@
 "fecha_resena": null,
 "url": "https://www.hhv-mag.com/review/dreamcastmoe-the-lost-tape-vol-3/"
 },
+"dreamer-autogenesis|progressivesubway": {
+"fecha_resena": "2026-12-30",
+"url": "https://theprogressivesubway.com/2026/12/30/review-dreamer-autogenesis/"
+},
 "dreaming-spires-normal-town|americanauk": {
 "fecha_resena": "2025-11-11",
 "url": "https://americana-uk.com/the-dreaming-spires-normal-town"
@@ -19055,6 +19079,14 @@
 "ed-snodderly-es-pearl-presents-baggage-flies-free|americanauk": {
 "fecha_resena": "2026-07-13",
 "url": "https://americana-uk.com/ed-snodderly-es-pearl-presents-baggage-flies-free"
+},
+"ed-sweeney-sunday-drive|americanahighways": {
+"fecha_resena": "2023-10-04",
+"url": "https://americanahighways.org/2023/10/04/review-ed-sweeney-a-sunday-drive-with-cathy-clasper-torch/"
+},
+"ed-sweeney-sunday-drive|klof": {
+"fecha_resena": "2023-10-02",
+"url": "https://klofmag.com/2023/10/ed-sweeney-with-cathy-clasper-torch-a-sunday-drive-album-review/"
 },
 "eddie-9v-down-here|americanahighways": {
 "fecha_resena": "2026-11-10",
@@ -19952,6 +19984,10 @@
 "fecha_resena": "2026-03-04",
 "url": "https://www.xsnoize.com/album-review-the-enemy-social-disguises/"
 },
+"energumen-dissolution-impulse|everythingisnoise": {
+"fecha_resena": "2026-12-28",
+"url": "https://everythingisnoise.net/reviews/energumen-dissolution-impulse/"
+},
 "energumen-dissolution-impulse|outofrage": {
 "fecha_resena": null,
 "url": "https://www.outofrage.net/post/review-energumen-dissolution-impulse"
@@ -20253,6 +20289,10 @@
 "url": "https://v13.net/artists/erin-lunsford/rhinestones/#review"
 },
 "erja-lyytinen-50th-birthday-live-2026|bluesrockreview": {
+"fecha_resena": "2026-10-08",
+"url": "https://bluesrockreview.com/2026/10/erja-lyytinen-50th-birthday-bash-live-2026-review.html"
+},
+"erja-lyytinen-50th-birthday-live|bluesrockreview": {
 "fecha_resena": "2026-10-08",
 "url": "https://bluesrockreview.com/2026/10/erja-lyytinen-50th-birthday-bash-live-2026-review.html"
 },
@@ -21744,6 +21784,10 @@
 "fecha_resena": "2026-10-18",
 "url": "https://joyzine.org/2026/10/18/album-review-firestations-international-dust/"
 },
+"firewater-bad-jazz|americanahighways": {
+"fecha_resena": "2026-12-28",
+"url": "https://americanahighways.org/2026/12/28/review-firewater-bad-jazz/"
+},
 "firewater-bad-jazz|auralaggravation": {
 "fecha_resena": "2026-12-12",
 "url": "https://auralaggravation.com/2026/12/12/firewater-bad-jazz/"
@@ -22644,10 +22688,6 @@
 "fecha_resena": "2026-07-20",
 "url": "https://americana-uk.com/frank-migliorelli-the-dirt-nappers-abnormal-condition"
 },
-"frank-viele-silo|americanahighways": {
-"fecha_resena": "2026-03-23",
-"url": "https://americanahighways.org/2026/03/23/review-frank-viele-the-silo/"
-},
 "frankie-and-the-witch-fingers-trash-classic|firenote": {
 "fecha_resena": "2025-06-06",
 "url": "https://thefirenote.com/reviews/frankie-and-the-witch-fingers-trash-classic-album-review/"
@@ -23015,10 +23055,6 @@
 "fucales-airhead|clash": {
 "fecha_resena": "2025-01-28",
 "url": "https://www.clashmusic.com/reviews/fucales-airhead/"
-},
-"fucked-up-year-of-the-goat|noizze": {
-"fecha_resena": "2025-12-10",
-"url": "https://noizze.co.uk/fucked-up-year-of-the-goat-album-review/"
 },
 "fucked-up-year-of-the-monkey|echoesanddust": {
 "fecha_resena": "2026-06-04",
@@ -25952,6 +25988,10 @@
 "fecha_resena": "2026-10-19",
 "url": "https://americana-uk.com/hallelujah-trial-hallelujah-trial"
 },
+"halley-neal-letter-for-a-friend|v13": {
+"fecha_resena": "2025-09-13",
+"url": "https://v13.net/artists/halley-neal/letter-for-a-friend/#review"
+},
 "hallows-dream|idieyoudie": {
 "fecha_resena": "2026-06-09",
 "url": "https://www.idieyoudie.com/2026/06/09/hallows-dream/"
@@ -26935,10 +26975,6 @@
 "heavenly-highway-to-heavenly|musicomh": {
 "fecha_resena": "2026-02-27",
 "url": "https://www.musicomh.com/reviews/albums/heavenly-highway-to-heavenly"
-},
-"heavy-diamond-ring-let-love-be-enough|americanahighways": {
-"fecha_resena": "2026-10-16",
-"url": "https://americanahighways.org/2026/10/16/review-heavy-diamond-ring-let-love-be-enough/"
 },
 "heavy-drunk-and-watermelon-slim-bluesland-theme-park|bluesblast": {
 "fecha_resena": "2025-02-08",
@@ -28512,6 +28548,10 @@
 "fecha_resena": "2026-12-22",
 "url": "https://www.side-line.com/iamnoone-gloomy-days-review/"
 },
+"ian-boddy-and-harald-grosskopf-doppelganger|igloo": {
+"fecha_resena": "2025-03-20",
+"url": "https://igloomag.com/reviews/ian-boddy-harald-grosskopf-doppelganger-din"
+},
 "ian-come-on-everybody-lets-do-nothing|auralaggravation": {
 "fecha_resena": "2025-10-24",
 "url": "https://auralaggravation.com/2025/10/24/ian-come-on-everybody-lets-do-nothing/"
@@ -29724,6 +29764,14 @@
 "fecha_resena": "2025-09-03",
 "url": "https://www.bluesblastmagazine.com/j-isaiah-evans-the-boss-tweed-americana-radio-album-review/"
 },
+"j-p-reali-blues-since-birth|bluesblast": {
+"fecha_resena": "2024-11-19",
+"url": "https://www.bluesblastmagazine.com/j-p-reali-blues-since-birth-album-review/"
+},
+"j-p-reali-blues-since-birth|makingascene": {
+"fecha_resena": "2024-09-08",
+"url": "https://www.makingascene.org/j-p-reali-blues-since-birth/"
+},
 "j-p-reali-grateful-blues|americanahighways": {
 "fecha_resena": "2026-07-28",
 "url": "https://americanahighways.org/2026/07/28/review-j-p-reali-grateful-blues/"
@@ -30608,10 +30656,6 @@
 "fecha_resena": "2025-04-29",
 "url": "https://www.clashmusic.com/reviews/jeff-goldblum-the-mildred-snitzer-orchestra-still-blooming/"
 },
-"jeff-larson-with-gerry-beckley-jeff-larson-with-gerry-beckley|americanauk": {
-"fecha_resena": "2025-12-16",
-"url": "https://americana-uk.com/auk-shortcuts-ceretana-meghan-hayes-the-far-north-jaymes-macdougal-john-southworth-jeff-larson-with-gerry-beckley-lillian-king-terry-klein-tyler-craig-and-a-p-meister"
-},
 "jeff-mamett-fortunate-son|americanahighways": {
 "fecha_resena": "2026-08-19",
 "url": "https://americanahighways.org/2026/08/19/review-jeff-mamett-fortunate-son/"
@@ -31280,6 +31324,10 @@
 "fecha_resena": "2026-09-28",
 "url": "https://americanahighways.org/2026/09/28/review-jim-choukas-bradley-black-hills-ranger/"
 },
+"jim-curious-case-of-existence|musicomh": {
+"fecha_resena": "2026-09-18",
+"url": "https://www.musicomh.com/reviews/albums/jim-the-curious-case-of-existence"
+},
 "jim-ghedi-wasteland|klof": {
 "fecha_resena": "2025-02-19",
 "url": "https://klofmag.com/2025/02/jim-ghedi-wasteland/"
@@ -31355,6 +31403,14 @@
 "jim-orourke-and-jos-smolders-albumin|igloo": {
 "fecha_resena": "2026-05-29",
 "url": "https://igloomag.com/reviews/jim-orourke-jos-smolders-albumin-moving-furniture"
+},
+"jim-patton-and-sherry-brokus-harbortowne|americanahighways": {
+"fecha_resena": "2024-09-16",
+"url": "https://americanahighways.org/2024/09/16/review-jim-patton-sherry-brokus-harbortowne/"
+},
+"jim-patton-and-sherry-brokus-harbortowne|v13": {
+"fecha_resena": "2024-09-20",
+"url": "https://v13.net/2024/09/jim-patton-sherry-brokus-harbortowne-album-review/"
 },
 "jim-patton-and-sherry-brokus-pattonville|americanahighways": {
 "fecha_resena": "2026-06-15",
@@ -34016,10 +34072,6 @@
 "fecha_resena": "2025-02-10",
 "url": "https://www.bluesblastmagazine.com/kenny-blues-boss-wayne-ooh-yeah-album-review/"
 },
-"kenny-hotopp-early-times|americanahighways": {
-"fecha_resena": "2025-11-03",
-"url": "https://americanahighways.org/2025/11/03/review-kenny-hotopp-early-times/"
-},
 "kenny-hotopp-south-looks-good-on-you|americanahighways": {
 "fecha_resena": "2026-02-09",
 "url": "https://americanahighways.org/2026/02/09/review-kenny-hotopp-the-south-looks-good-on-you/"
@@ -36127,6 +36179,10 @@
 "laurence-jones-on-my-own|bluesrockreview": {
 "fecha_resena": "2026-01-20",
 "url": "https://bluesrockreview.com/2026/01/laurence-jones-on-my-own-review.html"
+},
+"laurie-anderson-let-x-x-live|quietus": {
+"fecha_resena": "2026-05-12",
+"url": "https://thequietus.com/quietus-reviews/laurie-anderson-with-sexmob-let-xx-live-review/"
 },
 "laurie-anderson-with-sexmob-let-x-x-live|quietus": {
 "fecha_resena": "2026-05-12",
@@ -40320,6 +40376,10 @@
 "fecha_resena": "2026-01-06",
 "url": "https://www.bluesblastmagazine.com/the-matt-swanton-band-growing-pains-album-review/"
 },
+"matt-the-rattlesnake-lesch-blues-cut-like-glass|makingascene": {
+"fecha_resena": "2025-02-06",
+"url": "https://www.makingascene.org/matt-the-rattlesnake-lesch-blues-cut-like-glass/"
+},
 "matt-white-dolly|makingascene": {
 "fecha_resena": "2026-06-20",
 "url": "https://www.makingascene.org/matt-white-dolly/"
@@ -41032,13 +41092,9 @@
 "fecha_resena": "2025-04-22",
 "url": "https://louderthanwar.com/melvins-1983-featuring-void-manes-and-ni-maitres-thunderball-album-review/"
 },
-"melvins-and-napalm-death-savage-imperial-death-march|quietus": {
-"fecha_resena": "2026-04-10",
-"url": "https://thequietus.com/quietus-reviews/melvins-napalm-death-savage-imperial-death-march-review/"
-},
-"melvins-and-napalm-death-savage-imperial-death-march|thesoundboard": {
-"fecha_resena": "2026-04-08",
-"url": "https://thesoundboardreviews.com/2026/04/08/album-review-melvins-napalm-death-savage-imperial-death-march/"
+"melvins-and-napalm-death-savage-imperial-death-march|louderthanwar": {
+"fecha_resena": "2025-04-19",
+"url": "https://louderthanwar.com/melvins-and-napalm-death-savage-imperial-death-march-album-review/"
 },
 "melvins-napalm-death-savage-imperial-death-march|louderthanwar": {
 "fecha_resena": "2025-04-19",
@@ -41816,6 +41872,10 @@
 "fecha_resena": "2025-11-28",
 "url": "https://americana-uk.com/mike-hollon-irving-park"
 },
+"mike-jacoby-electric-trio-rocket-fuel-logic|americanahighways": {
+"fecha_resena": "2024-06-20",
+"url": "https://americanahighways.org/2024/06/20/review-the-mike-jacoby-electric-trio-rocket-fuel-logic/"
+},
 "mike-jacoby-electric-trio-welcome-to-the-family|americanahighways": {
 "fecha_resena": "2026-07-28",
 "url": "https://americanahighways.org/2026/07/28/review-the-mike-jacoby-electric-trio-welcome-to-the-family/"
@@ -42341,6 +42401,10 @@
 "url": "https://rockingmagpie.wordpress.com/2025/02/27/mitch-ryder-with-love/"
 },
 "mitch-woods-night-in-new-orleans-live-and-solo-at-snug-harbor|americanahighways": {
+"fecha_resena": "2026-09-01",
+"url": "https://americanahighways.org/2026/09/01/review-mitch-woods-a-night-in-new-orleans-live-solo-at-snug-harbor/"
+},
+"mitch-woods-night-in-new-orleans-live|americanahighways": {
 "fecha_resena": "2026-09-01",
 "url": "https://americanahighways.org/2026/09/01/review-mitch-woods-a-night-in-new-orleans-live-solo-at-snug-harbor/"
 },
@@ -43972,10 +44036,6 @@
 "fecha_resena": "2025-08-21",
 "url": "https://klofmag.com/2025/08/nathan-salsburg-ipsa-corpora/"
 },
-"nathaniel-bellows-moat|americanahighways": {
-"fecha_resena": "2025-10-15",
-"url": "https://americanahighways.org/2025/10/15/review-nathaniel-bellows-the-moat/"
-},
 "nation-of-language-dance-called-memory|northerntransmissions": {
 "fecha_resena": "2025-09-22",
 "url": "https://northerntransmissions.com/nation-of-language-dance-called-memory/"
@@ -45131,6 +45191,10 @@
 "norma-country-catering|americanauk": {
 "fecha_resena": "2026-03-31",
 "url": "https://americana-uk.com/norma-country-catering"
+},
+"norna-legbiter-norna|sleepingshaman": {
+"fecha_resena": "2026-05-20",
+"url": "https://thesleepingshaman.com/reviews/legbiter-norna/"
 },
 "north-mississippi-all-stars-still-shakin|americanauk": {
 "fecha_resena": "2025-06-13",
@@ -49100,6 +49164,10 @@
 "fecha_resena": "2025-01-09",
 "url": "https://toiletovhell.com/review-prehistoria-cryptic-halo/"
 },
+"premasters-premasters|klof": {
+"fecha_resena": "2026-12-02",
+"url": "https://klofmag.com/2026/12/premasters-premasters/"
+},
 "president-blood-of-your-empire|boolintunes": {
 "fecha_resena": "2026-09-03",
 "url": "https://boolintunes.com/reviews/album-review-president-blood-of-your-empire/"
@@ -51565,10 +51633,6 @@
 "fecha_resena": null,
 "url": "https://www.outofrage.net/post/review-rising-insane-deathrace"
 },
-"rita-bliss-live-from-london|americanahighways": {
-"fecha_resena": "2026-06-03",
-"url": "https://americanahighways.org/2026/06/03/review-rita-bliss-live-from-london/"
-},
 "rita-bliss-one-more-winter|americanahighways": {
 "fecha_resena": "2026-10-05",
 "url": "https://americanahighways.org/2026/10/05/review-rita-bliss-one-more-winter/"
@@ -51813,6 +51877,10 @@
 "fecha_resena": "2025-03-12",
 "url": "https://americanahighways.org/2025/03/12/review-robert-connely-farr-live-at-green-auto/"
 },
+"robert-cray-all-over-again|makingascene": {
+"fecha_resena": "2026-12-30",
+"url": "https://www.makingascene.org/robert-cray-all-over-again/"
+},
 "robert-deitch-legacy|americanahighways": {
 "fecha_resena": "2025-06-18",
 "url": "https://americanahighways.org/2025/06/18/review-robert-deitch-legacy/"
@@ -51852,6 +51920,14 @@
 "robert-jon-and-the-wreck-heartbreaks-and-last-goodbyes|velvetthunder": {
 "fecha_resena": "2025-09-20",
 "url": "https://www.velvetthunder.co.uk/robert-jon-and-the-wreck-heartbreaks-and-last-goodbyes-journeyman-records/"
+},
+"robert-laroche-forevermore|americanauk": {
+"fecha_resena": "2023-09-12",
+"url": "https://americana-uk.com/robert-laroche-forevermore"
+},
+"robert-laroche-forevermore|v13": {
+"fecha_resena": "2023-09-19",
+"url": "https://v13.net/artists/robert-laroche/forevermore/#review"
 },
 "robert-laroche-sacred-vow|americanahighways": {
 "fecha_resena": "2025-09-17",
@@ -54029,10 +54105,6 @@
 "fecha_resena": "2026-02-25",
 "url": "https://klofmag.com/2026/02/seamus-cater-fredrik-rasten-strange-the-grass-grows/"
 },
-"sean-burns-and-lost-country-better-off-in-time-and-other-songs-for-the-dance-floor|americanauk": {
-"fecha_resena": "2026-10-13",
-"url": "https://americana-uk.com/sean-burns-better-off-in-time-other-songs-for-the-dance-floor"
-},
 "sean-burns-better-off-in-time-and-other-songs-for-the-dance-floor|americanauk": {
 "fecha_resena": "2026-10-13",
 "url": "https://americana-uk.com/sean-burns-better-off-in-time-other-songs-for-the-dance-floor"
@@ -54284,6 +54356,10 @@
 "senser-sonic-dissidence|backseatmafia": {
 "fecha_resena": "2026-01-06",
 "url": "https://www.backseatmafia.com/album-review-senser-sonic-dissidence/"
+},
+"september-song-perfect-view|auralaggravation": {
+"fecha_resena": "2026-10-08",
+"url": "https://auralaggravation.com/2026/10/08/september-song-the-perfect-view/"
 },
 "sepulchral-beneath-the-shroud|echoesanddust": {
 "fecha_resena": "2025-12-10",
@@ -55600,6 +55676,10 @@
 "six-going-on-seven-human-tears|scenepointblank": {
 "fecha_resena": null,
 "url": "https://www.scenepointblank.com/reviews/six-going-on-seven/human-tears/"
+},
+"skagos-stricken|progressivesubway": {
+"fecha_resena": "2026-12-31",
+"url": "https://theprogressivesubway.com/2026/12/31/review-skagos-stricken/"
 },
 "skagos-stricken|wonderboxmetal": {
 "fecha_resena": "2026-12-20",
@@ -60625,6 +60705,10 @@
 "fecha_resena": "2025-11-11",
 "url": "https://noizze.co.uk/this-will-destroy-your-ears-funland-album-review/"
 },
+"thomas-cassell-never-ending-years|americanahighways": {
+"fecha_resena": "2024-10-04",
+"url": "https://americanahighways.org/2024/10/04/review-thomas-cassell-the-never-ending-years/"
+},
 "thomas-dollbaum-birds-of-paradise|americanahighways": {
 "fecha_resena": "2026-05-20",
 "url": "https://americanahighways.org/2026/05/20/review-thomas-dollbaum-birds-of-paradise/"
@@ -61337,6 +61421,10 @@
 "fecha_resena": "2025-06-23",
 "url": "https://americanahighways.org/2025/06/23/review-tom-ciurczak-yorick/"
 },
+"tom-faia-and-kate-miller-risk-it-all-for-love|americanahighways": {
+"fecha_resena": "2023-06-21",
+"url": "https://americanahighways.org/2023/06/21/review-tom-faia-and-kate-miller-risk-it-all-for-love/"
+},
 "tom-hambridge-down-the-hatch|americanahighways": {
 "fecha_resena": "2025-08-28",
 "url": "https://americanahighways.org/2025/08/28/review-tom-hambridge-down-the-hatch/"
@@ -61741,10 +61829,6 @@
 "fecha_resena": "2026-09-22",
 "url": "https://klofmag.com/2026/09/tra-phaidin-cloch-s-clai/"
 },
-"trace-nixon-hand-me-down-name|americanahighways": {
-"fecha_resena": "2025-10-07",
-"url": "https://americanahighways.org/2025/10/07/review-trace-nixon-hand-me-down-name/"
-},
 "track-dogs-still-at-the-music|americanauk": {
 "fecha_resena": "2026-11-09",
 "url": "https://americana-uk.com/track-dogs-still-at-the-music"
@@ -61840,6 +61924,14 @@
 "trever-m-keith-we-drank-from-a-poisoned-well|twangville": {
 "fecha_resena": "2026-06-18",
 "url": "https://twangville.com/2026/06/18/trever-m-keith-we-drank-from-a-poisoned-well/"
+},
+"trevor-b-power-band-are-we-ever-free|bluesblast": {
+"fecha_resena": "2024-08-26",
+"url": "https://www.bluesblastmagazine.com/the-trevor-b-power-band-are-we-ever-free-album-review/"
+},
+"trevor-b-power-band-are-we-ever-free|makingascene": {
+"fecha_resena": "2024-06-22",
+"url": "https://www.makingascene.org/the-trevor-b-power-band-are-we-ever-free/"
 },
 "trevor-b-power-band-two-crows|americanahighways": {
 "fecha_resena": "2026-06-03",
@@ -64132,6 +64224,10 @@
 "wailin-storms-arsonist|wonderboxmetal": {
 "fecha_resena": "2026-07-05",
 "url": "https://wonderboxmetal.com/2026/07/05/wailin-storms-the-arsonist-review/"
+},
+"wailin-walker-all-fired-up|bluesblast": {
+"fecha_resena": "2024-04-17",
+"url": "https://www.bluesblastmagazine.com/wailin-walker-all-fired-up-album-review/"
 },
 "wailin-walker-blues-lightnin|bluesblast": {
 "fecha_resena": "2025-12-17",
@@ -66481,6 +66577,10 @@
 "fecha_resena": "2025-02-12",
 "url": "https://www.idieyoudie.com/2025/02/12/ye-gods-the-arcane-paranormal-earth/"
 },
+"ye-gods-black-moon|idieyoudie": {
+"fecha_resena": "2025-04-09",
+"url": "https://www.idieyoudie.com/2025/04/09/ye-gods-black-moon/"
+},
 "ye-gods-los|quietus": {
 "fecha_resena": "2026-10-21",
 "url": "https://thequietus.com/quietus-reviews/ye-gods-los/"
@@ -66488,6 +66588,10 @@
 "ye-gods-los|sleepingshaman": {
 "fecha_resena": "2026-10-14",
 "url": "https://thesleepingshaman.com/reviews/ye-gods-los/"
+},
+"ye-gods-may-your-love-shine-brighter-than-the-sun|idieyoudie": {
+"fecha_resena": "2025-08-08",
+"url": "https://www.idieyoudie.com/2025/08/08/ye-gods-may-your-love-shine-brighter-than-the-sun/"
 },
 "ye-vagabonds-all-tied-together|folkalley": {
 "fecha_resena": "2026-02-08",
@@ -66989,6 +67093,10 @@
 "fecha_resena": "2025-11-06",
 "url": "https://louderthanwar.com/zea-in-in-lichem-fol-beloften-album-review/"
 },
+"zea-in-lichem-fol-beloften|louderthanwar": {
+"fecha_resena": "2025-11-06",
+"url": "https://louderthanwar.com/zea-in-in-lichem-fol-beloften-album-review/"
+},
 "zeicrydeus-la-grande-heresie|progressivesubway": {
 "fecha_resena": "2025-05-03",
 "url": "https://theprogressivesubway.com/2025/05/03/review-zeicrydeus-la-grande-heresie/"
@@ -67136,6 +67244,10 @@
 "zurhub-countryside-motorways|makingascene": {
 "fecha_resena": "2025-12-19",
 "url": "https://www.makingascene.org/zurhub-countryside-motorways/"
+},
+"zz-top-complete-studio-albums-1970-1990|relix": {
+"fecha_resena": null,
+"url": "https://relix.com/reviews/detail/zz_top_the_complete_studio_albums_1970_1990"
 },
 "zzzahara-spiral-your-way-out|everythingisnoise": {
 "fecha_resena": "2025-01-21",

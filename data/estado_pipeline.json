@@ -6822,10 +6822,128 @@
    "peticiones": 4
   },
   "busqueda_inversa": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2027-01-02T14:38:46+00:00",
-   "segundos": 0,
-   "estimado_seg": 232
+   "segundos": 144,
+   "estimado_seg": 232,
+   "fin": "2027-01-02T14:41:14+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -37.9,
+   "servicios": {
+    "thefirenote.com": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 1,
+     "ms": 7040,
+     "hallados": 1,
+     "5xx": 3,
+     "intentos_500": 3,
+     "bytes": 2431
+    },
+    "auralaggravation.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 12124,
+     "hallados": 2,
+     "bytes": 97922
+    },
+    "theprogressivesubway.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 3649,
+     "hallados": 2,
+     "bytes": 18056
+    },
+    "relix.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 10586,
+     "hallados": 2,
+     "bytes": 175234
+    },
+    "idieyoudie.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 5673,
+     "hallados": 2,
+     "bytes": 559
+    },
+    "everythingisnoise.net": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2612,
+     "hallados": 2,
+     "bytes": 700
+    },
+    "igloomag.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2579,
+     "hallados": 2,
+     "bytes": 280
+    },
+    "americanahighways.org": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2534,
+     "hallados": 2,
+     "bytes": 1040
+    },
+    "makingascene.org": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1520,
+     "hallados": 2,
+     "bytes": 1035
+    },
+    "klofmag.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1323,
+     "hallados": 2,
+     "bytes": 548
+    },
+    "americana-uk.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1065,
+     "hallados": 2,
+     "bytes": 566
+    }
+   },
+   "peticiones": 24
   }
  },
  "ejecucion": {
@@ -6854,14 +6972,14 @@
    "bytes": 14806
   },
   "klofmag.com": {
-   "red": 8,
+   "red": 10,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 2236,
-   "hallados": 8,
-   "bytes": 506023
+   "ms": 3559,
+   "hallados": 10,
+   "bytes": 506571
   },
   "savingcountrymusic.com": {
    "red": 25,
@@ -6875,14 +6993,14 @@
    "no_hallados": 3
   },
   "americanahighways.org": {
-   "red": 110,
+   "red": 112,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 176391,
-   "hallados": 110,
-   "bytes": 19382680
+   "ms": 178925,
+   "hallados": 112,
+   "bytes": 19383720
   },
   "bluesblastmagazine.com": {
    "red": 41,
@@ -6895,14 +7013,14 @@
    "bytes": 3491365
   },
   "americana-uk.com": {
-   "red": 82,
+   "red": 84,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 43532,
-   "hallados": 82,
-   "bytes": 12551372
+   "ms": 44597,
+   "hallados": 84,
+   "bytes": 12551938
   },
   "dyingscene.com": {
    "red": 9,
@@ -6915,14 +7033,14 @@
    "bytes": 566569
   },
   "makingascene.org": {
-   "red": 2,
+   "red": 4,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 732,
-   "hallados": 2,
-   "bytes": 15300
+   "ms": 2252,
+   "hallados": 4,
+   "bytes": 16335
   },
   "boolintunes.com": {
    "red": 2,
@@ -6955,14 +7073,14 @@
    "bytes": 4577764
   },
   "everythingisnoise.net": {
-   "red": 2,
+   "red": 4,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 751,
-   "hallados": 2,
-   "bytes": 573
+   "ms": 3363,
+   "hallados": 4,
+   "bytes": 1273
   },
   "toiletovhell.com": {
    "red": 2,
@@ -6975,16 +7093,16 @@
    "bytes": 1235
   },
   "thefirenote.com": {
-   "red": 4,
+   "red": 8,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
-   "errores": 1,
-   "ms": 1022,
-   "hallados": 1,
-   "5xx": 3,
-   "intentos_500": 3,
-   "bytes": 2431
+   "errores": 2,
+   "ms": 8062,
+   "hallados": 2,
+   "5xx": 6,
+   "intentos_500": 6,
+   "bytes": 4862
   },
   "nocleansinging.com": {
    "red": 2,
@@ -7059,14 +7177,14 @@
    "bytes": 21783
   },
   "idieyoudie.com": {
-   "red": 2,
+   "red": 4,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 2388,
-   "hallados": 2,
-   "bytes": 500
+   "ms": 8061,
+   "hallados": 4,
+   "bytes": 1059
   },
   "seaoftranquility.org": {
    "red": 2,
@@ -7120,14 +7238,14 @@
    "bytes": 258553
   },
   "theprogressivesubway.com": {
-   "red": 2,
+   "red": 4,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 965,
-   "hallados": 2,
-   "bytes": 2439
+   "ms": 4614,
+   "hallados": 4,
+   "bytes": 20495
   },
   "distortedsoundmag.com": {
    "red": 34,
@@ -7210,14 +7328,14 @@
    "hallados": 1
   },
   "igloomag.com": {
-   "red": 2,
+   "red": 4,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 639,
-   "hallados": 2,
-   "bytes": 4246
+   "ms": 3218,
+   "hallados": 4,
+   "bytes": 4526
   },
   "lambgoat.com": {
    "red": 2,
@@ -7271,14 +7389,14 @@
    "no_hallados": 2
   },
   "auralaggravation.com": {
-   "red": 2,
+   "red": 4,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 359,
-   "hallados": 2,
-   "bytes": 682501
+   "ms": 12483,
+   "hallados": 4,
+   "bytes": 780423
   },
   "noizze.co.uk": {
    "red": 2,
@@ -7291,14 +7409,14 @@
    "bytes": 656
   },
   "relix.com": {
-   "red": 32,
+   "red": 34,
    "cache": 0,
    "304": 28,
    "404_cache": 0,
    "errores": 0,
-   "ms": 887,
-   "hallados": 4,
-   "bytes": 289313
+   "ms": 11473,
+   "hallados": 6,
+   "bytes": 464547
   },
   "hhv-mag.com": {
    "red": 7,
@@ -12789,5 +12907,5 @@
    "bytes": 4507229
   }
  },
- "renovada": "2027-01-02T14:38:36+00:00"
+ "renovada": "2027-01-02T14:41:14+00:00"
 }
