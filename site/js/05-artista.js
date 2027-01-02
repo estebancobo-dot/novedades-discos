@@ -318,10 +318,11 @@ function pintarArtista(lista, main) {
       <button class="b-compartir" id="aCompartir">${t("ficha.compartir")}</button></div></div></section>
     <nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav>`;
   // Mensajes 506 y 547: los discos que tenemos, primero y en un solo bloque (también los que aún no han salido, que son los más recientes); detrás, `disc`: el botón de su discografía entera
+  let vistas = botonesVista();      // en el primer bloque, y escritos aquí: puestos después (colocarBotonesVista) no se marcaba el elegido
   const bloque = (lista2, clave, disc = "") => {
-    const l = [...lista2].sort(ordenDiscosArtista);
+    const l = [...lista2].sort(ordenDiscosArtista), botones = l.length ? vistas : ""; if (l.length) vistas = "";
     return (l.length ? `<section class="semana" data-seccion="${clave}-discos"><h2 class="barra-lista"><span>${t("artista.en_cara_a")} <small>${l.length}</small></span>${l.length >= 6 ? `<label class="orden-vista"><span>${t("dorden.cara_a")}</span><select data-artista-orden>${["fecha", "nota", "destacados"].map(k =>
-        `<option value="${k}"${k === (estado.artistaOrden || "fecha") ? " selected" : ""}>${t("aorden." + k)}</option>`).join("")}</select></label>` : ""}</h2>
+        `<option value="${k}"${k === (estado.artistaOrden || "fecha") ? " selected" : ""}>${t("aorden." + k)}</option>`).join("")}</select></label>` : ""}${botones}</h2>
       <div class="rejilla">${l.map(d => tarjeta(d)).join("")}</div>${disc}</section>` : disc);
   };
   if (homonimos.length > 1) {        // cada homónimo con su origen, su foto, sus discos y su discografía

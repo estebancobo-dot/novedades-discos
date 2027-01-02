@@ -64,6 +64,7 @@ test('con ahorro de datos no se prepara nada hasta tocarlo', async ({ page }) =>
 // mensaje 699: con una conexión normal, el disco tocado estaba 1,1 s sin su foto detrás de las que se bajaban por si acaso
 test('lo que se baja por si acaso deja sitio a lo que se toca', async ({ page }) => {
   await preparar(page); await page.goto('./?orden=mejor&anio=2025'); await lista(page);
+  await page.waitForFunction(() => LISTO_LO_VISTO && !FOTOS.grandes.length && !FOTOS.enCurso.size);      // las de verdad, ya bajadas: las inventadas son las únicas en la cola
   const r = await page.evaluate(async () => {
     const lentas = [...Array(6)].map((_, n) => ({ src: `./img/no-llega.png?${n}`, k: `disco prueba-${n}` })), enCamino = () => [...FOTOS.enCurso].filter(i => i.foto?.src.includes('no-llega'));
     FOTOS.grandes.push(...lentas); pedirGrandes(); const aLaVez = enCamino().length;
