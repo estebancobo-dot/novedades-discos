@@ -214,3 +214,15 @@ def test_un_disco_del_que_solo_se_sabe_el_anio_no_sale_el_1_de_enero(cambio, sal
     assert principal.no_se_da_por_salido(d, "2027-01-01")["fecha"] == sale
     assert principal.no_se_da_por_salido(d, "2026-12-28")["fecha"] == sale and principal.no_se_da_por_salido(d, "2027-10-31")["fecha"] == sale
     assert principal.no_se_da_por_salido(d, "2027-11-01") == d, "el 31 de diciembre no puede entrar en «Esta semana»"
+
+
+def test_los_ajustes_de_la_web_llegan_a_su_sitio(web):
+    """Cada ajuste de data/config.yaml → web cambia lo publicado; sin él vale el de siempre."""
+    a = d("a", "2026-12-20", notas=("8/10",), listas_anuales=["NME"])
+    b = d("b", "2026-12-20", "Bravo", canciones=[{"t": "Uno"}, {"t": "Dos"}])
+    f = lambda **cfg: web([a, b], cfg)
+    w = f(destacado={"nota_ponderada": 9, "listas": 1})
+    assert w("discos")["discos"][0]["destacado"] and "destacado" not in f(destacado={"nota_ponderada": 9, "listas": 2})("discos")["discos"][0]
+    assert f(destacado={"nota_ponderada": 8})("discos")["discos"][0]["destacado"] and "destacado" not in f(destacado={"nota_ponderada": 8.1})("discos")["discos"][0]
+    assert w("d/a")["f"]["puesto_anio"] == 1 and "puesto_anio" not in f(ranking_max={"anio": 1})("d/b")["f"]
+    assert len(list((w.raiz / "site/rss").iterdir())) > 1 and len(list((f(rss={"max_ficheros": 1}).raiz / "site/rss").iterdir())) < 5
