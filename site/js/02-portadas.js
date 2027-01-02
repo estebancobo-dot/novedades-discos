@@ -302,7 +302,9 @@ function aLaVista(sel, raiz = $("#contenido"), debajo = 0, l = []) {
 const POR_SI_ACASO = 6;
 // Al bajar: hasta dónde se adelantan las fotos de los trozos que aún no están puestos y cuántas a la vez. En movimiento, 15.000 px: con 7.000, un mes a 9.000 px/s dejaba el 30 % sin llegar. Entre dos
 // pasadas del dedo (medio segundo, cuando el móvil está libre) solo lo cercano; al segundo y medio de parar, nada: quien se ha quedado mirando no gasta datos en lo que quizá no vea
-const A_LA_VEZ = 40, PAUSA_DEDO = 300, PARADO = 1500;
+const A_LA_VEZ = 20, PAUSA_DEDO = 300, PARADO = 1500;      // 20 a la vez dan los mismos 0 huecos que 40 y piden una quinta parte menos (78 fotos y no 94 en el recorrido de fluidez.cjs)
+// Las de Deezer no cuentan: con su web atascada (1,5 s por foto), las suyas ocupaban los sitios y a las nuestras les faltaba hasta el 5 %
+const enMarcha = () => { let n = 0; for (const im of FOTOS.enCurso) if (!esDeezer(im.src)) n++; return n; };
 const porDelante = () => performance.now() - PASO[0] > PAUSA_DEDO ? MARGEN_LISTA : MARGEN_LISTA * 5;
 let ABIERTA = false, LISTO_LO_VISTO = false;      // LISTO_LO_VISTO: hasta que se ha preparado lo que se ve (07b-destinos.js), de la lista solo las fotos que vienen justo detrás
 const FOTOS = { ritmo: 0, previas: [], grandes: [], pausa: 0, listas: new Map(), enCurso: new Set(), cola: [], tic: 0, movida: false };
@@ -349,7 +351,7 @@ function pedirFotos() {
 function adelantar() {
   FOTOS.turno = 0; if (!FOTOS.movida || !ABIERTA || document.hidden || $("#ficha").open || performance.now() < FOTOS.pausa || performance.now() - PASO[0] > PARADO || redLenta()) return;      // parado, basta con lo que ya hay a tres pantallas
   for (let i = primerHueco(0), el; el = SIN_ESCRIBIR[i]; i++) {
-    const h = deHueco(el); if (!h || h.hecho) continue; if (FOTOS.enCurso.size >= A_LA_VEZ || el.getBoundingClientRect().top > innerHeight + porDelante()) return;
+    const h = deHueco(el); if (!h || h.hecho) continue; if (enMarcha() >= A_LA_VEZ || el.getBoundingClientRect().top > innerHeight + porDelante()) return;
     h.hecho = plantilla(h.html()); const caben = Math.ceil(innerWidth / 130);      // de una tira, las que se verán al llegar; las demás, cuando se vea (A_LA_VISTA_TIRA)
     for (const x of h.hecho.querySelectorAll("img")) { const e = x.closest(".carril > *"); if (!e || [...e.parentElement.children].indexOf(e) < caben) prepararFoto({ src: x.getAttribute("src"), srcset: x.getAttribute("srcset") || "", sizes: x.sizes }); }
     FOTOS.turno = alVagar(adelantar); return;
