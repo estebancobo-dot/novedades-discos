@@ -369,7 +369,7 @@ button.cal-dia { cursor: pointer; }
 .f-id { padding: 14px var(--gutter) 4px; }
 .migas { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--tinta-suave); margin-bottom: 6px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.migas span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.migas > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .migas > [aria-hidden] { flex: none; }
 /* mensaje 597: el icono va siempre justo detrás de la última palabra, como una letra más: el hueco lo pone el título (que no se separa de su última palabra) y el botón se coloca encima sin ocupar sitio, así nunca baja solo a otra línea */
 .f-tit { text-wrap: balance; overflow-wrap: anywhere; line-height: 0; }
 .f-tit .f-titulo { display: inline; padding-right: 40px; }

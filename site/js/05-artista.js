@@ -308,7 +308,8 @@ function pintarArtista(lista, main) {
       `<button class="a-par" data-inicial="${esc(inicialArtista(x.n))}" data-ir-artista="${esc(x.n)}">${x.dz && x.foto !== "" ? `<img ${fotosDz(x.dz, x.foto, [120, 264])} sizes="88px" alt="" width="88" height="88" loading="lazy" decoding="async" onerror="this.remove()">` : ""}<span class="a-par-nombre"${LE()}>${esc(x.n)}</span></button>`).join("")}</div>`);
   const entera = !estado.discoTipo ? "" : homonimos.length ? homonimos.map(a => (unico ? "" : lineaOrigen(a, true)) + htmlDiscografia(a, a.mbid)).join("") : cargada ? "" : esperaDiscos();      // mientras llega, el hueco es ya el de esta pantalla y no el de la página del artista
   if (entera) { pintarEntera(entera, nombre, main); return; }
-  let html = `<section class="artista-cab con-ambiente" data-seccion="artista"${tonoDe({ tono: ordenFama(lista.filter(d => d.portada))[0]?.tono, portada: dzA?.foto ? urlFotoDz(dzA.id, dzA.foto, 56) : ordenFama(lista.filter(d => d.portada))[0]?.portada }, true, cargada && homonimos.length < 2 ? fotoLista(fotosDe(fotoArtista({ dz: dzA, commons: unico?.commons }, nombre, ds))[0]) : "")}><div class="a-izq">${!cargada ? esperaFoto(nombre) : homonimos.length > 1 ? "" : fotoArtista({ dz: dzA, commons: unico?.commons }, nombre, ds)}
+  const yaEsta = cargada && homonimos.length < 2 ? fotoLista(fotosDe(fotoArtista({ dz: dzA, commons: unico?.commons }, nombre, ds))[0]) : "";
+  let html = `<section class="artista-cab con-ambiente" data-seccion="artista"${tonoDe({ tono: ordenFama(lista.filter(d => d.portada))[0]?.tono, portada: dzA?.foto ? urlFotoDz(dzA.id, dzA.foto, 56) : ordenFama(lista.filter(d => d.portada))[0]?.portada }, true, yaEsta)}><div class="a-izq">${!cargada ? esperaFoto(nombre) : homonimos.length > 1 ? "" : fotoArtista({ dz: dzA, commons: unico?.commons }, nombre, ds)}
     <div class="a-titulo"><h1 class="a-nombre" tabindex="-1"${LE()}>${esc(nombre)}</h1>
     ${!cargada ? `<p class="a-origen a-cargando" aria-busy="true"><span class="sr">${t("artista.cargando_ficha")}</span></p>`
       : unico ? lineaOrigen(unico, true) : homonimos.length > 1 ? `<p class="a-origen">${t("artista.homonimos", { n: homonimos.length })}</p>` : ""}</div>
@@ -340,7 +341,7 @@ function pintarArtista(lista, main) {
     + parecidos() + (cargada ? parte("a-datos", t("artista.en_datos"), resumenArtista(ds, unico)) : "")
     + (redArtista(unico) ? parte("a-red", t("artista.en_la_red"), redArtista(unico)) : "")
     + parte("a-fuentes", t("ficha.fuentes"), otrasWebs(nombre, dzA) + (homonimos.length || info?.parecidos?.length ? `<p class="aviso">${t("artista.fuentes_txt")}${unico?.commons ? ` ${t("artista.foto_commons")} <a href="${esc(paginaCommons(unico.commons))}" target="_blank" rel="noopener">Wikimedia Commons</a>.` : ""}</p>` : "") + enlacesArtista(unico, avisar));      // al final, como el «Submit corrections» de AllMusic (N9.567)
-  const clave = `${LANG} ${claveArtista(nombre)}`, cab = $(".artista-cab", main), sigue = cab?.dataset.de === clave, hueco = !cargada || homonimos.length < 2, previa = hueco ? sigue && $(".a-previa", cab) || portadaPrevia(nombre, ds) : null;
+  const clave = `${LANG} ${claveArtista(nombre)}`, cab = $(".artista-cab", main), sigue = cab?.dataset.de === clave, previa = !yaEsta && (!cargada || homonimos.length < 2) ? sigue && $(".a-previa", cab) || portadaPrevia(nombre, ds) : null;
   if (!sigue) main.innerHTML = "";
   ponerPartes(main, html); $(".artista-cab", main).dataset.de = clave; cubrirFoto(main, previa); soloLoQueSeVe(main);
   ponerSaltos(main, homonimos.length > 1 ? [] : [["[data-seccion=artista-discos]", t("artista.en_cara_a")], ["[data-seccion=a-canciones]", t("ficha.canciones")], ["[data-seccion=a-bio]", t(unico?.bio ? "salto.bio" : "artista.sobre")],

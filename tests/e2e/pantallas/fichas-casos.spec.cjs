@@ -154,3 +154,10 @@ test('N7 · un artista de cada tipo sale bien: nada vacío, cortado ni repetido'
     const mal = await page.evaluate(() => { const c = document.querySelector('#contenido'), m = [], ids = [...c.querySelectorAll('[id]')].map(e => e.id); if (/undefined|null\b|NaN|\[object/.test(c.innerText)) m.push('texto roto'); if (new Set(ids).size < ids.length) m.push('repetido'); if (c.querySelectorAll('h1').length !== 1) m.push('títulos'); if (document.documentElement.scrollWidth > innerWidth) m.push('se sale a lo ancho');
       for (const s of c.querySelectorAll('.parte')) if (s.innerText.trim() === s.querySelector('h2')?.innerText.trim() && !s.querySelector('img, iframe')) m.push('parte vacía ' + s.dataset.seccion); if (!c.querySelector('[data-id], [data-seccion="toda-discografia"]')) m.push('sin discos'); return m; }); expect.soft(mal, `${tipos.join(', ')}: ${a}`).toEqual([]); }
 });
+test('una portada que no es cuadrada se ve entera también cuando entra la de 1.200: nada salta', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'en el ordenador no se pide la de 1.200'); await preparar(page);
+  await page.route(/\/portadas-\d+\/p\/|coverartarchive\.org/, r => { const n = +(/-(\d+)\.avif|front-(\d+)/.exec(r.request().url()) || []).slice(1).find(Boolean) || 400; return r.fulfill({ contentType: 'image/svg+xml', body: `<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n * .75}"><rect width="100%" height="100%" fill="#2a8"/></svg>` }); });
+  await page.goto('./'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS); const id = await page.evaluate(() => DATOS.discos.find(d => /\/portadas-\d+\/p\/..\/[0-9a-f]{8}-/.test(d.portada || '')).id); await page.evaluate(h => { location.hash = h; }, '#disco=' + encodeURIComponent(id)); await entera(page);
+  const nitida = await page.evaluate(() => innerWidth * devicePixelRatio > 800); await expect.poll(() => page.evaluate(`(${MIRA_FOTO})()?.ancho`)).toBeGreaterThanOrEqual(nitida ? 1200 : 800);
+  expect(await page.locator('#ficha .f-portada img').evaluateAll(l => [...new Set(l.map(i => getComputedStyle(i).objectFit))])).toEqual(['contain']);
+});

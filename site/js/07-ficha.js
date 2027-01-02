@@ -367,7 +367,7 @@ function fotoVista(id) {
 const mismaForma = (a, b) => Math.abs(a.naturalWidth / a.naturalHeight / (b.naturalWidth / b.naturalHeight) - 1) < .02;
 // De abajo arriba: su color, un calco de la foto que ya se veía (sale en el mismo dibujo, sin pedir nada) y la mejor que haya; las mejores entran encima según llegan, ya descodificadas
 function calco(vista) {
-  const c = document.createElement("canvas"); c.width = Math.round(vista.clientWidth * (devicePixelRatio || 1)) || 1; c.height = Math.round(c.width * vista.naturalHeight / vista.naturalWidth);
+  const c = document.createElement("canvas"); c.width = Math.min(vista.naturalWidth, 1000); c.height = Math.round(c.width * vista.naturalHeight / vista.naturalWidth);
   c.getContext("2d").drawImage(vista, 0, 0, c.width, c.height); c.className = vista.classList.contains("entera") ? "entera" : ""; return c;
 }
 function ponerPortada(d, vista) {
@@ -392,7 +392,7 @@ function ponerNitida(d) {
   const g = [...FICHA.querySelectorAll(".f-foto img")].at(-1), u = g?.complete && urlNitida(d, g.currentSrc || g.src);
   if (!u || NITIDA || redLenta() || Math.max(g.naturalWidth, g.naturalHeight) < 800 || g.clientWidth * (devicePixelRatio || 1) <= 800) return;
   const n = NITIDA = pedirFoto(u, "low"), poner = () => n.decode().then(() => { if (NITIDA !== n || n.naturalWidth <= g.naturalWidth || !mismaForma(n, g)) return;
-    n.className = "grande"; n.alt = ""; g.after(n); requestAnimationFrame(() => n.classList.add("lista")); }, () => {});
+    n.className = "grande"; n.alt = ""; verEntera(n); g.after(n); requestAnimationFrame(() => n.classList.add("lista")); }, () => {});
   if (n.complete) poner(); else n.addEventListener("load", poner, { once: true });
 }
 // el detalle de un disco y su portada grande, antes de abrirlo. `visto`: nadie lo ha tocado aún (07b-destinos.js); espera su turno
