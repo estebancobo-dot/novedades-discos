@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-28",
+"fecha": "2027-01-02",
 "discos": [
 {
 "artista": "Edward Skeletrix",
@@ -214,15 +214,6 @@
 "articulo": "Goyard Ibn Said",
 "fecha": "2025-01-24",
 "genero": "Hardcore hip-hop, alternative hip-hop",
-"nuestro": false,
-"ep": false
-},
-{
-"artista": "JoJo",
-"titulo": "NGL",
-"articulo": "NGL (EP)",
-"fecha": "2025-01-24",
-"genero": null,
 "nuestro": false,
 "ep": false
 },
@@ -821,6 +812,15 @@
 "ep": false
 },
 {
+"artista": "Jesse Welles",
+"titulo": "Middle",
+"articulo": "Middle (album)",
+"fecha": "2025-02-21",
+"genero": "Folk rock, Americana, country",
+"nuestro": true,
+"ep": false
+},
+{
 "artista": "Killswitch Engage",
 "titulo": "This Consequence",
 "articulo": "This Consequence",
@@ -979,6 +979,15 @@
 "articulo": "The Sky, the Earth & All Between",
 "fecha": "2025-02-28",
 "genero": "Metalcore, alternative metal",
+"nuestro": true,
+"ep": false
+},
+{
+"artista": "Avantasia",
+"titulo": "Here Be Dragons",
+"articulo": "Here Be Dragons (Avantasia album)",
+"fecha": "2025-02-28",
+"genero": "Power metal",
 "nuestro": true,
 "ep": false
 },
@@ -7249,7 +7258,7 @@
 {
 "artista": "SG Lewis",
 "titulo": "Anemoia",
-"articulo": "Anemoia (album)",
+"articulo": "Anemoia (SG Lewis album)",
 "fecha": "2025-09-05",
 "genero": null,
 "nuestro": false,
@@ -8471,6 +8480,15 @@
 "ep": false
 },
 {
+"artista": "Pop Will Eat Itself",
+"titulo": "Delete Everything",
+"articulo": "Delete Everything",
+"fecha": "2025-10-10",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Richard Ashcroft",
 "titulo": "Lovin' You",
 "articulo": "Lovin' You (Richard Ashcroft album)",
@@ -8756,6 +8774,15 @@
 "fecha": "2025-10-24",
 "genero": "West Coast hip-hop",
 "nuestro": false,
+"ep": false
+},
+{
+"artista": "Billy Currington",
+"titulo": "King of the World",
+"articulo": "King of the World (Billy Currington album)",
+"fecha": "2025-10-24",
+"genero": "Country",
+"nuestro": true,
 "ep": false
 },
 {
@@ -11947,7 +11974,7 @@
 {
 "artista": "Wendy Eisenberg",
 "titulo": "Wendy Eisenberg",
-"articulo": "Wendy Eisenberg",
+"articulo": "Wendy Eisenberg (album)",
 "fecha": "2026-04-03",
 "genero": "Folk rock, country pop",
 "nuestro": true,
@@ -12434,6 +12461,15 @@
 "artista": "Oliver Tree",
 "titulo": "Love You Madly Hate You Badly",
 "articulo": "Love You Madly Hate You Badly",
+"fecha": "2026-04-24",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Portrayal of Guilt",
+"titulo": "...Beginning of the End",
+"articulo": "...Beginning of the End",
 "fecha": "2026-04-24",
 "genero": null,
 "nuestro": false,
@@ -13443,7 +13479,7 @@
 "titulo": "Atmos",
 "articulo": "Atmos (EP)",
 "fecha": "2026-06-01",
-"genero": null,
+"genero": "K-pop",
 "nuestro": false,
 "ep": false
 },
@@ -14057,6 +14093,15 @@
 "fecha": "2026-06-26",
 "genero": "Hard rock",
 "nuestro": true,
+"ep": false
+},
+{
+"artista": "SML",
+"titulo": "Spontaneous Music Live",
+"articulo": "Spontaneous Music Live",
+"fecha": "2026-06-26",
+"genero": "Jazz",
+"nuestro": false,
 "ep": false
 },
 {
@@ -16107,8 +16152,8 @@
 "titulo": "Hotel Usona",
 "articulo": "Hotel Usona",
 "fecha": "2026-09-25",
-"genero": null,
-"nuestro": false,
+"genero": "Post-punk, art rock",
+"nuestro": true,
 "ep": false
 },
 {
@@ -16143,7 +16188,7 @@
 "titulo": "Throne of Thorns",
 "articulo": "Throne of Thorns",
 "fecha": "2026-09-25",
-"genero": null,
+"genero": "Christian metal",
 "nuestro": false,
 "ep": false
 },
@@ -16319,6 +16364,15 @@
 "ep": false
 },
 {
+"artista": "Greta Van Fleet",
+"titulo": "Palace for the People",
+"articulo": "Palace for the People",
+"fecha": "2026-10-09",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Jamie T",
 "titulo": "Ghosts (100 Days of Morning)",
 "articulo": "Ghosts (100 Days of Morning)",
@@ -16424,6 +16478,15 @@
 "fecha": "2026-10-16",
 "genero": null,
 "nuestro": false,
+"ep": false
+},
+{
+"artista": "Darren Hayman",
+"titulo": "I'm Your Team",
+"articulo": "I'm Your Team",
+"fecha": "2026-10-16",
+"genero": "Electronic, synth-pop, indie pop",
+"nuestro": true,
 "ep": false
 },
 {
@@ -16915,7 +16978,7 @@
 {
 "artista": "Bryan Adams",
 "titulo": "How's It Goin",
-"articulo": "How's It Goin' (Bryan Adams album)",
+"articulo": "How's It Goin'",
 "fecha": "2026-11-06",
 "genero": null,
 "nuestro": false,
@@ -16936,6 +16999,15 @@
 "articulo": "Lacuna (The Church album)",
 "fecha": "2026-11-06",
 "genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ciarán",
+"titulo": "Róisín",
+"articulo": "Róisín (album)",
+"fecha": "2026-11-06",
+"genero": "Pop, R&B",
 "nuestro": false,
 "ep": false
 },
@@ -17372,6 +17444,15 @@
 "ep": false
 },
 {
+"artista": "2 Chainz",
+"titulo": "Playaz Only Live Once",
+"articulo": "Playaz Only Live Once",
+"fecha": "2026-12-04",
+"genero": "Hip-hop, trap",
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Don Toliver",
 "titulo": "Nitrous",
 "articulo": "Nitrous (album)",
@@ -17489,6 +17570,15 @@
 "ep": false
 },
 {
+"artista": "Doja Cat",
+"titulo": "Girljunk Mixtape",
+"articulo": "Girljunk Mixtape",
+"fecha": "2026-12-26",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Carissa's Wierd",
 "titulo": "Somewhere Further Than Far Away",
 "articulo": "Somewhere Further Than Far Away",
@@ -17552,6 +17642,15 @@
 "ep": false
 },
 {
+"artista": "Glaive",
+"titulo": "Polesden Lacey",
+"articulo": "Polesden Lacey (album)",
+"fecha": "2027-01-22",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Saxon",
 "titulo": "Gods of Thunder",
 "articulo": "Gods of Thunder",
@@ -17573,6 +17672,15 @@
 "artista": "Grateful Dead",
 "titulo": "Dave's Picks Volume 61",
 "articulo": "Dave's Picks Volume 61",
+"fecha": "2027-01-29",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Remember Monday",
+"titulo": "Can We Press Rewind",
+"articulo": "Can We Press Rewind",
 "fecha": "2027-01-29",
 "genero": null,
 "nuestro": false,
@@ -17601,6 +17709,15 @@
 "titulo": "Pure",
 "articulo": "Pure (Delta Goodrem album)",
 "fecha": "2027-02-05",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "The Distillers",
+"titulo": "Prey",
+"articulo": "Prey (The Distillers album)",
+"fecha": "2027-02-12",
 "genero": null,
 "nuestro": false,
 "ep": false
@@ -17781,6 +17898,24 @@
 "titulo": "Roboticist",
 "articulo": "Roboticist (album)",
 "fecha": "2027-04-09",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lana Del Rey",
+"titulo": "Stove",
+"articulo": "Stove (album)",
+"fecha": "2027-04-16",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Lana Del Rey",
+"titulo": "You've Got a Friend",
+"articulo": "You've Got a Friend (Lana Del Rey album)",
+"fecha": "2027-04-16",
 "genero": null,
 "nuestro": false,
 "ep": false

@@ -1,4 +1,51 @@
 {
+"...Beginning of the End": {
+"agregadas": {},
+"criticas": [
+{
+"autor": "John Amen",
+"fecha": "April 30, 2026",
+"medio": "Beats Per Minute",
+"nota": "81%",
+"titulo": "BPM's Review of ...Beginning of the End",
+"url": "https://beatsperminute.com/reviews/album-review-portrayal-of-guilt-beginning-of-the-end"
+},
+{
+"autor": "Colin Jonea",
+"fecha": "April 26, 2026",
+"medio": "Distorted Sound",
+"nota": "(8/10)",
+"titulo": "Distorted Sound's Review of ...Beginning of the End",
+"url": "https://distortedsoundmag.com/album-review-beginning-of-the-end-portrayal-of-guilt/"
+},
+{
+"autor": "Jasmine Longhurst",
+"fecha": "May 5, 2026",
+"medio": "Kerrang!",
+"nota": "4/5",
+"titulo": "Kerrang! Review of ...Beginning of the End",
+"url": "https://www.kerrang.com/album-review-portrayal-of-guilt-beginning-of-the-end"
+},
+{
+"autor": "Sean Millard",
+"fecha": "March 21, 2026",
+"medio": "Louder Than War",
+"nota": "4/5",
+"titulo": "Louder than War's Review of ...Beginning of the End",
+"url": "https://louderthanwar.com/portrayal-of-guilt-beginning-of-the-end-album-review/#google_vignette"
+},
+{
+"autor": "Patrick Lyons",
+"fecha": "April 23, 2026",
+"medio": "Pitchfork",
+"nota": "(7.8/10)",
+"titulo": "Pitchfork's Review of ...Beginning of the End",
+"url": "https://pitchfork.com/reviews/albums/portrayal-of-guilt-beginning-of-the-end/"
+}
+],
+"fecha": "2027-01-02",
+"v": 3
+},
 "10 (Sault album)": {
 "agregadas": {},
 "criticas": [],
@@ -802,15 +849,15 @@
 "fecha": "October 13, 2026",
 "medio": "Pitchfork",
 "nota": "8.4/10",
-"titulo": "Jess Williamson: A Mile South of Heaven",
-"url": "<!-- add Pitchfork review URL -->"
+"titulo": "Jess Williamson: A Mile South of Heaven"
 },
 {
 "medio": "Uncut",
 "nota": "8/10"
 }
 ],
-"fecha": "2026-12-13"
+"fecha": "2027-01-02",
+"v": 3
 },
 "A Minute, a Moment...": {
 "agregadas": {},
@@ -1457,6 +1504,12 @@
 }
 ],
 "fecha": "2026-12-07"
+},
+"Aetherbound": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2027-01-02",
+"v": 3
 },
 "Aethermead": {
 "agregadas": {},
@@ -3326,6 +3379,12 @@
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
+"v": 3
+},
+"Anemoia (SG Lewis album)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2027-01-02",
 "v": 3
 },
 "Anemoia (album)": {
@@ -8087,6 +8146,12 @@
 ],
 "fecha": "2026-12-04"
 },
+"Can We Press Rewind": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2027-01-02",
+"v": 3
+},
 "Can't Lose My (Soul)": {
 "agregadas": {},
 "criticas": [
@@ -8839,6 +8904,12 @@
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
+"v": 3
+},
+"Cherry Valley (album)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2027-01-02",
 "v": 3
 },
 "Chicago Kinfolk: The Juke Joint Blues": {
@@ -11747,6 +11818,28 @@
 }
 ],
 "fecha": "2026-12-07"
+},
+"Delete Everything": {
+"agregadas": {},
+"criticas": [
+{
+"autor": "Thomas H. Green",
+"fecha": "6 October 2025",
+"medio": "The Arts Desk",
+"nota": "3/5",
+"titulo": "Pop Will Eat Itself's 'Delete Everything' is noisy but patchy",
+"url": "https://theartsdesk.com/new-music/pop-will-eat-itselfs-delete-everything-noisy-patchy"
+},
+{
+"autor": "Paul Simpson",
+"medio": "AllMusic",
+"nota": "4/5",
+"titulo": "Delete Everything",
+"url": "https://www.allmusic.com/album/delete-everything-mw0004569589"
+}
+],
+"fecha": "2027-01-02",
+"v": 3
 },
 "Demand to Be Taken to Heaven Alive!": {
 "agregadas": {
@@ -15337,6 +15430,29 @@
 }
 ],
 "fecha": "2026-12-20"
+},
+"Eternal Sunshine Deluxe: Brighter Days Ahead": {
+"agregadas": {},
+"criticas": [
+{
+"autor": "Gary Grimes",
+"fecha": "March 28, 2025",
+"medio": "Attitude",
+"nota": "4/5",
+"titulo": "Ariana Grande's brighter days ahead review: A fitting place to pause by one of our most accomplished pop stars",
+"url": "https://www.attitude.co.uk/culture/ariana-grande-brighter-days-ahead-review-481881/"
+},
+{
+"autor": "Rob Sheffield",
+"fecha": "March 28, 2025",
+"medio": "Rolling Stone",
+"nota": "4/5",
+"titulo": "Ariana Grande Reaches Even Deeper on 'Eternal Sunshine Deluxe: Brighter Days Ahead'",
+"url": "https://www.rollingstone.com/music/music-album-reviews/ariana-grande-eternal-sunshine-deluxe-brighter-days-ahead-review-1235305448/"
+}
+],
+"fecha": "2027-01-02",
+"v": 3
 },
 "Euro-Country": {
 "agregadas": {
@@ -21231,6 +21347,44 @@
 ],
 "fecha": "2026-12-04"
 },
+"Here Be Dragons (Avantasia album)": {
+"agregadas": {},
+"criticas": [
+{
+"autor": "Steel Druhm",
+"fecha": "2025-02-26",
+"medio": "Angry Metal Guy",
+"nota": "2.5/5",
+"titulo": "Avantasia - Here Be Dragons Review",
+"url": "https://www.angrymetalguy.com/avantasia-here-be-dragons-review/"
+},
+{
+"autor": "Blabbermouth",
+"fecha": "2025-02-25",
+"medio": "Blabbermouth.net",
+"nota": "8/10",
+"titulo": "Here Be Dragons",
+"url": "https://blabbermouth.net/reviews/here-be-dragons"
+},
+{
+"autor": "Stefan Johannesberg",
+"medio": "Laut.de",
+"nota": "4/5",
+"titulo": "Welcome to the Creepshow.",
+"url": "https://laut.de/Avantasia/Alben/Here-Be-Dragons-124938"
+},
+{
+"autor": "Brian Masso",
+"fecha": "2025-02-24",
+"medio": "Sonic Perspectives",
+"nota": "9/10",
+"titulo": "AVANTASIA - Here Be Dragons (Album Review)",
+"url": "https://www.sonicperspectives.com/album-reviews/avantasia-here-be-dragons/"
+}
+],
+"fecha": "2027-01-02",
+"v": 3
+},
 "Here Because of Hope": {
 "agregadas": {
 "ADM": "8.1/10",
@@ -22761,6 +22915,29 @@
 }
 ],
 "fecha": "2026-12-20"
+},
+"How's It Goin'": {
+"agregadas": {},
+"criticas": [
+{
+"autor": "Emma Constance",
+"fecha": "6 November 2026",
+"medio": "Clash",
+"nota": "7/10",
+"titulo": "Bryan Adams – How's It Goin'",
+"url": "https://www.clashmusic.com/reviews/bryan-adams-hows-it-goin/"
+},
+{
+"autor": "Phil",
+"fecha": "26 November 2026",
+"medio": "SonicAbuse",
+"nota": "8.5/10",
+"titulo": "Bryan Adams – How's It Going' Album Review",
+"url": "https://sonicabuse.com/bryan-adams-hows-it-going-album-review/"
+}
+],
+"fecha": "2027-01-02",
+"v": 3
 },
 "How's It Goin' (Bryan Adams album)": {
 "agregadas": {},
@@ -27419,6 +27596,12 @@
 }
 ],
 "fecha": "2026-12-04"
+},
+"King of the World (Billy Currington album)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2027-01-02",
+"v": 3
 },
 "Kingdom Within": {
 "agregadas": {},
@@ -33134,6 +33317,21 @@
 ],
 "fecha": "2026-12-07"
 },
+"Middle (album)": {
+"agregadas": {},
+"criticas": [
+{
+"autor": "Danny McCloskey",
+"fecha": "March 29, 2025",
+"medio": "The Alternate Root",
+"nota": null,
+"titulo": "Jesse Welles (from the album Middle)",
+"url": "https://www.thealternateroot.com/all-reviews/jesse-welles-from-the-album-middle"
+}
+],
+"fecha": "2027-01-02",
+"v": 3
+},
 "Middle of Nowhere (Kacey Musgraves album)": {
 "agregadas": {
 "ADM": "7.7/10",
@@ -37630,6 +37828,49 @@
 ],
 "fecha": "2026-12-07"
 },
+"Palace for the People": {
+"agregadas": {},
+"criticas": [
+{
+"medio": "AllMusic",
+"nota": "3/5"
+},
+{
+"autor": "Dave Everley",
+"fecha": "October 7, 2026",
+"medio": "Classic Rock",
+"nota": "3/5",
+"titulo": "\"It's difficult not to want more ambition from a band who clearly have it in them to deliver something spectacular.\" Greta Van Fleet deliver more of the same on Palace For The People",
+"url": "https://www.loudersound.com/music/albums/greta-van-fleet-palace-for-the-people"
+},
+{
+"autor": "Edwin McFee",
+"fecha": "October 9, 2026",
+"medio": "Hot Press",
+"nota": "7/10",
+"titulo": "Album Review: Greta Van Fleet, Palace For The People",
+"url": "https://www.hotpress.com/music/album-review-greta-van-fleet-palace-for-the-people-23164297"
+},
+{
+"autor": "Steve Beebee",
+"fecha": "October 12, 2026",
+"medio": "Kerrang!",
+"nota": "3/5",
+"titulo": "Album review: Greta Van Fleet – Palace For The People",
+"url": "https://www.kerrang.com/album-review-greta-van-fleet-palace-for-the-people"
+},
+{
+"autor": "Eoghan Lyng",
+"fecha": "October 21, 2026",
+"medio": "Spectrum Culture",
+"nota": "6.2/10",
+"titulo": "Greta Van Fleet: Palace For The People",
+"url": "https://spectrumculture.com/2026/10/21/greta-van-fleet-palace-for-the-people-review/"
+}
+],
+"fecha": "2027-01-02",
+"v": 3
+},
 "Pantheon (Dance Gavin Dance album)": {
 "agregadas": {},
 "criticas": [],
@@ -39441,6 +39682,27 @@
 ],
 "fecha": "2026-12-04"
 },
+"Playaz Only Live Once": {
+"agregadas": {},
+"criticas": [
+{
+"fecha": "10 December 2026",
+"medio": "Pitchfork",
+"nota": "7.2/10",
+"titulo": "Playaz Only Live Once - 2 Chainz",
+"url": "https://pitchfork.com/reviews/albums/2-chainz-playaz-only-live-once/"
+},
+{
+"fecha": "4 December 2026",
+"medio": "Ratingsgamemusic",
+"nota": "4/5",
+"titulo": "2 Chainz – Playaz Only Live Once (Album Review)",
+"url": "https://ratingsgamemusic.com/2026/12/04/2-chainz-playaz-only-live-once-album-review/"
+}
+],
+"fecha": "2027-01-02",
+"v": 3
+},
 "Plæygirl": {
 "agregadas": {},
 "criticas": [
@@ -39579,6 +39841,12 @@
 }
 ],
 "fecha": "2026-12-07"
+},
+"Polesden Lacey (album)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2027-01-02",
+"v": 3
 },
 "Pompeii // Utility": {
 "agregadas": {
@@ -39830,6 +40098,12 @@
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-27",
+"v": 3
+},
+"Prey (The Distillers album)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2027-01-02",
 "v": 3
 },
 "Prima (album)": {
@@ -46355,6 +46629,46 @@
 "fecha": "2026-12-26",
 "v": 2
 },
+"Spontaneous Music Live": {
+"agregadas": {
+"MC": "86/100"
+},
+"criticas": [
+{
+"autor": "Paul Simpson",
+"medio": "AllMusic",
+"nota": "4/5",
+"titulo": "SML: Spontaneous Music Live",
+"url": "https://www.allmusic.com/album/spontaneous-music-live-mw0004812247"
+},
+{
+"autor": "John Amen",
+"fecha": "June 30, 2026",
+"medio": "Beats Per Minute",
+"nota": "81/100",
+"titulo": "SML – Spontaneous Music Live",
+"url": "https://beatsperminute.com/reviews/album-review-sml-spontaneous-music-live"
+},
+{
+"autor": "Mariam Abdel-Razek",
+"fecha": "June 27, 2026",
+"medio": "Paste",
+"nota": "A",
+"titulo": "On Spontaneous Music Live, SML stakes its claim as one of America's best bands",
+"url": "https://www.pastemagazine.com/music/sml/sml-spontaneous-live-music-album-review"
+},
+{
+"autor": "Sam Goldner",
+"fecha": "June 30, 2026",
+"medio": "Pitchfork",
+"nota": "8.4/10",
+"titulo": "SML: Spontaneous Music Live",
+"url": "https://pitchfork.com/reviews/albums/sml-spontaneous-music-live/"
+}
+],
+"fecha": "2027-01-02",
+"v": 3
+},
 "Spring Grove (album)": {
 "agregadas": {},
 "criticas": [
@@ -46869,6 +47183,12 @@
 "fecha": "2026-12-26",
 "v": 3
 },
+"Stove (album)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2027-01-02",
+"v": 3
+},
 "Straight Line Was a Lie": {
 "agregadas": {},
 "criticas": [],
@@ -47006,6 +47326,12 @@
 }
 ],
 "fecha": "2026-12-22"
+},
+"Summertime Blues (EP)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2027-01-02",
+"v": 3
 },
 "Sungazer (album)": {
 "agregadas": {
@@ -47989,6 +48315,12 @@
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
+"v": 3
+},
+"Ten (EP)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2027-01-02",
 "v": 3
 },
 "Ten Crowns": {
@@ -51104,6 +51436,12 @@
 ],
 "fecha": "2026-12-25",
 "v": 2
+},
+"The Melancholy Season": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2027-01-02",
+"v": 3
 },
 "The Mirror (Trisha Yearwood album)": {
 "agregadas": {},
@@ -57419,6 +57757,54 @@
 ],
 "fecha": "2026-12-04"
 },
+"Wendy Eisenberg (album)": {
+"agregadas": {
+"ADM": "8.0/10",
+"MC": "89/100"
+},
+"criticas": [
+{
+"autor": "Casey Epstein-Gross",
+"fecha": "April 8, 2026",
+"medio": "Paste",
+"nota": "B+",
+"titulo": "Wendy Eisenberg is a hopeful tour through time, selfhood, and writing",
+"url": "https://www.pastemagazine.com/music/wendy-eisenberg/wendy-eisenberg-album-review"
+},
+{
+"autor": "Jason Greene",
+"fecha": "April 9, 2026",
+"medio": "Pitchfork",
+"nota": "8.2/10",
+"titulo": "Wendy Eisenberg: Wendy Eisenberg Album Review",
+"url": "https://pitchfork.com/reviews/albums/wendy-eisenberg-wendy-eisenberg/"
+},
+{
+"autor": "Patrick Gamble",
+"fecha": "April 3, 2026",
+"medio": "The Skinny",
+"nota": "5/5",
+"titulo": "Wendy Eisenberg - Wendy Eisenberg",
+"url": "https://www.theskinny.co.uk/music/reviews/albums/wendy-eisenberg-wendy-eisenberg"
+},
+{
+"fecha": "June 2026",
+"medio": "Uncut",
+"nota": "4/5",
+"titulo": "Aldous Harding: Train on the Island"
+},
+{
+"autor": "Austin Saalman",
+"fecha": "April 2, 2026",
+"medio": "Under the Radar",
+"nota": "7.5/10",
+"titulo": "Wendy Eisenberg: Wendy Eisenberg (Joyful Noise) - review",
+"url": "https://www.undertheradarmag.com/reviews/wendy_eisenberg_self_titled"
+}
+],
+"fecha": "2027-01-02",
+"v": 3
+},
 "Werwulf (soundtrack)": {
 "agregadas": {},
 "criticas": [],
@@ -59108,6 +59494,41 @@
 "fecha": "2026-12-26",
 "v": 2
 },
+"Woe (album)": {
+"agregadas": {},
+"criticas": [
+{
+"autor": "Jake Butler",
+"medio": "Metal Purgatory Media",
+"nota": "9/10",
+"titulo": "AN ABSTRACT ILLUSION – Woe",
+"url": "https://metalpurgatorymedia.com/2022/07/10/an-abstract-illusion-woe/"
+},
+{
+"medio": "Metal Storm",
+"nota": "8.7/10",
+"url": "https://metalstorm.net/pub/review.php?review_id=17895"
+},
+{
+"autor": "Dave Campbell",
+"fecha": "12 July 2022",
+"medio": "Metal Temple",
+"nota": "10/10",
+"titulo": "An Abstract Illusion - Woe - Metal Temple Magazine",
+"url": "https://metal-temple.com/review/an-abstract-illusion-woe/"
+},
+{
+"autor": "Robert Miklos",
+"fecha": "13 September 2022",
+"medio": "Scene Point Blank",
+"nota": "5/5",
+"titulo": "An Abstract Illusion – Woe",
+"url": "https://www.scenepointblank.com/reviews/abstract-illusion/woe/"
+}
+],
+"fecha": "2027-01-02",
+"v": 3
+},
 "Woman of Faces": {
 "agregadas": {
 "MC": "78/100"
@@ -60075,6 +60496,12 @@
 ],
 "fecha": "2026-12-26",
 "v": 2
+},
+"You've Got a Friend (Lana Del Rey album)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2027-01-02",
+"v": 3
 },
 "Young (Dan + Shay album)": {
 "agregadas": {},
