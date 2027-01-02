@@ -566,7 +566,7 @@ function mesesTramo() {
 const cargarTramo = (ms, anios) => Promise.all(ms.map(m => mesListo(m) || cargarMes(m))).then(() => MES_FALLA ? cargarAnios(anios) : undefined);
 const cargarMes = m => pedirDatos(urlMes(m), { alLlegar: x => mezclarDiscos(x.discos, true) }).catch(() => { MES_FALLA = true; });      // sin él, el año entero, como siempre
 // ¿lo que se abre sale entero de su propio fichero, sin el índice de inicio? «Lo mejor», Mi música, un género, o fechas anteriores a la ventana de inicio
-const soloGeneros = () => { const ks = clavesGenero(); return ks.length > 0 && ks.every(k => k.startsWith("s-")); };
+const soloGeneros = () => clavesGenero().length > 0;      // también un género grande: bajaba el inicio entero (150 KB) y con mala conexión sus fotos tardaban medio segundo más (N9.633)
 const soloAntiguo = () => !!estado.hasta && estado.hasta < DATOS.desde_inicio && estado.orden === "fecha" && !estado.q && !estado.sello && !estado.milista && !estado.artista && !estado.generos;
 const sobraInicio = () => enListas() || bastaTop() || (bastaMias() && !Object.keys(SELLOS_SEGUIDOS).length) || soloGeneros() || soloAntiguo();
 const cargarCompleto = () => COMPLETO ? Promise.resolve() : Promise.all([cargarInicio(), cargarAnios(todosLosAnios())]);

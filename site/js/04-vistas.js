@@ -237,7 +237,7 @@ function pintarRanking(lista, main) {
   let { orden, titulo, meses } = ordenRanking(lista);
   const puesto = new Map(orden.map((d, i) => [d, i + 1])), T = VISTA === "tabla" && orden.length ? tablaDiscos(orden, estado.tablaMejor || { campo: "puesto", dir: "asc" }, puesto) : null;
   if (T) orden = T.orden;
-  const filas = ds => { let h = ""; for (let i = 0; i < ds.length; i += 10) { const l = ds.slice(i, i + 10); h += trozo(l, () => l.map(d => filaRanking(d, puesto.get(d) - 1)).join(""), "li"); } return h; };      // los 100 de golpe tardaban en salir el doble que cualquier otra pestaña
+  const filas = ds => { const max = ANCHA.matches && VISTA === "rejilla" ? 60 : 12; let h = ""; for (let i = 0, n = VISTA === "rejilla" ? 1 : max; i < ds.length; i += n, n = max) { const l = ds.slice(i, i + n); h += trozo(l, () => l.map(d => filaRanking(d, puesto.get(d) - 1)).join(""), "li"); } return h; };      // los 100 de golpe tardaban en salir el doble que cualquier otra pestaña. En filas enteras, como enTrozos (el primero, a todo el ancho): de 10 en 10 quedaban a medias y la página crecía al bajar (2-ene)
   const r = DATOS.imprescindible || { nota: 8, resenas: 3 };
   main.innerHTML = `<section class="semana" data-seccion="ranking"><h2 class="barra-lista"><span>${esc(titulo)}</span><button class="abre-leyenda" aria-haspopup="dialog" aria-label="${esc(t("leyenda.abrir"))}" title="${esc(t("leyenda.abrir"))}"><i class="ico-i" aria-hidden="true">i</i></button>${botonesVista()}</h2>
     ${barraPeriodos(`${estado.periodo === "mes" ? `<label class="orden"><span class="sr">${t("mejores.mes")}</span><select id="mesRanking">${meses.slice().reverse().map(m =>

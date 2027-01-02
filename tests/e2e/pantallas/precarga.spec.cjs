@@ -94,17 +94,19 @@ test('entrar en un género grande desde Explorar no baja sus años enteros mient
   await page.evaluate(k => document.querySelector(`#contenido .genero[data-sub="${k.slice(2)}"]`).click(), k); await expect(page.locator('#contenido .tarjeta[data-id]').first()).toBeVisible(); await lista2(page);
   expect(pide).toContain(k + '-reciente'); expect(pide.filter(x => x.startsWith(k + '-20'))).toEqual([]);
 });
-test('con mala conexión, al abrir solo se bajan las fotos que se ven; las demás, después', async ({ page, datos }) => {
+for (const [que, ruta] of [['un subgénero', b => '?sub=' + masGrande(b).slice(2)], ['un género grande', b => '?familia=' + Object.keys(b.familias).at(-1)]])
+test(`con mala conexión, al abrir ${que} solo se bajan su fichero y las fotos que se ven; las demás, después`, async ({ page, datos }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { configurable: true, value: { effectiveType: '3g', downlink: 1.5, saveData: false, addEventListener() {} } }));
-  const pide = [], espera = []; let suelta = false;
+  const pide = [], espera = []; let suelta = false; const json = []; page.on('request', r => { const m = r.url().match(/data\/(.+)\.json/); if (m) json.push(m[1]); });
   await page.route(u => /^https:/.test(u.href) && /\.(avif|webp|jpe?g|png)(\?|$)/.test(u.pathname), r => { pide.push(r.request().url()); if (suelta) return r.fallback(); espera.push(r); });
-  await preparar(page); await page.goto('./?sub=' + masGrande(datos.base).slice(2), { waitUntil: 'commit' }); await lista(page); await expect.poll(() => pide.length).toBeGreaterThan(2);
+  await preparar(page); await page.goto('./' + ruta(datos.base), { waitUntil: 'commit' }); await lista(page); await expect.poll(() => pide.length).toBeGreaterThan(2);
   const de = () => page.evaluate(() => { const l = [...document.querySelectorAll('#contenido img')], ve = i => { const r = i.parentNode.getBoundingClientRect(); return r.top < innerHeight && r.left < innerWidth; }; return { ven: l.filter(ve).map(i => i.currentSrc || i.src), abajo: l.filter(i => !ve(i)).map(i => i.currentSrc || i.src) }; });
   const { ven, abajo } = await de(); expect(ven.length).toBeGreaterThan(2); expect(abajo.length).toBeGreaterThan(10);
   expect(pide.filter(u => abajo.includes(u) && !ven.includes(u)), 'ninguna de más abajo mientras faltan las que se ven').toEqual([]);
+  expect(json.filter(x => /^inicio|-20\d\d$/.test(x)), 'ni el inicio (150 KB) ni años enteros').toEqual([]);
   suelta = true; for (const r of espera) await r.fallback();
-  await expect.poll(async () => { const { abajo } = await de(); return pide.filter(u => abajo.includes(u)).length; }, 'y luego llegan').toBeGreaterThan(5);
-  await expect(page.locator('html')).not.toHaveClass(/abriendo/);
+  await expect(page.locator('html')).not.toHaveClass(/abriendo/); await page.evaluate(() => scrollBy(0, innerHeight));      // el iPhone adelanta menos fotos que los demás: se baja una pantalla
+  await expect.poll(() => pide.filter(u => abajo.includes(u)).length, 'y luego llegan').toBeGreaterThan(5);
 });
 test('si varios artistas se llaman igual, sus fotos también están preparadas al mirar el disco', async ({ page }) => {
   const fotos = new Set(); page.on('request', r => { if (r.resourceType() === 'image') fotos.add(r.url()); });

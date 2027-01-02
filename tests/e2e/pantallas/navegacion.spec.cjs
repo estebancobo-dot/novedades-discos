@@ -85,9 +85,10 @@ test('al tocar un disco y su artista, su ficha está en el dibujo siguiente aunq
 });
 
 // 27-dic: a los 1,2 s el dibujo de carga se ponía encima de los discos que ya se veían, y no se podían tocar hasta que llegaba el resto
-test('al pasar a la tabla con los datos lentos, los discos que ya salen se pueden tocar', async ({ page }) => {
+test('al pasar a la tabla con los datos lentos, los discos que ya salen se pueden tocar', async ({ page, datos }) => {
+  const total = f => Object.values(datos.base.cuentas['f-' + f] || {}).reduce((x, y) => x + y, 0), menor = Object.keys(datos.base.familias).sort((a, b) => total(a) - total(b))[0];      // los demás ya tienen sus cien filas y no esperan nada
   await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, addEventListener() {} } }));      // con ahorro de datos no llega nada por adelantado
-  await preparar(page); await page.goto('./?familia=metal'); await lista(page); await quieto(page);
+  await preparar(page); await page.goto('./?familia=' + menor); await lista(page); await quieto(page);
   let soltar; const espera = new Promise(r => { soltar = r; }); await page.route(/\/data\/(?!d\/).*\.json/, async r => { await espera; await r.continue().catch(() => {}); });
   await page.evaluate(() => ponerVista('tabla'));
   await page.waitForTimeout(1800);

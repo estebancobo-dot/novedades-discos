@@ -140,23 +140,31 @@ function vecinoDe(els, i, arriba) {      // `i`: el primero de `els` en SIN_ESCR
     let v = SIN_ESCRIBIR[arriba ? i - 1 : i + els.length]; const el = arriba ? els[0] : els.at(-1); if (v || !el.dataset.semana) return v;
     for (v = el; (v = arriba ? v.previousElementSibling : v.nextElementSibling);) if (v.matches(".semana-falta")) return v;
   };
-  return de(arriba) || de(!arriba);
+  return de(arriba) || (arriba || !$("#mas") ? de(!arriba) : null);      // por debajo, antes lo que falta por bajar (`#mas`) que un hueco de arriba: movía lo que se está viendo
 }
 const primerHuecoDe = el => { const y = el.getBoundingClientRect().bottom; let i = primerHueco(y - .5); while (SIN_ESCRIBIR[i] && SIN_ESCRIBIR[i] !== el) i++; return i; };
 function nodosDeHueco(el) { const h = deHueco(el), nuevo = h && (h.hecho || plantilla(h.html())); HUECOS.delete(+el.dataset.hueco); return nuevo ? [...nuevo.children] : []; }
+// Escribir un trozo no mueve lo que se está viendo. Si por su lado ya no queda ningún hueco que se quede la diferencia, la absorbe uno del otro y el disco que se miraba se iba 281 px hacia abajo o 509 hacia arriba
+// (2-ene); el navegador no siempre lo sujeta. `y`: dónde estaba el borde que toca con lo que se ve: el de abajo si se escribe por encima, el de arriba si es por debajo
+const seVen = n => n.filter(x => x.getClientRects().length);      // los menos conocidos de un día van plegados: no ocupan sitio y no sirven para medir
+function sujetar(y, n, arriba) {
+  if (!n.length || arriba && y > innerHeight / 2) return;
+  const d = (arriba ? n.at(-1).getBoundingClientRect().bottom : n[0].getBoundingClientRect().top) - y; if (Math.abs(d) <= 1) return;
+  const s = scrollY; scrollBy({ top: d, behavior: "instant" }); PASO[1] += scrollY - s;      // no es que se haya bajado deprisa
+}
 function escribirHueco(i, arriba) {
-  const el = SIN_ESCRIBIR[i], vecino = vecinoDe([el], i, arriba), antes = el.getBoundingClientRect().height, n = nodosDeHueco(el); el.replaceWith(...n);
-  const dif = n.length ? n.at(-1).getBoundingClientRect().bottom - n[0].getBoundingClientRect().top - antes : -antes;
-  cederAlto(vecino, dif, arriba ? -1 : 1);
+  const el = SIN_ESCRIBIR[i], vecino = vecinoDe([el], i, arriba), { height: antes, top, bottom } = el.getBoundingClientRect(), nodos = nodosDeHueco(el); el.replaceWith(...nodos);
+  const n = seVen(nodos), dif = n.length ? n.at(-1).getBoundingClientRect().bottom - n[0].getBoundingClientRect().top - antes : -antes;
+  cederAlto(vecino, dif, arriba ? -1 : 1); sujetar(arriba ? bottom : top, n, arriba);
 }
 // Varios huecos seguidos de una vez: se miden todos, se escriben todos y se mide el resultado una sola vez. De uno en uno, el navegador recalculaba la página cinco veces por trozo y bajando
 // deprisa cada imagen de la pantalla tardaba 67 ms en vez de 17: no llegaba y se veía el fondo (mensaje 710)
 function escribirHuecos(els, arriba) {
   if (els.length === 1) return escribirHueco(primerHuecoDe(els[0]), arriba);
-  const i = primerHuecoDe(els[0]), vecino = vecinoDe(els, i, arriba), antes = els.at(-1).getBoundingClientRect().bottom - els[0].getBoundingClientRect().top, puestos = [];
+  const i = primerHuecoDe(els[0]), vecino = vecinoDe(els, i, arriba), top = els[0].getBoundingClientRect().top, bottom = els.at(-1).getBoundingClientRect().bottom, antes = bottom - top, puestos = [];
   for (const el of els) { const n = nodosDeHueco(el); el.replaceWith(...n); puestos.push(...n); }
-  const dif = puestos.length ? puestos.at(-1).getBoundingClientRect().bottom - puestos[0].getBoundingClientRect().top - antes : -antes;
-  cederAlto(vecino, dif, arriba ? -1 : 1);
+  const n = seVen(puestos), dif = n.length ? n.at(-1).getBoundingClientRect().bottom - n[0].getBoundingClientRect().top - antes : -antes;
+  cederAlto(vecino, dif, arriba ? -1 : 1); sujetar(arriba ? bottom : top, n, arriba);
 }
 function rellenar() {      // lo que se ve, ya; lo que viene, con el móvil libre y empezando por lo más cercano
   const alto = innerHeight, deprisa = FOTOS.ritmo > DEPRISA, abajo = alto * (deprisa ? 4 : 1.5), quitar = [];
@@ -379,7 +387,8 @@ function mirarFrenada() {
   FRENADA = requestAnimationFrame(mirar);
 }
 let PASO = [0, 0];      // para saber a qué paso se baja (px por ms)
-addEventListener("scroll", () => { FOTOS.movida = true; if (document.documentElement.classList.contains("abriendo")) abierto(); const t = performance.now(), dt = t - PASO[0]; if (dt > 30) { FOTOS.ritmo = dt < 500 ? Math.abs(scrollY - PASO[1]) / dt : 0; PASO = [t, scrollY]; } rellenar(); if (FOTOS.ritmo > DEPRISA) mirarFrenada(); revisarFotos(); seguirAdelantando(); }, { passive: true, capture: true });
+// Solo cuenta lo que se mueve en la lista o en la ficha: al abrir un género grande su pestaña se coloca sola de lado, se tomaba por «ya está bajando» y las fotos que no se ven quitaban el sitio a las que sí (N9.633)
+addEventListener("scroll", e => { if (e.target !== document && !e.target.closest?.("#contenido, #ficha")) return; FOTOS.movida = true; if (document.documentElement.classList.contains("abriendo")) abierto(); const t = performance.now(), dt = t - PASO[0]; if (dt > 30) { FOTOS.ritmo = dt < 500 ? Math.abs(scrollY - PASO[1]) / dt : 0; PASO = [t, scrollY]; } rellenar(); if (FOTOS.ritmo > DEPRISA) mirarFrenada(); revisarFotos(); seguirAdelantando(); }, { passive: true, capture: true });
 document.addEventListener("visibilitychange", revisarFotos); { const ya = () => { if (!ABIERTA) { ABIERTA = true; vigilarFotos($("#contenido")); } revisarFotos(); }; addEventListener("load", ya); setTimeout(() => { abierto(); ya(); }, 2500); }      // con tope: una sola foto lenta de otra web retenía el «load» más de 9 s
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") revisarFotos(); }, true);      // (en `document`: el «load» de una foto no llega a `window`)
 for (const d of [$("#contenido"), $("#ficha")]) new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) vigilarFotos(n); }).observe(d, { childList: true, subtree: true });
