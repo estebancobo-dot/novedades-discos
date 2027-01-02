@@ -200,11 +200,47 @@ for (const [nombre, ruta] of [['un género grande', './?familia=country&desde=']
     await page.addStyleTag({ content: '* { overflow-anchor: none !important; }' });
     const r = await page.evaluate(async encima => {
       const dibujo = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok))); window.alVagar = () => 0; await dibujo();
-      scrollTo({ top: scrollY + SIN_ESCRIBIR[SIN_ESCRIBIR.length - (encima ? 1 : 4)].getBoundingClientRect().top - 300, behavior: 'instant' }); rellenar(); await dibujo();
+      scrollTo({ top: scrollY + SIN_ESCRIBIR[SIN_ESCRIBIR.length - (encima ? 1 : 5)].getBoundingClientRect().top - 300, behavior: 'instant' }); rellenar(); await dibujo();
       const e = [...document.querySelectorAll('#contenido .tarjeta')].find(x => { const q = x.getBoundingClientRect(); return q.top >= 0 && q.height; }), donde = () => e.getBoundingClientRect().top, y = donde(), pasos = [];
       while (encima ? primerHueco(0) > 0 : SIN_ESCRIBIR[primerHueco(0)]) { const i = primerHueco(0); escribirHueco(encima ? i - 1 : i, encima); await dibujo(); pasos.push(Math.round(donde() - y)); } return pasos; }, lado === 'encima');
     expect(r.length, 'había trozos por ese lado').toBeGreaterThan(1); expect(Math.max(...r.map(Math.abs)), `px que se mueve, trozo a trozo: ${r}`).toBeLessThanOrEqual(2);
   });
+
+// Todas las listas en las cuatro vistas: se mira la mitad, el final y el principio, y se escribe lo de encima y lo de debajo. El 2-ene se movían 41 de 158, hasta 1.590 px. Un estilo distinto en cada una
+['', '?desde=2025-01-01', '?desde=2026-11-01&hasta=2026-11-30', '?familia=metal', '?familia=blues', '?sub=doom-metal', '?orden=nota', '?q=live', '?orden=mejor&anio=2025', '?orden=calendario', '?familia=rock&desde=2026-06-15'].forEach((ruta, n) => ['rejilla', 'lista', 'grande', 'tabla'].forEach((vista, k) =>
+  test(`nada mueve lo que se está viendo: ${ruta || 'portada'}, ${vista}`, async ({ page }, info) => {
+    test.skip(!/^(movil-es|escritorio)$/.test(info.project.name), 'ni el idioma ni el motor cambian dónde se escribe');
+    await page.addInitScript(e => localStorage.setItem('nd:estilo', JSON.stringify(e)), ['revista', 'vinilo', 'escenario', 'fanzine'][(n + k) % 4]); await preparar(page, { vista }); await page.goto('./' + ruta);
+    await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido').children.length && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true'); await page.waitForLoadState('networkidle');
+    await page.addStyleTag({ content: '* { overflow-anchor: none !important; }' });
+    const r = await page.evaluate(async () => {
+      const dibujo = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok))), pasos = []; window.alVagar = () => 0;
+      for (const f of [.5, .95, .2]) { if (!SIN_ESCRIBIR.length) break;
+        scrollTo({ top: scrollY + SIN_ESCRIBIR[Math.floor((SIN_ESCRIBIR.length - 1) * f)].getBoundingClientRect().top - 200, behavior: 'instant' }); for (let i = 0; i < 2; i++) { rellenar(); await dibujo(); }
+        const e = [...document.querySelectorAll('#contenido [data-id]')].find(x => { const q = x.getBoundingClientRect(); return q.top >= 0 && q.top < innerHeight && q.height; }); if (!e) continue; const y = e.getBoundingClientRect().top;
+        for (let i = 0; i < 14 && SIN_ESCRIBIR.length; i++) { const j = primerHueco(0), encima = j > 0 && (i % 2 > 0 || !SIN_ESCRIBIR[j]); escribirHueco(encima ? j - 1 : j, encima); await dibujo(); if (!e.isConnected) break; pasos.push(`${encima ? 'encima' : 'debajo'} ${Math.round(e.getBoundingClientRect().top - y)}`); } }
+      return pasos; });
+    expect(r.filter(x => Math.abs(+x.split(' ')[1]) > 3), 'px que se mueve').toEqual([]);
+  })));
+
+// 2-ene: en «Lo mejor» los huecos iban de dos en dos y la página, de 15.800 px, crecía hasta 18.950 mientras se bajaba
+test('«Lo mejor» reserva desde el principio el sitio de sus cien discos y al escribirlos nada se mueve', async ({ page }) => {
+  await preparar(page, { vista: 'rejilla' }); await page.goto('./?orden=mejor&anio=2025'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length); await page.waitForLoadState('networkidle');
+  const r = await page.evaluate(async () => {
+    const dibujo = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok))), alto = () => document.documentElement.scrollHeight, antes = alto(), lado = () => [...document.querySelectorAll('.ranking-lista > li:not(.hueco)')].map(x => Math.round(x.getBoundingClientRect().left)); window.alVagar = () => 0; await dibujo();
+    const x0 = lado(); while (SIN_ESCRIBIR.length) { escribirHueco(0, false); await dibujo(); } const x1 = lado(); return { crece: Math.abs(alto() - antes) / antes, deLado: x0.filter((x, i) => x !== x1[i]).length, discos: x1.length }; });
+  expect(r.discos).toBe(100); expect(r.deLado, 'discos que cambian de columna').toBe(0); expect(r.crece, 'lo que cambia el alto de la página').toBeLessThan(.05);
+});
+
+// 2-ene: los menos conocidos de cada día van plegados y no miden nada; al medir contra ellos, saltar a un día acababa 2.300 px más allá
+test('un mes por días: al tocar un día de la línea de tiempo, la página se queda en él', async ({ page, datos }) => {
+  const mes = Object.keys(datos.base.meses).filter(m => m < datos.base.desde_primera.slice(0, 7)).sort().at(-1), fin = new Date(Date.UTC(+mes.slice(0, 4), +mes.slice(5), 0)).toISOString().slice(0, 10);
+  await preparar(page); await page.goto(`./?desde=${mes}-01&hasta=${fin}`); const dias = page.locator('.linea-tiempo button[data-dia]:not([data-dia="sin"])'); await dias.first().waitFor(); const n = await dias.count(); expect(n).toBeGreaterThan(20);
+  for (const i of [n - 1, n >> 1, 3]) {
+    const donde = await dias.nth(i).evaluate(async b => { b.click(); const s = () => Math.round(document.getElementById('dia-' + b.dataset.dia).getBoundingClientRect().top), y = s(); await new Promise(ok => setTimeout(ok, 900)); return [y, s()]; });
+    expect(Math.abs(donde[1] - donde[0]), `día ${i + 1} de ${n}: ${donde}`).toBeLessThanOrEqual(3);
+  }
+});
 
 // N9.668: al llegar el resto de los discos, la reserva de fotos seguía con la lista vieja y se quedaba sin nada que pedir hasta que se escribía otro trozo: bajando deprisa faltaba el 9 % de las fotos
 test('la reserva de fotos sigue con los discos que llegan después', async ({ page, datos }) => {

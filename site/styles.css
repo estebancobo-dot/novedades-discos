@@ -1434,6 +1434,7 @@ select, button, input { font-family: var(--letra); }
 :is(.trozo, div.hueco) + :is(.trozo, div.hueco) { margin-top: var(--aire-filas, 26px); }
 [data-sin-letra] { --titulos: system-ui, sans-serif !important; --letra: system-ui, sans-serif !important; --cita: Georgia, serif !important; }      /* la letra del estilo elegido aún se está bajando */
 .hueco { display: block; margin: 0; padding: 0; border: 0; visibility: hidden; }
+.ranking-lista > .hueco { grid-column: 1 / -1; }      /* se ponían de dos en dos: «Lo mejor» reservaba la mitad de su alto */
 .semana:is(.hueco, .semana-falta) { visibility: visible; overflow: hidden; }      /* la portada: el título de cada semana está siempre; sus discos, al llegar */
 .semana:is(.hueco, .semana-falta)::before { content: attr(data-titulo); display: block; font: var(--peso) clamp(18px, 5.6vw, 30px)/1.08 var(--titulos); letter-spacing: var(--apretar); white-space: nowrap; }      /* como `.semana > h2` */
 [data-estilo="revista"] .semana:is(.hueco, .semana-falta)::before { border-top: 3px solid var(--tinta); padding-top: 8px; }
