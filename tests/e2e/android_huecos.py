@@ -33,7 +33,7 @@ def mirar(video: str) -> dict:
 
 
 def fichas(carpetas: list[str]) -> list[str]:
-    """Lo que tarda en abrirse un disco tocado justo después de bajar deprisa, en cada máquina, con y sin nuestro código. Solo se enseña: con cuatro toques no se puede juzgar."""
+    """Lo que tarda en abrirse un disco tocado al parar la página tras bajar deprisa, en cada máquina, con y sin nuestro código. Solo se enseña: con cuatro toques no se puede juzgar."""
     casos: dict[str, list[int | None]] = {}
     for c in carpetas:
         with open(os.path.join(c, "medidas.json"), encoding="utf-8") as f:
