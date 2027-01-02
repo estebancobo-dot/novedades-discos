@@ -132,3 +132,14 @@ test('al frenar solo bajan las portadas que se ven; después siguen las demás y
 test('si llegan discos justo cuando se acaba de saltar a otro sitio, la página se queda donde la ha dejado la persona', async ({ page }) => {
   await abrir(page); await aMitad(page, .3); const y = await page.evaluate(async () => { scrollTo(0, 0); rehacer(laLista()); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); return scrollY; }); expect(y).toBe(0); await listo(page);
 });
+test('un año que no llega se vuelve a pedir al mover la página, sin esperar a que el navegador diga que hay conexión', async ({ page }) => {
+  await abrir(page); let cortada = true; await page.route(/data\/genero\//, r => cortada ? r.fulfill({ status: 503 }) : r.continue());
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight * .7)); await expect(page.locator('#toast')).toBeVisible(); await page.waitForFunction(() => laLista().quieta && laLista().fallo); expect((await ver(page)).sinDatos).toBeGreaterThan(0);
+  cortada = false; await page.evaluate(() => scrollBy(0, 60)); await listo(page);
+});
+test('las fotos que no llegaron por un corte salen al volver la conexión', async ({ page }) => {
+  await abrir(page); let cortada = true; await page.route(u => /\.(avif|webp|jpe?g|png)(\?|$)/.test(u.pathname) || /data\/d\//.test(u.pathname), r => cortada ? r.abort() : r.fallback());
+  const fotos = () => page.evaluate(() => [...document.querySelectorAll('.renglon .tarjeta[data-id]')].filter(x => { const r = x.getBoundingClientRect(); return r.bottom > 200 && r.top < innerHeight && POR_ID[x.dataset.id].portada; }).map(x => !!x.querySelector('img')?.naturalWidth));
+  await page.evaluate(() => scrollTo(0, 30000)); await expect.poll(async () => (await fotos()).some(x => !x)).toBe(true); await page.waitForTimeout(800); cortada = false; await page.evaluate(() => dispatchEvent(new Event('online')));
+  await expect.poll(async () => { const l = await fotos(); return l.length > 1 && l.every(x => x); }).toBe(true);
+});

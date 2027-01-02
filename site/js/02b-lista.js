@@ -91,7 +91,7 @@ function rehacer(L, m = L.m) {
 }
 function mirarLista(L) {
   if (!L.caja.isConnected) return;
-  const y = -L.caja.getBoundingClientRect().top, salto = L.y >= 0 && L.quieta && Math.abs(y - L.y) > innerHeight; L.alto(); L.mueve(y, y !== L.y); if (y !== L.y) { L.y = y; seguirQuieta(L); }
+  const y = -L.caja.getBoundingClientRect().top, salto = L.y >= 0 && L.quieta && Math.abs(y - L.y) > innerHeight; L.alto(); L.mueve(y, y !== L.y); if (y !== L.y) { if (L.quieta) L.fallo = false; L.y = y; seguirQuieta(L); }      // lo que no llegó se vuelve a pedir cada vez que se mueve la página (y al volver la conexión)
   ponerFilas(L); const r = L.v.range; if (!r) return;
   const tapa = CAB.alto || 0; let a = r.startIndex; while (a < r.endIndex && L.v.measurementsCache[a].end < y + tapa + L.filas[a].h / 2) a++;      // la primera que se ve más de la mitad
   const ds = L.filas[a].ds; L.ancla = { id: ds?.some(d => d.id === L.ancla?.id) ? L.ancla.id : ds?.[0].id, k: L.filas[a].k, start: L.v.measurementsCache[a].start, top: L.v.measurementsCache[a].start - y, h: L.filas[a].h };
@@ -167,6 +167,11 @@ function cortarLejos(L, cuales = "") {
   }
 }
 addEventListener("resize", () => { const L = laLista(); if (L) mirarLista(L); });
-addEventListener("online", () => { const L = laLista(); if (L) { L.fallo = false; mirarLista(L); } });
+// Al volver la conexión: los años que no llegaron y las filas a las que les faltó alguna foto, otra vez
+addEventListener("online", () => {
+  const L = laLista(); if (!L) return; L.fallo = false;
+  for (const [k, h] of L.hechas) if (h.el.querySelectorAll("img").length < (L.filas[L.donde.get(k)]?.ds || []).filter(d => d.portada).length) L.hechas.delete(k);
+  mirarLista(L);
+});
 // Al cerrar un disco la lista sigue como estaba; si dentro se pasó a otros con las flechas, la fila del último ya está puesta cuando se la busca (alCerrarFicha)
 $("#ficha").addEventListener("close", () => { const L = laLista(); if (L) { irADisco(L, FICHA_ABIERTA); fotosDeLista(L); } });
