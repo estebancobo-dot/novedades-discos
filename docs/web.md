@@ -16,6 +16,7 @@ servidor: lo personal se guarda en el propio navegador (`localStorage`, prefijo 
 | `04-vistas.js` | Tabla, Próximos, Lo mejor, listas de fin de año |
 | `05-artista.js` · `07-ficha.js` | Página de artista · ficha de disco |
 | `00-tanstack-query.js` | TanStack Query 5.108.11 (MIT, sin tocar): pide cada fichero de datos una sola vez y lo guarda |
+| `02b-lista.js` | Lista por filas (N9.706) |
 | `06-busqueda-datos.js` | Dirección ↔ filtros, buscador, panel de filtros, descarga de datos por trozos (`pedirDatos`, `tengo`) |
 | `07b-destinos.js` | Adónde lleva cada cosa que se toca y cómo se prepara antes |
 | `08-arranque.js` | Todos los botones, arranque, «atrás», foto de la pantalla para recargar |

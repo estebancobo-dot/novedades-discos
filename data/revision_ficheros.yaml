@@ -103,6 +103,7 @@ bloques:
     scraper/web/semanas.py: {leido: 2026-12-27, huella: "0c2e65fff8", veredicto: se_queda, alternativa: "Seguir bajando los meses enteros (250 discos por semana para enseñar 12): medido, no llega a tiempo al bajar deprisa", tareas: [N9.702]}
     scraper/web/previa.py: {leido: 2026-12-27, huella: "65752a9d81", veredicto: se_queda, alternativa: "Medido el 23-dic (N9.623): Preact, idiomorph y Eleventy hacen lo mismo sin diferencia que se note; se queda lo propio. Decía: Repite en Python la tarjeta y el orden que ya hace la web; un generador de páginas (Astro, Eleventy) los hace con una sola plantilla", tareas: [N9.623]}
     site/js/02-portadas.js: {leido: 2027-01-02, huella: "3c281b2415", veredicto: se_queda, alternativa: "Usa la carga perezosa del navegador, adelantada a 3.000 px (N9.111)", tareas: [N9.504, N9.111]}
+    site/js/02b-lista.js: {leido: null, veredicto: null, alternativa: "Usa TanStack Virtual; lo propio es cuánto mide cada fila según los datos y en qué orden se piden las fotos, que ninguna biblioteca trae", tareas: [N9.706]}
     site/espera.css: {leido: 2026-12-23, huella: "1456ffcb15", veredicto: se_queda, alternativa: "View Transitions entre documentos no retiene la pantalla vieja en una recarga; blocking=render es del navegador", tareas: [N9.595]}
     site/sw.js: {leido: 2026-12-27, huella: "fd9030b5a5", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: Workbox trae hechas las tres estrategias que usa (caché primero, guardado y actualizar, tope de antigüedad); son 71 líneas y funcionan: solo se cambia si se toca", tareas: [N9.504]}
   "8. Almacén y cachés":
@@ -132,6 +133,7 @@ bloques:
   "10. La web":
     site/index.html: {leido: 2027-01-02, huella: "60773876d3", veredicto: se_queda, alternativa: "HTML a mano con tres trozos de código que evitan saltos al abrir. Corregido: el enlace «Fuentes» del pie daba error 404", tareas: [N9.519]}
     site/js/00-tanstack-query.js: {leido: 2026-12-27, huella: "89c57e97e4", veredicto: se_queda, alternativa: "Es la herramienta ya hecha (TanStack Query 5.108.11, MIT): sustituye a nueve cachés a mano", tareas: []}
+    site/js/00c-tanstack-virtual.js: {leido: null, veredicto: null, alternativa: "Es la herramienta ya hecha (TanStack Virtual 3.22.5, MIT): dónde va cada fila y cuáles se ven", tareas: [N9.706]}
     site/js/00b-imagenes.js: {leido: 2026-12-28, huella: "bf0ff70a5d", veredicto: se_queda, alternativa: "Las bibliotecas de fotos adaptables (unpic y otras) conocen CDN comerciales, no Cover Art Archive, Deezer ni Bandcamp; 60 líneas sobre la tabla data/imagenes.yaml", tareas: [N9.692]}
     site/js/01-base.js: {leido: 2027-01-02, huella: "bc94d87a04", veredicto: se_queda, alternativa: "fusionar comparada con idiomorph y morphdom (N9.504, tabla en docs/web.md): conserva las mismas fotos o más, tarda menos y no pesa. Hay cuatro funciones de portadas que deberían estar en 02-portadas", tareas: [N9.504]}
     site/js/03-listado.js: {leido: 2027-01-02, huella: "8343b41912", veredicto: se_queda, alternativa: "Svelte y Preact, medidos el 22-dic en esta misma pantalla (docs/web.md): ni más rápidos ni con menos parpadeo", tareas: [N9.504]}
@@ -229,6 +231,7 @@ bloques:
     tests/e2e/pantallas/playwright.config.cjs: {leido: 2026-12-27, huella: "2771caf3ed", veredicto: se_queda, alternativa: "Playwright Test: móviles, idiomas y escritorio como proyectos", tareas: [N9.565]}
     tests/e2e/pantallas/web.cjs: {leido: 2026-12-27, huella: "0d73e9aaa5", veredicto: se_queda, alternativa: "Playwright Test; aquí solo los casos de esta web y la letra del móvil", tareas: [N9.565]}
     tests/e2e/pantallas/listados.spec.cjs: {leido: 2027-01-02, huella: "e9df6172b3", veredicto: se_queda, alternativa: "Playwright Test; sustituye a matriz_vistas.cjs, que era un programa propio", tareas: [N9.565]}
+    tests/e2e/pantallas/filas.spec.cjs: {leido: null, veredicto: null, alternativa: "Playwright Test", tareas: [N9.706]}
     tests/e2e/pantallas/combinaciones.spec.cjs: {leido: 2026-12-27, huella: "c4c5690df8", veredicto: se_queda, alternativa: "Playwright Test; la cuenta de los datos hace de juez. Existe fast-check para combinaciones al azar, pero aquí basta una semilla", tareas: [N9.578]}
     tests/e2e/recorrer/comun.cjs: {leido: 2026-12-28, huella: "792f56394c", veredicto: se_queda, alternativa: "serve-handler; aquí cuatro funciones que usan los dos programas", tareas: [N9.699]}
     tests/e2e/recorrer/cobertura.cjs: {leido: 2026-12-28, huella: "ba74a323bc", veredicto: se_queda, alternativa: "La cobertura la da Chromium; istanbul obligaría a preparar el código antes de probarlo", tareas: [N9.699]}
