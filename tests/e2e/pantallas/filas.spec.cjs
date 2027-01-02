@@ -119,3 +119,13 @@ test('al llegar los discos de un año, lo que se está viendo no se mueve y cada
   for (const id in antes.tops) expect(d.tops[id], id).toBe(antes.tops[id]); expect(d.alto).toBe(antes.alto);
   for (let i = 0; i < 20; i++) { await page.evaluate(() => scrollBy(0, innerHeight * .8)); await page.waitForTimeout(40); } expect(Math.max(...Object.values(await page.evaluate(() => __veces)))).toBe(1);
 });
+// Mensaje 719: al parar tras bajar muy deprisa, lo que se ve no espera detrás de las portadas que se pasaron
+test('al frenar solo bajan las portadas que se ven; después siguen las demás y ninguna se queda sin la suya', async ({ page }) => {
+  await abrir(page, './?familia=metal'); const retenidas = new Set(); let abierto = false; page.on('requestfailed', r => retenidas.forEach(x => x.request() === r && retenidas.delete(x)));
+  await page.route(u => /\.(avif|webp|jpe?g|png)(\?|$)/.test(u.pathname), r => { if (abierto) return r.fallback(); retenidas.add(r); });
+  await page.evaluate(() => new Promise(ok => { const y0 = scrollY, t0 = performance.now(), f = t => { scrollTo({ top: y0 + 9 * (t - t0), behavior: 'instant' }); if (t - t0 < 1000) requestAnimationFrame(f); else ok(); }; requestAnimationFrame(f); }));
+  const bajando = () => page.evaluate(() => { const l = [...FOTOS.enCurso].filter(i => i.de).map(i => { const r = i.getBoundingClientRect(); return i.isConnected && r.bottom > 0 && r.top < innerHeight; }); return { seVen: l.filter(x => x).length > 0, lejos: l.filter(x => !x).length }; });
+  await expect.poll(bajando).toEqual({ seVen: true, lejos: 0 }); abierto = true; for (const r of retenidas) await r.fallback().catch(() => 0); await listo(page);
+  await expect.poll(() => page.evaluate(() => { const L = laLista(), r = L.v.range; return L.filas.slice(r.endIndex + 1, r.endIndex + 6).every(f => L.hechas.get(f.k) && [...L.hechas.get(f.k).el.querySelectorAll('img')].every(i => i.complete && i.naturalWidth)); }), 'las que vienen').toBe(true);
+  await page.evaluate(() => scrollBy({ top: -1500, behavior: 'instant' })); await listo(page);      // vuelta atrás: las que se cortaron están
+});

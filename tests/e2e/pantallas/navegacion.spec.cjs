@@ -130,7 +130,10 @@ test('una lista larga no se rehace al guardar un disco: solo sale su marca: ni u
     await abrirDisco(page); await page.locator('#fGuardar').click(); await page.locator('#ficha .f-cerrar').click(); await expect(page.locator('#ficha')).toBeHidden(); await expect(marcas).toHaveCount(cuantas);
     expect(await page.evaluate(() => VIEJAS.every(x => x.isConnected))).toBe(true); expect((await sitio(page)).id).toBe(antes.id);
   }
-  await page.evaluate(() => scrollBy(0, 9000)); await expect.poll(() => page.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length > VIEJAS.length)).toBe(true); expect(await page.evaluate(() => VIEJAS.every(x => x.isConnected))).toBe(true);
+  // N9.706: en la lista por filas solo está en la página lo que se ve y su alrededor: al bajar y volver son las mismas tarjetas, no otras iguales
+  await page.evaluate(() => scrollBy(0, 9000)); await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta[data-id]')].filter(x => !VIEJAS.includes(x)).length)).toBeGreaterThan(3);
+  await page.evaluate(() => scrollBy(0, -9000)); await expect.poll(async () => (await sitio(page)).id).toBe(antes.id);
+  expect(await page.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta[data-id]')].filter(x => { const r = x.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && !VIEJAS.includes(x); }).length)).toBe(0);
 });
 
 test('mientras entra una ficha, lo que se toca funciona', async ({ page, isMobile }) => {      // en el móvil, el menú de abajo; en el ordenador queda tapado: el botón de guardar

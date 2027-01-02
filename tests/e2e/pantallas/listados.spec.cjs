@@ -233,7 +233,7 @@ test('«Lo mejor» reserva desde el principio el sitio de sus cien discos y al e
 });
 
 // Mensaje 719: al parar tras bajar muy deprisa, lo que se ve no espera detrás de las 48-65 portadas que se pasaron
-for (const ruta of ['?familia=metal', '?sub=doom-metal']) test(`${ruta}: al frenar solo bajan las portadas que se ven; después siguen las demás y ninguna se queda sin la suya`, async ({ page }) => {
+for (const ruta of ['?sub=thrash', '?sub=doom-metal']) test(`${ruta}: al frenar solo bajan las portadas que se ven; después siguen las demás y ninguna se queda sin la suya`, async ({ page }) => {
   await preparar(page); const retenidas = new Map(); let abierto = true;
   await page.route(u => /\.(avif|webp|jpe?g|png)(\?|$)/.test(u.pathname), r => { if (abierto) return r.fallback(); retenidas.set(r.request(), r); }); page.on('requestfailed', r => retenidas.delete(r));
   await page.goto('./' + ruta); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length && ABIERTA); await page.waitForLoadState('networkidle');
@@ -283,7 +283,7 @@ test('con los datos llegando despacio, la vista cambia al tocarla y la lista se 
 for (const estilo of ['revista', 'vinilo', 'escenario', 'fanzine']) test(`${estilo}: escribir más lista no obliga a repasar lo que ya está escrito`, async ({ page, browser, browserName }, info) => {
   test.skip(browserName !== 'chromium' || info.project.name !== 'movil-es', 'la cuenta la da Chromium');
   await page.addInitScript(e => localStorage.setItem('nd:estilo', JSON.stringify(e)), estilo);
-  await preparar(page); await page.goto('./?desde=2025-01-01'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 40);
+  await preparar(page); await page.goto('./?sub=indie-rock'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 40);
   expect(await page.evaluate(() => document.documentElement.dataset.estilo || 'revista')).toBe(estilo);
   const discos = await page.evaluate(() => { for (let i = 0; i < 25; i++) escribirHueco(0, false); return document.body.offsetHeight && document.querySelectorAll('#contenido .tarjeta').length; }); expect(discos).toBeGreaterThan(200);
   await page.waitForLoadState('networkidle'); await browser.startTracing(page, { categories: ['devtools.timeline'] });

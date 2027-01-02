@@ -16,7 +16,7 @@ function sondaHTML() {
   const largo = l => l.reduce((a, b) => b.length > a.length ? b : a, ""), d = { id: "", titulo: "Mmmmm ".repeat(40), artista: "M", fecha: "2000-09-30", nota: 8.8, n_notas: 9, n_resenas: 88, interes: 5, familias: [], subgeneros: [] };
   d.subgeneros = [Object.values(DATOS.familias).flatMap(f => f.grupos.flatMap(g => g.subs.map(s => s.id))).reduce((a, b) => estiloDe({ ...d, subgeneros: [b] }).length > estiloDe({ ...d, subgeneros: [a] }).length ? b : a)];
   const mes = largo(Array.from({ length: 12 }, (_, i) => `2000-${String(i + 1).padStart(2, "0")}`).map(m => tituloMes(m, 888, true)));
-  return `<div class="sonda" aria-hidden="true" inert>${mes}<div class="rejilla">${enCarril(d)}</div><div class="rejilla">${tarjeta(d)}</div></div>`.replace(/ data-(id|mes)="[^"]*"/g, "");
+  return `<div class="sonda" aria-hidden="true" inert>${mes}<div class="rejilla">${enCarril(d)}</div><div class="rejilla">${tarjeta(d)}</div></div>`.replace(/ data-[\w-]+="[^"]*"/g, "");      // sin datos: no es un disco ni lleva a ningún sitio
 }
 function medirSonda(L) {
   const [mes, conGrande, normal] = L.sonda.children, caja = x => x.getBoundingClientRect(), c = getComputedStyle(normal), g = caja(conGrande.firstElementChild), n = caja(normal.firstElementChild), hueco = parseFloat(c.columnGap) || 0;
@@ -121,7 +121,7 @@ const idsDeLista = L => L.filas.flatMap(f => f.ds?.map(d => d.id) || []);
 // ------------------------------------------------------------ los años que aún no se han bajado
 // Se piden según dónde se está: de un salto al final, el último año y no los de en medio
 function traerLoQueFalta(L) {
-  const r = L.v.range, n = filasEn(L, porDelante()), sube = haciaArriba(L), mirar = i => { const f = L.filas[i]; if (f && !f.ds) traerAnio(L, f.m.slice(0, 4)); };
+  const r = L.v.range, n = filasEn(L, porDelante() * (redLenta() ? 1 : 2)), sube = haciaArriba(L), mirar = i => { const f = L.filas[i]; if (f && !f.ds) traerAnio(L, f.m.slice(0, 4)); };
   for (let i = r.startIndex; i <= r.endIndex; i++) mirar(i);
   if (!L.pidiendo.size && ABIERTA) for (let k = 1; k <= n; k++) mirar(sube ? r.startIndex - k : r.endIndex + k);
 }
