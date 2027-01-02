@@ -174,6 +174,7 @@ function escribirHuecos(els, arriba) {
   cederAlto(vecino, dif, arriba ? -1 : 1); sujetar(arriba ? bottom : top, n, arriba);
 }
 function rellenar() {      // lo que se ve, ya; lo que viene, con el móvil libre y empezando por lo más cercano
+  const L = laLista(); if (L) return mirarLista(L);      // N9.706: la lista por filas (02b-lista.js) lleva lo suyo
   const alto = innerHeight, deprisa = FOTOS.ritmo > DEPRISA, abajo = alto * (deprisa ? 4 : 1.5), quitar = [];
   if (SEM_FALTAN.length) pedirSemanas(alto);
   if (scrollY) colocarNuevos();
@@ -225,8 +226,8 @@ function traerSemana(k, pide) {
   Promise.all(pide.map(f => f())).then(() => { SEM_EN_CAMINO.delete(k); if (!SEM_FALTAN.length) return; if (NAV.sitio) ponerSitio(); else rellenar(); revisarFotos(); });
 }
 function rellenarTodo() { while (SIN_ESCRIBIR.length) escribirHueco(0, false); }      // para las pruebas que cuentan todos los discos
-function escribirDisco(id) { const i = [...SIN_ESCRIBIR].findIndex(x => deHueco(x)?.ds.some(d => d.id === id)); if (i >= 0) escribirHueco(i, true); }
-const idsLista = () => [...new Set([...document.querySelectorAll("#contenido :is([data-id], .hueco)")].flatMap(x => x.dataset.id || (deHueco(x)?.ds || []).map(d => d.id)))];
+function escribirDisco(id) { const L = laLista(); if (L) return irADisco(L, id); const i = [...SIN_ESCRIBIR].findIndex(x => deHueco(x)?.ds.some(d => d.id === id)); if (i >= 0) escribirHueco(i, true); }
+const idsLista = () => laLista() ? idsDeLista(laLista()) : [...new Set([...document.querySelectorAll("#contenido :is([data-id], .hueco)")].flatMap(x => x.dataset.id || (deHueco(x)?.ds || []).map(d => d.id)))];
 // Una lista larga: todo lo que ya se tiene (`aSalvo`), y lo demás se añade cuando se baja. Devuelve si falta algo por bajar; `null` si cambia algo de lo ya puesto: se pinta entera
 function listaLarga(orden, ordenar, anadir) {
   let puestos = aSalvo(orden); const contar = () => { estado.tandas = Math.max(1, Math.ceil(puestos.length / discosPorTanda()) - 1); };
@@ -308,8 +309,8 @@ const A_LA_VISTA_TIRA = new IntersectionObserver(es => { for (const e of es) if 
 const CERCA_FILA = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { CERCA_FILA.unobserve(e.target); pedirDe(e.target, Infinity); } }, { rootMargin: `${MARGEN_LISTA * 2 / 3}px 0px` });      // en la tabla caben el triple de discos en el mismo sitio: con el margen de las tarjetas, las que se ven esperaban detrás de otras cien
 const BLOQUES = ".carril, .rejilla, tr, .ranking-lista > li, .portada";
 function vigilarFotos(nodo) {
-  if (!ABIERTA || redLenta() || document.documentElement.classList.contains("abriendo") || !nodo.querySelectorAll) return;
-  for (const x of [...nodo.matches(BLOQUES) ? [nodo] : [], ...nodo.querySelectorAll(BLOQUES)]) if (!x.parentElement?.closest(BLOQUES)) (x.matches("tr") ? CERCA_FILA : CERCA).observe(x);
+  if (!ABIERTA || redLenta() || document.documentElement.classList.contains("abriendo") || !nodo.querySelectorAll || nodo.closest(".filas")) return;
+  for (const x of [...nodo.matches(BLOQUES) ? [nodo] : [], ...nodo.querySelectorAll(BLOQUES)]) if (!x.parentElement?.closest(`${BLOQUES}, .filas`)) (x.matches("tr") ? CERCA_FILA : CERCA).observe(x);
 }
 // Lo que se ve y casa con `sel`. Se baja por la página solo por donde se ve: preguntar el sitio de todos los elementos obligaba a colocar también lo que está lejos
 function aLaVista(sel, raiz = $("#contenido"), debajo = 0, l = []) {
@@ -351,7 +352,7 @@ function pedirGrandes() {
 }
 // Se ha tocado algo: lo que se estaba bajando por si acaso se corta y deja sitio a la foto que se va a ver (`claves`). Lo de la lista se pide de nuevo después
 function dejarPaso(...claves) {
-  FOTOS.pausa = performance.now() + 600; setTimeout(() => { pedirGrandes(); revisarFotos(); }, 610);
+  FOTOS.pausa = performance.now() + 600; setTimeout(() => { pedirGrandes(); revisarFotos(); seguirAdelantando(); }, 610); if (laLista()) cortarLejos(laLista(), true);
   for (const im of [...FOTOS.enCurso]) {
     const k = im.foto && claveFoto(im.foto); if (!k || claves.includes(k)) continue;
     FOTOS.listas.delete(k); if (im.esGrande) FOTOS.grandes.push(im.foto); else FOTOS.cola.unshift(im.foto);
@@ -362,7 +363,7 @@ function dejarPaso(...claves) {
 // a medias y, con 20 Mbit/s, lo que se estaba viendo tardaba 2,3 s y ahora 0,7 (2-ene). Se corta una sola vez, al frenar: cortar mientras se baja dejaba huecos (23-dic)
 let CORTADAS = null;
 function primeroLoQueSeVe() {
-  const alto = innerHeight, delante = [], lejos = []; if (CORTADAS || $("#ficha").open) return;
+  const alto = innerHeight, delante = [], lejos = []; if (CORTADAS || $("#ficha").open || laLista()) return;
   for (const i of $("#contenido").getElementsByTagName("img")) {
     if (i.complete) continue;
     const r = i.getBoundingClientRect(); if (r.bottom < -alto / 2 || r.top > alto * 1.5) { if (i.loading === "eager" || redLenta()) lejos.push(i); } else if (r.bottom > 0 && r.top < alto && r.left < innerWidth && r.right > 0) delante.push(i);      // las que se ven cuentan todas: también las «lazy», que las pide el navegador
@@ -406,8 +407,8 @@ function adelantar() {
 function seguirLista() {
   const mas = $("#mas"); if (ABIERTA && mas?.onclick && !$("#ficha").open && !redLenta() && performance.now() >= FOTOS.pausa && (FOTOS.movida || listaParcialValida(estado.tandas + 1))) mas.onclick();
 }
-const seguirAdelantando = () => { if (FOTOS.movida && (SIN_ESCRIBIR.length || $("#mas"))) FOTOS.turno ||= alVagar(adelantar); };
-function abierto() { document.documentElement.classList.remove("abriendo"); vigilarFotos($("#contenido")); }
+const seguirAdelantando = () => { if (laLista()) return fotosDeLista(laLista()); if (FOTOS.movida && (SIN_ESCRIBIR.length || $("#mas"))) FOTOS.turno ||= alVagar(adelantar); };
+function abierto() { document.documentElement.classList.remove("abriendo"); vigilarFotos($("#contenido")); seguirAdelantando(); }
 // Mensaje 710: mientras se va deprisa solo se escribe lo que se va a ver (`rellenar`); medir trozos y adelantar trabajo, al frenar. Con todo a la vez el navegador no llegaba a dibujar y se
 // veía el fondo (en fanzine, todo amarillo)
 const DEPRISA = 4;      // px por milisegundo: unas cinco pantallas por segundo
@@ -428,7 +429,7 @@ function mirarFrenada() {
 let PASO = [0, 0];      // para saber a qué paso se baja (px por ms)
 // Solo cuenta lo que se mueve en la lista o en la ficha: al abrir un género grande su pestaña se coloca sola de lado, se tomaba por «ya está bajando» y las fotos que no se ven quitaban el sitio a las que sí (N9.633)
 addEventListener("scroll", e => { if (e.target !== document && !e.target.closest?.("#contenido, #ficha")) return; FOTOS.movida = true; if (document.documentElement.classList.contains("abriendo")) abierto(); const t = performance.now(), dt = t - PASO[0]; if (dt > 30) { FOTOS.ritmo = dt < 500 ? Math.abs(scrollY - PASO[1]) / dt : 0; PASO = [t, scrollY]; } rellenar(); if (FOTOS.ritmo > DEPRISA) mirarFrenada(); revisarFotos(); seguirAdelantando(); }, { passive: true, capture: true });
-document.addEventListener("visibilitychange", revisarFotos); { const ya = () => { if (!ABIERTA) { ABIERTA = true; vigilarFotos($("#contenido")); } revisarFotos(); }; addEventListener("load", ya); setTimeout(() => { abierto(); ya(); }, 2500); }      // con tope: una sola foto lenta de otra web retenía el «load» más de 9 s
+document.addEventListener("visibilitychange", revisarFotos); { const ya = () => { if (!ABIERTA) { ABIERTA = true; vigilarFotos($("#contenido")); seguirAdelantando(); } revisarFotos(); }; addEventListener("load", ya); setTimeout(() => { abierto(); ya(); }, 2500); }      // con tope: una sola foto lenta de otra web retenía el «load» más de 9 s
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") revisarFotos(); }, true);      // (en `document`: el «load» de una foto no llega a `window`)
 for (const d of [$("#contenido"), $("#ficha")]) new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) vigilarFotos(n); }).observe(d, { childList: true, subtree: true });
 function toast(texto) {

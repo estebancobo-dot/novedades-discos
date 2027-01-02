@@ -10,6 +10,7 @@ import os
 
 from ..ficheros import escribir
 from .comun import _carpeta_nueva
+from .portadas import es_ligera
 
 SIN_SUB = "_sin"          # discos sin subgénero: igual que en site/js/01-base.js
 
@@ -42,7 +43,26 @@ def recientes(ds: list[dict], hoy: str, discos: int = 90, margen_dias: int = 7, 
     limite = (dt.date.fromisoformat(hoy) - dt.timedelta(days=31 * meses)).isoformat()
     con_nota = [d for d in ds if limite <= d["fecha"] < desde and d.get("nota") is not None and d.get("portada")]
     con_nota.sort(key=lambda d: (-(d["nota"] * d["n_notas"] + p["media"] * p["peso"]) / (d["n_notas"] + p["peso"]), -d["n_notas"], d["id"]))
-    return {"desde": desde, "discos": [d for d in ds if desde <= d["fecha"] <= hasta] + con_nota[:mejores]}
+    return {"desde": desde, "meses": meses_antes(ds, desde), "discos": [d for d in ds if desde <= d["fecha"] <= hasta] + con_nota[:mejores]}
+
+
+def _orden_mes(d: dict) -> tuple:
+    """El orden de cada mes en la web (ordenFama, 04-vistas.js) con los campos del índice."""
+    return (-(d.get("interes") or 0), not d.get("portada"), -(d.get("fama") or 0), not es_ligera(d.get("portada")), -(d.get("n_resenas") or 0), d["id"])
+
+
+def meses_antes(ds: list[dict], desde: str) -> dict[str, list[int]]:
+    """N9.706: {año: [discos de enero, …, de diciembre]} de lo anterior a `desde`: la lista mide desde el principio lo que va a ocupar. En negativo, los meses que empiezan por un
+    disco en grande (porGrupos, 03-listado.js): esa fila es más alta."""
+    por: dict[str, list[dict]] = {}
+    for d in ds:
+        if d["fecha"] < desde:
+            por.setdefault(d["fecha"][:7], []).append(d)
+    r: dict[str, list[int]] = {}
+    for m, x in sorted(por.items()):
+        p = min(x, key=_orden_mes)
+        r.setdefault(m[:4], [0] * 12)[int(m[5:]) - 1] = -len(x) if (p.get("nota") or 0) >= 7 and p.get("portada") and len(x) > 2 else len(x)
+    return r
 
 
 def ficheros_genero(base: str, indice: list[dict], hoy: str, mejores: int = 0, **reglas) -> dict[str, dict[str, int]]:

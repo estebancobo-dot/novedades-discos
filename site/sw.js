@@ -29,7 +29,7 @@ async function instalar() {
   const c = await caches.open(VERSION), pagina = await fetch("./", { cache: "reload" }), html = pagina.ok ? await pagina.clone().text() : "";
   const lista = [...CARCASA];
   const scripts = [...html.matchAll(/js\/[\w-]+\.js\?v=[0-9a-f]+/g)].map(m => m[0]);
-  lista.push(...(scripts.length ? scripts : ["js/00-tanstack-query.js", "js/01-base.js", "js/02-portadas.js", "js/03-listado.js", "js/04-vistas.js", "js/05-artista.js", "js/06-busqueda-datos.js", "js/07-ficha.js", "js/07b-destinos.js", "js/08-arranque.js", "js/09-novedades-artistas.js"]));
+  lista.push(...(scripts.length ? scripts : ["js/00-tanstack-query.js", "js/01-base.js", "js/00c-tanstack-virtual.js", "js/02-portadas.js", "js/02b-lista.js", "js/03-listado.js", "js/04-vistas.js", "js/05-artista.js", "js/06-busqueda-datos.js", "js/07-ficha.js", "js/07b-destinos.js", "js/08-arranque.js", "js/09-novedades-artistas.js"]));
   lista.push(...textosDe(html));
   const css = html.match(/styles\.css\?v=[0-9a-f]+/); lista.push(css ? css[0] : "styles.css");
   if (pagina.ok && !pagina.redirected) await c.put(new Request(new URL("./", self.registration.scope).href), pagina);

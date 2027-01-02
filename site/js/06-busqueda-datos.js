@@ -537,7 +537,7 @@ function clavesGenero() {          // de qué ficheros salen los discos de lo qu
 }
 // N9.633: lo primero, sus últimos meses (<clave>-reciente.json, unos 90 discos): { desde, discos }. Con mala conexión el año entero hacía esperar más de un segundo a las fotos
 const recienteDe = k => tengo(urlGenero(k, "reciente"))?.desde || "9999-12-31"; let RECIENTE_FALLA = false;
-const cargarReciente = k => pedirDatos(urlGenero(k, "reciente"), { alLlegar: x => { mezclarDiscos(x.discos, true); return { desde: x.desde }; } }).catch(() => { RECIENTE_FALLA = true; });      // sin él, el año
+const cargarReciente = k => pedirDatos(urlGenero(k, "reciente"), { alLlegar: x => { mezclarDiscos(x.discos, true); return { desde: x.desde, meses: x.meses }; } }).catch(() => { RECIENTE_FALLA = true; });      // sin él, el año
 const generoListo = (k, a) => !DATOS.cuentas[k]?.[a] || !!tengo(urlGenero(k, a)) || recienteDe(k) <= a + "-01-01";
 const anioListo = a => FALLOS.has(a) || anioTraido(a);
 function anioTraido(a) { if (anioCargado(a)) return true; if (porMeses() && (mesesTramo() || Object.keys(DATOS.meses)).every(m => m.slice(0, 4) !== a || mesListo(m))) return true; const ks = clavesGenero(); return ks.length > 0 && ks.every(k => generoListo(k, a)); }
@@ -718,7 +718,7 @@ function completarParcial(carga) {
     listo = true;
     if (turno !== TURNO_PINTADO) return;                 // ya se ha pintado otra cosa
     if (VISTAS.actual) Object.assign(VISTAS.actual, { ok: !VISTAS.espera, seq: VISTAS.nuevos.length });      // ya está entera: se guarda para volver a ella (N9.635: no se quitaba la marca y «atrás» la rehacía desde arriba)
-    if (espera) espera(); else if (mas?.isConnected) mas.onclick();      // la tanda que se pidió antes de tiempo se añade debajo, sin tocar la cabecera: el total se corrige igual (en Fanzine se quedaba en «168+»)
+    if (laLista()) rehacer(laLista()); else if (espera) espera(); else if (mas?.isConnected) mas.onclick();      // la tanda que se pidió antes de tiempo se añade debajo, sin tocar la cabecera: el total se corrige igual (en Fanzine se quedaba en «168+»)
     totalCabecera(n0 + "+", FMT.num.format(losQuePasan().length));
   });
 }

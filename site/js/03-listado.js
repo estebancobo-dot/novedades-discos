@@ -427,6 +427,9 @@ function primeroLoExacto(ds, q) {
 // En qué orden sale una lista (un género, un sello, una búsqueda, por nota…): lo usan la pantalla y la preparación de sus fotos
 const porMesODeSello = () => { const deSello = paginaActual()?.[0] === "sello";      // N9.617: un sello saca uno o dos discos al mes: van por años y por fecha
   return { porMeses: !estado.q && estado.orden === "fecha", deSello, mesDe: d => (d.fecha > HOY ? "p" : "") + d.fecha.slice(0, deSello ? 4 : 7) }; };
+// El más conocido de cada mes va en grande si tiene buena nota y foto
+const conDiscoGrande = ds => !!(ds[0].nota >= 7 && ds[0].portada && ds.length > 2);
+const tituloMes = (m, n, grande, deSello = false) => `<h3 class="mes-grupo${grande ? " con-grande" : ""}"${deSello ? "" : ` data-mes="${m.slice(-7)}"`}><span>${deSello ? m.slice(-4) : esc(FMT.mesAnio.format(comoFecha(m.slice(-7) + "-01")))}${m[0] === "p" ? ` · ${t("ficha.proximamente")}` : ""}</span><span>${t("discos.n", { n })}</span></h3>`;
 function ordenDeLista(porMes = new Map()) {      // `porMes`: ahí quedan los discos de cada mes
   const { orden } = estado, { porMeses, deSello, mesDe } = porMesODeSello();
   if (orden === "artista") { const { compare } = new Intl.Collator(); return ds => porClave([...ds], d => norm(d.artista), (x, y, a, b) => compare(x, y) || desempate(a, b)); }
@@ -529,14 +532,15 @@ function pintarVista() {
     const porGrupos = vis => {
       const grupos = new Map();
       for (const d of vis) { const m = mesDe(d); if (!grupos.has(m)) grupos.set(m, []); grupos.get(m).push(d); }
-      return [...grupos].map(([m, ds]) => { const grande = ds[0].nota >= 7 && ds[0].portada && ds.length > 2; return `<h3 class="mes-grupo${grande ? " con-grande" : ""}"${deSello ? "" : ` data-mes="${m.slice(-7)}"`}><span>${deSello ? m.slice(-4) : esc(FMT.mesAnio.format(comoFecha(m.slice(-7) + "-01")))}${m[0] === "p" ? ` · ${t("ficha.proximamente")}` : ""}</span><span>${t("discos.n", { n: porMes.get(m).length })}</span></h3>
+      return [...grupos].map(([m, ds]) => { const grande = conDiscoGrande(ds); return `${tituloMes(m, porMes.get(m).length, grande, deSello)}
         ${enTrozos(ds, grande)}`; }).join("");
     };
-    if (porMeses) cuerpo = porGrupos(vis); else cuerpo = enTrozos(vis);
+    const filas = porMeses && conFilas(), antes = laLista();      // N9.706: la lista por filas
+    if (filas) cuerpo = '<div class="filas"></div>'; else if (porMeses) cuerpo = porGrupos(vis); else cuerpo = enTrozos(vis);
     html += `<section class="semana" data-seccion="resultados"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: cuantos })}</span>${selectorOrdenVista()}${botonesVista()}</h2>
       ${cuerpo}</section>`;
-    html += botonMas(vis.length, totalPerezoso());
-    main.innerHTML = gruposBusqueda(lista) + html;
+    if (!filas) html += botonMas(vis.length, totalPerezoso());
+    main.innerHTML = gruposBusqueda(lista) + html; if (filas) { ponerLista(CAJAS_FILAS[0], antes); return; }
     const seccion = main.querySelector('[data-seccion="resultados"]');
     listaLarga(orden, ordenar, ds => anadirHTML(seccion, porMeses ? porGrupos(ds) : enTrozos(ds)));      // lo que llega empieza siempre en un mes nuevo (`aSalvo`)
   } else {
