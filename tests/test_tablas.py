@@ -98,3 +98,9 @@ def test_dos_listas_que_empiezan_igual_no_comparten_identificador(tmp_path):
     ids = [t.id_lista(n, "2026", nueva=True) for n in ("Rolling Stone: The Best Albums A", "Rolling Stone: The Best Albums B", "Rolling Stone: The Best Albums A")]
     assert ids[0] == ids[2] != ids[1] and t.nombre_lista(ids[1]).endswith("B")
     assert t.id_lista("Rolling Stone: The Best Albums A", "2024") == ids[0] and t.id_lista("Rolling Stone: The Best Albums A", "") == ids[0]
+
+
+def test_si_una_fuente_se_borra_de_la_lista_sus_menciones_no_se_quedan_sin_nombre(p, monkeypatch):
+    candidatos_io.escribir(str(p / "discos.json"), discos()[:1])
+    monkeypatch.setattr(tablas, "_fuentes", lambda fichero: {})
+    assert [x["nombre"] for x in candidatos_io.leer(str(p / "discos.json"))[0]["fuentes"]] == [REV["id"], "Otro nombre", "Una que se borró"]

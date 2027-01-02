@@ -153,8 +153,9 @@ def copias(abrir=ruta) -> Copias:
 
 
 def para_ensenar(d: dict, c: Copias) -> list[dict]:
-    """LA regla de qué foto se ve (mensajes 686, 693, 737 y 739), de la primera a la última opción: una copia nuestra; si no hay ninguna, la de un sitio que deje enseñarla, Deezer la
-    última; y una copia nuestra tan pequeña que se vería borrosa. Dentro de cada grupo, el orden de siempre. `copia`: dónde está la nuestra, o None."""
+    """LA regla de qué foto se ve (mensajes 686, 693, 737 y 739), de la primera a la última opción: una copia nuestra, por el orden de `elegir`; si aún no hay
+    ninguna, la del sitio que antes llegue (`ensenar`: Cover Art Archive directa tarda 1-2 s y son los discos recién llegados, los primeros de la portada); y una copia nuestra tan pequeña que
+    se vería borrosa. `copia`: dónde está la nuestra, o None."""
     sitios = imagenes.tabla()["usos"]["portada"]["ensenar"]
 
     def grupo(x):
@@ -162,7 +163,7 @@ def para_ensenar(d: dict, c: Copias) -> list[dict]:
             return 1 if not c.pequena(x["id"]) else 3
         return 2 if x["origen"] in sitios and x["id"] not in c.fallos else 0
     fotos = [{**x, "copia": c.ids.get(x["id"]) if x["bajar"] else None} for x in de_disco(d)]      # de Deezer no se guarda copia: la que hubiera es vieja
-    return sorted((x for x in fotos if grupo(x)), key=grupo)
+    return sorted((x for x in fotos if grupo(x)), key=lambda x: (grupo(x), sitios.index(x["origen"]) if grupo(x) == 2 else 0))
 
 
 def por_copiar(d: dict, hechas: dict, sin, pc: dict) -> tuple[str, list[str]] | None:

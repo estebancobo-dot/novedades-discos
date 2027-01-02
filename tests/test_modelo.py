@@ -111,10 +111,10 @@ def test_cada_disco_ensena_la_primera_foto_de_su_orden():
     caa, rg = "https://coverartarchive.org/release-group/{}/front-250", "{}8e7a1b0-0000-4000-8000-000000000000"
     d = lambda n, deezer=True: {"id": str(n), "artista": "A", "titulo": f"T{n}", "portada": caa.format(rg.format(n)), "deezer": {"portada": "https://cdn-images.dzcdn.net/images/cover/x/250x250-000000-80-0-0.jpg"} if deezer else None}
     copias = fotos.Copias({"2026": {rg.format(1): "aabbcc", rg.format(2): "aabbcc|ed", rg.format(3): "aabbcc||299", rg.format(4): "aabbcc||299"}}, pc={"lado_borroso": 300})
-    bien = {"1": {"portada": "pa:1"}, "2": {"portada": "pa:2"}, "3": {"portada": "dz:3"}, "4": {"portada": "pa:4"}, "5": {"portada": "caa:5"}}
-    discos = [d(1), d(2), d(3), d(4, deezer=False), d(5), d(6)]            # la 3 es pequeña y Deezer la tiene nítida; la 5 no tiene copia; el 6 no se publica
+    bien = {"1": {"portada": "pa:1"}, "2": {"portada": "pa:2"}, "3": {"portada": "dz:3"}, "4": {"portada": "pa:4"}, "5": {"portada": "dz:5"}}
+    discos = [d(1), d(2), d(3), d(4, deezer=False), d(5), d(6)]            # la 3 es pequeña y Deezer la tiene nítida; la 5 aún no tiene copia y Deezer llega antes que Cover Art Archive; el 6 no se publica
     assert M.fotos_fuera_de_orden(discos, bien, copias) == []
-    mal = {"1": {"portada": "dz:1"}, "2": {}, "3": {"portada": None}, "4": {"portada": "caa:4"}, "5": {"portada": "dz:5"}}
+    mal = {"1": {"portada": "dz:1"}, "2": {}, "3": {"portada": None}, "4": {"portada": "caa:4"}, "5": {}}
     assert [x.split(":")[0] for x in M.fotos_fuera_de_orden(discos, mal, copias)] == ["A – T1", "A – T2", "A – T3", "A – T4", "A – T5"]
 
 

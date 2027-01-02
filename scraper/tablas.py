@@ -145,7 +145,7 @@ class Tablas:
             if "nombre" not in x and x.get("id"):
                 f, resto = self.fuentes.get(x["id"]) or {}, dict(x)
                 x.clear()
-                x.update({"id": resto.pop("id"), "nombre": f.get("nombre") or resto.get("id"), "rol": f.get("rol"), **resto})
+                x.update({"id": resto["id"], "nombre": f.get("nombre") or resto["id"], "rol": f.get("rol"), **resto})
         for r in _lista_de(d, "resenas"):
             if "nombre" not in r and r.get("medio_id"):
                 fuente, medio, resto = r.pop("fuente", None), r["medio_id"], dict(r)

@@ -73,8 +73,8 @@ origenes:
 usos:
   portada:
     de: disco
-    elegir: [cover_art_archive, bandcamp, revista, deezer]      # el orden de todas las suyas; entre las que se pueden enseñar, nuestra copia siempre antes (scraper/fotos.py)
-    ensenar: [propia, deezer, cover_art_archive, bandcamp]      # a qué sitios se puede pedir mientras no haya copia nuestra (aquí no importa el orden)
+    elegir: [cover_art_archive, bandcamp, revista, deezer]      # el orden de todas las suyas y cuál se copia (mensaje 686); se enseña siempre antes nuestra copia (scraper/fotos.py)
+    ensenar: [propia, deezer, cover_art_archive, bandcamp]      # la nuestra y, los pocos días que tarda en copiarse una nueva, la que antes llegue
   foto_artista:
     de: artista
     elegir: [deezer, commons, portada]

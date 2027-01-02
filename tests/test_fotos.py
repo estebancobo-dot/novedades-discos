@@ -29,8 +29,8 @@ TODAS = (RV, BC, CAA())
 
 
 @pytest.mark.parametrize("suyas, c, se_ve", [
-    (TODAS, copias(), [CAA(), BC, DZ]),                                           # sin copia: las de fuera que se dejan enseñar, Deezer la última; la de la revista no se pide fuera
-    (TODAS, copias(rv=800), [RV, CAA(), BC, DZ]),                                 # la que está en nuestro servidor, antes que ninguna
+    (TODAS, copias(), [DZ, CAA(), BC]),                                           # aún sin copia: la de fuera que antes llega; la de la revista no se pide fuera
+    (TODAS, copias(rv=800), [RV, DZ, CAA(), BC]),                                 # la que está en nuestro servidor, antes que ninguna
     (TODAS, copias(rv=800, bc=400, caa=300), [CAA(), BC, RV, DZ]),                # varias nuestras: por el orden de siempre
     (TODAS, copias(rv=399, bc=399, caa=299), [DZ, CAA(), BC, RV]),                # todas pequeñas: se verían borrosas; solo si no hay otra
     ((RV,), copias(rv=400), [RV, DZ]),
@@ -39,7 +39,7 @@ TODAS = (RV, BC, CAA())
     ((RV,), copias(), [DZ]),
     ((), copias(dz=800), [DZ]),                                                   # de Deezer no se guarda copia, aunque quede una vieja
 ])
-def test_la_nuestra_siempre_antes_y_deezer_la_ultima(suyas, c, se_ve):
+def test_la_nuestra_siempre_antes_y_sin_ella_la_que_antes_llegue(suyas, c, se_ve):
     fs = fotos.para_ensenar(disco(*suyas, dz=DZ), c)
     assert [x["url"] for x in fs] == se_ve and all(bool(x["copia"]) == (x["id"] in c.ids and x["url"] != DZ) for x in fs)
 
