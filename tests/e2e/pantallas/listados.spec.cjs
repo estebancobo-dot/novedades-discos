@@ -192,17 +192,19 @@ for (const [nombre, ruta, vista] of [['la portada', './'], ['todas las fechas', 
     for (const p of r.pasos) { expect(p.nuevas, JSON.stringify(r)).toBeGreaterThan(0); expect(p.escritas, JSON.stringify(r)).toBe(p.nuevas); expect(p.quitadas, JSON.stringify(r)).toBe(0); }
   });
 
-// 2-ene: al escribirse el último trozo que quedaba por encima de lo que se mira, el disco que se veía se iba 281 px. Sin la sujeción del navegador (`overflow-anchor`): no siempre actúa y algunos iPhone no la tienen
-for (const [nombre, ruta] of [['un género grande', './?familia=country&desde='], ['un subgénero', './?sub=indie-rock']]) test(`${nombre}: lo que se escribe por encima no mueve lo que se está viendo`, async ({ page }) => {
-  await page.route(/data\/genero\/.*-20\d\d\.json/, () => {}); await preparar(page, { vista: 'rejilla' }); await page.goto(ruta); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 2);
-  await page.addStyleTag({ content: '* { overflow-anchor: none !important; }' });
-  const r = await page.evaluate(async () => {
-    const dibujo = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok))); window.alVagar = () => 0; await dibujo();
-    scrollTo({ top: scrollY + SIN_ESCRIBIR[SIN_ESCRIBIR.length - 1].getBoundingClientRect().top - 300, behavior: 'instant' }); rellenar(); await dibujo();
-    const e = [...document.querySelectorAll('#contenido .tarjeta')].find(x => { const q = x.getBoundingClientRect(); return q.top >= 0 && q.height; }), donde = () => e.getBoundingClientRect().top, y = donde(), pasos = [];
-    while (primerHueco(0) > 0) { escribirHueco(primerHueco(0) - 1, true); await dibujo(); pasos.push(Math.round(donde() - y)); } return pasos; });
-  expect(r.length, 'había trozos por encima').toBeGreaterThan(1); expect(Math.max(...r.map(Math.abs)), `px que se mueve, trozo a trozo: ${r}`).toBeLessThanOrEqual(2);
-});
+// 2-ene: al escribirse el último trozo que quedaba por encima de lo que se mira, el disco que se veía se iba 281 px; al escribirse el último de abajo, 509. Sin la sujeción del navegador (`overflow-anchor`): no siempre
+// actúa y algunos iPhone no la tienen
+for (const [nombre, ruta] of [['un género grande', './?familia=country&desde='], ['un subgénero', './?sub=indie-rock']]) for (const lado of ['encima', 'debajo'])
+  test(`${nombre}: lo que se escribe por ${lado} no mueve lo que se está viendo`, async ({ page }) => {
+    await page.route(/data\/genero\/.*-20\d\d\.json/, () => {}); await preparar(page, { vista: 'rejilla' }); await page.goto(ruta); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 5);
+    await page.addStyleTag({ content: '* { overflow-anchor: none !important; }' });
+    const r = await page.evaluate(async encima => {
+      const dibujo = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok))); window.alVagar = () => 0; await dibujo();
+      scrollTo({ top: scrollY + SIN_ESCRIBIR[SIN_ESCRIBIR.length - (encima ? 1 : 4)].getBoundingClientRect().top - 300, behavior: 'instant' }); rellenar(); await dibujo();
+      const e = [...document.querySelectorAll('#contenido .tarjeta')].find(x => { const q = x.getBoundingClientRect(); return q.top >= 0 && q.height; }), donde = () => e.getBoundingClientRect().top, y = donde(), pasos = [];
+      while (encima ? primerHueco(0) > 0 : SIN_ESCRIBIR[primerHueco(0)]) { const i = primerHueco(0); escribirHueco(encima ? i - 1 : i, encima); await dibujo(); pasos.push(Math.round(donde() - y)); } return pasos; }, lado === 'encima');
+    expect(r.length, 'había trozos por ese lado').toBeGreaterThan(1); expect(Math.max(...r.map(Math.abs)), `px que se mueve, trozo a trozo: ${r}`).toBeLessThanOrEqual(2);
+  });
 
 // N9.668: al llegar el resto de los discos, la reserva de fotos seguía con la lista vieja y se quedaba sin nada que pedir hasta que se escribía otro trozo: bajando deprisa faltaba el 9 % de las fotos
 test('la reserva de fotos sigue con los discos que llegan después', async ({ page, datos }) => {
@@ -306,7 +308,7 @@ test('al cambiar de lista, lo que cae fuera de la pantalla se coloca después o 
 
 // N9.705: al bajar, los trozos que vienen se preparan fuera de la página y se ponen ya hechos. Si entre tanto se guarda uno de sus discos, tiene que salir con su marca
 test('un trozo preparado por adelantado sale con lo que se haya guardado entre tanto', async ({ page }) => {
-  await preparar(page); await page.goto('./?familia=country'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 3);
+  await preparar(page); await page.goto('./?familia=country'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 5);
   await page.evaluate(() => scrollBy(0, 300)); await page.waitForFunction(() => [...SIN_ESCRIBIR].filter(x => deHueco(x)?.hecho).length > 0);
   const id = await page.evaluate(() => { GUARDADOS_AL_ABRIR = guardadosAhora(); const d = deHueco([...SIN_ESCRIBIR].findLast(x => deHueco(x).hecho)).ds[0]; MI_LISTA[d.id] = { a: d.artista, t: d.titulo, e: {} }; ponerMarcas(); escribirDisco(d.id); return d.id; });
   await expect(page.locator(`#contenido .tarjeta[data-id="${id}"] .lista-badge`)).toHaveCount(1);

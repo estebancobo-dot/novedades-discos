@@ -316,6 +316,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     // N9.482: el año entero (722 KB) ya no se baja «por si acaso» al bajar por la lista: competía con las portadas justo al hacer scroll, y en iPhone siempre
     // (Safari no dice la velocidad de la conexión). Se pide solo cuando hace falta (aniosNecesarios).
     if (RESTO_PENDIENTE && !INICIO_PENDIENTE && conexionRapida() && !redLenta()) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(cargarResto, { timeout: 3000 }), 800);      // N9.102-4.9: la portada ya está pintada; el resto de la ventana, a mano sin que nadie espere. Con mala conexión, solo cuando hace falta: eran 365 KB, una cuarta parte de la conexión, mientras se bajaba por la portada (28-dic)
+    if (INICIO_PENDIENTE && soloGeneros() && conexionRapida() && !redLenta()) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(() => avanzarPerezosa(3), { timeout: 3000 }), 800);      // un género: sus discos siguientes, a mano antes de llegar a ellos (N9.633)
     if (INICIO_PENDIENTE && conexionRapida()) setTimeout(() => { if (INICIO_PENDIENTE) cargarInicio(); }, 10000);      // N9.95: el inicio, ya a mano por si se sale del artista
     const m = location.hash.match(/disco=([^&]+)/);
     if (m) {
