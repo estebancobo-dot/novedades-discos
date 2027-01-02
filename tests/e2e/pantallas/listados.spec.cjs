@@ -291,3 +291,11 @@ test('al cambiar de lista, lo que cae fuera de la pantalla se coloca después o 
   });
   expect(r.alTocar.sin).toBeGreaterThan(0); expect(r.alTocar.discos).toBeGreaterThan(20); expect(r.movido).toBeLessThan(.05); expect(r.otra).toBeGreaterThan(0); expect(r.vacias).toBe(0);
 });
+
+// N9.705: al bajar, los trozos que vienen se preparan fuera de la página y se ponen ya hechos. Si entre tanto se guarda uno de sus discos, tiene que salir con su marca
+test('un trozo preparado por adelantado sale con lo que se haya guardado entre tanto', async ({ page }) => {
+  await preparar(page); await page.goto('./?familia=country'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && SIN_ESCRIBIR.length > 3);
+  await page.evaluate(() => scrollBy(0, 300)); await page.waitForFunction(() => [...SIN_ESCRIBIR].filter(x => deHueco(x)?.hecho).length > 0);
+  const id = await page.evaluate(() => { GUARDADOS_AL_ABRIR = guardadosAhora(); const d = deHueco([...SIN_ESCRIBIR].findLast(x => deHueco(x).hecho)).ds[0]; MI_LISTA[d.id] = { a: d.artista, t: d.titulo, e: {} }; ponerMarcas(); escribirDisco(d.id); return d.id; });
+  await expect(page.locator(`#contenido .tarjeta[data-id="${id}"] .lista-badge`)).toHaveCount(1);
+});

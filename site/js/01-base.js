@@ -106,7 +106,7 @@ function ponerSaltos(raiz, partes) {
     let mejor = -1, alto = -Infinity; hay.forEach(([sel], k) => { const y = $(sel, raiz)?.getBoundingClientRect().top ?? Infinity; if (y < innerHeight * .34 && y > alto) { alto = y; mejor = k; } });
     [...nav.children].forEach((b, k) => { const si = k === mejor; if (si === b.hasAttribute("aria-current")) return;
       if (si) { b.setAttribute("aria-current", "true"); nav.scrollTo({ left: b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2 }); } else { b.removeAttribute("aria-current"); if (mejor < 0) nav.scrollTo({ left: 0 }); } }); };      // de vuelta arriba del todo, otra vez desde la primera
-  nav.marcar(); PESTANAS.add(nav);
+  requestAnimationFrame(() => nav.isConnected && nav.marcar()); PESTANAS.add(nav);      // con el dibujo siguiente: al momento, la página se colocaba entera dos veces antes de enseñar nada (N9.705)
 }
 const PESTANAS = new Set();      // las que hay puestas (disco y artista): buscarlas por la página en cada fotograma frenaba la bajada de una lista larga
 { let tic = 0; addEventListener("scroll", () => { if (PESTANAS.size) tic ||= requestAnimationFrame(() => { tic = 0; for (const n of PESTANAS) if (n.isConnected) n.marcar(); else PESTANAS.delete(n); }); }, { passive: true, capture: true }); }

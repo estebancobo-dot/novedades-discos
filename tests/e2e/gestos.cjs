@@ -69,7 +69,8 @@ const MIRAR = () => {
       let soltar, pedidos = 0; const orden = new Promise(ok => { soltar = ok; }); await ctx.route(/data\/genero\/.*-20\d\d\.json/, async r => { pedidos++; await orden; await r.continue().catch(() => 0); });
       await p.goto(URL_BASE + '?familia=country&desde='); await lista(p); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 });
       for (let i = 0; i < 6; i++) { await dedo(c, 200, 700, 200, 150); await p.waitForTimeout(260); } await p.waitForTimeout(1500);
-      await p.evaluate(() => scrollTo({ top: scrollY + document.querySelector('#mas').getBoundingClientRect().top - 5000, behavior: 'instant' })); await p.waitForTimeout(1500);      // cerca de donde se piden
+      // cerca de donde se piden. La lista sale con lo primero que llega y crece al acercarse al final: hay que acercarse otra vez hasta que el final sea ya el de los años que faltan (2-ene)
+      for (let i = 0; i < 6 && await p.evaluate(() => document.querySelector('#mas').getBoundingClientRect().top > 6000); i++) { await p.evaluate(() => scrollTo({ top: scrollY + document.querySelector('#mas').getBoundingClientRect().top - 5000, behavior: 'instant' })); await p.waitForTimeout(1500); }
       await p.evaluate(() => { __saltos = 0; const d = document.scrollingElement; let antes = d.scrollHeight; window.__encoge = 0; window.__blanco = 0; window.__cuadros = 0; window.__sigue = true;
         requestAnimationFrame(function f() { const h = d.scrollHeight; if (Math.abs(h - antes) > 1) __encoge++; antes = h; __cuadros++;
           // trozos a menos de tres pantallas que el navegador puede soltar: vuelve a dibujarlos cuando ya se ven y la pantalla se queda en blanco (hasta el 90 % de un fotograma, medido grabándola)
