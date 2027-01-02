@@ -329,12 +329,12 @@ const A_LA_VEZ = 20, PAUSA_DEDO = 300, PARADO = 1500;      // 20 a la vez dan lo
 const enMarcha = () => { let n = 0; for (const im of FOTOS.enCurso) if (!esDeezer(im.src)) n++; return n; };
 const porDelante = () => performance.now() - PASO[0] > PAUSA_DEDO ? MARGEN_LISTA : MARGEN_LISTA * 5;
 let ABIERTA = false, LISTO_LO_VISTO = false;      // LISTO_LO_VISTO: hasta que se ha preparado lo que se ve (07b-destinos.js), de la lista solo las fotos que vienen justo detrás
-const FOTOS = { ritmo: 0, previas: [], grandes: [], pausa: 0, listas: new Map(), enCurso: new Set(), cola: [], tic: 0, movida: false };
+const FOTOS = { ritmo: 0, tarda: 300, previas: [], grandes: [], pausa: 0, listas: new Map(), enCurso: new Set(), cola: [], tic: 0, movida: false };
 const alVagar = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
 const revisarFotos = () => { if (FOTOS.cola.length || FOTOS.previas.length || document.documentElement.classList.contains("abriendo")) FOTOS.tic ||= alVagar(() => { FOTOS.tic = 0; pedirFotos(); }); };
 function enCurso(img) {
   if (img.complete || FOTOS.enCurso.has(img)) return;
-  const fin = img.acabar = () => { clearTimeout(plazo); FOTOS.enCurso.delete(img); pedirGrandes(); revisarFotos(); seguirAdelantando(); }, plazo = setTimeout(fin, 8000);      // una que no contesta no ocupa el sitio para siempre
+  const t0 = performance.now(), fin = img.acabar = cortada => { if (cortada !== true) FOTOS.tarda += (performance.now() - t0 - FOTOS.tarda) / 8; clearTimeout(plazo); FOTOS.enCurso.delete(img); pedirGrandes(); revisarFotos(); seguirAdelantando(); }, plazo = setTimeout(fin, 8000);      // una que no contesta no ocupa el sitio para siempre
   FOTOS.enCurso.add(img); img.addEventListener("load", fin, { once: true }); img.addEventListener("error", fin, { once: true });
 }
 const claveFoto = ({ src, srcset, sizes }) => srcset ? `${srcset}|${sizes}` : src;      // con su medida: la misma portada en el calendario y en su tarjeta son dos ficheros
@@ -352,7 +352,7 @@ function pedirGrandes() {
 }
 // Se ha tocado algo: lo que se estaba bajando por si acaso se corta y deja sitio a la foto que se va a ver (`claves`). Lo de la lista se pide de nuevo después
 function dejarPaso(...claves) {
-  FOTOS.pausa = performance.now() + 600; setTimeout(() => { pedirGrandes(); revisarFotos(); seguirAdelantando(); }, 610); if (laLista()) cortarLejos(laLista(), true);
+  FOTOS.pausa = performance.now() + 600; setTimeout(() => { pedirGrandes(); revisarFotos(); seguirAdelantando(); }, 610); if (laLista()) cortarLejos(laLista(), "todas");
   for (const im of [...FOTOS.enCurso]) {
     const k = im.foto && claveFoto(im.foto); if (!k || claves.includes(k)) continue;
     FOTOS.listas.delete(k); if (im.esGrande) FOTOS.grandes.push(im.foto); else FOTOS.cola.unshift(im.foto);

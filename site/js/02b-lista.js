@@ -6,6 +6,7 @@
 // Script clásico (no módulo): comparte el ámbito global con los demás de site/js/.
 const CAJAS_FILAS = $("#contenido").getElementsByClassName("filas"), laLista = () => CAJAS_FILAS[0]?.lista;
 const DISCOS_HECHOS = 600;      // de cuántos discos se guardan las filas ya hechas, a la vista o no
+const A_LA_VEZ_LISTA = 10;      // fotos de las que vienen, a la vez: con 20 (a 12 Mb/s) cada una tarda el doble y llegan cuando la fila ya ha pasado
 const mesesDeGenero = () => { const [k] = clavesGenero(); return k && tengo(urlGenero(k, "reciente"))?.meses; };
 // Con filas, si se sabe cuántos discos hay en cada mes que falta por bajar (o no falta ninguno)
 const conFilas = () => VISTA === "rejilla" && estado.familia !== "todas" && !estado.subs.size && !estado.sello && !estado.milista && (totalPerezoso() == null || !!mesesDeGenero());
@@ -53,7 +54,7 @@ function filaHecha(L, i) {
     const dentro = plantilla(`${f.titulo ? tituloMes(f.m, f.del, f.grande) : ""}<div class="rejilla">${f.ds ? f.ds.map((d, j) => f.grande && !j ? enCarril(d) : tarjeta(d)).join("") : SIN_DATOS.repeat(f.n)}</div>`), fotos = [];
     for (const x of dentro.querySelectorAll("img")) {
       x.removeAttribute("loading"); x.decoding = "async"; if (x.complete && x.naturalWidth || FOTOS.enCurso.has(x)) continue;
-      x.de = { sizes: x.sizes, srcset: x.getAttribute("srcset"), src: x.getAttribute("src") }; x.removeAttribute("srcset"); x.removeAttribute("src"); fotos.push(x);
+      x.de = { sizes: x.sizes, srcset: x.getAttribute("srcset"), src: x.getAttribute("src"), k: f.k }; x.removeAttribute("srcset"); x.removeAttribute("src"); fotos.push(x);
     }
     const el = document.createElement("div"); el.className = `renglon${f.primera ? " primera" : ""}`; el.role = "listitem"; el.ariaPosInSet = f.de; el.ariaSetSize = L.discos; el.append(dentro); h = { el, firma, fotos };
   }
@@ -64,7 +65,7 @@ function filaHecha(L, i) {
 const filasEn = (L, px) => Math.ceil(px / (L.m.carta + L.m.aire));
 const haciaArriba = L => L.v.scrollDirection === "backward";
 function ponerLista(caja, antes) {      // `antes`: la lista que había, si es la misma (otro estilo, otro idioma): se sigue en el mismo disco
-  const L = caja.lista = { caja, url: urlEstado(), filas: [], hechas: new Map(), puestas: [], pidiendo: new Set(), fija: "", quieta: true, y: -1 };
+  const L = caja.lista = { caja, url: urlEstado(), filas: [], hechas: new Map(), puestas: [], pidiendo: new Set(), fija: "", quieta: true, y: -1, vel: 0, donde: new Map() };
   caja.innerHTML = sondaHTML(); caja.role = "list"; L.sonda = caja.firstElementChild;
   L.v = new TanStackVirtual.Virtualizer({ count: 0, estimateSize: () => 0, getScrollElement: () => window, scrollToFn() {}, overscan: 0,
     observeElementRect: (v, avisa) => { (L.alto = () => avisa({ width: innerWidth, height: innerHeight }))(); }, observeElementOffset: (v, avisa) => { L.mueve = avisa; } });
@@ -76,7 +77,7 @@ function ponerLista(caja, antes) {      // `antes`: la lista que había, si es l
 // Otros datos u otras medidas. El disco que se estaba viendo se queda donde estaba
 function rehacer(L, m = L.m) {
   if (L.m && (m.col !== L.m.col || m.ocupa !== L.m.ocupa)) { for (const h of L.hechas.values()) guardarImagenes(h.el); L.hechas.clear(); }
-  L.m = m; L.filas = filasDeDatos(m); L.discos = L.filas.reduce((s, f) => s + f.n, 0);
+  L.m = m; L.filas = filasDeDatos(m); L.discos = L.filas.reduce((s, f) => s + f.n, 0); L.donde = new Map(L.filas.map((f, i) => [f.k, i]));
   L.v.setOptions({ ...L.v.options, count: L.filas.length, estimateSize: i => L.filas[i].h, getItemKey: i => L.filas[i].k }); L.v.measure(); L.v.getMeasurements();
   L.caja.style.height = `${L.v.getTotalSize()}px`;
   if (L.ancla) {      // (de una fila que asoma a medias, la misma parte)
@@ -91,7 +92,7 @@ function mirarLista(L) {
   ponerFilas(L); const r = L.v.range; if (!r) return;
   const tapa = CAB.alto || 0; let a = r.startIndex; while (a < r.endIndex && L.v.measurementsCache[a].end < y + tapa + L.filas[a].h / 2) a++;      // la primera que se ve más de la mitad
   const ds = L.filas[a].ds; L.ancla = { id: ds?.some(d => d.id === L.ancla?.id) ? L.ancla.id : ds?.[0].id, k: L.filas[a].k, top: L.v.measurementsCache[a].start - y, h: L.filas[a].h };
-  traerLoQueFalta(L); if (salto) cortarLejos(L); fotosDeLista(L);
+  traerLoQueFalta(L); if (salto) cortarLejos(L); else if (!L.quieta) cortarLejos(L, "pasadas"); fotosDeLista(L);
 }
 // En la página, lo que se ve y una pantalla a cada lado; en movimiento, tres hacia donde se va. Y la fila que tiene el foco o el disco abierto, esté donde esté
 function ponerFilas(L) {
@@ -111,8 +112,10 @@ function ponerFilas(L) {
 }
 // Cuándo se ha quedado quieta la página: menos de 40 px en 150 ms (PARADA). Entre dos golpes de dedo o de rueda hay una décima quieta
 function seguirQuieta(L) {
-  L.quieta = false; if (L.raf) return; let y = scrollY, t0 = performance.now();
-  const mira = t => { if (Math.abs(scrollY - y) > PARADA[0]) { y = scrollY; t0 = t; } if (t - t0 < PARADA[1]) { L.raf = requestAnimationFrame(mira); return; } L.raf = 0; L.quieta = true; if (!L.caja.isConnected) return; ponerFilas(L); cortarLejos(L); fotosDeLista(L); };
+  L.quieta = false; if (L.raf) return; let y = scrollY, t0 = performance.now(), antes = [y, t0], iba = 0;
+  const mira = t => {
+    const va = Math.abs(scrollY - antes[0]) / Math.max(1, t - antes[1]), iba0 = L.vel; L.vel = Math.max(va, iba); iba = va; antes = [scrollY, t]; if (iba0 && !L.vel) fotosDeLista(L);      // dos dibujos seguidos sin moverse: lo que se ve, ya
+    if (Math.abs(scrollY - y) > PARADA[0]) { y = scrollY; t0 = t; } if (t - t0 < PARADA[1]) { L.raf = requestAnimationFrame(mira); return; } L.raf = 0; L.quieta = true; L.vel = 0; if (!L.caja.isConnected) return; ponerFilas(L); cortarLejos(L); fotosDeLista(L); };
   L.raf = requestAnimationFrame(mira);
 }
 function irADisco(L, id) { L.fija = id; ponerFilas(L); }
@@ -132,11 +135,13 @@ function traerAnio(L, a) {
 }
 
 // ------------------------------------------------------------ las fotos
-function pedirFotosDe(h, seVe) { for (const x of h.fotos.splice(0)) { if (seVe) x.fetchPriority = "high"; for (const a in x.de) if (x.de[a]) x.setAttribute(a, x.de[a]); enCurso(x); } }
+function pedirFotosDe(h, seVe) { for (const x of h.fotos.splice(0)) { if (seVe) x.fetchPriority = "high"; for (const a of ["sizes", "srcset", "src"]) if (x.de[a]) x.setAttribute(a, x.de[a]); enCurso(x); } }
+// Bajando deprisa, una fila que se habrá ido cuando lleguen sus fotos (lo que están tardando, FOTOS.tarda) no las pide: la conexión es para las que sí se van a ver
+const llegaTarde = (L, i) => { const px = L.vel * FOTOS.tarda, { start, end } = L.v.measurementsCache[i]; return px > 1 && (haciaArriba(L) ? start > L.y + innerHeight - px : end < L.y + (CAB.alto || 0) + px); };
 const seEsperan = (L, { startIndex, endIndex } = L.v.range) => { for (let i = startIndex; i <= endIndex; i++) for (const x of filaHecha(L, i).el.querySelectorAll("img")) if (FOTOS.enCurso.has(x)) return true; return false; };
 function fotosDeLista(L) {
   const r = L.v.range; if (!r || !L.caja.isConnected || document.hidden || $("#ficha").open || performance.now() < FOTOS.pausa) return;
-  for (let i = r.startIndex; i <= r.endIndex; i++) pedirFotosDe(filaHecha(L, i), true);
+  for (let i = r.startIndex; i <= r.endIndex; i++) if (!llegaTarde(L, i)) pedirFotosDe(filaHecha(L, i), true);
   if (ABIERTA && !document.documentElement.classList.contains("abriendo")) L.tic ||= alVagar(plazo => { L.tic = 0; adelantarFotos(L, plazo); });
 }
 // Las de alrededor, con el móvil libre: hacia donde se va hasta donde diga `porDelante` y, detrás, media distancia de las quietas. Parada y con alguna a la vista sin llegar, ninguna más
@@ -144,16 +149,19 @@ function adelantarFotos(L, plazo) {
   const r = L.v.range; if (!r || !L.caja.isConnected || $("#ficha").open || performance.now() < FOTOS.pausa || L.quieta && seEsperan(L)) return;
   const sube = haciaArriba(L), lejos = filasEn(L, redLenta() ? innerHeight : porDelante()), cerca = Math.min(lejos, filasEn(L, MARGEN_LISTA / 2));
   for (let k = 1; k <= lejos; k++) for (const i of [sube ? r.startIndex - k : r.endIndex + k, ...(k <= cerca ? [sube ? r.endIndex + k : r.startIndex - k] : [])]) {
-    const f = L.filas[i]; if (!f?.ds) continue; const h = L.hechas.get(f.k); if (h && !h.fotos.length) continue;
-    if (enMarcha() >= A_LA_VEZ) return;      // al terminar una se vuelve a mirar (enCurso)
+    const f = L.filas[i]; if (!f?.ds || llegaTarde(L, i)) continue; const h = L.hechas.get(f.k); if (h && !h.fotos.length) continue;
+    if (enMarcha() >= A_LA_VEZ_LISTA) return;      // al terminar una se vuelve a mirar (enCurso)
     if (!h && plazo?.timeRemaining?.() < 4 && !plazo.didTimeout) { L.tic ||= alVagar(p => { L.tic = 0; adelantarFotos(L, p); }); return; }
     pedirFotosDe(filaHecha(L, i), false);
   }
 }
-// Las que se están bajando y no se ven dejan la conexión a las que sí; se vuelven a pedir después
-function cortarLejos(L, aunque = false) {
-  const r = L.v.range; if (!r || !aunque && !seEsperan(L) && !L.pidiendo.size) return; const ven = new Set(L.filas.slice(r.startIndex, r.endIndex + 1).map(f => f.k));
-  for (const [k, h] of L.hechas) if (aunque || !ven.has(k)) for (const x of h.el.querySelectorAll("img")) if (x.de && FOTOS.enCurso.has(x)) { x.removeAttribute("srcset"); x.removeAttribute("src"); h.fotos.push(x); x.acabar(); }
+// Las que se están bajando y no se ven dejan la conexión a las que sí, y se vuelven a pedir después: en marcha, solo las que ya se han pasado; al pararse, todas; al tocar algo (`todas`), también las que se ven
+function cortarLejos(L, cuales = "") {
+  const r = L.v.range; if (!r || cuales !== "todas" && !seEsperan(L) && !L.pidiendo.size) return; const sube = haciaArriba(L);
+  for (const x of [...FOTOS.enCurso]) {
+    const i = x.de && L.donde.get(x.de.k); if (i == null || cuales !== "todas" && i >= r.startIndex && i <= r.endIndex || cuales === "pasadas" && (sube ? i < r.startIndex : i > r.endIndex)) continue;
+    x.removeAttribute("srcset"); x.removeAttribute("src"); L.hechas.get(x.de.k)?.fotos.push(x); x.acabar(true);
+  }
 }
 addEventListener("resize", () => { const L = laLista(); if (L) mirarLista(L); });
 addEventListener("online", () => { const L = laLista(); if (L) { L.fallo = false; mirarLista(L); } });
