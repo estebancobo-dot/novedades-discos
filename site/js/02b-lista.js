@@ -76,13 +76,16 @@ function ponerLista(caja, antes) {      // `antes`: la lista que había, si es l
 }
 // Otros datos u otras medidas. El disco que se estaba viendo se queda donde estaba
 function rehacer(L, m = L.m) {
+  const mismas = m === L.m;
   if (L.m && (m.col !== L.m.col || m.ocupa !== L.m.ocupa)) { for (const h of L.hechas.values()) guardarImagenes(h.el); L.hechas.clear(); }
   L.m = m; L.filas = filasDeDatos(m); L.discos = L.filas.reduce((s, f) => s + f.n, 0); L.donde = new Map(L.filas.map((f, i) => [f.k, i]));
   L.v.setOptions({ ...L.v.options, count: L.filas.length, estimateSize: i => L.filas[i].h, getItemKey: i => L.filas[i].k }); L.v.measure(); L.v.getMeasurements();
   L.caja.style.height = `${L.v.getTotalSize()}px`;
   if (L.ancla) {      // (de una fila que asoma a medias, la misma parte)
-    const { id, k, top, h } = L.ancla; let i = id ? L.filas.findIndex(f => f.ds?.some(d => d.id === id)) : -1; if (i < 0) i = L.filas.findIndex(f => f.k === k);
-    if (i >= 0) { const tapa = CAB.alto || 0, sitio = top < tapa ? tapa - (tapa - top) * L.filas[i].h / h : top, dif = L.caja.getBoundingClientRect().top + L.v.measurementsCache[i].start - sitio; if (Math.abs(dif) > 1) scrollBy({ top: dif, behavior: "instant" }); }
+    const { id, k, top, h, start } = L.ancla; let i = id ? L.filas.findIndex(f => f.ds?.some(d => d.id === id)) : -1; if (i < 0) i = L.filas.findIndex(f => f.k === k);
+    if (i >= 0) { const tapa = CAB.alto || 0, sitio = top < tapa ? tapa - (tapa - top) * L.filas[i].h / h : top, nuevo = L.v.measurementsCache[i].start,
+      dif = mismas ? nuevo - start : L.caja.getBoundingClientRect().top + nuevo - sitio;      // con las mismas medidas, solo lo que haya crecido por encima: si se acaba de saltar a otro sitio, ahí se queda
+      if (Math.abs(dif) > 1) scrollBy({ top: dif, behavior: "instant" }); }
   }
   if (L.y >= 0 || L.ancla) mirarLista(L);
 }
@@ -91,13 +94,13 @@ function mirarLista(L) {
   const y = -L.caja.getBoundingClientRect().top, salto = L.y >= 0 && L.quieta && Math.abs(y - L.y) > innerHeight; L.alto(); L.mueve(y, y !== L.y); if (y !== L.y) { L.y = y; seguirQuieta(L); }
   ponerFilas(L); const r = L.v.range; if (!r) return;
   const tapa = CAB.alto || 0; let a = r.startIndex; while (a < r.endIndex && L.v.measurementsCache[a].end < y + tapa + L.filas[a].h / 2) a++;      // la primera que se ve más de la mitad
-  const ds = L.filas[a].ds; L.ancla = { id: ds?.some(d => d.id === L.ancla?.id) ? L.ancla.id : ds?.[0].id, k: L.filas[a].k, top: L.v.measurementsCache[a].start - y, h: L.filas[a].h };
+  const ds = L.filas[a].ds; L.ancla = { id: ds?.some(d => d.id === L.ancla?.id) ? L.ancla.id : ds?.[0].id, k: L.filas[a].k, start: L.v.measurementsCache[a].start, top: L.v.measurementsCache[a].start - y, h: L.filas[a].h };
   traerLoQueFalta(L); if (salto) cortarLejos(L); else if (!L.quieta) cortarLejos(L, "pasadas"); fotosDeLista(L);
 }
-// En la página, lo que se ve y una pantalla a cada lado; en movimiento, tres hacia donde se va. Y la fila que tiene el foco o el disco abierto, esté donde esté
+// En la página, lo que se ve y una pantalla a cada lado; en movimiento, de tres a siete hacia donde se va, según lo deprisa (a 9.000 px/s, con el móvil ocupado, entre dos dibujos pasan cuatro). Y la fila que tiene el foco o el disco abierto, esté donde esté
 function ponerFilas(L) {
   const r = L.v.calculateRange(); if (!r) return;
-  const sube = haciaArriba(L), poco = filasEn(L, innerHeight), mucho = L.quieta ? poco : poco * 3, de = Math.max(0, r.startIndex - (sube ? mucho : poco)), a = Math.min(L.filas.length - 1, r.endIndex + (sube ? poco : mucho));
+  const sube = haciaArriba(L), poco = filasEn(L, innerHeight), mucho = L.quieta ? poco : poco * (3 + Math.min(4, Math.round(L.vel / 2))), de = Math.max(0, r.startIndex - (sube ? mucho : poco)), a = Math.min(L.filas.length - 1, r.endIndex + (sube ? poco : mucho));
   const van = new Set(); for (let i = de; i <= a; i++) van.add(i);
   const foco = L.caja.contains(document.activeElement) && document.activeElement.dataset.id; for (const id of [foco, L.fija]) if (id) { const i = L.filas.findIndex(f => f.ds?.some(d => d.id === id)); if (i >= 0) van.add(i); }
   const puestas = [...van].sort((x, y) => x - y).map(i => [i, filaHecha(L, i).el]), siguen = new Set(puestas.map(x => x[1]));

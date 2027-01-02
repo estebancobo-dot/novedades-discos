@@ -129,3 +129,6 @@ test('al frenar solo bajan las portadas que se ven; después siguen las demás y
   await expect.poll(() => page.evaluate(() => { const L = laLista(), r = L.v.range; return L.filas.slice(r.endIndex + 1, r.endIndex + 6).every(f => L.hechas.get(f.k) && [...L.hechas.get(f.k).el.querySelectorAll('img')].every(i => i.complete && i.naturalWidth)); }), 'las que vienen').toBe(true);
   await page.evaluate(() => scrollBy({ top: -1500, behavior: 'instant' })); await listo(page);      // vuelta atrás: las que se cortaron están
 });
+test('si llegan discos justo cuando se acaba de saltar a otro sitio, la página se queda donde la ha dejado la persona', async ({ page }) => {
+  await abrir(page); await aMitad(page, .3); const y = await page.evaluate(async () => { scrollTo(0, 0); rehacer(laLista()); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); return scrollY; }); expect(y).toBe(0); await listo(page);
+});

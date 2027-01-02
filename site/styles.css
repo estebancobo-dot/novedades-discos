@@ -1562,5 +1562,6 @@ dialog#ficha:not([open])::backdrop { opacity: 0; pointer-events: none; }
 /* ---------- N9.706: la lista por filas (02b-lista.js). Cada fila en su sitio, con su alto sabido de antemano: lo que pasa dentro de una no obliga a colocar las demás */
 .filas { position: relative; overflow-anchor: none; }
 .filas > * { position: absolute; left: 0; right: 0; contain: size layout style; }
+.filas img:not([src]) { visibility: hidden; }      /* aún sin pedir: el navegador le ponía su dibujo de foto rota */
 .filas > .sonda { top: 0; contain: layout style; visibility: hidden; }
 .renglon.primera > .mes-grupo { margin-top: 0; }
