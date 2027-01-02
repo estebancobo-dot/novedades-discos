@@ -366,13 +366,17 @@ function fotoVista(id) {
 }
 const mismaForma = (a, b) => Math.abs(a.naturalWidth / a.naturalHeight / (b.naturalWidth / b.naturalHeight) - 1) < .02;
 // De abajo arriba: su color, un calco de la foto que ya se veía (sale en el mismo dibujo, sin pedir nada) y la mejor que haya; las mejores entran encima según llegan, ya descodificadas
+function calco(vista) {
+  const c = document.createElement("canvas"); c.width = Math.round(vista.clientWidth * (devicePixelRatio || 1)) || 1; c.height = Math.round(c.width * vista.naturalHeight / vista.naturalWidth);
+  c.getContext("2d").drawImage(vista, 0, 0, c.width, c.height); c.className = vista.classList.contains("entera") ? "entera" : ""; return c;
+}
 function ponerPortada(d, vista) {
   const caja = $(".f-portada", FICHA), foto = $(".f-foto", caja), hay = !!d.portada, g = grandeDe(d); soltarNitida();
   caja.classList.toggle("sin", !hay && !!d.titulo); caja.classList.toggle("amplificable", hay);
   for (const [k, v] of [["tabindex", "0"], ["role", "button"], ["aria-label", t("ficha.ampliar")]]) if (hay) caja.setAttribute(k, v); else caja.removeAttribute(k);      // N4.15
   foto.innerHTML = `<div class="vacia${hay || !d.titulo ? " tono" : ""}"${/^[0-9a-f]{6}$/.test(d.tono || "") && hay ? ` style="background:#${d.tono}"` : ""} aria-hidden="true"></div>`; if (!hay) return;
   const capa = (im, clase) => { im.className = clase; im.alt = ""; im.onload = null; im.onerror = () => portadaFallida(im); if (d.portada_alt) im.dataset.alt = d.portada_alt; if (im.parentNode !== foto) foto.append(im); verEntera(im); return im; };
-  if (vista) { const c = document.createElement("canvas"); c.width = Math.round(vista.clientWidth * (devicePixelRatio || 1)) || 1; c.height = Math.round(c.width * vista.naturalHeight / vista.naturalWidth); c.getContext("2d").drawImage(vista, 0, 0, c.width, c.height); c.className = vista.classList.contains("entera") ? "entera" : ""; foto.append(c); }
+  if (vista) foto.append(calco(vista));
   const buena = yaBajada(g), mejor = buena && yaBajada(urlNitida(d, g));
   if (buena) { capa(mejor && mismaForma(mejor, buena) ? mejor : buena, "base"); ponerNitida(d); return; }
   const base = capa(pedirFoto(+deImagen(vista?.currentSrc)?.lado >= 350 ? vista.currentSrc : portadaMediana(d.portada), "high"), "base");
@@ -507,7 +511,7 @@ function prepararFicha() {
   Object.defineProperty(FICHA, "open", { get: () => FICHA.hasAttribute("open") });
   let toque = [0, 0, -1e3];      // el segundo toque de un doble toque en un disco cae ya en su ficha, y no es para lo que haya ahí
   document.addEventListener("click", e => { if (!e.isTrusted || !e.detail) return;
-    if (FICHA.open && e.timeStamp - toque[2] < 300 && Math.hypot(e.clientX - toque[0], e.clientY - toque[1]) < 12) { e.preventDefault(); e.stopPropagation(); }
+    if (FICHA.open && (e.detail > 1 || e.timeStamp - toque[2] < 300) && Math.hypot(e.clientX - toque[0], e.clientY - toque[1]) < 12) { e.preventDefault(); e.stopPropagation(); }
     else if (e.target.closest?.("[data-id]:not(#ficha), [data-abrir]")) toque = [e.clientX, e.clientY, e.timeStamp]; }, true);
   FICHA.addEventListener("click", e => { if (e.target.closest(".ampliada")) return; for (const [sel, hacer] of AL_TOCAR) { const b = e.target.closest(sel); if (b) return hacer(b, POR_ID[FICHA_ABIERTA]); } });
   FICHA.addEventListener("change", e => { if (e.target.id === "fServicio") elegirServicio(POR_ID[FICHA_ABIERTA], e.target.value); });

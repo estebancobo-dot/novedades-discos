@@ -73,7 +73,7 @@ button, input { font: inherit; color: inherit; }
 .b-seguir[aria-pressed="true"] { background: var(--acento); color: var(--acento-tinta); }
 .de-artista .b-seguir { margin-left: 6px; padding: 3px 12px; min-height: 30px; font-size: 14px; }
 /* D2 / D3: origen y discografía del artista */
-.a-origen { margin: 0 0 6px; font-size: 16px; }
+.a-origen { margin: 0 0 6px; font-size: 16px; min-height: 1.3em; }
 /* N9.103-5.1: lo que ya recoge el código del artista (biografía con crédito, género, miembros, miembro de, colaboraciones, alias): cada bloque solo existe con dato */
 .homonimo { border-top: 2px solid var(--linea); padding-top: 12px; margin-top: 8px; }
 .h-nombre { font-size: 20px; margin: 0 0 4px; }
@@ -470,6 +470,8 @@ button.cal-dia { cursor: pointer; }
 .artista-cab .a-foto { display: block; margin: -6px calc(-1 * var(--gutter)) 14px; line-height: 0; }
 .artista-cab .a-foto img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--linea); display: block; }
 img.entera { object-fit: contain !important; background: var(--linea); }
+.artista-cab .a-foto { position: relative; } .artista-cab .a-foto img { position: relative; transition: opacity .2s; }
+.artista-cab .a-foto .a-previa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: center / cover; border-radius: inherit; } .artista-cab .a-foto-espera:not(:has(.a-previa))::before { content: attr(data-inicial); position: absolute; inset: 0; display: grid; place-content: center; font: 700 30vmin/1 var(--titulos); opacity: .5; }
 .artista-cab .a-foto-espera { aspect-ratio: 1; } .artista-cab :is(.a-foto-espera, .a-foto img) { background: color-mix(in srgb, var(--tono, var(--linea)) 40%, var(--superficie)); }      /* N9.508: el sitio de la foto mientras llega el fichero del artista */
 .homonimo .a-foto { float: right; margin: 0 0 8px 12px; line-height: 0; }
 .homonimo .a-foto img { border-radius: 50%; object-fit: cover; background: var(--linea); display: block; width: 96px; height: 96px; }
@@ -872,7 +874,7 @@ small { font-size: 13px; }
 .a-mono { float: right; margin: 0 0 8px 12px; width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   background: var(--linea); color: var(--tinta-suave); font-size: 40px; font-weight: 700; line-height: 1; user-select: none; }
 .homonimo .a-mono { width: 72px; height: 72px; font-size: 30px; }
-.a-cargando { min-height: 1.4em; width: 55%; border-radius: var(--r); background: var(--linea); opacity: .55; }
+.a-cargando { width: 55%; border-radius: var(--r); background: var(--linea); opacity: .55; }
 .a-origen a.a-lugar { display: inline; padding-block: 6px; /* en línea para que el texto parta con normalidad (N9.123); el relleno da la zona de toque */ color: inherit; text-decoration-line: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
 @media (hover: hover) { .a-origen a.a-lugar:hover { color: var(--acento); } }
 .a-sin-dato { color: var(--tinta-suave); font-size: 15px; }
@@ -1128,7 +1130,7 @@ body:has(> .avisos-locales:not([hidden])) { padding-bottom: 76px; }      /* el a
   .artista-cab .a-foto img, .artista-cab .a-foto-espera { max-height: none; }
   .a-izq > .a-mono { float: right; margin: 0 0 8px 12px; width: 72px; height: 72px; font-size: 30px; }
   .a-titulo .a-nombre { margin: 0 0 4px; }
-  .a-titulo .a-origen { margin: 0 0 2px; line-height: 1.3; }
+  .a-titulo .a-origen { margin: 0 0 2px; line-height: 1.3; min-height: 1.3em; }
   .d-controles { margin: 0 0 10px; }
 }
 

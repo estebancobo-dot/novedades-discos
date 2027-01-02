@@ -18,7 +18,7 @@ test('N1: con sus datos lentos, lo que ya se veía se queda y lo que falta entra
   const d = await tarjeta(page); await page.mouse.click(d.x, d.y); await expect(titulo(page)).toBeVisible(); await expect(titulo(page)).toHaveText(d.titulo); await page.waitForTimeout(350);
   await page.evaluate(() => { const f = document.querySelector('#ficha'); window.VISTO = [...f.querySelectorAll('.f-barra *, .f-id *, .f-portada')].filter(e => e.checkVisibility({ visibilityProperty: true }) && !e.closest('svg')).map(e => [e, e.getBoundingClientRect().top, e.textContent.trim()]);
     window.CUERPOS = new Set(); const mira = () => { CUERPOS.add(f.querySelector('.f-cuerpo').innerText.trim()); if (CUERPOS) requestAnimationFrame(mira); }; mira(); });
-  soltar(); await entera(page); await page.waitForTimeout(500);
+  soltar(); await entera(page); await page.waitForFunction(() => [...CUERPOS].some(Boolean)); await page.waitForTimeout(500);
   const mal = await page.evaluate(() => VISTO.filter(([e, y, t]) => !e.isConnected || e.textContent.trim() !== t || Math.abs(e.getBoundingClientRect().top - y) > 1).map(([e]) => `${e.tagName}.${e.className}: ${e.textContent.trim().slice(0, 40)}`));
   expect(mal, 'lo que ya se veía ni se rehace ni se mueve').toEqual([]); expect(await page.evaluate(() => [...CUERPOS].filter(Boolean).length), 'lo demás se escribe una vez').toBe(1);
 });
@@ -31,8 +31,8 @@ test('N3: leyendo a media ficha, lo que llega después no mueve lo que se lee', 
 
 test('N4: la portada se ve en todos los dibujos, al abrir y mientras viaja, y acaba en su sitio', async ({ page, isMobile }) => {
   await fotos(page, u => /-800|1000x|1200/.test(u) ? 400 : 0); await preparar(page); await lista(page); const d = await tarjeta(page);
-  await page.evaluate(mira => { const f = eval(mira); window.DIBUJOS = []; const t0 = performance.now(), paso = () => { const ve = document.querySelector('#ficha').checkVisibility({ visibilityProperty: true }); if (ve) DIBUJOS.push(f()); if (performance.now() - t0 < 4000) requestAnimationFrame(paso); }; requestAnimationFrame(paso); }, MIRA_FOTO);
-  await page.mouse.click(d.x, d.y); await entera(page); await page.waitForTimeout(900); const l = await page.evaluate(() => DIBUJOS);
+  await page.evaluate(mira => { const f = eval(mira); window.DIBUJOS = []; const t0 = performance.now(), paso = () => { const ve = document.querySelector('#ficha').checkVisibility({ visibilityProperty: true }); if (ve) DIBUJOS.push(f()); if (performance.now() - t0 < 9000) requestAnimationFrame(paso); }; requestAnimationFrame(paso); }, MIRA_FOTO);
+  await page.mouse.click(d.x, d.y); await entera(page); await page.waitForTimeout(900); await page.waitForFunction(() => DIBUJOS.length > 8); const l = await page.evaluate(() => DIBUJOS);
   expect(l.length).toBeGreaterThan(5); expect(l.filter(x => !x).length, 'dibujos sin foto').toBe(0); const caja = await page.locator('#ficha .f-portada').boundingBox(); expect(Math.abs(l.at(-1).y - caja.y)).toBeLessThanOrEqual(2); expect(Math.abs(l.at(-1).w - caja.width)).toBeLessThanOrEqual(2);
   if (isMobile) expect(l[0].w, 'sale de su sitio en la lista').toBeLessThan(caja.width);
 });
@@ -118,4 +118,39 @@ test('N11: salir antes de que llegue su fichero, y abrir otro: gana el último y
 test('N12: veinte fichas encadenadas: la página no crece', async ({ page, datos }) => {
   await fotos(page); await preparar(page); await lista(page); await abre(page); const cuantos = () => page.evaluate(() => document.querySelectorAll('*').length), antes = await cuantos();
   for (const d of datos.top.slice(0, 20)) { await page.evaluate(h => { location.hash = h; }, '#disco=' + d.id); await expect.poll(() => quien(page)).toBe(d.id); } await entera(page); expect(await cuantos()).toBeLessThan(antes + 900);
+});
+
+// ---------------------------------------------------------------- la ficha del artista
+const ARTISTA = /\/data\/artistas\/[^/]+\.json/, DEEZER_ARTISTA = /dzcdn\.net\/images\/artist|api\.deezer\.com\/artist/;
+// lo que se ve en el sitio de su foto: una foto entera y opaca, la portada que la espera o su inicial
+const MIRA_ARTISTA = `() => { const c = document.querySelector('.artista-cab :is(.a-foto, .a-mono)'); if (!c) return null; const r = c.getBoundingClientRect(); if (!r.width) return null; const im = [...c.querySelectorAll('img')].some(i => i.complete && i.naturalWidth && +getComputedStyle(i).opacity > .5), previa = c.querySelector('canvas, [style*="background-image"]');
+  return im ? 'foto' : previa ? 'portada' : c.textContent.trim() || getComputedStyle(c, '::before').content.length > 2 ? 'inicial' : 'vacía'; }`;
+const delDisco = async (page, ms = 0) => { await abre(page); await page.evaluate(mira => { const f = eval(mira); window.DIBUJOS = []; window.MOVIDO = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) MOVIDO += e.value; }).observe({ type: 'layout-shift' }); const paso = () => { if (document.querySelector('.a-nombre')) DIBUJOS.push(f()); requestAnimationFrame(paso); }; paso(); }, MIRA_ARTISTA); if (ms) await page.waitForTimeout(ms); const n = (await page.locator('#fichaArtista').innerText()).trim(); await page.locator('#fichaArtista').click(); await expect(page.locator('.a-nombre')).toHaveText(n); return n; };
+
+for (const ms of [0, 300]) test(`N2: del disco a su artista (${ms} ms después): su sitio no sale vacío ni un dibujo, aunque su foto tarde`, async ({ page }) => {
+  await fotos(page, u => DEEZER_ARTISTA.test(u) ? 700 : 0); await preparar(page); await page.route(ARTISTA, async r => { await new Promise(f => setTimeout(f, 300)); await r.continue().catch(() => {}); }); await lista(page); await delDisco(page, ms);
+  await expect(page.locator('.a-cargando')).toHaveCount(0); await expect.poll(() => page.evaluate(`(${MIRA_ARTISTA})()`)).toMatch(/foto|inicial/); await page.waitForTimeout(400);
+  const l = await page.evaluate(() => DIBUJOS); expect(l.length).toBeGreaterThan(3); expect(l.filter(x => !x || x === 'vacía').length, `vacía en ${l.filter(x => x === 'vacía').length} de ${l.length} dibujos`).toBe(0); expect(await page.evaluate(() => MOVIDO)).toBeLessThan(.02);
+});
+test('N1 · artista: con sus datos lentos salen ya su nombre, su foto y sus discos; al llegar lo demás, nada de eso se rehace ni se mueve más que la segunda línea de su origen, si la tiene', async ({ page }) => {
+  let soltar; const llega = new Promise(r => { soltar = r; }); await fotos(page); await preparar(page); await page.route(ARTISTA, async r => { await llega; await r.continue().catch(() => {}); }); await lista(page); await delDisco(page); await page.waitForTimeout(300);
+  await expect(page.locator('[data-seccion="artista-discos"] [data-id]').first()).toBeAttached();
+  await page.evaluate(() => { window.VISTO = [...document.querySelectorAll('.a-nombre, .a-acciones button, [data-seccion="artista-discos"] .t-titulo')].map(e => [e, e.getBoundingClientRect().top, e.textContent.trim()]); }); soltar();
+  await expect(page.locator('.a-cargando')).toHaveCount(0); await page.waitForTimeout(500); expect(await page.evaluate(() => VISTO.filter(([e, y, t]) => !e.isConnected || e.textContent.trim() !== t || Math.abs(e.getBoundingClientRect().top - y) > (e.matches('.a-nombre') ? 1 : 22)).map(([e, y]) => `${e.className} ${e.isConnected} ${e.getBoundingClientRect().top - y}`))).toEqual([]);
+});
+test('N8 · artista: su foto no llega y queda la portada suya; su fichero no llega, se dice, y «Reintentar» lo trae', async ({ page }) => {
+  await fotos(page, u => DEEZER_ARTISTA.test(u) ? -1 : 0); await preparar(page); let corte = true; await page.route(ARTISTA, r => corte ? r.abort() : r.continue()); await lista(page); const n = await delDisco(page), aviso = page.locator('[data-reintentar-ficha]');
+  await expect(aviso).toBeVisible({ timeout: 15000 }); corte = false; await aviso.click(); await expect(aviso).toHaveCount(0); await expect(page.locator('.a-nombre')).toHaveText(n); await expect.poll(() => page.evaluate(`(${MIRA_ARTISTA})()`)).toMatch(/foto|portada|inicial/);
+});
+// Un artista de cada tipo, buscado en los datos del día
+const TIPOS_A = { un_disco: (x, n) => n === 1, muchos_discos: (x, n) => n >= 6, homonimos: x => x.artistas.length > 1, sin_mb: x => !x.artistas.length, sin_foto: x => x.artistas[0] && !x.artistas[0].dz?.foto, commons: x => x.artistas[0]?.commons, bio: x => x.artistas[0]?.bio, sin_bio: x => x.artistas[0] && !x.artistas[0].bio, miembros: x => x.artistas[0]?.miembros?.length, muchos_miembros: x => x.artistas[0]?.miembros?.length > 9, parecidos: x => x.parecidos?.length, sin_parecidos: x => !x.parecidos?.length, discografia_larga: x => x.artistas[0]?.discografia?.length > 60 };
+test('N7 · un artista de cada tipo sale bien: nada vacío, cortado ni repetido', async ({ page, datos, baseURL }, info) => {
+  test.setTimeout(150000); await fotos(page); await preparar(page); const ds = [...datos.inicio.discos, ...datos.top], cuantos = ds.reduce((m, d) => m.set(d.artista, (m.get(d.artista) || 0) + 1), new Map()), nombres = [...cuantos.keys()], casos = new Map(), faltan = new Set(Object.keys(TIPOS_A));
+  for (const [k, f] of [['largo', a => a.length > 40], ['otro_alfabeto', a => /[^\u0000-\u024f\u2000-\u206f]/.test(a)], ['signos', a => /[&/?#'"]/.test(a)]]) { const a = nombres.find(f); if (a) casos.set(a, [k]); }
+  await page.goto('./'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS); const claves = await page.evaluate(l => l.map(claveArtista), nombres);
+  for (let i = 0; i < (process.env.URL ? 60 : 600) && faltan.size; i += 20) for (const [a, x] of await Promise.all(nombres.slice(i, i + 20).map(async (a, j) => [a, await (await page.request.get(`${baseURL}data/artistas/${claves[i + j]}.json`)).json().catch(() => null)]))) if (x?.artistas) for (const k of [...faltan]) if (TIPOS_A[k](x, cuantos.get(a))) { faltan.delete(k); casos.set(a, [...casos.get(a) || [], k]); }
+  info.annotations.push({ type: 'casos', description: [...casos.values()].flat().join(', ') }); expect([...casos.values()].flat().length).toBeGreaterThan(8);
+  for (const [a, tipos] of casos) { await page.goto('./?artista=' + encodeURIComponent(a)); await expect(page.locator('.a-nombre').first()).toHaveText(a.replace(/\s+/g, ' ').trim()); await expect(page.locator('.a-cargando')).toHaveCount(0); await page.waitForTimeout(150);
+    const mal = await page.evaluate(() => { const c = document.querySelector('#contenido'), m = [], ids = [...c.querySelectorAll('[id]')].map(e => e.id); if (/undefined|null\b|NaN|\[object/.test(c.innerText)) m.push('texto roto'); if (new Set(ids).size < ids.length) m.push('repetido'); if (c.querySelectorAll('h1').length !== 1) m.push('títulos'); if (document.documentElement.scrollWidth > innerWidth) m.push('se sale a lo ancho');
+      for (const s of c.querySelectorAll('.parte')) if (s.innerText.trim() === s.querySelector('h2')?.innerText.trim() && !s.querySelector('img, iframe')) m.push('parte vacía ' + s.dataset.seccion); if (!c.querySelector('[data-id], [data-seccion="toda-discografia"]')) m.push('sin discos'); return m; }); expect.soft(mal, `${tipos.join(', ')}: ${a}`).toEqual([]); }
 });
