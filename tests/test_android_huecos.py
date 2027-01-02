@@ -21,7 +21,7 @@ def test_una_maquina_lenta_no_suspende_a_la_web(tmp_path):
     lenta, buena = {"sin-codigo": 20, "web-portada": 22}, {"sin-codigo": 1, "web-portada": 2}
     dice, mal = juicio(_maquinas(tmp_path, lenta, buena), 5)
     assert not mal
-    assert "+1.5 puntos" in dice[0]
+    assert "+1.5 ± 0.5 puntos" in dice[0]
 
 
 def test_suspende_si_de_media_se_ve_peor_que_sin_codigo(tmp_path):
@@ -33,3 +33,13 @@ def test_al_subir_codigo_se_juzga_el_nuevo_y_no_el_publicado(tmp_path):
     otra = tmp_path / "otra"
     otra.mkdir()
     assert juicio(_maquinas(otra, {"sin-codigo": 1, "web-portada": 2, "nueva-portada": 30}), 5)[1] == ["nueva-portada"]
+
+
+def test_de_cada_maquina_cuenta_la_media_de_sus_pasadas(tmp_path):
+    c = tmp_path / "android-1"
+    c.mkdir()
+    sin = {"sin-codigo-normal": 1, "sin-codigo-normal-2": 3, "web-portada-normal": 20, "web-portada-normal-2": 2, "web-portada-deprisa": 90}
+    (c / "huecos.json").write_text(json.dumps({k: {"sin_dibujar_pct": v} for k, v in sin.items()}), encoding="utf-8")
+    dice, mal = juicio([str(c)], 5)
+    assert "+9.0" in dice[0]
+    assert mal == ["web-portada"]
