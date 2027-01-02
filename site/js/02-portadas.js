@@ -348,7 +348,7 @@ function dejarPaso(clave) {
   }
 }
 // Al frenar: las portadas que se quedaron a medio bajar al pasar por ellas se cortan, las que han quedado delante bajan solas y después se sigue con las demás. A 9.000 px/s había de 48 a 65
-// a medias y, con 20 Mbit/s, lo que se estaba viendo tardaba 2,3 s y ahora 1 s (2-ene). Se corta una sola vez, al frenar: cortar mientras se baja dejaba huecos (23-dic)
+// a medias y, con 20 Mbit/s, lo que se estaba viendo tardaba 2,3 s y ahora 0,7 (2-ene). Se corta una sola vez, al frenar: cortar mientras se baja dejaba huecos (23-dic)
 let CORTADAS = null;
 function primeroLoQueSeVe() {
   const alto = innerHeight, delante = [], lejos = []; if (CORTADAS || $("#ficha").open) return;
@@ -400,16 +400,16 @@ function abierto() { document.documentElement.classList.remove("abriendo"); vigi
 // Mensaje 710: mientras se va deprisa solo se escribe lo que se va a ver (`rellenar`); medir trozos y adelantar trabajo, al frenar. Con todo a la vez el navegador no llegaba a dibujar y se
 // veía el fondo (en fanzine, todo amarillo)
 const DEPRISA = 4;      // px por milisegundo: unas cinco pantallas por segundo
-const CASI_PARADA = .3;      // lo que se ve ya es, más o menos, lo que se va a quedar viendo
+const PARADA = [40, 150];      // ni 40 px en 150 ms: lo que se ve ya es lo que se va a quedar viendo. Entre dos golpes de rueda o de dedo hay una décima quieta, y cortar en cada una dejaba sin pintar lo de delante
 let FRENADA = 0;
 // frenar es que entre dos dibujos de la pantalla se haya movido poco, también si el dedo la para en seco (ahí no llega ningún aviso más)
 function mirarFrenada() {
   if (FRENADA) return;
-  let y = scrollY, t0 = performance.now(), frenando = false; const mirar = t => {
-    const v = Math.abs(scrollY - y) / Math.max(1, t - t0); y = scrollY; t0 = t;
+  let y = scrollY, t0 = performance.now(), frenando = false, quieta = [y, t0]; const mirar = t => {
+    const v = Math.abs(scrollY - y) / Math.max(1, t - t0); y = scrollY; t0 = t; if (Math.abs(y - quieta[0]) > PARADA[0]) quieta = [y, t];
     if (v > DEPRISA) { frenando = false; FRENADA = requestAnimationFrame(mirar); return; }
     if (!frenando) { frenando = true; FOTOS.ritmo = v; rellenar(); revisarFotos(); alVagar(medirTrozos); }
-    if (v > CASI_PARADA) { FRENADA = requestAnimationFrame(mirar); return; }
+    if (t - quieta[1] < PARADA[1]) { FRENADA = requestAnimationFrame(mirar); return; }
     FRENADA = 0; primeroLoQueSeVe();
   };
   FRENADA = requestAnimationFrame(mirar);
