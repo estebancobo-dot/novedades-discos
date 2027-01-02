@@ -136,10 +136,11 @@ test('una lista larga no se rehace al guardar un disco: solo sale su marca: ni u
 });
 
 // Una transición de antes se quitó porque, mientras duraba, la pantalla no atendía: el menú «no funcionaba» al tocarlo seguido
-test('durante la transición de una pantalla a otra, lo que se toca funciona', async ({ page }) => {
-  await preparar(page); await page.goto('./'); await lista(page); const q = await page.locator('#secciones [data-destino="explorar"]').filter({ visible: true }).boundingBox();
-  await page.evaluate(async () => { irSeccion('mejor'); for (let n = 0; CAMBIO && !CAMBIO.hecho && n < 60; n++) await new Promise(requestAnimationFrame); });
-  await page.mouse.click(q.x + q.width / 2, q.y + q.height / 2); await expect(page.locator('#contenido .genero').first()).toBeVisible();
+test('mientras entra una ficha, lo que se toca funciona', async ({ page, isMobile }) => {      // en el móvil, el menú de abajo; en el ordenador queda tapado: el botón de guardar
+  await preparar(page); await page.goto('./'); await lista(page);
+  const [x, y, id] = await page.evaluate(async movil => { const id = document.querySelector('#contenido .tarjeta[data-id]').dataset.id; abrirFicha(id); for (let n = 0; CAMBIO && !CAMBIO.hecho && n < 60; n++) await new Promise(requestAnimationFrame);
+    const q = [...document.querySelectorAll(movil ? '#ficha [data-destino="explorar"]' : '#fGuardar')].find(e => e.getClientRects().length).getBoundingClientRect(); return [q.x + q.width / 2, q.y + q.height / 2, id]; }, isMobile);
+  await page.mouse.click(x, y); if (isMobile) await expect(page.locator('#contenido .genero').first()).toBeVisible(); else await expect.poll(() => page.evaluate(i => !!MI_LISTA[i], id)).toBe(true);
 });
 
 test('dos «atrás» seguidos, sin esperar a que se cierre la ficha: ninguno se pierde', async ({ page }) => {

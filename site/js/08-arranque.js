@@ -341,10 +341,10 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       $("#q").value = estado.q; if (igual) pintarSecciones(); else mostrar(sitio);
       if (disco && !(dlg.open && FICHA_ABIERTA === disco)) { FICHA_EN_HISTORIAL = true; abrirFicha(disco, { sitio }); }
       };
-      if (e.hasUAVisualTransition) cambia(); else conTransicion(cambia, () => fotoEnPantalla(suya), true);      // (el móvil ya ha hecho su propia animación al volver con el gesto)
+      if (e.hasUAVisualTransition || !suya && !estado.artista && !estado.lista && !/[?&](artista|lista)=/.test(location.search)) cambia(); else conTransicion(cambia, () => fotoEnPantalla(suya), true);      // (el móvil ya ha hecho su propia animación al volver con el gesto)
     });
     // un enlace a otro disco abierto con la web ya cargada (misma pestaña) también abre su ficha
-    addEventListener("hashchange", () => {
+    addEventListener("hashchange", () => { acabarCambio();      // (el «popstate» de ese mismo enlace ya la estaba abriendo)
       const h = location.hash.match(/disco=([^&]+)/);
       // otro disco aunque haya una ficha abierta (antes se quedaba la anterior)
       if (h && !($("#ficha").open && decodeURIComponent(h[1]) === FICHA_ABIERTA)) abrirFicha(decodeURIComponent(h[1]));

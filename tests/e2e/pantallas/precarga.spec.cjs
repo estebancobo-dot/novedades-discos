@@ -159,7 +159,7 @@ for (const quieto of [false, true]) test(`al tocar un disco ya mirado${quieto ? 
   await preparar(page); await page.goto('./?familia=country'); await lista2(page);
   await page.evaluate(() => document.querySelector('#contenido .tarjeta[data-id]').scrollIntoView({ block: 'center' })); await page.waitForTimeout(300); await lista2(page);
   const r = await page.evaluate(() => new Promise(ok => {
-    const nitida = innerWidth * devicePixelRatio > 800 && EN_MOVIL.matches, t = [...document.querySelectorAll('#contenido .tarjeta[data-id]')].find(x => { const q = x.getBoundingClientRect(), d = POR_ID[x.dataset.id]; return q.top > 0 && q.top < innerHeight - 150 && x.querySelector('.portada img')?.naturalWidth && (!nitida || d.portada_grande && FOTOS.listas.has(urlNitida(d, urlGrande(d.portada_grande)))); });
+    const nitida = innerWidth * devicePixelRatio > 800 && EN_MOVIL.matches, t = [...document.querySelectorAll('#contenido .tarjeta[data-id]')].find(x => { const q = x.getBoundingClientRect(), d = POR_ID[x.dataset.id]; return q.top > 0 && q.top < innerHeight - 150 && x.querySelector('.portada img')?.naturalWidth && FOTOS.listas.get(urlGrande(d.portada_grande || ''))?.complete && (!nitida || FOTOS.listas.get(urlNitida(d, urlGrande(d.portada_grande)))?.complete); });
     if (!t) return ok('ningún disco a la vista tiene su foto preparada');
     const fotos = new Set(), fondos = new Set(), pasan = new Set(), t0 = performance.now(), ficha = document.querySelector('#ficha'); t.click();
     const mira = () => { for (const a of document.getAnimations()) if (a.effect?.pseudoElement) pasan.add(a.effect.pseudoElement);

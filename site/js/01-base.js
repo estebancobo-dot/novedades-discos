@@ -127,7 +127,7 @@ function focoEncabezado() {
 //    deshacen uno y dejan la pantalla donde estaba. Antes el sitio iba con el tipo de pantalla, no con el paso: unas pantallas se lo pisaban a otras.
 //  - Hacia los lados (el menú): cada sección guarda su lista, con sus filtros y su sitio, y no pasa filtros a las demás. Tocar la sección en la que ya se está vuelve a
 //    su lista y, si ya se está en ella, sube arriba; no deja pasos repetidos.
-// El cambio lleva la transición del navegador (conTransicion), y lo que hay debajo atiende las pulsaciones desde el principio: sin eso, el menú «no funcionaba» al tocarlo seguido.
+// Hacia los lados el cambio es un corte, en el acto: con una transición el menú «no funcionaba» al tocarlo seguido (mensaje 545). Hacia dentro y hacia fuera, la del navegador (conTransicion).
 history.scrollRestoration = "manual";
 const NAV = { paso: history.state?.paso || 0, sec: history.state?.sec || "", ultimo: history.state?.paso || 0, sitios: {}, listas: {}, nuevo: false, busca: false, sitio: null, bajo: null, volviendo: 0, idas: 0 };      // `idas`: veces que la persona ha ido a otro sitio (el aviso de que se cerró un disco no cuenta)
 try { const g = JSON.parse(sessionStorage.getItem("nd:nav")); if (g) Object.assign(NAV, { sitios: g.sitios, listas: g.listas, ultimo: Math.max(NAV.ultimo, g.ultimo) }); } catch (e) { /* modo privado: no recuerda al recargar */ }
@@ -166,11 +166,8 @@ function ponerSitio() {
 }
 for (const ev of ["wheel", "touchmove", "keydown"]) addEventListener(ev, () => { if (DATOS) NAV.sitio = null; }, { passive: true, capture: true });
 // La única puerta para cambiar de pantalla: arriba del todo si es nueva, en su sitio si se vuelve
-function mostrar(sitio) {
-  const cambia = () => { NAV.sitio = sitio?.y ? sitio : { y: 0 }; estado.tandas = sitio?.tandas || 1; actualizar(); };
-  if (NAV.nuevo && !NAV.busca && document.activeElement !== $("#q")) conTransicion(cambia); else cambia();      // (no mientras se escribe ni en los mandos del panel)
-}
-// De una pantalla a otra, con la transición del propio navegador (View Transitions): sin ella era un corte seco (mensaje 728). El cambio se hace entre dos fotogramas y no espera a nada;
+function mostrar(sitio) { NAV.sitio = sitio?.y ? sitio : { y: 0 }; estado.tandas = sitio?.tandas || 1; actualizar(); }
+// Al entrar en una ficha y al salir, con la transición del propio navegador (View Transitions): sin ella era un corte seco (mensaje 728). El cambio se hace entre dos fotogramas y no espera a nada;
 // si llega otro, el primero se acaba en el acto. Donde no la hay, o con «menos movimiento», el cambio y nada más. `foto`: la portada que está en las dos pantallas pasa de un sitio al otro
 const MENOS_MOVIMIENTO = matchMedia("(prefers-reduced-motion: reduce)");
 let CAMBIO = null;
@@ -189,7 +186,7 @@ function acabarCambio() { const c = CAMBIO; if (!c || c.dentro) return; CAMBIO =
 // Otro «atrás» antes de haber pintado el primero: se va directamente al segundo. Acabar el primero leía ya la dirección del segundo, y la pantalla perdía su sitio
 function saltarAtras() { const c = CAMBIO; if (!c?.atras || c.hecho) { acabarCambio(); return false; } CAMBIO = null; c.hecho = true; c.t.skipTransition(); return true; }
 // Un toque durante la transición la acaba y llega a lo que hay debajo. Chrome se lo da a la página entera (`html`) aunque la transición no recoja toques, y se perdía
-document.addEventListener("pointerdown", acabarCambio, true);
+for (const que of ["pointerdown", "keydown", "change", "input"]) document.addEventListener(que, acabarCambio, true);
 document.addEventListener("click", e => {
   const perdido = e.target === document.documentElement && e.isTrusted && (CAMBIO || performance.now() - CAMBIO_TOCADO < 1000); acabarCambio(); CAMBIO_TOCADO = -1e9;
   if (perdido) document.elementFromPoint(e.clientX, e.clientY)?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window, clientX: e.clientX, clientY: e.clientY }));
@@ -261,11 +258,9 @@ function irSeccion(s, cambios) {
   const dlg = $("#ficha"), enSuLista = !cambios && seccionActual() === s && !paginaActual();
   if (enSuLista && dlg.open) return cerrarFicha();
   if (enSuLista) { NAV.sitio = null; scrollTo(0, 0); return; }
-  conTransicion(() => {
-    nuevoPaso(); FOCO_SECCION = true;
-    if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }
-    const lista = ponerSeccion(s, cambios); RANGO_PREVIO = null; mostrar(lista?.sitio);
-  });
+  nuevoPaso(); FOCO_SECCION = true;
+  if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }
+  const lista = ponerSeccion(s, cambios); RANGO_PREVIO = null; mostrar(lista?.sitio);
 }
 function ponerSeccion(s, cambios) {
   const lista = !cambios && NAV.listas[s], lang = estado.lang; leerURL(lista ? lista.url : ""); estado.lang = lang;
